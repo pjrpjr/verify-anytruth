@@ -1,0 +1,143 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-5972C0D7745245BA",
+    "issued_at": "2026-12-04T00:55:32Z",
+    "input_claim": "doi:10.1371/journal.pcbi.1009149",
+    "claim_type": "doi",
+    "predicates": [
+      {
+        "kind": "academic_doi",
+        "doi": "10.1371/journal.pcbi.1009149"
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 2,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 2,
+      "independent_authorities_queried": 2,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for doi target '10.1371/journal.pcbi.1009149' reached CORROBORATED across 2 independent authorities (crossref, openalex) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "crossref",
+        "url": "https://api.crossref.org/works/10.1371%2Fjournal.pcbi.1009149",
+        "fetched_at": "2026-12-04T00:55:32Z",
+        "http_status": 200,
+        "raw_sha256": "dd06889982907e5febe69fe2d483ae277c1dbcedcb93340d78ca40518e592cd7",
+        "tls_leaf_sha256": "246af379fee8eb945c8260a2a15942eb79891feee11973c6761e618a42b76931",
+        "verbatim_excerpt": "Crossref title='Covasim: An agent-based model of COVID-19 dynamics and interventions' years=[2021] type=journal-article retracted=False authors=['Cliff C. Kerr', 'Robyn M. Stuart', 'Dina Mistry']",
+        "finding": "corroborates",
+        "latency_ms": 5336.36,
+        "structured": {
+          "doi": "10.1371/journal.pcbi.1009149",
+          "title": "Covasim: An agent-based model of COVID-19 dynamics and interventions",
+          "years": [
+            2021
+          ],
+          "type": "journal-article",
+          "publisher": "Public Library of Science (PLoS)",
+          "is_retracted": false,
+          "retraction_detail": null,
+          "authors": [
+            "Cliff C. Kerr",
+            "Robyn M. Stuart",
+            "Dina Mistry",
+            "Romesh G. Abeysuriya",
+            "Katherine Rosenfeld",
+            "Gregory R. Hart",
+            "Rafael C. Núñez",
+            "Jamie A. Cohen",
+            "Prashanth Selvaraj",
+            "Brittany Hagedorn"
+          ]
+        }
+      },
+      {
+        "authority": "openalex",
+        "url": "https://api.openalex.org/works/https://doi.org/10.1371/journal.pcbi.1009149",
+        "fetched_at": "2026-12-04T00:55:32Z",
+        "http_status": 200,
+        "raw_sha256": "06354fb7bccaa424158b0eefbfa09d222ae75864eff45bedb01e29481786e8cd",
+        "tls_leaf_sha256": "dd28cc0e8e47028cc574b450286a5064016b431831391293ac673f8464ec8b1a",
+        "verbatim_excerpt": "OpenAlex title='Covasim: An agent-based model of COVID-19 dynamics and interventions' year=2021 is_retracted=False authors=['Cliff C. Kerr', 'Robyn M. Stuart', 'Dina Mistry']",
+        "finding": "corroborates",
+        "latency_ms": 5432.79,
+        "structured": {
+          "doi": "10.1371/journal.pcbi.1009149",
+          "openalex_id": "https://openalex.org/W3186633320",
+          "title": "Covasim: An agent-based model of COVID-19 dynamics and interventions",
+          "publication_year": 2021,
+          "is_retracted": false,
+          "cited_by_count": 868,
+          "authors": [
+            "Cliff C. Kerr",
+            "Robyn M. Stuart",
+            "Dina Mistry",
+            "Romesh Abeysuriya",
+            "Katherine Rosenfeld",
+            "Gregory R. Hart",
+            "Rafael C. Núñez",
+            "Jamie A. Cohen",
+            "Prashanth Selvaraj",
+            "Brittany Hagedorn"
+          ]
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "925f64518e8ad9ecd395608a52bde80c1dc1371baf4096174388f76af5b112c1",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEUCIQDPzjcip0y7+tqUAt5r6ir2UHarFbU4QF8IDnc9Mo6IZAIgQKsITkEIFdEpGmqBajLcCBhoAJTXNiUfZcX0S18Z9Sk=",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677acd7313e60290ca8865b4eec9ab4c43b1190a4daaa92a406f0127bac569cda43c",
+    "log_index": 4240134541,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796345738,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240134541",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiI5MjVmNjQ1MThlOGFkOWVjZDM5NTYwOGE1MmJkZTgwYzFkYzEzNzFiYWY0MDk2MTc0Mzg4Zjc2YWY1YjExMmMxIn19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FVUNJUURQempjaXAweTcrdHFVQXQ1cjZpcjJVSGFyRmJVNFFGOElEbmM5TW82SVpBSWdRS3NJVGtFSUZkRXBHbXFCYWpMY0NCaG9BSlRYTmlVZlpjWDBTMThaOVNrPSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118230297\nZJYtb33WgtOxk0uC9TnzSs8HcvK3btwqek6rLSsE54E=\n\n— rekor.sigstore.dev wNI9ajBFAiAhrX7c0OVq6cmPGVygZNGWFrZB2k9z3w4f2TyXjgB5dAIhANuPVzhe4i6Cv32BobCLnAULIlXSJf4Sr4n8L0QnAFi5\n",
+      "hashes": [
+        "b1e1bdda5b5f0ce6b852e0ebed8522fd5044ae9d3aa9900d552d7b98dad2847b",
+        "6fa1e921e497b3f23200a8b26e7b7e910e2688c63cfde2a10f14dbc4935d8f71",
+        "0d4a51055f60ee19171268651643750861fb174a2ae809ddfbf001da34fd48c3",
+        "7950c3b2c3a6757773a41872efb009b14d233896ff30eed254e6f7eb9ade5e1e",
+        "18266e40deb5c951431784156d2fa4e18c2410ae42e6966dd50091c568d98502",
+        "9dd2007e3212b77bef2614b0345b60d7213ba59f2dedce47868e07540a5b4035",
+        "9528d54d5c6b43ed71291926d7c45559e19f0f70ee5fd2367cef7982f3f567b7",
+        "d45edc903a67c99dd4ec39a8d908bfc4cb4f8722f93234e1dc5790fba663e98e",
+        "cf9ad7d477dc7a193238faa0a28f338724b404692d9de33fab484a57f6a8224c",
+        "71cd591a53284f887d20741cfa37fb6fe0df8ffaf9abbb10d418e37fa2cba62c",
+        "0a41a3326df4bab5adef4032962e86bf6a51412804eb44102f1a5d8b1901fbf3",
+        "1b31841a4dea7846e43b4a14919532d18fe07a42d2b34347b8b30f98ea8bac33",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118230279,
+      "rootHash": "64962d6f7dd682d3b1934b82f539f34acf0772f2b76edc2a7a4eab2d2b04e781",
+      "treeSize": 4118230297
+    },
+    "signed_entry_timestamp": "MEUCIQDC83nVTDeOutlu7Jy5WQcjRRdCOWF1fPru75hgizzabQIgPkYxO10m73tASbDChT5FgHdkRcL+FJgz8+/OTC9Up+o="
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-E5CD6A4F8AA3465F",
+    "issued_at": "2026-12-04T01:00:55Z",
+    "input_claim": "npm:react",
+    "claim_type": "package",
+    "predicates": [
+      {
+        "kind": "software_package",
+        "ecosystem": "npm",
+        "package": "react",
+        "version": null
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 2,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 2,
+      "independent_authorities_queried": 3,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for package target 'npm:react' reached CORROBORATED across 2 independent authorities (deps_dev, npm) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "deps_dev",
+        "url": "https://api.deps.dev/v3/systems/npm/packages/react",
+        "fetched_at": "2026-12-04T01:00:55Z",
+        "http_status": 200,
+        "raw_sha256": "b83856499071df48cd833496c87cab89b16e6e69093253a1d34e131f16690de2",
+        "tls_leaf_sha256": "06bf8d154348e440f7db4fc6fe4d29ea13b994652d0713e918f138c4423b7b2e",
+        "verbatim_excerpt": "deps.dev indexed npm:react (3033 versions)",
+        "finding": "corroborates",
+        "latency_ms": 3063.92,
+        "structured": {
+          "ecosystem": "npm",
+          "package": "react",
+          "version_count": 3033,
+          "claimed_version_found": true
+        }
+      },
+      {
+        "authority": "google_osv",
+        "url": "https://api.osv.dev/v1/query",
+        "fetched_at": "2026-12-04T01:00:55Z",
+        "http_status": 200,
+        "raw_sha256": "7c99810acba88794a0750ce31921847d75807b5605d520c5baf42d599475623d",
+        "tls_leaf_sha256": "f0017307c53b7ad1229d068b2f3e956117e5c71513becc397435196aec7eca04",
+        "verbatim_excerpt": "Google OSV queried npm:react: 2 advisories (historical across all versions)",
+        "finding": "neutral",
+        "latency_ms": 4592.02,
+        "structured": {
+          "ecosystem": "npm",
+          "package": "react",
+          "version": null,
+          "vuln_count": 2,
+          "vuln_ids": [
+            "GHSA-g53w-52xc-2j85",
+            "GHSA-hg79-j56m-fxgv"
+          ]
+        }
+      },
+      {
+        "authority": "npm",
+        "url": "https://registry.npmjs.org/react",
+        "fetched_at": "2026-12-04T01:00:55Z",
+        "http_status": 200,
+        "raw_sha256": "42246733b6197c5118378ee7fdd7424d7d7ee616b68982ad4f089f9a7480ea17",
+        "tls_leaf_sha256": "2b073c23a7ba0173e57bfe7196a6a15c934aa0fee73c97b4fed0a567b99b0894",
+        "verbatim_excerpt": "npm package react latest=19.3.1 summary=''",
+        "finding": "corroborates",
+        "latency_ms": 7343.49,
+        "structured": {
+          "ecosystem": "npm",
+          "package": "react",
+          "latest_version": "19.3.1",
+          "claimed_version": null,
+          "found": true
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "b36fe93f9a4c32aaf4722b69d0bda0c0261f31ca8d231b1a6dbbc52cc6d11e27",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEUCIQChGR6urchGFEkPS5AaiVd+EvAzOn7zCCyM9Qb3yYcsMQIgc45C99rwzOs6a5Ys3xP8kxnHvB55irTVZN+XyTUHLQM=",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677a657e1f1dae347783bed5c02d1aaa289e8c5f8b3fbc258e6d34519d6111ecd96d",
+    "log_index": 4240213109,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796346059,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240213109",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiJiMzZmZTkzZjlhNGMzMmFhZjQ3MjJiNjlkMGJkYTBjMDI2MWYzMWNhOGQyMzFiMWE2ZGJiYzUyY2M2ZDExZTI3In19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FVUNJUUNoR1I2dXJjaEdGRWtQUzVBYWlWZCtFdkF6T243ekNDeU05UWIzeVljc01RSWdjNDVDOTlyd3pPczZhNVlzM3hQOGt4bkh2QjU1aXJUVlpOK1h5VFVITFFNPSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118308863\nDY5chV5hemZww1gmFjDuk+0r8jnf3uTbKJ6lsdqwL+U=\n\n— rekor.sigstore.dev wNI9ajBFAiEAwSjFDFiK3uK+y3XFRXP3yY5ghIb95lIcoRtMgwdBYWMCIGVd2OmgfWm7yXpm4NfjONR2AEkUpbOc93rfo5sM9YyR\n",
+      "hashes": [
+        "2a106bf9c1eb2e16927deb9d032c31940223c8e20737b1bd5094422765c254c9",
+        "c51c8a06bedfed5dc66683cfd790146c4506212f07c0cf209ec4fe6cc4566778",
+        "d323714a409cd47692c9b90dbafd01b46b8d3444ca4e3ff89ec9f60639bf6298",
+        "b6acc1cc0f94bc21cde97e2593f032a5df298f0253d004d00c2b13d4951758b6",
+        "7b12b238c00f636372d06cb1556e9006091c411819be935969e5e5fc9b301ec4",
+        "040c38c7d1fbf66603fe300ebae792606c068d475696943c9b4b28d42ea62186",
+        "213705b762e7c15ab06e0744bece7a4902d57e120399be4b11aec5170bdf3786",
+        "30279c9f8d2b02549eaf67f2c252375946b75fe9f8f60a6031a2da10e192b46d",
+        "fbe1cfcb9e53af946c5d61c4e7c930e089dc5022d644d6a599633694a72c1162",
+        "0322d6d02ac08e3a0fca8f9536ccdc878805c43eae363a7f371766d9b3d0dc23",
+        "17d44f08ab79e3f228dc8c44f11400a9d4db26459f3f7452c5084c8341789352",
+        "dcb577b67b84306a396f1fc61a17b3c4b2985bc2abaf2792c2e0c0571ccdf80e",
+        "e9bbb6da9a9957d00759d11fe6679de51f28d7de2a17b1028b5e39a1ceefe05a",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118308847,
+      "rootHash": "0d8e5c855e617a6670c358261630ee93ed2bf239dfdee4db289ea5b1dab02fe5",
+      "treeSize": 4118308863
+    },
+    "signed_entry_timestamp": "MEUCIAS0lbHXDXsFK4UmRazA2M7ya6va5MaNGtALYZD1cB+dAiEA7dptgXEsyWrXX9TOp2F4y7sCRqI7lX2SuTPlefSWoN4="
+  }
+}

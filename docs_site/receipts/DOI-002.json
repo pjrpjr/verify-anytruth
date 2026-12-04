@@ -1,0 +1,145 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-F388B414C0B64A31",
+    "issued_at": "2026-12-04T01:14:12Z",
+    "input_claim": "doi:10.1038/s41467-022-29283-8",
+    "claim_type": "doi",
+    "predicates": [
+      {
+        "kind": "academic_doi",
+        "doi": "10.1038/s41467-022-29283-8"
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 2,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 2,
+      "independent_authorities_queried": 2,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for doi target '10.1038/s41467-022-29283-8' reached CORROBORATED across 2 independent authorities (crossref, openalex) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "crossref",
+        "url": "https://api.crossref.org/works/10.1038%2Fs41467-022-29283-8",
+        "fetched_at": "2026-12-04T01:14:12Z",
+        "http_status": 200,
+        "raw_sha256": "a5118d549c4db47b2f7d22b4fd51f7b31335839578d9143aaed06641aa2fc2f8",
+        "tls_leaf_sha256": "246af379fee8eb945c8260a2a15942eb79891feee11973c6761e618a42b76931",
+        "verbatim_excerpt": "Crossref title='Assessment of global health risk of antibiotic resistance genes' years=[2022] type=journal-article retracted=False authors=['Zhenyan Zhang', 'Qi Zhang', 'Tingzhang Wang']",
+        "finding": "corroborates",
+        "latency_ms": 1255.13,
+        "structured": {
+          "doi": "10.1038/s41467-022-29283-8",
+          "title": "Assessment of global health risk of antibiotic resistance genes",
+          "years": [
+            2022
+          ],
+          "type": "journal-article",
+          "publisher": "Springer Science and Business Media LLC",
+          "is_retracted": false,
+          "retraction_detail": null,
+          "authors": [
+            "Zhenyan Zhang",
+            "Qi Zhang",
+            "Tingzhang Wang",
+            "Nuohan Xu",
+            "Tao Lu",
+            "Wenjie Hong",
+            "Josep Penuelas",
+            "Michael Gillings",
+            "Meixia Wang",
+            "Wenwen Gao"
+          ]
+        }
+      },
+      {
+        "authority": "openalex",
+        "url": "https://api.openalex.org/works/https://doi.org/10.1038/s41467-022-29283-8",
+        "fetched_at": "2026-12-04T01:14:12Z",
+        "http_status": 200,
+        "raw_sha256": "371ac26373959591bfeb07a86f192bbf552213e427cce755608480e44e73e92e",
+        "tls_leaf_sha256": "dd28cc0e8e47028cc574b450286a5064016b431831391293ac673f8464ec8b1a",
+        "verbatim_excerpt": "OpenAlex title='Assessment of global health risk of antibiotic resistance genes' year=2022 is_retracted=False authors=['Zhenyan Zhang', 'Qi Zhang', 'Tingzhang Wang']",
+        "finding": "corroborates",
+        "latency_ms": 1561.48,
+        "structured": {
+          "doi": "10.1038/s41467-022-29283-8",
+          "openalex_id": "https://openalex.org/W4220927247",
+          "title": "Assessment of global health risk of antibiotic resistance genes",
+          "publication_year": 2022,
+          "is_retracted": false,
+          "cited_by_count": 1093,
+          "authors": [
+            "Zhenyan Zhang",
+            "Qi Zhang",
+            "Tingzhang Wang",
+            "Nuohan Xu",
+            "Tao Lu",
+            "Wenjie Hong",
+            "Josep Peñuelas",
+            "Michael Richard Gillings",
+            "Meixia Wang",
+            "Wenwen Gao"
+          ]
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "71ad50247d7560847a77e0c504158a959ae97e4c8ec99fc6ec457f112d23cdce",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEQCIAdyd3zx4UQsAxLTIbNV/C5dOlvgb9pOyJ6Rff9Y7dRBAiApsxzOAuLVtaN/KPvA3E73Q5kSgNEXXMxKIZyl6y7QqQ==",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677a29a1ee9d64e589129b9bd838bf733abd78c185e49e0689a067b5e9a88838167b",
+    "log_index": 4240396029,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796346853,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240396029",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiI3MWFkNTAyNDdkNzU2MDg0N2E3N2UwYzUwNDE1OGE5NTlhZTk3ZTRjOGVjOTlmYzZlYzQ1N2YxMTJkMjNjZGNlIn19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FUUNJQWR5ZDN6eDRVUXNBeExUSWJOVi9DNWRPbHZnYjlwT3lKNlJmZjlZN2RSQkFpQXBzeHpPQXVMVnRhTi9LUHZBM0U3M1E1a1NnTkVYWE14S0laeWw2eTdRcVE9PSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118491804\nrXR1mYRSSX9xqBCjjOUGUW0WCkRADU73x1YidKbY8L8=\n\n— rekor.sigstore.dev wNI9ajBEAiBUhIeV6jZ0ZDVk/mPb3GXcGybMQa02095FwRPOKfr1GQIgOjOo3biuJ1bav3bEkAeQvN2T5ppY0JtY3jUaSA+7qqI=\n",
+      "hashes": [
+        "7dfd16bc9a3b544b279a87926f077b4522a31675b8c0c544fff797cb91110ad1",
+        "c484b78dfae36726ebe5d84a0f0057f1177f09fb0242110f99c77ca695245a9d",
+        "a2a33469c2fd1e8342c72af46e72aaaa39345df4230676daa449c323fff22ec5",
+        "22913ee07e5bf7ef16a22045ec2b72622ff978bca80416e0b4a289920660613c",
+        "47bcaa66f203ee7c78b1b744d8259853e15ec7034d8b7f37b416438c464fc48c",
+        "8331268eec0d0d5d3c2339c61c62bd5a206898c0ae4080583217e42b0ad3a87a",
+        "f2a820bfab750a8bfa1077d8b4c77b48e1c5049772d73ece66c122d082e1075f",
+        "e6a91ee4c8f96ebfcad050119116dc8e4d1062249efe5dd068704abce08fca96",
+        "ff76d264e7c4bad87691be5c8a4f094dafdda7b19843d4be64fed053bbd3c4c5",
+        "92c5ea499223735cdc6cb823ce0dca4963805c82047f90c74400789479636e55",
+        "01cdabdf577b9942ca5641e5d47b0dbebbfca741537850270b7d3c08bb902e87",
+        "e29cab2a3cdca5e07bbe84edff40fdd8ec6cbd8e2d25f56efed5a58009a75e04",
+        "b32d1779d6124d06a5457876b1697249b0b9fd809cdb7274e6fac6f7785e9fa7",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118491767,
+      "rootHash": "ad7475998452497f71a810a38ce506516d160a44400d4ef7c7562274a6d8f0bf",
+      "treeSize": 4118491804
+    },
+    "signed_entry_timestamp": "MEUCIQDiM2yh7nMTBGvW39s04dJaC0jzAEnk0A/mXfitxMtVugIgVPp2hnI7iqK/5Da9ynNw/9O79BpDxaXGN8c10DCSCk8="
+  }
+}

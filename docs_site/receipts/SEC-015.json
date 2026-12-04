@@ -1,0 +1,152 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-841304E8C40E458E",
+    "issued_at": "2026-12-04T00:59:07Z",
+    "input_claim": "sec:ADBE FY2025 revenue 23769000000",
+    "claim_type": "sec_claim",
+    "predicates": [
+      {
+        "kind": "sec_filing",
+        "ticker": "ADBE",
+        "cik": null,
+        "fiscal_year": 2025,
+        "metric": "revenue",
+        "claimed_value": 23769000000.0
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 2,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 2,
+      "independent_authorities_queried": 3,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for sec_claim target 'ADBE' reached CORROBORATED across 2 independent authorities (sec_edgar_submissions, sec_edgar_xbrl) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "sec_edgar_submissions",
+        "url": "https://data.sec.gov/submissions/CIK0000796343.json",
+        "fetched_at": "2026-12-04T00:59:07Z",
+        "http_status": 200,
+        "raw_sha256": "90942252c4468ec67303f33000f5e130fb2355ba14d86d64575eea952dbf483c",
+        "tls_leaf_sha256": "3608e7061392ac1b3a13b9f4f782f0412c8b047411791def96cd8b6213dd871f",
+        "verbatim_excerpt": "SEC EDGAR entity=ADOBE INC. CIK0000796343 tickers=['ADBE'] latest_10K=['2026-01-15']",
+        "finding": "corroborates",
+        "latency_ms": 7343.98,
+        "structured": {
+          "cik10": "0000796343",
+          "name": "ADOBE INC.",
+          "tickers": [
+            "ADBE"
+          ],
+          "sic": "7372",
+          "sic_description": "Services-Prepackaged Software",
+          "recent_annual_filings": [
+            "2026-01-15",
+            "2025-01-13",
+            "2024-01-17",
+            "2023-01-17",
+            "2022-01-21"
+          ]
+        }
+      },
+      {
+        "authority": "sec_edgar_tickers",
+        "url": "https://www.sec.gov/files/company_tickers.json",
+        "fetched_at": "2026-12-04T00:56:42Z",
+        "http_status": 200,
+        "raw_sha256": "fe885ef5c35775914e6f363d0f5008971608a07572d48d4c0eeee6d474e6f87a",
+        "tls_leaf_sha256": "2ffc96e50db9080c3250ff7d16d0a275f8f1c3ab870c828862f0e48e2f42defe",
+        "verbatim_excerpt": "SEC ticker ADBE -> CIK0000796343 (ADOBE INC.)",
+        "finding": "neutral",
+        "latency_ms": 0.0,
+        "structured": {
+          "ticker": "ADBE",
+          "cik10": "0000796343",
+          "title": "ADOBE INC.",
+          "found": true
+        }
+      },
+      {
+        "authority": "sec_edgar_xbrl",
+        "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000796343.json",
+        "fetched_at": "2026-12-04T00:59:07Z",
+        "http_status": 200,
+        "raw_sha256": "86a5689aa9aa7b0f9e95be21b48b0305376e014c8dbf3b8bb3b4b131f1b6a0c4",
+        "tls_leaf_sha256": "3608e7061392ac1b3a13b9f4f782f0412c8b047411791def96cd8b6213dd871f",
+        "verbatim_excerpt": "SEC XBRL corroborated ADOBE INC. Revenues=23,769,000,000 USD (end=2025-11-28, form=10-K, filed=2026-01-15)",
+        "finding": "corroborates",
+        "latency_ms": 10881.55,
+        "structured": {
+          "cik10": "0000796343",
+          "entity_name": "ADOBE INC.",
+          "metric": "revenue",
+          "fiscal_year": 2025,
+          "xbrl_tag": "Revenues",
+          "observed_value_usd": 23769000000.0,
+          "period_start": "2024-11-30",
+          "period_end": "2025-11-28",
+          "form": "10-K",
+          "filed": "2026-01-15",
+          "accession": "0000796343-26-000003",
+          "claimed_value_usd": 23769000000.0,
+          "relative_diff": 0.0
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "fd58d46c02f4061307b44358ed02f478b455c6e6c5b3dd2c344bda913a53ee5c",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEQCIHa74nfxD8EO1WvN30e+C7dkngUTn+pg6/bZ5X8Gews+AiBFNgMwDKxJ2kD1Tvuhf/OeVfdr462uINdB2mjby0uWWw==",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677a488bd79be92f594f4fade1967c2178d553e0edfc08c6c1e2b5fb853c01eabd60",
+    "log_index": 4240198228,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796345958,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240198228",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiJmZDU4ZDQ2YzAyZjQwNjEzMDdiNDQzNThlZDAyZjQ3OGI0NTVjNmU2YzViM2RkMmMzNDRiZGE5MTNhNTNlZTVjIn19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FUUNJSGE3NG5meEQ4RU8xV3ZOMzBlK0M3ZGtuZ1VUbitwZzYvYlo1WDhHZXdzK0FpQkZOZ013REt4SjJrRDFUdnVoZi9PZVZmZHI0NjJ1SU5kQjJtamJ5MHVXV3c9PSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118293977\nDqWLoZa1lq3SCySCtOw3VxutlFxtxMAZFxjgPPe5cfE=\n\n— rekor.sigstore.dev wNI9ajBGAiEAleH4I/OaumX82xrxiCGQeX6fmZV+xFLzD7hJ3hYJt1oCIQDlmpoFDzLAw2fBr3WU6j/wBT2Vp0IdG5x2wKDiaKawXQ==\n",
+      "hashes": [
+        "f93df110786e1ef8593163b50b72d96dae781919becd4eee63d72ae61d4b2e9a",
+        "2aa9c54387adcd08aeb792fcb3e0c641ec0ed16ad0d60b757da4bd6d2864fbca",
+        "43427f1333ff844fc92013567465a1d6502c1b011ebec84b069c95ba6b4b23f8",
+        "3515bd49b2a10586620023bb11634604c182bd83882496b30e00fbcff9bca5d6",
+        "446b21377a98e9158b0c23c28e9cf956d0a443363fd747992917f607567cb0f7",
+        "302b003b6c7ef6596f43412dfe5890fb54d94da2c5be4417a20f0d3c83d0e684",
+        "eed56317188c121c5476989d065760eba1b1bf1d476fe88ef5767c62e02c3f62",
+        "9cc84cd29cf1d4d5860f974504cde836725a01c91af4fd244c65a26718eee6eb",
+        "9414d9f66f3110bc2cb0e24959b789a1677659ddd7d9cff8289c1a8986cee251",
+        "5c0c0cac9455fd348e8d1db751637b2962af62e7d32d3ffddb010282e1d2fa09",
+        "da1dfef5adaa40bb508dcd554bf1440a4cfe3cc9faf9389b82b5130967a63b88",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118293966,
+      "rootHash": "0ea58ba196b596add20b2482b4ec37571bad945c6dc4c0191718e03cf7b971f1",
+      "treeSize": 4118293977
+    },
+    "signed_entry_timestamp": "MEYCIQCgSCF/hHKsmGvD/Wecpk3mVPk38Krs6F6KizjVAyfUnAIhAK1idLq2mlbva0i+44ofExp7Q53JmTB07k35Ixbqsvj5"
+  }
+}

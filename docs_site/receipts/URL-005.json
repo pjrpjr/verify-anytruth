@@ -1,0 +1,316 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-74480D73B31E440A",
+    "issued_at": "2026-12-04T01:15:16Z",
+    "input_claim": "https://pjrpjr.github.io/retailrate-4state-demo/",
+    "claim_type": "url",
+    "predicates": [
+      {
+        "kind": "domain_dns",
+        "domain": "pjrpjr.github.io"
+      },
+      {
+        "kind": "domain_rdap",
+        "domain": "pjrpjr.github.io"
+      },
+      {
+        "kind": "domain_ct",
+        "domain": "pjrpjr.github.io"
+      },
+      {
+        "kind": "wayback",
+        "url": "https://pjrpjr.github.io/retailrate-4state-demo/",
+        "domain": "pjrpjr.github.io"
+      },
+      {
+        "kind": "direct_tls",
+        "host": "pjrpjr.github.io",
+        "port": 443
+      },
+      {
+        "kind": "http_probe",
+        "url": "https://pjrpjr.github.io/retailrate-4state-demo/",
+        "host": "pjrpjr.github.io",
+        "scheme": "https"
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 4,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 4,
+      "independent_authorities_queried": 10,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for url target 'https://pjrpjr.github.io/retailrate-4state-demo/' reached CORROBORATED across 4 independent authorities (cloudflare_doh, direct_tls, google_doh, http_probe) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "certspotter_ct",
+        "url": "https://api.certspotter.com/v1/issuances?domain=pjrpjr.github.io&include_subdomains=false&expand=dns_names&expand=issuer",
+        "fetched_at": "2026-12-04T01:15:16Z",
+        "http_status": 200,
+        "raw_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "tls_leaf_sha256": "8fae1268226b46d088115798c1b976a5304dc6d2ee2cc8c7a063b7c585a534fa",
+        "verbatim_excerpt": "Certspotter returned 0 CT issuances for pjrpjr.github.io",
+        "finding": "neutral",
+        "latency_ms": 644.67,
+        "structured": {
+          "domain": "pjrpjr.github.io",
+          "certificate_count": 0,
+          "exact_fqdn_in_ct": false
+        }
+      },
+      {
+        "authority": "cloudflare_doh",
+        "url": "https://cloudflare-dns.com/dns-query?name=pjrpjr.github.io&type=A",
+        "fetched_at": "2026-12-04T01:15:15Z",
+        "http_status": 200,
+        "raw_sha256": "e4e8803be045a8df26107203821403012f841b6f7d81d95098cac660373f82fc",
+        "tls_leaf_sha256": "e3b02826789d653d224d3edacbe4e877cb7286fc4c922672f6226741ca57ad65",
+        "verbatim_excerpt": "Status=0 (NOERROR) AD=False A answers=['185.199.108.153', '185.199.109.153', '185.199.110.153', '185.199.111.153']",
+        "finding": "corroborates",
+        "latency_ms": 592.55,
+        "structured": {
+          "domain": "pjrpjr.github.io",
+          "record_type": "A",
+          "dns_status": 0,
+          "dnssec_ad": false,
+          "answers": [
+            "185.199.108.153",
+            "185.199.109.153",
+            "185.199.110.153",
+            "185.199.111.153"
+          ],
+          "answer_count": 4
+        }
+      },
+      {
+        "authority": "crt_sh",
+        "url": "https://crt.sh/?q=pjrpjr.github.io&output=json",
+        "fetched_at": "2026-12-04T01:15:15Z",
+        "http_status": 502,
+        "raw_sha256": "61b30d408583991fd69f3dec694e154cb652471e663328ad9c8482c9021ab5db",
+        "tls_leaf_sha256": "2df480068fd09669247a39a59584e6132a87cff1699407009e5c1ff675965a87",
+        "verbatim_excerpt": "crt.sh returned HTTP 502 for pjrpjr.github.io",
+        "finding": "error",
+        "latency_ms": 1177.4,
+        "structured": {
+          "domain": "pjrpjr.github.io",
+          "http_status": 502
+        }
+      },
+      {
+        "authority": "direct_tls",
+        "url": "tls://pjrpjr.github.io:443",
+        "fetched_at": "2026-12-04T01:15:14Z",
+        "http_status": null,
+        "raw_sha256": "f2f9a159ce50a0a168b3eaeaf2fced5addd49ba38e2bf63248f057a139fc7856",
+        "tls_leaf_sha256": "f2f9a159ce50a0a168b3eaeaf2fced5addd49ba38e2bf63248f057a139fc7856",
+        "verbatim_excerpt": "TLS TLSv1.3 verified CN=*.github.io issuer=YR1 SANs=['*.github.com', '*.github.io', '*.githubusercontent.com', 'github.com'] notAfter=2026-12-29T23:44:45Z",
+        "finding": "corroborates",
+        "latency_ms": 308.41,
+        "structured": {
+          "leaf_sha256": "f2f9a159ce50a0a168b3eaeaf2fced5addd49ba38e2bf63248f057a139fc7856",
+          "subject": "CN=*.github.io",
+          "subject_cn": "*.github.io",
+          "issuer": "CN=YR1,O=Let's Encrypt,C=US",
+          "issuer_cn": "YR1",
+          "sans": [
+            "*.github.com",
+            "*.github.io",
+            "*.githubusercontent.com",
+            "github.com",
+            "github.io",
+            "githubusercontent.com"
+          ],
+          "not_before": "2026-09-30T23:44:46Z",
+          "not_after": "2026-12-29T23:44:45Z",
+          "is_expired": false,
+          "not_yet_valid": false,
+          "is_self_signed": false,
+          "hostname_matches": true,
+          "serial_number": "6a65e5d3279ba564a4de74eb5d64478dbb8",
+          "verified": true,
+          "tls_version": "TLSv1.3",
+          "cipher": "TLS_AES_128_GCM_SHA256",
+          "latency_ms": 308.41
+        }
+      },
+      {
+        "authority": "google_ct_log_list",
+        "url": "https://www.gstatic.com/ct/log_list/v3/log_list.json",
+        "fetched_at": "2026-12-04T01:14:15Z",
+        "http_status": 200,
+        "raw_sha256": "07fd9eeebad20f0d94b8449b926007f978db2b2313e94811de1cfc6300eb0f14",
+        "tls_leaf_sha256": "385c9429b4c8150381d8b92459b422973ccf68d2d4c58f4e9ecd7c4af5ccd351",
+        "verbatim_excerpt": "Google CT Log List v3 version=99.0 operators=11 logs=26",
+        "finding": "neutral",
+        "latency_ms": 0.0,
+        "structured": {
+          "version": "99.0",
+          "operator_count": 11,
+          "log_count": 26
+        }
+      },
+      {
+        "authority": "google_doh",
+        "url": "https://dns.google/resolve?name=pjrpjr.github.io&type=A",
+        "fetched_at": "2026-12-04T01:15:15Z",
+        "http_status": 200,
+        "raw_sha256": "f0cbe802cf2198773e6278f791f75196f3488164dadcde3feb5fa0d770cc433a",
+        "tls_leaf_sha256": "fd67aa456d26a858a672a42b526a52b43110c9e8ba187a8d7ecac3bbb18ccfe1",
+        "verbatim_excerpt": "Status=0 (NOERROR) AD=False A answers=['185.199.108.153', '185.199.109.153', '185.199.110.153', '185.199.111.153']",
+        "finding": "corroborates",
+        "latency_ms": 623.34,
+        "structured": {
+          "domain": "pjrpjr.github.io",
+          "record_type": "A",
+          "dns_status": 0,
+          "dnssec_ad": false,
+          "answers": [
+            "185.199.108.153",
+            "185.199.109.153",
+            "185.199.110.153",
+            "185.199.111.153"
+          ],
+          "answer_count": 4
+        }
+      },
+      {
+        "authority": "http_probe",
+        "url": "https://pjrpjr.github.io/retailrate-4state-demo/",
+        "fetched_at": "2026-12-04T01:15:15Z",
+        "http_status": 200,
+        "raw_sha256": "ce1c1cfb9cc2548879f37b2e8926833f5dcb2e5245a5a3d7ff15af0524bf718c",
+        "tls_leaf_sha256": "f2f9a159ce50a0a168b3eaeaf2fced5addd49ba38e2bf63248f057a139fc7856",
+        "verbatim_excerpt": "HTTP 200 (html, 29890B, visible=8559c) title='RetailRate Filing — 4-State Statutory Warranty Rate Packet ($1,295 Flat)'",
+        "finding": "corroborates",
+        "latency_ms": 654.37,
+        "structured": {
+          "requested_url": "https://pjrpjr.github.io/retailrate-4state-demo/",
+          "final_url": "https://pjrpjr.github.io/retailrate-4state-demo/",
+          "http_status": 200,
+          "redirect_count": 0,
+          "redirect_chain": [
+            "https://pjrpjr.github.io/retailrate-4state-demo/"
+          ],
+          "content_type": "text/html; charset=utf-8",
+          "content_kind": "html",
+          "body_bytes": 29890,
+          "visible_text_len": 8559,
+          "title": "RetailRate Filing — 4-State Statutory Warranty Rate Packet ($1,295 Flat)",
+          "is_editorial": true,
+          "is_fake_200": false,
+          "trap_signals": [],
+          "reachable": true
+        }
+      },
+      {
+        "authority": "icann_rdap",
+        "url": "https://rdap.org/domain/github.io",
+        "fetched_at": "2026-12-04T01:15:15Z",
+        "http_status": 404,
+        "raw_sha256": "d0c3b1e47dc26d893e10380845ab877cfd11d34bb98fa44c8798c5c79abac0d9",
+        "tls_leaf_sha256": "6a021c1dc33499a262d9f2774f7ea575c7bc822746eea9734ce79e6fffae863d",
+        "verbatim_excerpt": "No IANA-bootstrapped authoritative RDAP server for .io (fallback https://rdap.org/ returned HTTP 404)",
+        "finding": "neutral",
+        "latency_ms": 621.86,
+        "structured": {
+          "domain": "github.io",
+          "tld": "io",
+          "iana_rdap_supported": false,
+          "rdap_base": "https://rdap.org/"
+        }
+      },
+      {
+        "authority": "wayback_availability",
+        "url": "https://archive.org/wayback/available?url=https%3A%2F%2Fpjrpjr.github.io%2Fretailrate-4state-demo%2F",
+        "fetched_at": "2026-12-04T01:15:15Z",
+        "http_status": 200,
+        "raw_sha256": "282445f4dc29f8b10409518a3ced89fc8c2ece00eb13458e9c683c7a520d0158",
+        "tls_leaf_sha256": "5186c5ec3d3e7b93a7466222166194428b7cf889350284a6d0c840e796cb1a4d",
+        "verbatim_excerpt": "Wayback closest snapshot available=False timestamp=None status=None",
+        "finding": "neutral",
+        "latency_ms": 725.01,
+        "structured": {
+          "target": "https://pjrpjr.github.io/retailrate-4state-demo/",
+          "has_snapshot": false,
+          "closest_timestamp": null,
+          "closest_status": null,
+          "closest_url": null
+        }
+      },
+      {
+        "authority": "wayback_cdx",
+        "url": "https://web.archive.org/cdx/search/cdx?url=https%3A%2F%2Fpjrpjr.github.io%2Fretailrate-4state-demo%2F&output=json&limit=-3&fastLatest=true&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest",
+        "fetched_at": "2026-12-04T01:15:15Z",
+        "http_status": 200,
+        "raw_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "tls_leaf_sha256": "5186c5ec3d3e7b93a7466222166194428b7cf889350284a6d0c840e796cb1a4d",
+        "verbatim_excerpt": "Wayback CDX snapshots=0 timestamps=[]",
+        "finding": "neutral",
+        "latency_ms": 888.11,
+        "structured": {
+          "target": "https://pjrpjr.github.io/retailrate-4state-demo/",
+          "snapshot_count": 0,
+          "timestamps": [],
+          "statuses": []
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "1065958fc7ea6f176d31a511fd523da4d17f3bde5bf71574c57cb5e68a3173ae",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEYCIQD5B4oYGjgjNGrd/Noc5N8bj3Fgrv5ZoT5QVsU0cO60CAIhALbI3ZD6E8NG7TcdcS7XwdasD9O7tJiMCiQMOfpQPE4Y",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677a3b6231317a24531609d96de98dd9b431e1450e12d22454f7baf735d678d08e56",
+    "log_index": 4240404442,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796346918,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240404442",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiIxMDY1OTU4ZmM3ZWE2ZjE3NmQzMWE1MTFmZDUyM2RhNGQxN2YzYmRlNWJmNzE1NzRjNTdjYjVlNjhhMzE3M2FlIn19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FWUNJUUQ1QjRvWUdqZ2pOR3JkL05vYzVOOGJqM0ZncnY1Wm9UNVFWc1UwY082MENBSWhBTGJJM1pENkU4Tkc3VGNkY1M3WHdkYXNEOU83dEppTUNpUU1PZnBRUEU0WSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118500187\niQOYqvo3Erjj5qZnGar3ZjJby/xs50kXf7wm1NVVQgs=\n\n— rekor.sigstore.dev wNI9ajBFAiEAtRqeySCHUflww5M9o6uYOOflchcKkSEnGbM331p438ACIBNVXou8boUFIDdvXC8RJQCwHPSoCfF08e7Z0ziNfICB\n",
+      "hashes": [
+        "2a9e66fad4256e1130dab9956bbcc31bdd1654365db57701a6fea47ba197c432",
+        "17d959b871fac31c0f95524c1dd15cff472c6bf043f7a4d63ed03198beefea55",
+        "c90724b875a5b31bc72f1379d2c8d8b2461d26150ad0eb4b1c2a9092c641fc06",
+        "ec5db1ff04542f28144db8a851922da7f8e90576a51b812c50b2e66a19f5bcef",
+        "8adf0d724ca1a1c8b2664f97b0c2fe40e07a66c2875191eeeb5f1f7bb08ec5c8",
+        "efccbd5b7e00fde3078152c5769c156ab4c03e344e4312e0c9007bf888dd04f2",
+        "24e030ff5b7e3d9d2a2b56ed5c8d415b9ab4f7f82ee4361621702e2615b0d23f",
+        "b3d4a7a0286acd31fe0ee7d027ea1cb0959bae21086da9dd7ccef397ebdbb231",
+        "2a48fdc14f722b946628b81f88c3d9b8e606d3daa91b6192121fbc5673823f51",
+        "9585c3a77e562a84b530dc03eb166bb882171bb6480af9b4ff75dabdb5b4a906",
+        "e29cab2a3cdca5e07bbe84edff40fdd8ec6cbd8e2d25f56efed5a58009a75e04",
+        "b32d1779d6124d06a5457876b1697249b0b9fd809cdb7274e6fac6f7785e9fa7",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118500180,
+      "rootHash": "890398aafa3712b8e3e6a66719aaf766325bcbfc6ce749177fbc26d4d555420b",
+      "treeSize": 4118500187
+    },
+    "signed_entry_timestamp": "MEYCIQCMnIFw0bK4jwpVtN8fsrWisNk1NDTTrQeLip6OBvvHkAIhAK+4KHbPv3bnHqDP3Dw2hFtt+d33y/Wq/h6l4SflSXsN"
+  }
+}

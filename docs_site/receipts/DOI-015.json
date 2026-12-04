@@ -1,0 +1,131 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-CA7E608FC9234A66",
+    "issued_at": "2026-12-04T00:55:31Z",
+    "input_claim": "doi:10.1371/journal.pcbi.1008935",
+    "claim_type": "doi",
+    "predicates": [
+      {
+        "kind": "academic_doi",
+        "doi": "10.1371/journal.pcbi.1008935"
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 2,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 2,
+      "independent_authorities_queried": 2,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for doi target '10.1371/journal.pcbi.1008935' reached CORROBORATED across 2 independent authorities (crossref, openalex) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "crossref",
+        "url": "https://api.crossref.org/works/10.1371%2Fjournal.pcbi.1008935",
+        "fetched_at": "2026-12-04T00:55:31Z",
+        "http_status": 200,
+        "raw_sha256": "fff4af818471197a5f1880671772757cbf78a7e55dcbc05a967cc793f4334c7c",
+        "tls_leaf_sha256": "246af379fee8eb945c8260a2a15942eb79891feee11973c6761e618a42b76931",
+        "verbatim_excerpt": "Crossref title='Two-dimensional video-based analysis of human gait using pose estimation' years=[2021] type=journal-article retracted=False authors=['Jan Stenum', 'Cristina Rossi', 'Ryan T. Roemmich']",
+        "finding": "corroborates",
+        "latency_ms": 5191.26,
+        "structured": {
+          "doi": "10.1371/journal.pcbi.1008935",
+          "title": "Two-dimensional video-based analysis of human gait using pose estimation",
+          "years": [
+            2021
+          ],
+          "type": "journal-article",
+          "publisher": "Public Library of Science (PLoS)",
+          "is_retracted": false,
+          "retraction_detail": null,
+          "authors": [
+            "Jan Stenum",
+            "Cristina Rossi",
+            "Ryan T. Roemmich"
+          ]
+        }
+      },
+      {
+        "authority": "openalex",
+        "url": "https://api.openalex.org/works/https://doi.org/10.1371/journal.pcbi.1008935",
+        "fetched_at": "2026-12-04T00:55:31Z",
+        "http_status": 200,
+        "raw_sha256": "46c47f8e22e174916acb69c6e2f6f0713a307ba067c07ec2bb1f9125bdd0a884",
+        "tls_leaf_sha256": "dd28cc0e8e47028cc574b450286a5064016b431831391293ac673f8464ec8b1a",
+        "verbatim_excerpt": "OpenAlex title='Two-dimensional video-based analysis of human gait using pose estimation' year=2021 is_retracted=False authors=['Jan Stenum', 'Cristina Rossi', 'Ryan Thomas Roemmich']",
+        "finding": "corroborates",
+        "latency_ms": 10349.15,
+        "structured": {
+          "doi": "10.1371/journal.pcbi.1008935",
+          "openalex_id": "https://openalex.org/W3154625726",
+          "title": "Two-dimensional video-based analysis of human gait using pose estimation",
+          "publication_year": 2021,
+          "is_retracted": false,
+          "cited_by_count": 430,
+          "authors": [
+            "Jan Stenum",
+            "Cristina Rossi",
+            "Ryan Thomas Roemmich"
+          ]
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "b0b15ae49429176342152e0f5b5b964d08b7ceb4adfcca600142b37365fb9a50",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEUCIQDj2mceTJk2fm3RUbAbsUWfmUyCp/xZZwhGzfkwIHxZ5gIgaCvJ+XRFyfY2aoh+BEkXJrYb+ACfIXlbL10M4JmrLIc=",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677a7b47fdde5b25fc7b731e8bd90fe4a9ad23d597ee0fe40294a6bc36f9377ae42c",
+    "log_index": 4240134111,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796345736,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240134111",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiJiMGIxNWFlNDk0MjkxNzYzNDIxNTJlMGY1YjViOTY0ZDA4YjdjZWI0YWRmY2NhNjAwMTQyYjM3MzY1ZmI5YTUwIn19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FVUNJUURqMm1jZVRKazJmbTNSVWJBYnNVV2ZtVXlDcC94Wlp3aEd6Zmt3SUh4WjVnSWdhQ3ZKK1hSRnlmWTJhb2grQkVrWEpyWWIrQUNmSVhsYkwxME00Sm1yTEljPSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118229872\nx5ONAU0uq/vrD2Q6LaMHc+kvvtlTmBSOv5G++iY2hGc=\n\n— rekor.sigstore.dev wNI9ajBEAiBxQA8Y0thDzJDg3PvQaE4lKTigJZkxY2t8w5SQd+0GXAIgLm+dLhkP5iOshiCCjBd36QPhTd4m0+U64gUYVJ+feMM=\n",
+      "hashes": [
+        "3dc2092be006ef5354020e570f6b690f67fba8d3d4a94609be2266212272677b",
+        "33024f14be439209d9f243a47dcda215d9c76f719f4bd01a4249527e56d8f32a",
+        "aeac3eb20f22f481bdc4b0132d2438aafefa2814627a34a11d886ce977fee72f",
+        "ffc081962eab12b1c0770b786685661ab26f6522ee9a1da1ef4e82ffc62b8a35",
+        "c355f979ea06151e4d7ae6f98ac0d6fd6a598c51ff20051ec72995a857bc4791",
+        "e14337a4c0920ce0cb449bf87ee3c36875372d0f0041fe8c8c983a6bb7d9b262",
+        "40c0a51715bca9db25b865161c2baa286440cb29faf0c7373215694a03215141",
+        "941764b05044b4a26f5a39d5711b7c90dc73dfa54025c78cf9ee435369254b56",
+        "06b9a14747a23e2f958df00c00fc43b61a341a93081db956def7e032723cc481",
+        "d45edc903a67c99dd4ec39a8d908bfc4cb4f8722f93234e1dc5790fba663e98e",
+        "cf9ad7d477dc7a193238faa0a28f338724b404692d9de33fab484a57f6a8224c",
+        "71cd591a53284f887d20741cfa37fb6fe0df8ffaf9abbb10d418e37fa2cba62c",
+        "0a41a3326df4bab5adef4032962e86bf6a51412804eb44102f1a5d8b1901fbf3",
+        "1b31841a4dea7846e43b4a14919532d18fe07a42d2b34347b8b30f98ea8bac33",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118229849,
+      "rootHash": "c7938d014d2eabfbeb0f643a2da30773e92fbed95398148ebf91befa26368467",
+      "treeSize": 4118229872
+    },
+    "signed_entry_timestamp": "MEUCIFKyFbc9fu2A2eUXJYTU3bdC0jBT8qlSJWZDJK0dLSljAiEAlzHtfdr8/2Y3vE6Ws+f1fHW8kgo54wJ9Vl6lSVLNdiw="
+  }
+}

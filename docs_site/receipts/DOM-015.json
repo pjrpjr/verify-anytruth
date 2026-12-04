@@ -1,0 +1,337 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-2F5FA17F630C447B",
+    "issued_at": "2026-12-04T01:08:37Z",
+    "input_claim": "federalregister.gov",
+    "claim_type": "domain",
+    "predicates": [
+      {
+        "kind": "domain_dns",
+        "domain": "federalregister.gov"
+      },
+      {
+        "kind": "domain_rdap",
+        "domain": "federalregister.gov"
+      },
+      {
+        "kind": "domain_ct",
+        "domain": "federalregister.gov"
+      },
+      {
+        "kind": "wayback",
+        "url": "https://federalregister.gov/",
+        "domain": "federalregister.gov"
+      },
+      {
+        "kind": "direct_tls",
+        "host": "federalregister.gov",
+        "port": 443
+      },
+      {
+        "kind": "http_probe",
+        "url": "https://federalregister.gov/",
+        "host": "federalregister.gov",
+        "scheme": "https"
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 6,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 6,
+      "independent_authorities_queried": 10,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for domain target 'federalregister.gov' reached CORROBORATED across 6 independent authorities (certspotter_ct, cloudflare_doh, direct_tls, google_doh, http_probe, icann_rdap) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "certspotter_ct",
+        "url": "https://api.certspotter.com/v1/issuances?domain=federalregister.gov&include_subdomains=false&expand=dns_names&expand=issuer",
+        "fetched_at": "2026-12-04T01:08:37Z",
+        "http_status": 200,
+        "raw_sha256": "6b06d2a60bf771fd2a4ecb7869288fd215fddf9eb860797a024a177815561ce4",
+        "tls_leaf_sha256": "8fae1268226b46d088115798c1b976a5304dc6d2ee2cc8c7a063b7c585a534fa",
+        "verbatim_excerpt": "Certspotter CT issuances=5 for federalregister.gov exact_match=True issuers=['Amazon Trust Services', 'Google Trust Services', 'Sectigo']",
+        "finding": "corroborates",
+        "latency_ms": 5345.18,
+        "structured": {
+          "domain": "federalregister.gov",
+          "is_subdomain": false,
+          "exact_fqdn_in_ct": true,
+          "certificate_count": 5,
+          "sample_issuers": [
+            "Amazon Trust Services",
+            "Google Trust Services",
+            "Sectigo"
+          ],
+          "dns_names": [
+            "*.federalregister.gov",
+            "federalregister.gov"
+          ]
+        }
+      },
+      {
+        "authority": "cloudflare_doh",
+        "url": "https://cloudflare-dns.com/dns-query?name=federalregister.gov&type=A",
+        "fetched_at": "2026-12-04T01:08:23Z",
+        "http_status": 200,
+        "raw_sha256": "b76460f34f0d255f28522f46331d7c52f0f8be6efdc660882d8ebb4f9f5cf097",
+        "tls_leaf_sha256": "e3b02826789d653d224d3edacbe4e877cb7286fc4c922672f6226741ca57ad65",
+        "verbatim_excerpt": "Status=0 (NOERROR) AD=True A answers=['75.2.36.59', '99.83.174.136']",
+        "finding": "corroborates",
+        "latency_ms": 8714.08,
+        "structured": {
+          "domain": "federalregister.gov",
+          "record_type": "A",
+          "dns_status": 0,
+          "dnssec_ad": true,
+          "answers": [
+            "75.2.36.59",
+            "99.83.174.136"
+          ],
+          "answer_count": 2
+        }
+      },
+      {
+        "authority": "crt_sh",
+        "url": "https://crt.sh/?q=federalregister.gov&output=json",
+        "fetched_at": "2026-12-04T01:08:32Z",
+        "http_status": null,
+        "raw_sha256": "a00dc56303576df9ab3bcd4dc3ce3a4110eea3d92d3423c62e0c10923e61cd36",
+        "tls_leaf_sha256": null,
+        "verbatim_excerpt": "ReadTimeout:",
+        "finding": "error",
+        "latency_ms": 17210.25,
+        "structured": {
+          "error": "ReadTimeout: "
+        }
+      },
+      {
+        "authority": "direct_tls",
+        "url": "tls://federalregister.gov:443",
+        "fetched_at": "2026-12-04T01:08:24Z",
+        "http_status": null,
+        "raw_sha256": "367a2ba9ad6abd46d5756122ed4a3020b13d7b0554fa32d5e23dd323b134cb7d",
+        "tls_leaf_sha256": "367a2ba9ad6abd46d5756122ed4a3020b13d7b0554fa32d5e23dd323b134cb7d",
+        "verbatim_excerpt": "TLS TLSv1.3 verified CN=federalregister.gov issuer=Amazon RSA 2048 M01 SANs=['federalregister.gov', '*.federalregister.gov'] notAfter=2027-05-07T23:59:59Z",
+        "finding": "corroborates",
+        "latency_ms": 9276.18,
+        "structured": {
+          "leaf_sha256": "367a2ba9ad6abd46d5756122ed4a3020b13d7b0554fa32d5e23dd323b134cb7d",
+          "subject": "CN=federalregister.gov",
+          "subject_cn": "federalregister.gov",
+          "issuer": "CN=Amazon RSA 2048 M01,O=Amazon,C=US",
+          "issuer_cn": "Amazon RSA 2048 M01",
+          "sans": [
+            "federalregister.gov",
+            "*.federalregister.gov"
+          ],
+          "not_before": "2026-10-22T00:00:00Z",
+          "not_after": "2027-05-07T23:59:59Z",
+          "is_expired": false,
+          "not_yet_valid": false,
+          "is_self_signed": false,
+          "hostname_matches": true,
+          "serial_number": "4a81c01eb59d7318b77c0d448c172ef",
+          "verified": true,
+          "tls_version": "TLSv1.3",
+          "cipher": "TLS_AES_128_GCM_SHA256",
+          "latency_ms": 9276.18
+        }
+      },
+      {
+        "authority": "google_ct_log_list",
+        "url": "https://www.gstatic.com/ct/log_list/v3/log_list.json",
+        "fetched_at": "2026-12-04T01:06:00Z",
+        "http_status": 200,
+        "raw_sha256": "07fd9eeebad20f0d94b8449b926007f978db2b2313e94811de1cfc6300eb0f14",
+        "tls_leaf_sha256": "385c9429b4c8150381d8b92459b422973ccf68d2d4c58f4e9ecd7c4af5ccd351",
+        "verbatim_excerpt": "Google CT Log List v3 version=99.0 operators=11 logs=26",
+        "finding": "neutral",
+        "latency_ms": 0.0,
+        "structured": {
+          "version": "99.0",
+          "operator_count": 11,
+          "log_count": 26
+        }
+      },
+      {
+        "authority": "google_doh",
+        "url": "https://dns.google/resolve?name=federalregister.gov&type=A",
+        "fetched_at": "2026-12-04T01:08:22Z",
+        "http_status": 200,
+        "raw_sha256": "c3fe84fbfb4e7903dba10152fc19869c49ed562dd8e67a28977412412106bbcc",
+        "tls_leaf_sha256": "fd67aa456d26a858a672a42b526a52b43110c9e8ba187a8d7ecac3bbb18ccfe1",
+        "verbatim_excerpt": "Status=0 (NOERROR) AD=True A answers=['99.83.174.136', '75.2.36.59']",
+        "finding": "corroborates",
+        "latency_ms": 7138.82,
+        "structured": {
+          "domain": "federalregister.gov",
+          "record_type": "A",
+          "dns_status": 0,
+          "dnssec_ad": true,
+          "answers": [
+            "99.83.174.136",
+            "75.2.36.59"
+          ],
+          "answer_count": 2
+        }
+      },
+      {
+        "authority": "http_probe",
+        "url": "https://unblock.federalregister.gov",
+        "fetched_at": "2026-12-04T01:08:37Z",
+        "http_status": 200,
+        "raw_sha256": "535315a4dd44eb2695f11807e4e6bca2de808894d12503180f67b24d978c56ae",
+        "tls_leaf_sha256": "367a2ba9ad6abd46d5756122ed4a3020b13d7b0554fa32d5e23dd323b134cb7d",
+        "verbatim_excerpt": "HTTP 200 (html, 10596B, visible=1063c) title='Federal Register :: Request Access'",
+        "finding": "corroborates",
+        "latency_ms": 22470.26,
+        "structured": {
+          "requested_url": "https://federalregister.gov/",
+          "final_url": "https://unblock.federalregister.gov",
+          "http_status": 200,
+          "redirect_count": 1,
+          "redirect_chain": [
+            "https://federalregister.gov/",
+            "https://unblock.federalregister.gov"
+          ],
+          "content_type": "text/html; charset=utf-8",
+          "content_kind": "html",
+          "body_bytes": 10596,
+          "visible_text_len": 1063,
+          "title": "Federal Register :: Request Access",
+          "is_editorial": true,
+          "is_fake_200": false,
+          "trap_signals": [],
+          "reachable": true
+        }
+      },
+      {
+        "authority": "icann_rdap",
+        "url": "https://rdap.nic.gov/rdap/domain/federalregister.gov",
+        "fetched_at": "2026-12-04T01:08:25Z",
+        "http_status": 200,
+        "raw_sha256": "6ed71d0d3dd37bffe838cf6ef3e9b6de1ec28f43a7122d69a7f6f5d8e957bc4b",
+        "tls_leaf_sha256": "e724a573319361fabb32c914880bbb50aafbb1da7a355cce208b9a2cfe8eada2",
+        "verbatim_excerpt": "RDAP domain=federalregister.gov registered=2008-03-19T12:04:02.000Z expires=2027-02-26T16:04:01.244Z registrar=get.gov status=['server transfer prohibited']",
+        "finding": "corroborates",
+        "latency_ms": 10573.27,
+        "structured": {
+          "domain": "federalregister.gov",
+          "queried_host": "federalregister.gov",
+          "is_parent_apex_lookup": false,
+          "registered": true,
+          "registration_date": "2008-03-19T12:04:02.000Z",
+          "registration_year": 2008,
+          "expiration_date": "2027-02-26T16:04:01.244Z",
+          "domain_age_days": 6833,
+          "registrar": "get.gov",
+          "status": [
+            "server transfer prohibited"
+          ],
+          "nameservers": [
+            "ns1.federalregister.gov",
+            "ns2.federalregister.gov"
+          ]
+        }
+      },
+      {
+        "authority": "wayback_availability",
+        "url": "https://archive.org/wayback/available?url=https%3A%2F%2Ffederalregister.gov%2F",
+        "fetched_at": "2026-12-04T01:08:26Z",
+        "http_status": 200,
+        "raw_sha256": "a1a8de4ccd626f90a954b8fb929365a134b8265f3a829043d8f2a845ae91b48f",
+        "tls_leaf_sha256": "5186c5ec3d3e7b93a7466222166194428b7cf889350284a6d0c840e796cb1a4d",
+        "verbatim_excerpt": "Wayback closest snapshot available=True timestamp=20261202100043 status=200",
+        "finding": "neutral",
+        "latency_ms": 11422.85,
+        "structured": {
+          "target": "https://federalregister.gov/",
+          "has_snapshot": true,
+          "closest_timestamp": "20261202100043",
+          "closest_status": "200",
+          "closest_url": "http://web.archive.org/web/20261202100043/https://www.federalregister.gov/"
+        }
+      },
+      {
+        "authority": "wayback_cdx",
+        "url": "https://web.archive.org/cdx/search/cdx?url=https%3A%2F%2Ffederalregister.gov%2F&output=json&limit=-3&fastLatest=true&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest",
+        "fetched_at": "2026-12-04T01:08:26Z",
+        "http_status": 200,
+        "raw_sha256": "903243f370233c67bbf8f0bec369b66fd8ddb3d99c55b059def3333bf27d8203",
+        "tls_leaf_sha256": "5186c5ec3d3e7b93a7466222166194428b7cf889350284a6d0c840e796cb1a4d",
+        "verbatim_excerpt": "Wayback CDX snapshots=3 timestamps=['20261202100043', '20261202170546', '20261203031749']",
+        "finding": "neutral",
+        "latency_ms": 10621.72,
+        "structured": {
+          "target": "https://federalregister.gov/",
+          "snapshot_count": 3,
+          "timestamps": [
+            "20261202100043",
+            "20261202170546",
+            "20261203031749"
+          ],
+          "statuses": [
+            "200",
+            "302",
+            "302"
+          ]
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "84f7c3d6876b6c56b52939f55532570fdf3c2bd33fb9dda5beec822316a51480",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEUCIENqxDpq4Q6uY6nv2RxuyYlohy4hGldfSPK6x1oDL4KsAiEA3HU7T3Php8b+HhdFaaK8Cuta2/wY1cWf0UufZ7oaWgs=",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677ae36a064cbabcc5e4eed4cfadb42deee497e344aeb1a19d1760528789c267a00b",
+    "log_index": 4240323508,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796346556,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240323508",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiI4NGY3YzNkNjg3NmI2YzU2YjUyOTM5ZjU1NTMyNTcwZmRmM2MyYmQzM2ZiOWRkYTViZWVjODIyMzE2YTUxNDgwIn19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FVUNJRU5xeERwcTRRNnVZNm52MlJ4dXlZbG9oeTRoR2xkZlNQSzZ4MW9ETDRLc0FpRUEzSFU3VDNQaHA4YitIaGRGYWFLOEN1dGEyL3dZMWNXZjBVdWZaN29hV2dzPSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118419251\nqqgTnGW+0BWySqOln5SaFQxweEX5TdYZkGw3CFkhGWU=\n\n— rekor.sigstore.dev wNI9ajBEAiB6sZA5M4p+XwUJCADGZA0CmOAJaAeGj7sMgxlr1EEZ+QIgYTzekHlll4t/0KFqn5VdqJiH/56taEmOvZdE/Ap2E5I=\n",
+      "hashes": [
+        "1c4d2ab2fdd0e8375b938cfa554dce6f0ec12bcc0f554d2a5191b839d0d1b3ef",
+        "870577f2a50517a286187e097c24f8e83a23ca5b698ecb3d17f4204ae968cc01",
+        "f4f3f7aecb44423fe60c1e738f78a5417809d1059275ea5d1580d4faef393d57",
+        "5b4aeb64028b7ad95557f6e6de9fe0fdd5d4672a6623c8d36d18e69da2993412",
+        "f96f7f7cea104b302db2c7a58eb10cc0704a7ab074be7881eaee09aa41aa7f8e",
+        "14a71ea8acdb44937b938edd4e5c055ad619e018fada1be6559995705830e8f6",
+        "03af0ecff72bce0936ac8582812ee9053783637b1280e66d0954947a4a1911ce",
+        "694d5fece95281ec7ba732c3ad95d04bd97dd2b367811bf47967f8ae5baf2ec0",
+        "27a84e1596cf7e5fb75bee05641665b0c810f0baafd1139073efbfa27cc415fc",
+        "c457866555a44ec94918852de297ac7b8a3ad51de1b8601094a44a7466490c1e",
+        "b32d1779d6124d06a5457876b1697249b0b9fd809cdb7274e6fac6f7785e9fa7",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118419246,
+      "rootHash": "aaa8139c65bed015b24aa3a59f949a150c707845f94dd619906c370859211965",
+      "treeSize": 4118419251
+    },
+    "signed_entry_timestamp": "MEUCIQCMJE1dVVQ+2ZXeqJI+Nt55PYEIUNuzip2U1O0+flBIbwIgbXYW8f8PzGaTH2a9hrct+wspdRcHWNFvxNwe1gIAr80="
+  }
+}

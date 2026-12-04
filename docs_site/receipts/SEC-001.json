@@ -1,0 +1,154 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-6A2B883ABC5F4E7B",
+    "issued_at": "2026-12-04T00:56:44Z",
+    "input_claim": "sec:AAPL FY2026 revenue 478834000000",
+    "claim_type": "sec_claim",
+    "predicates": [
+      {
+        "kind": "sec_filing",
+        "ticker": "AAPL",
+        "cik": null,
+        "fiscal_year": 2026,
+        "metric": "revenue",
+        "claimed_value": 478834000000.0
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 2,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 2,
+      "independent_authorities_queried": 3,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for sec_claim target 'AAPL' reached CORROBORATED across 2 independent authorities (sec_edgar_submissions, sec_edgar_xbrl) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "sec_edgar_submissions",
+        "url": "https://data.sec.gov/submissions/CIK0000320193.json",
+        "fetched_at": "2026-12-04T00:56:44Z",
+        "http_status": 200,
+        "raw_sha256": "05ee6b12c463784f77618b9267b966ea74d9467ae074c97f6f4e1f62553d3ee6",
+        "tls_leaf_sha256": "3608e7061392ac1b3a13b9f4f782f0412c8b047411791def96cd8b6213dd871f",
+        "verbatim_excerpt": "SEC EDGAR entity=Apple Inc. CIK0000320193 tickers=['AAPL'] latest_10K=['2026-11-03']",
+        "finding": "corroborates",
+        "latency_ms": 1705.26,
+        "structured": {
+          "cik10": "0000320193",
+          "name": "Apple Inc.",
+          "tickers": [
+            "AAPL"
+          ],
+          "sic": "3571",
+          "sic_description": "Electronic Computers",
+          "recent_annual_filings": [
+            "2026-11-03",
+            "2025-10-31",
+            "2024-11-01",
+            "2023-11-03",
+            "2022-10-28"
+          ]
+        }
+      },
+      {
+        "authority": "sec_edgar_tickers",
+        "url": "https://www.sec.gov/files/company_tickers.json",
+        "fetched_at": "2026-12-04T00:56:42Z",
+        "http_status": 200,
+        "raw_sha256": "fe885ef5c35775914e6f363d0f5008971608a07572d48d4c0eeee6d474e6f87a",
+        "tls_leaf_sha256": "2ffc96e50db9080c3250ff7d16d0a275f8f1c3ab870c828862f0e48e2f42defe",
+        "verbatim_excerpt": "SEC ticker AAPL -> CIK0000320193 (Apple Inc.)",
+        "finding": "neutral",
+        "latency_ms": 18524.16,
+        "structured": {
+          "ticker": "AAPL",
+          "cik10": "0000320193",
+          "title": "Apple Inc.",
+          "found": true
+        }
+      },
+      {
+        "authority": "sec_edgar_xbrl",
+        "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+        "fetched_at": "2026-12-04T00:56:44Z",
+        "http_status": 200,
+        "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+        "tls_leaf_sha256": "3608e7061392ac1b3a13b9f4f782f0412c8b047411791def96cd8b6213dd871f",
+        "verbatim_excerpt": "SEC XBRL corroborated Apple Inc. RevenueFromContractWithCustomerExcludingAssessedTax=478,834,000,000 USD (end=2026-09-26, form=10-K, filed=2026-11-03)",
+        "finding": "corroborates",
+        "latency_ms": 1971.72,
+        "structured": {
+          "cik10": "0000320193",
+          "entity_name": "Apple Inc.",
+          "metric": "revenue",
+          "fiscal_year": 2026,
+          "xbrl_tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+          "observed_value_usd": 478834000000.0,
+          "period_start": "2025-09-28",
+          "period_end": "2026-09-26",
+          "form": "10-K",
+          "filed": "2026-11-03",
+          "accession": "0000320193-26-000026",
+          "claimed_value_usd": 478834000000.0,
+          "relative_diff": 0.0
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "11d9d75fd257f4cd3901d5171d475eb581e7beb6c0d8af0fbce69e60ff67efc4",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEUCIDRLc6akuJsom8Xh2HdAHh6qDU/2HLtdM/sl1i39+5XYAiEAnLMD4pKB7bSnrBfGiYCFOI6IN7fIX+8EIb1c1FhY+Ms=",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677ac670df03f8b7fc4517124c68eb72aa2de93af9c7c5aabb5388ffbd9be8d36ae8",
+    "log_index": 4240155385,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796345811,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240155385",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiIxMWQ5ZDc1ZmQyNTdmNGNkMzkwMWQ1MTcxZDQ3NWViNTgxZTdiZWI2YzBkOGFmMGZiY2U2OWU2MGZmNjdlZmM0In19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FVUNJRFJMYzZha3VKc29tOFhoMkhkQUhoNnFEVS8ySEx0ZE0vc2wxaTM5KzVYWUFpRUFuTE1ENHBLQjdiU25yQmZHaVlDRk9JNklON2ZJWCs4RUliMWMxRmhZK01zPSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118251143\nDKE77+bgd3qe/DnLAywG8FUNIB2Cf/1OvQnd5hygxPs=\n\n— rekor.sigstore.dev wNI9ajBGAiEApblZ39qYDtgZiX2upJaRtOj73BREWXBW1nUHpcjF73ECIQDwv0v42/zTCaszS6IioEf8Zn3g3EHP43XOqPRK16vQAw==\n",
+      "hashes": [
+        "a0c8383d12d1ad86fbc5c1bbec1c92d161ee9f9eba093dfc3dffd0c0a55e54f0",
+        "25146bb3eac0a00e7688ece9e4e6749ac28cd9be40a9a8310177a8d4e4150a1b",
+        "b019191512cf8b104fad5aa3c1b47cc1280c50a2705858ece5e6da75e9e7acd3",
+        "be200bb003923290e59966e55a35abe006c73f892b403a438c6d895849b9f595",
+        "c29caf61291a460479faa26b3e267a5c404ebbb6e2621f9ff2efea5e88a5ac83",
+        "b1fd2d43239677731e6edd84f33b009a42691d04776b941a0fac55caf535c192",
+        "9826435cf8e90fc1fea0db05b3aff23ff3513be48b691450205dd9bf9a77549d",
+        "f9298c876d510874257dbc0ce77d27b064673b6ed6d9cc3a30685206f61044ae",
+        "2c0c775645437f5318a35197db4846ab9201867bea7e521c11e8fedf1a7f02b3",
+        "060db5c2af956104038f628d7b0eaf2c10b01c0ac812d54fbb6b40fd0700f963",
+        "8d15f952ba6c2cb6d51a71e878aa3e41992a09b1115612c84ca426ce4f59b83a",
+        "71cd591a53284f887d20741cfa37fb6fe0df8ffaf9abbb10d418e37fa2cba62c",
+        "0a41a3326df4bab5adef4032962e86bf6a51412804eb44102f1a5d8b1901fbf3",
+        "1b31841a4dea7846e43b4a14919532d18fe07a42d2b34347b8b30f98ea8bac33",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118251123,
+      "rootHash": "0ca13befe6e0777a9efc39cb032c06f0550d201d827ffd4ebd09dde61ca0c4fb",
+      "treeSize": 4118251143
+    },
+    "signed_entry_timestamp": "MEYCIQD9C15l2Uwx4gloacNqPvm7dXvc5cAwaKO3Oq6aP+5PZAIhAL7Oz5uu/G5ude1/Xia4NyOs4DFcPy3gFzUnggFB/uCy"
+  }
+}

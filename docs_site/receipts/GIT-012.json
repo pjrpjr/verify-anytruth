@@ -1,0 +1,123 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-608D37EE0F714DE8",
+    "issued_at": "2026-12-04T01:04:52Z",
+    "input_claim": "github:PrefectHQ/fastmcp@3bdc9bb68dfd21f29560447960702c8291916fc7",
+    "claim_type": "commit",
+    "predicates": [
+      {
+        "kind": "github_commit",
+        "owner": "PrefectHQ",
+        "repo": "fastmcp",
+        "ref": "3bdc9bb68dfd21f29560447960702c8291916fc7"
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 2,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 2,
+      "independent_authorities_queried": 3,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for commit target 'github:PrefectHQ/fastmcp@3bdc9bb68dfd21f29560447960702c8291916fc7' reached CORROBORATED across 2 independent authorities (github_commit_api, github_repo_api) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "github_commit_api",
+        "url": "https://api.github.com/repos/PrefectHQ/fastmcp/commits/3bdc9bb68dfd21f29560447960702c8291916fc7",
+        "fetched_at": "2026-12-04T01:04:52Z",
+        "http_status": 200,
+        "raw_sha256": "5d1409dda5550a2281e595e01a7db49ed10d179d7ef58a521e28c8c0a3ef899d",
+        "tls_leaf_sha256": "30988ded7e78994b5c3fc151977c0205cb15ee1eb247639751c5334f2b630e32",
+        "verbatim_excerpt": "GitHub commit 3bdc9bb68dfd date=2026-12-03T23:26:12Z msg='Sweep open PRs hourly in the issue-link gate (#7050)'",
+        "finding": "corroborates",
+        "latency_ms": 12477.25,
+        "structured": {
+          "sha": "3bdc9bb68dfd21f29560447960702c8291916fc7",
+          "date": "2026-12-03T23:26:12Z",
+          "message": "Sweep open PRs hourly in the issue-link gate (#7050)"
+        }
+      },
+      {
+        "authority": "github_repo_api",
+        "url": "https://api.github.com/repos/PrefectHQ/fastmcp",
+        "fetched_at": "2026-12-04T01:04:52Z",
+        "http_status": 200,
+        "raw_sha256": "83372d485e9697ed054b1036bbcd4320317d40512c838eb81ea838860b6b03d7",
+        "tls_leaf_sha256": "30988ded7e78994b5c3fc151977c0205cb15ee1eb247639751c5334f2b630e32",
+        "verbatim_excerpt": "GitHub repo PrefectHQ/fastmcp default_branch=main stars=28871",
+        "finding": "corroborates",
+        "latency_ms": 9199.48,
+        "structured": {
+          "full_name": "PrefectHQ/fastmcp",
+          "default_branch": "main",
+          "stars": 28871,
+          "archived": false
+        }
+      },
+      {
+        "authority": "github_web",
+        "url": "https://github.com/PrefectHQ/fastmcp/commit/3bdc9bb68dfd21f29560447960702c8291916fc7",
+        "fetched_at": "2026-12-04T01:04:52Z",
+        "http_status": 503,
+        "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tls_leaf_sha256": "7dc4d85cf1e310971225bc9a9257679043a243d70a3cc2a91cc5d389892c2776",
+        "verbatim_excerpt": "GitHub web returned HTTP 503",
+        "finding": "neutral",
+        "latency_ms": 17281.86,
+        "structured": {}
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "ba31d8ba4176b9e31d396faf2e76dd0358ca7bbb0c6916e6c75517b141801509",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEQCIHl478zmrEZdqu2JrqXxdnlIxzGjEDlYzYnOJekRYYjkAiBZeDYdRE10uHXsCvtUvCXYxsRvwe/+zdhjzkxRwUWmOg==",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677a9f537af61a9131f0ce07c0b4590ba0b8928f47c2bb579496206a527de7c8828b",
+    "log_index": 4240271375,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796346310,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240271375",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiJiYTMxZDhiYTQxNzZiOWUzMWQzOTZmYWYyZTc2ZGQwMzU4Y2E3YmJiMGM2OTE2ZTZjNzU1MTdiMTQxODAxNTA5In19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FUUNJSGw0Nzh6bXJFWmRxdTJKcnFYeGRubEl4ekdqRURsWXpZbk9KZWtSWVlqa0FpQlplRFlkUkUxMHVIWHNDdnRVdkNYWXhzUnZ3ZS8remRoanpreFJ3VVdtT2c9PSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118367115\nLZQ6O1k8XHbHj8JyV2S1P7D+qAn+71iDYfj147iVDoQ=\n\n— rekor.sigstore.dev wNI9ajBFAiEAofASpejToneM9qwwxblE/XUJMOZiTHTYlkylhYrmTZ0CIFpCNrxlqhAgANvBSs4IPNPhc0JIKrQ1kvUtvR1qzO9M\n",
+      "hashes": [
+        "52308904dd2e6e434f1f451e1c247aab6d5e56adefea3c16577f77d133ad5387",
+        "c07ba4670b7f4b01c9334666d0493b8bdfa62131bc859036d1fa45b021e8c2b9",
+        "a8631e1cb16f74a0ae5a91d6e4931a5990d1235e38e210fdfd0915a3221d72f8",
+        "429a1595154eb2c3e5789b6df8fa02f6e3456a1b48f717176e5bd9d1d8ea82af",
+        "7c10e4dbf04e5f234756158bdff89258b29fdd22f0546861772e7341c6b8c2b3",
+        "7071a6e0374869863a6fc68126b9d735dd85f4c9cbf0c9a200ba6bb3b8c032b2",
+        "a0b4164240c98d16d63fa279466ef3e56bae028956ec8ca0d622a6ba97058ad0",
+        "c75f62ced985fde2597d42d9a371ece7655af920fa34cb3a7b794cdd88e02af9",
+        "6a8015732f0b478f4b3b566d061dc7672a826d437a6f02441a7d3091e04d9702",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118367113,
+      "rootHash": "2d943a3b593c5c76c78fc2725764b53fb0fea809feef588361f8f5e3b8950e84",
+      "treeSize": 4118367115
+    },
+    "signed_entry_timestamp": "MEYCIQC4KgOvq3SNseRYvaVIow1lVQy9+q5mWrO51u+ihPhrIQIhAMgNSaGkQWm9rTGxIsm5WqZEdu7+X7bUiFq8tnMhVSPj"
+  }
+}

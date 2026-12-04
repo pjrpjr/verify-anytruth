@@ -1,0 +1,153 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-08BFF84A84A84DD9",
+    "issued_at": "2026-12-04T00:56:47Z",
+    "input_claim": "sec:MSFT FY2026 revenue 331839000000",
+    "claim_type": "sec_claim",
+    "predicates": [
+      {
+        "kind": "sec_filing",
+        "ticker": "MSFT",
+        "cik": null,
+        "fiscal_year": 2026,
+        "metric": "revenue",
+        "claimed_value": 331839000000.0
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 2,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 2,
+      "independent_authorities_queried": 3,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for sec_claim target 'MSFT' reached CORROBORATED across 2 independent authorities (sec_edgar_submissions, sec_edgar_xbrl) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "sec_edgar_submissions",
+        "url": "https://data.sec.gov/submissions/CIK0000789019.json",
+        "fetched_at": "2026-12-04T00:56:47Z",
+        "http_status": 200,
+        "raw_sha256": "4bd7af25808420b2ab1235d6ebc1686b49dac0803f890c3eccb0e734e2c45f9d",
+        "tls_leaf_sha256": "3608e7061392ac1b3a13b9f4f782f0412c8b047411791def96cd8b6213dd871f",
+        "verbatim_excerpt": "SEC EDGAR entity=MICROSOFT CORP CIK0000789019 tickers=['MSFT'] latest_10K=['2026-07-29']",
+        "finding": "corroborates",
+        "latency_ms": 1972.66,
+        "structured": {
+          "cik10": "0000789019",
+          "name": "MICROSOFT CORP",
+          "tickers": [
+            "MSFT"
+          ],
+          "sic": "7372",
+          "sic_description": "Services-Prepackaged Software",
+          "recent_annual_filings": [
+            "2026-07-29",
+            "2025-07-30",
+            "2024-07-30",
+            "2023-07-27",
+            "2022-07-28"
+          ]
+        }
+      },
+      {
+        "authority": "sec_edgar_tickers",
+        "url": "https://www.sec.gov/files/company_tickers.json",
+        "fetched_at": "2026-12-04T00:56:42Z",
+        "http_status": 200,
+        "raw_sha256": "fe885ef5c35775914e6f363d0f5008971608a07572d48d4c0eeee6d474e6f87a",
+        "tls_leaf_sha256": "2ffc96e50db9080c3250ff7d16d0a275f8f1c3ab870c828862f0e48e2f42defe",
+        "verbatim_excerpt": "SEC ticker MSFT -> CIK0000789019 (MICROSOFT CORP)",
+        "finding": "neutral",
+        "latency_ms": 0.0,
+        "structured": {
+          "ticker": "MSFT",
+          "cik10": "0000789019",
+          "title": "MICROSOFT CORP",
+          "found": true
+        }
+      },
+      {
+        "authority": "sec_edgar_xbrl",
+        "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+        "fetched_at": "2026-12-04T00:56:47Z",
+        "http_status": 200,
+        "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+        "tls_leaf_sha256": "3608e7061392ac1b3a13b9f4f782f0412c8b047411791def96cd8b6213dd871f",
+        "verbatim_excerpt": "SEC XBRL corroborated MICROSOFT CORP RevenueFromContractWithCustomerExcludingAssessedTax=331,839,000,000 USD (end=2026-06-30, form=10-K, filed=2026-07-29)",
+        "finding": "corroborates",
+        "latency_ms": 4540.25,
+        "structured": {
+          "cik10": "0000789019",
+          "entity_name": "MICROSOFT CORP",
+          "metric": "revenue",
+          "fiscal_year": 2026,
+          "xbrl_tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+          "observed_value_usd": 331839000000.0,
+          "period_start": "2025-07-01",
+          "period_end": "2026-06-30",
+          "form": "10-K",
+          "filed": "2026-07-29",
+          "accession": "0001193125-26-323660",
+          "claimed_value_usd": 331839000000.0,
+          "relative_diff": 0.0
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "7e41e2f0e2ebd0eb20d5edebcd62a444d7740da8c1b6afe7656af43aa7497710",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEUCIQCrLFQZfdPe6SAKb/ZWqJrVQwU8aj1ieKUOVjUOphnAsQIgJk1NIJpGRQU/p/wkAxNlfSMcuwsZGc6hkmxaQ+RoSv0=",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677a5f35d0483419b539c5139853d4e2bbce83f04b3c5be9d11651cf0be6f512bada",
+    "log_index": 4240159052,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796345819,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240159052",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiI3ZTQxZTJmMGUyZWJkMGViMjBkNWVkZWJjZDYyYTQ0NGQ3NzQwZGE4YzFiNmFmZTc2NTZhZjQzYWE3NDk3NzEwIn19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FVUNJUUNyTEZRWmZkUGU2U0FLYi9aV3FKclZRd1U4YWoxaWVLVU9WalVPcGhuQXNRSWdKazFOSUpwR1JRVS9wL3drQXhObGZTTWN1d3NaR2M2aGtteGFRK1JvU3YwPSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118254808\nEWsyahpJEkYrFhM4RNWxGCYt6FkXcJhz4xYjCAos4Zg=\n\n— rekor.sigstore.dev wNI9ajBFAiEAxm2QbSBgh8U35Ms2kJ5dVLZ+iRqotgSCuU671RzmqLcCIEM9ZIafbAD/pKdcithwdvnBCikyKxOE4pvo8W2gRYlq\n",
+      "hashes": [
+        "1b4d1b4042d30a8ff050ebfde864a8bf558f412413a338bad5d62e26f1bf19b5",
+        "55d5ee50c6a1a2d59a95c807fab4e9ee1f0c22facf32ed328256c02176a1421e",
+        "12279d188f5c5f1ef0a7abf24eddaa68902705a5ff91d940f103b880d351b723",
+        "6fbc163034e840d88eedcf5403c2e9d0ac11f000aa6076f51d44d5ed2380a199",
+        "65448e92a25962e990599a4865e70b5a0492e6cdd72c29ebb36e7a69d01eaa59",
+        "5c8a4deab91099cb1c41b5730b68f2f54f0cf6f9d0b4d089eabe68f884ff4c5c",
+        "d65e4052b6bda7f9d7d02284e1eea1f469348cbdc0962070e5dc385bcb43256e",
+        "8cb885a7da027d5cae8105a72b2661c584d372ed90227e56d47ce5a8284ce450",
+        "4b16d3afb78a335fa5010bd479849527d84539a65c52f8685e0c84f2d7aa2c50",
+        "8d15f952ba6c2cb6d51a71e878aa3e41992a09b1115612c84ca426ce4f59b83a",
+        "71cd591a53284f887d20741cfa37fb6fe0df8ffaf9abbb10d418e37fa2cba62c",
+        "0a41a3326df4bab5adef4032962e86bf6a51412804eb44102f1a5d8b1901fbf3",
+        "1b31841a4dea7846e43b4a14919532d18fe07a42d2b34347b8b30f98ea8bac33",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118254790,
+      "rootHash": "116b326a1a4912462b16133844d5b118262de85917709873e31623080a2ce198",
+      "treeSize": 4118254808
+    },
+    "signed_entry_timestamp": "MEYCIQD7wi+NMBU81zDMN8tr1xZBCUlEFRVESPKeJV1kmzh8+QIhAPVShRyCt0R5ECLLloVxP+xzV5w2hKKvvXGLTj1R5oHj"
+  }
+}

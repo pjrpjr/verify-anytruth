@@ -1,0 +1,152 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-541493E9104D497E",
+    "issued_at": "2026-12-04T00:56:52Z",
+    "input_claim": "sec:AMZN FY2025 revenue 716924000000",
+    "claim_type": "sec_claim",
+    "predicates": [
+      {
+        "kind": "sec_filing",
+        "ticker": "AMZN",
+        "cik": null,
+        "fiscal_year": 2025,
+        "metric": "revenue",
+        "claimed_value": 716924000000.0
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 2,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 2,
+      "independent_authorities_queried": 3,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for sec_claim target 'AMZN' reached CORROBORATED across 2 independent authorities (sec_edgar_submissions, sec_edgar_xbrl) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "sec_edgar_submissions",
+        "url": "https://data.sec.gov/submissions/CIK0001018724.json",
+        "fetched_at": "2026-12-04T00:56:52Z",
+        "http_status": 200,
+        "raw_sha256": "e7a3b2afa08a9c710a523b6d41798e64f8327746cee7f190d07db24187b10374",
+        "tls_leaf_sha256": "3608e7061392ac1b3a13b9f4f782f0412c8b047411791def96cd8b6213dd871f",
+        "verbatim_excerpt": "SEC EDGAR entity=AMAZON COM INC CIK0001018724 tickers=['AMZN'] latest_10K=['2026-02-06']",
+        "finding": "corroborates",
+        "latency_ms": 2152.35,
+        "structured": {
+          "cik10": "0001018724",
+          "name": "AMAZON COM INC",
+          "tickers": [
+            "AMZN"
+          ],
+          "sic": "5961",
+          "sic_description": "Retail-Catalog & Mail-Order Houses",
+          "recent_annual_filings": [
+            "2026-02-06",
+            "2025-02-07",
+            "2024-02-02",
+            "2023-02-03",
+            "2022-02-04"
+          ]
+        }
+      },
+      {
+        "authority": "sec_edgar_tickers",
+        "url": "https://www.sec.gov/files/company_tickers.json",
+        "fetched_at": "2026-12-04T00:56:42Z",
+        "http_status": 200,
+        "raw_sha256": "fe885ef5c35775914e6f363d0f5008971608a07572d48d4c0eeee6d474e6f87a",
+        "tls_leaf_sha256": "2ffc96e50db9080c3250ff7d16d0a275f8f1c3ab870c828862f0e48e2f42defe",
+        "verbatim_excerpt": "SEC ticker AMZN -> CIK0001018724 (AMAZON COM INC)",
+        "finding": "neutral",
+        "latency_ms": 0.0,
+        "structured": {
+          "ticker": "AMZN",
+          "cik10": "0001018724",
+          "title": "AMAZON COM INC",
+          "found": true
+        }
+      },
+      {
+        "authority": "sec_edgar_xbrl",
+        "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001018724.json",
+        "fetched_at": "2026-12-04T00:56:52Z",
+        "http_status": 200,
+        "raw_sha256": "acddb7c0a6973a1fd08372de3b292298a34eae7f42a7eedc4bdebd3ac659c8fd",
+        "tls_leaf_sha256": "3608e7061392ac1b3a13b9f4f782f0412c8b047411791def96cd8b6213dd871f",
+        "verbatim_excerpt": "SEC XBRL corroborated AMAZON.COM, INC. RevenueFromContractWithCustomerExcludingAssessedTax=716,924,000,000 USD (end=2025-12-31, form=10-K, filed=2026-02-06)",
+        "finding": "corroborates",
+        "latency_ms": 2928.93,
+        "structured": {
+          "cik10": "0001018724",
+          "entity_name": "AMAZON.COM, INC.",
+          "metric": "revenue",
+          "fiscal_year": 2025,
+          "xbrl_tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+          "observed_value_usd": 716924000000.0,
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "form": "10-K",
+          "filed": "2026-02-06",
+          "accession": "0001018724-26-000004",
+          "claimed_value_usd": 716924000000.0,
+          "relative_diff": 0.0
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "22779293c9c76e085338bbdc7a34d556cde24316b5fab21945abdf397cd6691a",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEQCIAhJ9T7BgJIzgdLywQg5N2ZGJ9kgiC9AhTlBVYsh9aKTAiAQlyr17svdsH5DZNdEZ98EGVEAmqwMw3UNW0NKw8eBAg==",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677a017f5ceeafe1a77202927d034d0bcfb8963d753bbb97c5410ffa60a9c1936a9d",
+    "log_index": 4240160557,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796345825,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240160557",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiIyMjc3OTI5M2M5Yzc2ZTA4NTMzOGJiZGM3YTM0ZDU1NmNkZTI0MzE2YjVmYWIyMTk0NWFiZGYzOTdjZDY2OTFhIn19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FUUNJQWhKOVQ3QmdKSXpnZEx5d1FnNU4yWkdKOWtnaUM5QWhUbEJWWXNoOWFLVEFpQVFseXIxN3N2ZHNINURaTmRFWjk4RUdWRUFtcXdNdzNVTlcwTkt3OGVCQWc9PSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118256296\nfpc+il7GGvgLZXhXjfdVNWHx0JE2UhVtcHvIgQ3e3RE=\n\n— rekor.sigstore.dev wNI9ajBGAiEAkFNVzEe8SV3JuhdrlonN9rLzind4mRIahR5E9fSua+QCIQC2fRj/YXCdSyqFOGa1GmXcEBqa/P0auCwsqGOPMwGm9A==\n",
+      "hashes": [
+        "de3b0f3c1493edd74f714f71c622a9fa2f9910ea9b12138c867642c6d329b555",
+        "1c4090954248c3d6c38d1ada9ba91b5eaf6344024cb93fd7930c569dd0798d34",
+        "9019aa32984b2533b5963ed12f7191f33d3f4f4cf6c90a572b1e34a52c5a254d",
+        "c16abf52b35dc6f1447d412786a2cfb278ae7eb9e329aff55ef99d7abf01240a",
+        "993fb2f7e856cdcbe399bd3866cb8a343d8174471e00cb5d3ddd8f31b389a223",
+        "88bcd720e671cf1ceb39bc974a3cd063fe1dfc01cfab9ecfbc1bc8c8ede1453d",
+        "274eebbc9bb38bdcb797bd19e9d592725591b0bde9856bf531ecd831bc8a268f",
+        "4b16d3afb78a335fa5010bd479849527d84539a65c52f8685e0c84f2d7aa2c50",
+        "8d15f952ba6c2cb6d51a71e878aa3e41992a09b1115612c84ca426ce4f59b83a",
+        "71cd591a53284f887d20741cfa37fb6fe0df8ffaf9abbb10d418e37fa2cba62c",
+        "0a41a3326df4bab5adef4032962e86bf6a51412804eb44102f1a5d8b1901fbf3",
+        "1b31841a4dea7846e43b4a14919532d18fe07a42d2b34347b8b30f98ea8bac33",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118256295,
+      "rootHash": "7e973e8a5ec61af80b6578578df7553561f1d0913652156d707bc8810ddedd11",
+      "treeSize": 4118256296
+    },
+    "signed_entry_timestamp": "MEUCIQDkM3KpsrkDCDbQ3O1SKGYpaVYIeSybDdQLpUACCS4yEQIgCBUvWNlX8r4Vb36yrhOUhbGYEvrTZeDk+DeNJtuYqow="
+  }
+}

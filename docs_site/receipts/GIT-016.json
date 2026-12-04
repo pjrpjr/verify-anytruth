@@ -1,0 +1,131 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-1F7AF6C381D54C2A",
+    "issued_at": "2026-12-04T01:05:26Z",
+    "input_claim": "github:utensils/mcp-nixos@2b0b86ceda72ec5c5d0d78ac3130ccf024f6a7ff",
+    "claim_type": "commit",
+    "predicates": [
+      {
+        "kind": "github_commit",
+        "owner": "utensils",
+        "repo": "mcp-nixos",
+        "ref": "2b0b86ceda72ec5c5d0d78ac3130ccf024f6a7ff"
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 3,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 3,
+      "independent_authorities_queried": 3,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for commit target 'github:utensils/mcp-nixos@2b0b86ceda72ec5c5d0d78ac3130ccf024f6a7ff' reached CORROBORATED across 3 independent authorities (github_commit_api, github_repo_api, github_web) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "github_commit_api",
+        "url": "https://api.github.com/repos/utensils/mcp-nixos/commits/2b0b86ceda72ec5c5d0d78ac3130ccf024f6a7ff",
+        "fetched_at": "2026-12-04T01:05:26Z",
+        "http_status": 200,
+        "raw_sha256": "feb8c0637c66ce1e264454fb82b3b5971f41822dcac4177cccba1076eafaf87e",
+        "tls_leaf_sha256": "30988ded7e78994b5c3fc151977c0205cb15ee1eb247639751c5334f2b630e32",
+        "verbatim_excerpt": "GitHub commit 2b0b86ceda72 date=2026-11-16T19:10:32Z msg='ci: make smoke test fail on errors, test pip installs, check website PRs (#222)'",
+        "finding": "corroborates",
+        "latency_ms": 11892.11,
+        "structured": {
+          "sha": "2b0b86ceda72ec5c5d0d78ac3130ccf024f6a7ff",
+          "date": "2026-11-16T19:10:32Z",
+          "message": "ci: make smoke test fail on errors, test pip installs, check website PRs (#222)"
+        }
+      },
+      {
+        "authority": "github_repo_api",
+        "url": "https://api.github.com/repos/utensils/mcp-nixos",
+        "fetched_at": "2026-12-04T01:05:26Z",
+        "http_status": 200,
+        "raw_sha256": "b170d74208660b2b1057aa45ecffbeccc9b7602677db0ef25f6e7e77f670ca77",
+        "tls_leaf_sha256": "30988ded7e78994b5c3fc151977c0205cb15ee1eb247639751c5334f2b630e32",
+        "verbatim_excerpt": "GitHub repo utensils/mcp-nixos default_branch=main stars=896",
+        "finding": "corroborates",
+        "latency_ms": 12617.4,
+        "structured": {
+          "full_name": "utensils/mcp-nixos",
+          "default_branch": "main",
+          "stars": 896,
+          "archived": false
+        }
+      },
+      {
+        "authority": "github_web",
+        "url": "https://github.com/utensils/mcp-nixos/commit/2b0b86ceda72ec5c5d0d78ac3130ccf024f6a7ff",
+        "fetched_at": "2026-12-04T01:05:26Z",
+        "http_status": 200,
+        "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tls_leaf_sha256": "7dc4d85cf1e310971225bc9a9257679043a243d70a3cc2a91cc5d389892c2776",
+        "verbatim_excerpt": "GitHub web HTTP 200 verified https://github.com/utensils/mcp-nixos/commit/2b0b86ceda72ec5c5d0d78ac3130ccf024f6a7ff",
+        "finding": "corroborates",
+        "latency_ms": 10627.86,
+        "structured": {
+          "url": "https://github.com/utensils/mcp-nixos/commit/2b0b86ceda72ec5c5d0d78ac3130ccf024f6a7ff",
+          "http_status": 200
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "96c91a8f55742b8f9b46574a4bda3b0f66a70f1bcbb93a825b4497985dc8ea44",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEQCIH/GCVp0HSRtMZG8fLfFzf3F4GnoHMdXMqLgBl43lmmYAiAsOlb7o/fDXLiZlaqi6YGNBIW1Mk1G6kCNV4mUQTXmrw==",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677a9eed42b27313ff7ac0d8dcf4e8583b74af147820b85aae0814acfbc3dd197d64",
+    "log_index": 4240282351,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796346343,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240282351",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiI5NmM5MWE4ZjU1NzQyYjhmOWI0NjU3NGE0YmRhM2IwZjY2YTcwZjFiY2JiOTNhODI1YjQ0OTc5ODVkYzhlYTQ0In19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FUUNJSC9HQ1ZwMEhTUnRNWkc4ZkxmRnpmM0Y0R25vSE1kWE1xTGdCbDQzbG1tWUFpQXNPbGI3by9mRFhMaVpsYXFpNllHTkJJVzFNazFHNmtDTlY0bVVRVFhtcnc9PSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118378125\nyNTotRobo63k17WlDHoDBb8gclMgPCYQGWUCt2OaULA=\n\n— rekor.sigstore.dev wNI9ajBFAiEA05qN7y7bogm9uZm0kYDUQU2FPyNPheof8LvIITVoCWICIFbAps3ceXCxSLzO5Ozbpb+s+Do4d6WGtOArElm5QepY\n",
+      "hashes": [
+        "2f4c8181f4dc596ba25b01427f108af112b1a35ee0fbf77ce689d8716f5f2f50",
+        "cd3763bdaa3a2213e912477c6f5f273da143334227fee494c813c39a0e47c896",
+        "f6f31293b956026876e3adec5a7e1488afcabec8b3696acdbdd8dd56cd97146c",
+        "be11a794acc2e624a74b1486c8e5897379a1ae1424e032a2f17fc6e47f566512",
+        "01425607b3b37a4763fd83408d7cb7099ad4936a16e8afd0f627e0feaec13cdc",
+        "e069441943f1f57a00cfe5e237ee1c4843eeab1b7c4489127caf97a45a7ce091",
+        "7f8222d15501716cf685c2200a218b9cb0b05d45e5a628e1d441e0321277145b",
+        "50827a2bf0051df8c11dc8bbbd212244295e0f99c7861c6f808d942ee0624419",
+        "7b915f1280cec3fc19ad22824b61099ed891448aee4993fa8c9426d12f4f3616",
+        "6b1bfb60dfa088ab8d6830ba707ee38fcfde686ccbdd584d13f89ef8aaab375f",
+        "cab26980abc3956b0e0218c12e325dfe3406c49d0387d681b592996faf942abb",
+        "d5942aae5b1753e875f96d84cb44d16878b329e742de0187cddaeacd9f481efa",
+        "c75f62ced985fde2597d42d9a371ece7655af920fa34cb3a7b794cdd88e02af9",
+        "6a8015732f0b478f4b3b566d061dc7672a826d437a6f02441a7d3091e04d9702",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118378089,
+      "rootHash": "c8d4e8b51a1ba3ade4d7b5a50c7a0305bf207253203c2610196502b7639a50b0",
+      "treeSize": 4118378125
+    },
+    "signed_entry_timestamp": "MEQCIAGI+452VGh/hYzCgqoIhcfufT51JwZQAVQC9SU7zrs3AiAkJdA5xmYP+P4jIQ2bK3nOhBvwZl3TUR+FOUurqggGMg=="
+  }
+}

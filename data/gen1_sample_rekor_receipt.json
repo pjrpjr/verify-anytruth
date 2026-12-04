@@ -1,0 +1,345 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-75B201898A214760",
+    "issued_at": "2026-12-03T23:42:44Z",
+    "input_claim": "github.com",
+    "claim_type": "domain",
+    "predicates": [
+      {
+        "kind": "domain_dns",
+        "domain": "github.com"
+      },
+      {
+        "kind": "domain_rdap",
+        "domain": "github.com"
+      },
+      {
+        "kind": "domain_ct",
+        "domain": "github.com"
+      },
+      {
+        "kind": "wayback",
+        "url": "https://github.com/",
+        "domain": "github.com"
+      },
+      {
+        "kind": "direct_tls",
+        "host": "github.com",
+        "port": 443
+      },
+      {
+        "kind": "http_probe",
+        "url": "https://github.com/",
+        "host": "github.com",
+        "scheme": "https"
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 6,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 6,
+      "independent_authorities_queried": 10,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for domain target 'github.com' reached CORROBORATED across 6 independent authorities (certspotter_ct, cloudflare_doh, direct_tls, google_doh, http_probe, icann_rdap) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "certspotter_ct",
+        "url": "https://api.certspotter.com/v1/issuances?domain=github.com&include_subdomains=false&expand=dns_names&expand=issuer",
+        "fetched_at": "2026-12-03T23:42:44Z",
+        "http_status": 200,
+        "raw_sha256": "2b902948caffc9cfdb53af1b1a90b91bd97b5945914dd59276f601e509896697",
+        "tls_leaf_sha256": "8fae1268226b46d088115798c1b976a5304dc6d2ee2cc8c7a063b7c585a534fa",
+        "verbatim_excerpt": "Certspotter CT issuances=9 for github.com issuers=[\"Let's Encrypt\", 'Sectigo']",
+        "finding": "corroborates",
+        "latency_ms": 4475.59,
+        "structured": {
+          "domain": "github.com",
+          "certificate_count": 9,
+          "sample_issuers": [
+            "Let's Encrypt",
+            "Sectigo"
+          ],
+          "dns_names": [
+            "*.github.com",
+            "*.github.io",
+            "*.githubusercontent.com",
+            "garage.github.com",
+            "gist.github.com",
+            "github.com",
+            "github.io",
+            "githubusercontent.com",
+            "www.github.com"
+          ]
+        }
+      },
+      {
+        "authority": "cloudflare_doh",
+        "url": "https://cloudflare-dns.com/dns-query?name=github.com&type=A",
+        "fetched_at": "2026-12-03T23:42:39Z",
+        "http_status": 200,
+        "raw_sha256": "06b90ea706f2f2d1e76a46f624d0bbdd155a1f647099c274a6198df0bd7f889e",
+        "tls_leaf_sha256": "e3b02826789d653d224d3edacbe4e877cb7286fc4c922672f6226741ca57ad65",
+        "verbatim_excerpt": "Status=0 (NOERROR) AD=False A answers=['140.82.112.3']",
+        "finding": "corroborates",
+        "latency_ms": 5985.26,
+        "structured": {
+          "domain": "github.com",
+          "record_type": "A",
+          "dns_status": 0,
+          "dnssec_ad": false,
+          "answers": [
+            "140.82.112.3"
+          ],
+          "answer_count": 1
+        }
+      },
+      {
+        "authority": "crt_sh",
+        "url": "https://crt.sh/?q=github.com&output=json",
+        "fetched_at": "2026-12-03T23:42:40Z",
+        "http_status": 502,
+        "raw_sha256": "61b30d408583991fd69f3dec694e154cb652471e663328ad9c8482c9021ab5db",
+        "tls_leaf_sha256": "2df480068fd09669247a39a59584e6132a87cff1699407009e5c1ff675965a87",
+        "verbatim_excerpt": "crt.sh returned HTTP 502 for github.com",
+        "finding": "error",
+        "latency_ms": 6327.54,
+        "structured": {
+          "domain": "github.com",
+          "http_status": 502
+        }
+      },
+      {
+        "authority": "direct_tls",
+        "url": "tls://github.com:443",
+        "fetched_at": "2026-12-03T23:42:36Z",
+        "http_status": null,
+        "raw_sha256": "7dc4d85cf1e310971225bc9a9257679043a243d70a3cc2a91cc5d389892c2776",
+        "tls_leaf_sha256": "7dc4d85cf1e310971225bc9a9257679043a243d70a3cc2a91cc5d389892c2776",
+        "verbatim_excerpt": "TLS TLSv1.3 verified CN=github.com issuer=Sectigo Public Server Authentication CA DV E36 SANs=['github.com', 'www.github.com'] notAfter=2027-01-27T23:59:59Z",
+        "finding": "corroborates",
+        "latency_ms": 3797.06,
+        "structured": {
+          "leaf_sha256": "7dc4d85cf1e310971225bc9a9257679043a243d70a3cc2a91cc5d389892c2776",
+          "subject": "CN=github.com",
+          "subject_cn": "github.com",
+          "issuer": "CN=Sectigo Public Server Authentication CA DV E36,O=Sectigo Limited,C=GB",
+          "issuer_cn": "Sectigo Public Server Authentication CA DV E36",
+          "sans": [
+            "github.com",
+            "www.github.com"
+          ],
+          "not_before": "2026-10-30T00:00:00Z",
+          "not_after": "2027-01-27T23:59:59Z",
+          "is_expired": false,
+          "not_yet_valid": false,
+          "is_self_signed": false,
+          "hostname_matches": true,
+          "serial_number": "3e1d6026b4b0aea279dca2efbbced82b",
+          "verified": true,
+          "tls_version": "TLSv1.3",
+          "cipher": "TLS_AES_128_GCM_SHA256",
+          "latency_ms": 3797.06
+        }
+      },
+      {
+        "authority": "google_ct_log_list",
+        "url": "https://www.gstatic.com/ct/log_list/v3/log_list.json",
+        "fetched_at": "2026-12-03T23:42:40Z",
+        "http_status": 200,
+        "raw_sha256": "07fd9eeebad20f0d94b8449b926007f978db2b2313e94811de1cfc6300eb0f14",
+        "tls_leaf_sha256": "385c9429b4c8150381d8b92459b422973ccf68d2d4c58f4e9ecd7c4af5ccd351",
+        "verbatim_excerpt": "Google CT Log List v3 version=99.0 operators=11 logs=26",
+        "finding": "neutral",
+        "latency_ms": 7128.78,
+        "structured": {
+          "version": "99.0",
+          "operator_count": 11,
+          "log_count": 26
+        }
+      },
+      {
+        "authority": "google_doh",
+        "url": "https://dns.google/resolve?name=github.com&type=A",
+        "fetched_at": "2026-12-03T23:42:38Z",
+        "http_status": 200,
+        "raw_sha256": "8b97b43704df009ca3e562b2d3dffb17f7d01c356a9f67cf249fac74cc5842e5",
+        "tls_leaf_sha256": "fd67aa456d26a858a672a42b526a52b43110c9e8ba187a8d7ecac3bbb18ccfe1",
+        "verbatim_excerpt": "Status=0 (NOERROR) AD=False A answers=['140.82.113.4']",
+        "finding": "corroborates",
+        "latency_ms": 5514.21,
+        "structured": {
+          "domain": "github.com",
+          "record_type": "A",
+          "dns_status": 0,
+          "dnssec_ad": false,
+          "answers": [
+            "140.82.113.4"
+          ],
+          "answer_count": 1
+        }
+      },
+      {
+        "authority": "http_probe",
+        "url": "https://github.com/",
+        "fetched_at": "2026-12-03T23:42:41Z",
+        "http_status": 200,
+        "raw_sha256": "69c283615136b3dfcc2d7cce3e105667ff6584d60d2a9f6caf865ca43ddc3e14",
+        "tls_leaf_sha256": "7dc4d85cf1e310971225bc9a9257679043a243d70a3cc2a91cc5d389892c2776",
+        "verbatim_excerpt": "HTTP 200 (html, 537821B, visible=8666c) title='GitHub · Change is constant. GitHub keeps you ahead. · GitHub · GitHub'",
+        "finding": "corroborates",
+        "latency_ms": 8056.52,
+        "structured": {
+          "requested_url": "https://github.com/",
+          "final_url": "https://github.com/",
+          "http_status": 200,
+          "redirect_count": 0,
+          "redirect_chain": [
+            "https://github.com/"
+          ],
+          "content_type": "text/html; charset=utf-8",
+          "content_kind": "html",
+          "body_bytes": 537821,
+          "visible_text_len": 8666,
+          "title": "GitHub · Change is constant. GitHub keeps you ahead. · GitHub · GitHub",
+          "is_fake_200": false,
+          "trap_signals": [],
+          "reachable": true
+        }
+      },
+      {
+        "authority": "icann_rdap",
+        "url": "https://rdap.verisign.com/com/v1/domain/github.com",
+        "fetched_at": "2026-12-03T23:42:41Z",
+        "http_status": 200,
+        "raw_sha256": "494ca118ddc1f8d3dc94ea637f0afe7a6ed4faab44357a9864bfbb04802a74d4",
+        "tls_leaf_sha256": "838234f672849da03c1ebdf529f480ae1933422dfea68888fff1b26ac887d2a4",
+        "verbatim_excerpt": "RDAP domain=github.com registered=2007-10-09T18:20:50Z expires=2028-10-09T18:20:50Z registrar=MarkMonitor Inc. status=['client delete prohibited', 'client transfer prohibited', 'client update prohibited']",
+        "finding": "corroborates",
+        "latency_ms": 4732.92,
+        "structured": {
+          "domain": "github.com",
+          "registered": true,
+          "registration_date": "2007-10-09T18:20:50Z",
+          "registration_year": 2007,
+          "expiration_date": "2028-10-09T18:20:50Z",
+          "domain_age_days": 6995,
+          "registrar": "MarkMonitor Inc.",
+          "status": [
+            "client delete prohibited",
+            "client transfer prohibited",
+            "client update prohibited"
+          ],
+          "nameservers": [
+            "dns1.p08.nsone.net",
+            "dns2.p08.nsone.net",
+            "dns3.p08.nsone.net",
+            "dns4.p08.nsone.net",
+            "ns-1283.awsdns-32.org",
+            "ns-1707.awsdns-21.co.uk",
+            "ns-421.awsdns-52.com",
+            "ns-520.awsdns-01.net"
+          ]
+        }
+      },
+      {
+        "authority": "wayback_availability",
+        "url": "https://archive.org/wayback/available?url=https%3A%2F%2Fgithub.com%2F",
+        "fetched_at": "2026-12-03T23:42:41Z",
+        "http_status": 200,
+        "raw_sha256": "21e616fa7480eb391f764e6d5b5ac88520a74c560c12c95dd0a7a53a0d88f655",
+        "tls_leaf_sha256": "5186c5ec3d3e7b93a7466222166194428b7cf889350284a6d0c840e796cb1a4d",
+        "verbatim_excerpt": "Wayback closest snapshot available=True timestamp=20261203124540 status=200",
+        "finding": "neutral",
+        "latency_ms": 8082.83,
+        "structured": {
+          "target": "https://github.com/",
+          "has_snapshot": true,
+          "closest_timestamp": "20261203124540",
+          "closest_status": "200",
+          "closest_url": "http://web.archive.org/web/20261203124540/https://github.com/"
+        }
+      },
+      {
+        "authority": "wayback_cdx",
+        "url": "https://web.archive.org/cdx/search/cdx?url=https%3A%2F%2Fgithub.com%2F&output=json&limit=-3&fastLatest=true&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest",
+        "fetched_at": "2026-12-03T23:42:41Z",
+        "http_status": 200,
+        "raw_sha256": "5fc5f554200064eb7f84d26faf97061851ee92ef9458e8c1c413bd382dc52b13",
+        "tls_leaf_sha256": "5186c5ec3d3e7b93a7466222166194428b7cf889350284a6d0c840e796cb1a4d",
+        "verbatim_excerpt": "Wayback CDX snapshots=3 timestamps=['20261203121432', '20261203121432', '20261203124540']",
+        "finding": "neutral",
+        "latency_ms": 7262.57,
+        "structured": {
+          "target": "https://github.com/",
+          "snapshot_count": 3,
+          "timestamps": [
+            "20261203121432",
+            "20261203121432",
+            "20261203124540"
+          ],
+          "statuses": [
+            "200",
+            "301",
+            "200"
+          ]
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "e501b78ec3654b0191270111797b05eef23d4a0ab014477251156a4d4d048e99",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEUCIDtKQBo8P5+eyMEQQ94oZXjP/+6hyASl7lDUMl5Thk9yAiEAv+18GZXvtgKLzreGUftmsIAIDnfFJZzpUIxLO2IZq4A=",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677a4451db73ab09c75f46c3b9c7c8838762d0b8781aea1eaf3a8a3f25531f60bef9",
+    "log_index": 4238674691,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796341369,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4238674691",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiJlNTAxYjc4ZWMzNjU0YjAxOTEyNzAxMTE3OTdiMDVlZWYyM2Q0YTBhYjAxNDQ3NzI1MTE1NmE0ZDRkMDQ4ZTk5In19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FVUNJRHRLUUJvOFA1K2V5TUVRUTk0b1pYalAvKzZoeUFTbDdsRFVNbDVUaGs5eUFpRUF2KzE4R1pYdnRnS0x6cmVHVWZ0bXNJQUlEbmZGSlp6cFVJeExPMklacTRBPSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4116770438\nFQDQ5mHTO+jZL+J1nuWvMzqJRsfWr4GkYu8wjCAWZes=\n\n— rekor.sigstore.dev wNI9ajBFAiEApmL9HQwffrgKtyVTJ/4R7uwUU11vUaz5uJIBMyMhaW8CIBrdhaP574TUFXtOs/iQEhYPnvhyzlFwq9bP5cNcfzHI\n",
+      "hashes": [
+        "750c3194f8df30defaed95166904cb94b0667ca670eb89abb5e67920b25f3225",
+        "ef206a5f29ea2e5f301216fb3f38024cb701ab407ac9c1df3c927c015465e2ad",
+        "0c8ffbcac5be82685eb6905e5fe5b01d893e6cd2a21fe00ed192f954015526f4",
+        "62849e23ea56bf0e68cd1da56c203426b61f955faf6eb1e65efd04dde0dad9b9",
+        "c265f7cbe1499213bb981669dc65816ab474c0297beb8ada764f8cc8ed77cb9a",
+        "3c7c2446013cf9784f2fdde2ddc8f4867c106fb4fc8538a26c1073627bfa60a7",
+        "37e661bbb5a957b2257fc6011e0055ef0e18fd3005bb35413055fd9f870610cd",
+        "3c73adbbe072a79afa3fd7e0b2caa79d2789a69506df01b877c771f9bcb4d5c9",
+        "eec12d990eb0809a1a8f1240ed370283115f5476b34b2a163486d6b02914a8cc",
+        "c5628d574e67efbdc1ace8ec34b4593e6bd93ab99aac93c4681640bb13428074",
+        "fe53e22c70aed357048fd8840272992bfa797f82ce30fdc01ff2b37ab8f2f2f3",
+        "ea05e92d6076dca8f1f3b7ab79ed1a1753107d2b5663938209bf29bac599395f",
+        "a5d7f9d2214ee6eae02fec8d2dceca2eb502629e3e6a8c9ae1a3b52cc8912f6a",
+        "3133f92aba53be1d21f495ef8292687921d92fd1e8bb947472df9351dbee33ec",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4116770429,
+      "rootHash": "1500d0e661d33be8d92fe2759ee5af333a8946c7d6af81a462ef308c201665eb",
+      "treeSize": 4116770438
+    },
+    "signed_entry_timestamp": "MEYCIQDokfQlWR5ZlVVDUDL4m/66UCcNpdHSKzQ8MrGnJvC5twIhANvSWCR5bdKCVtTWQRx6d4VdzuXv8nGU436QC5OUoewJ"
+  }
+}

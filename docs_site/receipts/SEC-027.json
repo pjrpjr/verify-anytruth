@@ -1,0 +1,148 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-C0D861B16A914B1F",
+    "issued_at": "2026-12-04T01:00:11Z",
+    "input_claim": "sec:NFLX FY2025 revenue 45183036000",
+    "claim_type": "sec_claim",
+    "predicates": [
+      {
+        "kind": "sec_filing",
+        "ticker": "NFLX",
+        "cik": null,
+        "fiscal_year": 2025,
+        "metric": "revenue",
+        "claimed_value": 45183036000.0
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 2,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 2,
+      "independent_authorities_queried": 3,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for sec_claim target 'NFLX' reached CORROBORATED across 2 independent authorities (sec_edgar_submissions, sec_edgar_xbrl) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "sec_edgar_submissions",
+        "url": "https://data.sec.gov/submissions/CIK0001065280.json",
+        "fetched_at": "2026-12-04T01:00:11Z",
+        "http_status": 200,
+        "raw_sha256": "4b6708a301f743a4a847563701eb64d9da3ad19174546f250a324ee10c404bef",
+        "tls_leaf_sha256": "3608e7061392ac1b3a13b9f4f782f0412c8b047411791def96cd8b6213dd871f",
+        "verbatim_excerpt": "SEC EDGAR entity=NETFLIX INC CIK0001065280 tickers=['NFLX'] latest_10K=['2026-01-23']",
+        "finding": "corroborates",
+        "latency_ms": 964.24,
+        "structured": {
+          "cik10": "0001065280",
+          "name": "NETFLIX INC",
+          "tickers": [
+            "NFLX"
+          ],
+          "sic": "7841",
+          "sic_description": "Services-Video Tape Rental",
+          "recent_annual_filings": [
+            "2026-01-23",
+            "2025-01-27",
+            "2024-01-26"
+          ]
+        }
+      },
+      {
+        "authority": "sec_edgar_tickers",
+        "url": "https://www.sec.gov/files/company_tickers.json",
+        "fetched_at": "2026-12-04T00:56:42Z",
+        "http_status": 200,
+        "raw_sha256": "fe885ef5c35775914e6f363d0f5008971608a07572d48d4c0eeee6d474e6f87a",
+        "tls_leaf_sha256": "2ffc96e50db9080c3250ff7d16d0a275f8f1c3ab870c828862f0e48e2f42defe",
+        "verbatim_excerpt": "SEC ticker NFLX -> CIK0001065280 (NETFLIX INC)",
+        "finding": "neutral",
+        "latency_ms": 0.0,
+        "structured": {
+          "ticker": "NFLX",
+          "cik10": "0001065280",
+          "title": "NETFLIX INC",
+          "found": true
+        }
+      },
+      {
+        "authority": "sec_edgar_xbrl",
+        "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001065280.json",
+        "fetched_at": "2026-12-04T01:00:11Z",
+        "http_status": 200,
+        "raw_sha256": "fd31bc147b36495f6912e063188aea71434077236f4e995268620b47fda99e61",
+        "tls_leaf_sha256": "3608e7061392ac1b3a13b9f4f782f0412c8b047411791def96cd8b6213dd871f",
+        "verbatim_excerpt": "SEC XBRL corroborated Netflix, Inc. Revenues=45,183,036,000 USD (end=2025-12-31, form=10-K, filed=2026-01-23)",
+        "finding": "corroborates",
+        "latency_ms": 6327.91,
+        "structured": {
+          "cik10": "0001065280",
+          "entity_name": "Netflix, Inc.",
+          "metric": "revenue",
+          "fiscal_year": 2025,
+          "xbrl_tag": "Revenues",
+          "observed_value_usd": 45183036000.0,
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "form": "10-K",
+          "filed": "2026-01-23",
+          "accession": "0001065280-26-000034",
+          "claimed_value_usd": 45183036000.0,
+          "relative_diff": 0.0
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "1fef4bc138f7cdb48a7db594ba3c798d0f91e93d9bd7e3c0b210fcde2fc2d7ec",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEYCIQD8BqjN28JXbL5GgJlPvTs2eHmU4DCvctV5xcp4KBxAogIhAOa6OeKHTEOhtUunyLfLMtCPmWdtY1xOxQvaUg2cRrrm",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677ac018cf563bb54ef29f156c029cf1d340a4978b6354bfac8d01e18297addac3f2",
+    "log_index": 4240206859,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796346014,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240206859",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiIxZmVmNGJjMTM4ZjdjZGI0OGE3ZGI1OTRiYTNjNzk4ZDBmOTFlOTNkOWJkN2UzYzBiMjEwZmNkZTJmYzJkN2VjIn19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FWUNJUUQ4QnFqTjI4SlhiTDVHZ0psUHZUczJlSG1VNERDdmN0VjV4Y3A0S0J4QW9nSWhBT2E2T2VLSFRFT2h0VXVueUxmTE10Q1BtV2R0WTF4T3hRdmFVZzJjUnJybSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118302599\nXqMuERz8k+BQAe/BPgP6bCFKhF8z6TbZ6U2No8VoM3g=\n\n— rekor.sigstore.dev wNI9ajBFAiAtXBLWftV/wp9ttts7xHn8omQ4gd6NAu04f+hqt6RbyAIhAO+AsiA4ncUwYjHcTN0QQ2fHMSykAAL7hBlB4p52y2rg\n",
+      "hashes": [
+        "ef37039993180f2c48c7b8ab979d4ac7257fffa76ec84e9cad6c236c0e897a88",
+        "92f60fc0546834518ba5944ad47a37c49f72548f94b86445a39eda0a743cc219",
+        "8eca7ca15102d8d6d4615bbbbaaf5bf7a004c37428a05499fc0313ef2f51ce53",
+        "7ce298337485cf7dba7116be30cbc592868a658a2f4eae38a2a316cbf940c6f1",
+        "35c23f125ea75d54a5c33dea1d346f289aedcd6b7f7226f2a1d5f3865419671f",
+        "3fc92cb16968c488cbebed5c67d008d7c1ac251205033065474824052277c385",
+        "a5628f65b3c1f32bb3353ca93dbfd96dc9d7cc4e16f5a0c4f7954323eb6af756",
+        "912a2a29518322d5711cd8d57dbe31a53a5a758f17a9c189a08d58b7c9e64baf",
+        "e9bbb6da9a9957d00759d11fe6679de51f28d7de2a17b1028b5e39a1ceefe05a",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118302597,
+      "rootHash": "5ea32e111cfc93e05001efc13e03fa6c214a845f33e936d9e94d8da3c5683378",
+      "treeSize": 4118302599
+    },
+    "signed_entry_timestamp": "MEUCIECkTruTheQHi+oxf89TwlndDBRJcy4IxkUDgxLgoZTuAiEAgay+80z5mYUqHwrooYiQc/jYDMX47qbaJ+M5cQG6rKg="
+  }
+}

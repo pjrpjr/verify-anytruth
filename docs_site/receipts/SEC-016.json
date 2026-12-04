@@ -1,0 +1,153 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-244D4A5E48184A01",
+    "issued_at": "2026-12-04T00:59:14Z",
+    "input_claim": "sec:INTU FY2026 revenue 21448000000",
+    "claim_type": "sec_claim",
+    "predicates": [
+      {
+        "kind": "sec_filing",
+        "ticker": "INTU",
+        "cik": null,
+        "fiscal_year": 2026,
+        "metric": "revenue",
+        "claimed_value": 21448000000.0
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 2,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 2,
+      "independent_authorities_queried": 3,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for sec_claim target 'INTU' reached CORROBORATED across 2 independent authorities (sec_edgar_submissions, sec_edgar_xbrl) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "sec_edgar_submissions",
+        "url": "https://data.sec.gov/submissions/CIK0000896878.json",
+        "fetched_at": "2026-12-04T00:59:14Z",
+        "http_status": 200,
+        "raw_sha256": "9371914703230068ec4e46d26b9aa5a59c50d0968870359f794fef02b693e593",
+        "tls_leaf_sha256": "3608e7061392ac1b3a13b9f4f782f0412c8b047411791def96cd8b6213dd871f",
+        "verbatim_excerpt": "SEC EDGAR entity=INTUIT INC. CIK0000896878 tickers=['INTU'] latest_10K=['2026-09-09']",
+        "finding": "corroborates",
+        "latency_ms": 7725.79,
+        "structured": {
+          "cik10": "0000896878",
+          "name": "INTUIT INC.",
+          "tickers": [
+            "INTU"
+          ],
+          "sic": "7372",
+          "sic_description": "Services-Prepackaged Software",
+          "recent_annual_filings": [
+            "2026-09-09",
+            "2025-09-03",
+            "2024-09-04",
+            "2023-09-01",
+            "2022-09-02"
+          ]
+        }
+      },
+      {
+        "authority": "sec_edgar_tickers",
+        "url": "https://www.sec.gov/files/company_tickers.json",
+        "fetched_at": "2026-12-04T00:56:42Z",
+        "http_status": 200,
+        "raw_sha256": "fe885ef5c35775914e6f363d0f5008971608a07572d48d4c0eeee6d474e6f87a",
+        "tls_leaf_sha256": "2ffc96e50db9080c3250ff7d16d0a275f8f1c3ab870c828862f0e48e2f42defe",
+        "verbatim_excerpt": "SEC ticker INTU -> CIK0000896878 (INTUIT INC.)",
+        "finding": "neutral",
+        "latency_ms": 0.0,
+        "structured": {
+          "ticker": "INTU",
+          "cik10": "0000896878",
+          "title": "INTUIT INC.",
+          "found": true
+        }
+      },
+      {
+        "authority": "sec_edgar_xbrl",
+        "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000896878.json",
+        "fetched_at": "2026-12-04T00:59:14Z",
+        "http_status": 200,
+        "raw_sha256": "15b91e0ad3c1ed3fcf9b161bde1db511f93a8ca5fc4dfd1dcbb4488f22198886",
+        "tls_leaf_sha256": "3608e7061392ac1b3a13b9f4f782f0412c8b047411791def96cd8b6213dd871f",
+        "verbatim_excerpt": "SEC XBRL corroborated INTUIT INC. RevenueFromContractWithCustomerExcludingAssessedTax=21,448,000,000 USD (end=2026-07-31, form=10-K, filed=2026-09-09)",
+        "finding": "corroborates",
+        "latency_ms": 10428.31,
+        "structured": {
+          "cik10": "0000896878",
+          "entity_name": "INTUIT INC.",
+          "metric": "revenue",
+          "fiscal_year": 2026,
+          "xbrl_tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+          "observed_value_usd": 21448000000.0,
+          "period_start": "2025-08-01",
+          "period_end": "2026-07-31",
+          "form": "10-K",
+          "filed": "2026-09-09",
+          "accession": "0000896878-26-000037",
+          "claimed_value_usd": 21448000000.0,
+          "relative_diff": 0.0
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "b5d62f6b2aaf42b171886b09fb9bff0fd22b983dfccf3548da38db4bea2362fd",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEYCIQC4KP8wL9Q/xt6zbOhvzssnzBAoB8Cv4PHjgm6ZSiZM2AIhALDH+pCBGK9Y+PMenYxkw8FoeQWGaxO8eJGAegGIAJ8u",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677a87f56d3ba57c3a73d637b06e23660fda0dbe4f732797270ce315235d83d0d1b9",
+    "log_index": 4240199796,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796345968,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240199796",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiJiNWQ2MmY2YjJhYWY0MmIxNzE4ODZiMDlmYjliZmYwZmQyMmI5ODNkZmNjZjM1NDhkYTM4ZGI0YmVhMjM2MmZkIn19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FWUNJUUM0S1A4d0w5US94dDZ6Yk9odnpzc256QkFvQjhDdjRQSGpnbTZaU2laTTJBSWhBTERIK3BDQkdLOVkrUE1lbll4a3c4Rm9lUVdHYXhPOGVKR0FlZ0dJQUo4dSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118295537\nMB5fLL1MWMId97faETQBUotLhvJP/QlxQs/0sBZXmc4=\n\n— rekor.sigstore.dev wNI9ajBEAiBWTV+VLP9hO9wpmtMXR6INS0DuJ6WcBbz1LcMAMm49TgIgMjBIfOLwhEssHI4rzAxicHjIAE0sDWyvmJfkGk5WB6U=\n",
+      "hashes": [
+        "f19897a304a141398f197a465c631317856a4522309b6ff7a52149f0f2077721",
+        "883c035195ee6f776cdea60322f5c8545421aa90548195782bc448edb0f2d690",
+        "1f081e389d680bbc7d0ce55b74040a4ef34c8b5579bf9a6a5f1da6b570273891",
+        "a98019128a2d4eec1b23338befe994968b016ae8ac5b1494baafbb6656df6939",
+        "e1f1e40a94940fb54141f39896a24a8e58995d74710d2e6079587560a51b021d",
+        "3344ae5bdd41c23ad75292508721b16bd127ddc470e19293f81d06f51c5ead43",
+        "40e8a8772c076dbeb05e2f59178d81d73fd55026f07ef14e7f32e278214cd804",
+        "c6f61863c64487a3b1bde1e3e509080addcefed9b8bbe692af60387ced3901a9",
+        "6f3d3ab8126d6f6cd178f7b89374be0616e3f8c4a6c80d602bd74c862f2dd967",
+        "c0f8fed25bf24ca082f52d3083c4901c764b5ef5c96b2e6372b4edc643582ab7",
+        "5042a386fe0ce3c6007fd0962dc8d2d1571da431110c3f94658980643fcbb5d0",
+        "da1dfef5adaa40bb508dcd554bf1440a4cfe3cc9faf9389b82b5130967a63b88",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118295534,
+      "rootHash": "301e5f2cbd4c58c21df7b7da113401528b4b86f24ffd097142cff4b0165799ce",
+      "treeSize": 4118295537
+    },
+    "signed_entry_timestamp": "MEUCIBncdXjMa04h6kCBcddgC+nRkHGV6Ni5I5GnrscAj2SPAiEA0QNwjIRynT8CsXiS2dZ/YuBN+A43gNKuosUWXrmLTeA="
+  }
+}

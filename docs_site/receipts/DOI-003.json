@@ -1,0 +1,144 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-8D4297C184484D0E",
+    "issued_at": "2026-12-04T00:54:29Z",
+    "input_claim": "doi:10.1038/s41467-022-29939-5",
+    "claim_type": "doi",
+    "predicates": [
+      {
+        "kind": "academic_doi",
+        "doi": "10.1038/s41467-022-29939-5"
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 2,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 2,
+      "independent_authorities_queried": 2,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for doi target '10.1038/s41467-022-29939-5' reached CORROBORATED across 2 independent authorities (crossref, openalex) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "crossref",
+        "url": "https://api.crossref.org/works/10.1038%2Fs41467-022-29939-5",
+        "fetched_at": "2026-12-04T00:54:29Z",
+        "http_status": 200,
+        "raw_sha256": "8870c815a6ecd39a7fe5714962b079449b39afc55569945915d0b2376d467769",
+        "tls_leaf_sha256": "246af379fee8eb945c8260a2a15942eb79891feee11973c6761e618a42b76931",
+        "verbatim_excerpt": "Crossref title='E(3)-equivariant graph neural networks for data-efficient and accurate interatomic potentials' years=[2022] type=journal-article retracted=False authors=['Simon Batzner', 'Albert Musaelian', 'Lixin Sun']",
+        "finding": "corroborates",
+        "latency_ms": 6255.1,
+        "structured": {
+          "doi": "10.1038/s41467-022-29939-5",
+          "title": "E(3)-equivariant graph neural networks for data-efficient and accurate interatomic potentials",
+          "years": [
+            2022
+          ],
+          "type": "journal-article",
+          "publisher": "Springer Science and Business Media LLC",
+          "is_retracted": false,
+          "retraction_detail": null,
+          "authors": [
+            "Simon Batzner",
+            "Albert Musaelian",
+            "Lixin Sun",
+            "Mario Geiger",
+            "Jonathan P. Mailoa",
+            "Mordechai Kornbluth",
+            "Nicola Molinari",
+            "Tess E. Smidt",
+            "Boris Kozinsky"
+          ]
+        }
+      },
+      {
+        "authority": "openalex",
+        "url": "https://api.openalex.org/works/https://doi.org/10.1038/s41467-022-29939-5",
+        "fetched_at": "2026-12-04T00:54:29Z",
+        "http_status": 200,
+        "raw_sha256": "743b301a0da8ef72122bc10603066edf85e297df466897340e6b274b59e045cd",
+        "tls_leaf_sha256": "dd28cc0e8e47028cc574b450286a5064016b431831391293ac673f8464ec8b1a",
+        "verbatim_excerpt": "OpenAlex title='E(3)-equivariant graph neural networks for data-efficient and accurate interatomic potentials' year=2022 is_retracted=False authors=['Simon Batzner', 'Albert Musaelian', 'Lixin Sun']",
+        "finding": "corroborates",
+        "latency_ms": 6285.99,
+        "structured": {
+          "doi": "10.1038/s41467-022-29939-5",
+          "openalex_id": "https://openalex.org/W4225405705",
+          "title": "E(3)-equivariant graph neural networks for data-efficient and accurate interatomic potentials",
+          "publication_year": 2022,
+          "is_retracted": false,
+          "cited_by_count": 3280,
+          "authors": [
+            "Simon Batzner",
+            "Albert Musaelian",
+            "Lixin Sun",
+            "Mario Geiger",
+            "Jonathan P. Mailoa",
+            "Mordechai Kornbluth",
+            "Nicola Molinari",
+            "Tess Smidt",
+            "Boris Kozinsky"
+          ]
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "c428e83cc9512cab2f97a3f9303a7385c900a48d7c0416002dfe73bf4ed251de",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEYCIQDl5qNuZivLU0mdhL6MTdkJ/peYmQrMmRjAWymiMlAqZAIhAPYDYqv/AGZzVGnWFu6sLamFTc4Y3+g8y8U5OoZAWnBD",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677aab23fac312b080f12834326cbcf2ffeee069027fbb24af4cf4287ba33287cd1d",
+    "log_index": 4240118638,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796345686,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240118638",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiJjNDI4ZTgzY2M5NTEyY2FiMmY5N2EzZjkzMDNhNzM4NWM5MDBhNDhkN2MwNDE2MDAyZGZlNzNiZjRlZDI1MWRlIn19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FWUNJUURsNXFOdVppdkxVMG1kaEw2TVRka0ovcGVZbVFyTW1SakFXeW1pTWxBcVpBSWhBUFlEWXF2L0FHWnpWR25XRnU2c0xhbUZUYzRZMytnOHk4VTVPb1pBV25CRCIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118214383\nho5C0oE+0yUow6RBd62UyB5dRpPJQ5RuKPfh//cOFG4=\n\n— rekor.sigstore.dev wNI9ajBEAiBpvikFHXz3p1t+9qp2emCuh3xs9TWD2sZ8i406f0KnVwIgc2C1eInt9KC1qdBEcoXXiO3fZ28VWXWK4EjwZ5g7ahU=\n",
+      "hashes": [
+        "f2aedc24464024612f6ca81dca7832f1bef1fc55ec757a12203314ad7edd7d38",
+        "069874bee6fc8042bc49a9e00bab71201eea1a1154a812baae5b281fdc5169be",
+        "8ae098cb143d19cc18b3967fa582cd908e7f52a014a598e47e97c17095f02cae",
+        "af745a04ecea470b52d94ae80c8f062ce930417d29e9d6ac35188961dfa91267",
+        "99ce843cfb2faa8257dc4c4313b3f5481ef318239eb0c157baae510d61bd5cf2",
+        "b9cfa9aac1f6e25ba196a51866f1ebbff22a629737ab5d9d6aac329be44baccf",
+        "788ed276947a8532211ce2585f230f18c59fd3b64d6ac1e0526a6670feadbb49",
+        "57326750d03630326d3f76f4e4ffb4437c09e9b9af12fea25888f2ef23002996",
+        "886d0b68afcb3ec14dc3c44a20c6f8cb1ba43f5a8781b3d0aaa942a220af877a",
+        "5022aa76adb385b680f66b1d0fa1b4245fa1a302ec2add6bf65cbb61f7140319",
+        "b1bed861248601fc691323c97a03568c00e0b43d24db7e6d24398322e58ba807",
+        "a54eea1ae9aaffa9b5bdd66c8be145e5f662de9d5284570479d39bb747553a42",
+        "823df488bb79da33d36595afec815f1b7272b2e6b808698505d24dc1e5ae4757",
+        "0a41a3326df4bab5adef4032962e86bf6a51412804eb44102f1a5d8b1901fbf3",
+        "1b31841a4dea7846e43b4a14919532d18fe07a42d2b34347b8b30f98ea8bac33",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118214376,
+      "rootHash": "868e42d2813ed32528c3a44177ad94c81e5d4693c943946e28f7e1fff70e146e",
+      "treeSize": 4118214383
+    },
+    "signed_entry_timestamp": "MEUCIH1tGzh2A8B4ak65OHOfMu0JDxbKBlOyzmzxbWzSPx3SAiEAhaPLps9etKPAPsXteJzXqA9UcqHqv2mlTdxzt+0IZvY="
+  }
+}

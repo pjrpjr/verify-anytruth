@@ -1,0 +1,150 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-2CE3C4670AAA4E8A",
+    "issued_at": "2026-12-04T00:57:58Z",
+    "input_claim": "sec:NOW FY2025 revenue 13278000000",
+    "claim_type": "sec_claim",
+    "predicates": [
+      {
+        "kind": "sec_filing",
+        "ticker": "NOW",
+        "cik": null,
+        "fiscal_year": 2025,
+        "metric": "revenue",
+        "claimed_value": 13278000000.0
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 2,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 2,
+      "independent_authorities_queried": 3,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for sec_claim target 'NOW' reached CORROBORATED across 2 independent authorities (sec_edgar_submissions, sec_edgar_xbrl) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "sec_edgar_submissions",
+        "url": "https://data.sec.gov/submissions/CIK0001373715.json",
+        "fetched_at": "2026-12-04T00:57:58Z",
+        "http_status": 200,
+        "raw_sha256": "ee2143e1981a7439b85e71bcb0ed74a1d5e7a9ecad1f7041b1a452b48fbe4f0f",
+        "tls_leaf_sha256": "3608e7061392ac1b3a13b9f4f782f0412c8b047411791def96cd8b6213dd871f",
+        "verbatim_excerpt": "SEC EDGAR entity=ServiceNow, Inc. CIK0001373715 tickers=['NOW'] latest_10K=['2026-01-29']",
+        "finding": "corroborates",
+        "latency_ms": 8043.63,
+        "structured": {
+          "cik10": "0001373715",
+          "name": "ServiceNow, Inc.",
+          "tickers": [
+            "NOW"
+          ],
+          "sic": "7372",
+          "sic_description": "Services-Prepackaged Software",
+          "recent_annual_filings": [
+            "2026-01-29",
+            "2025-01-30",
+            "2024-01-25",
+            "2023-01-31"
+          ]
+        }
+      },
+      {
+        "authority": "sec_edgar_tickers",
+        "url": "https://www.sec.gov/files/company_tickers.json",
+        "fetched_at": "2026-12-04T00:56:42Z",
+        "http_status": 200,
+        "raw_sha256": "fe885ef5c35775914e6f363d0f5008971608a07572d48d4c0eeee6d474e6f87a",
+        "tls_leaf_sha256": "2ffc96e50db9080c3250ff7d16d0a275f8f1c3ab870c828862f0e48e2f42defe",
+        "verbatim_excerpt": "SEC ticker NOW -> CIK0001373715 (ServiceNow, Inc.)",
+        "finding": "neutral",
+        "latency_ms": 0.0,
+        "structured": {
+          "ticker": "NOW",
+          "cik10": "0001373715",
+          "title": "ServiceNow, Inc.",
+          "found": true
+        }
+      },
+      {
+        "authority": "sec_edgar_xbrl",
+        "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001373715.json",
+        "fetched_at": "2026-12-04T00:57:58Z",
+        "http_status": 200,
+        "raw_sha256": "427e2a9a58b944b34e0c7bb9560fdb7183de326e4fa9d880b5957e3025a0687e",
+        "tls_leaf_sha256": "3608e7061392ac1b3a13b9f4f782f0412c8b047411791def96cd8b6213dd871f",
+        "verbatim_excerpt": "SEC XBRL corroborated SERVICENOW, INC. RevenueFromContractWithCustomerExcludingAssessedTax=13,278,000,000 USD (end=2025-12-31, form=10-K, filed=2026-01-29)",
+        "finding": "corroborates",
+        "latency_ms": 10589.32,
+        "structured": {
+          "cik10": "0001373715",
+          "entity_name": "SERVICENOW, INC.",
+          "metric": "revenue",
+          "fiscal_year": 2025,
+          "xbrl_tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+          "observed_value_usd": 13278000000.0,
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "form": "10-K",
+          "filed": "2026-01-29",
+          "accession": "0001373715-26-000007",
+          "claimed_value_usd": 13278000000.0,
+          "relative_diff": 0.0
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "08dd5f35306874c2809a3dd410740474e78daa9d320dd1ddc85e58b909ab5fce",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEQCICLfbHNVGFfyJcQm9I69UE5IKa6y34IQhW6szI6DZQ+uAiAQ6xgZapPYd7I5zCzl0eXK46Da704AzQnbMcmPILsuGg==",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677ac776802fecf3020f7bc7223e66a241eb970b644169c92ac25fe43264740d1a2d",
+    "log_index": 4240189933,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796345916,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240189933",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiIwOGRkNWYzNTMwNjg3NGMyODA5YTNkZDQxMDc0MDQ3NGU3OGRhYTlkMzIwZGQxZGRjODVlNThiOTA5YWI1ZmNlIn19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FUUNJQ0xmYkhOVkdGZnlKY1FtOUk2OVVFNUlLYTZ5MzRJUWhXNnN6STZEWlErdUFpQVE2eGdaYXBQWWQ3STV6Q3psMGVYSzQ2RGE3MDRBelFuYk1jbVBJTHN1R2c9PSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118285694\ngy85U6YHRiEZ7q6kJCnQEHYmIs2TacYSHTIZPPq7+Ro=\n\n— rekor.sigstore.dev wNI9ajBGAiEA0ZqiA3tCRI5U1sIKENxVEHrVqcZD0ehBOzSqvMky0yoCIQCKgYICqZ7llbI0nxbMPZd60KwaIm/GLfYWUUF7Bswdhw==\n",
+      "hashes": [
+        "19ef054ab6425a2793e09072a745e581421631b82521cd24ac4506f795130258",
+        "c79e5e152334cab3f93ae507f5cda370b67a2aee9ebd24b6f3a3119cd5a5ca85",
+        "b8308974bf96ea745e5b5faaaf7e8951545397898b6f0dcc8a3eca018240e233",
+        "a044473f673d95005d0312d446b8fae8ffd1a55f03564b2694fd6da451096bc5",
+        "fb0ffda76e09f0b78fcdd575bff8b59fa7170e19aeaff8698c26029cc668df7e",
+        "42fd9ed512a38554c3f355704f503267f1a5de2693e8398b9f9d9a164226df68",
+        "e4d3c514a5f93f6f0714a1fc989e3646d1c9bfe8130838a4786d13734207ac7c",
+        "fa3bec948616d609417885388d1a502ee5d40024a4bbc9b5828642a72cf470ac",
+        "e03b1a8cd46ee3bc2b195cb0bb51ad37436b94e44465c5417a844fecfba51fe5",
+        "7dd3a4950caa371cd49749be3554a5e9d4797f7ac7717a7fef4a6010fa9d47ad",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118285671,
+      "rootHash": "832f3953a607462119eeaea42429d010762622cd9369c6121d32193cfabbf91a",
+      "treeSize": 4118285694
+    },
+    "signed_entry_timestamp": "MEUCIQCT73MccumGa1+DlF6G24W6Pw57J0VDZLN/13csmiG9tQIgHnqJh8rJ9A3KNG4u+EO1JF5adat3/PRaHfIF2430BCk="
+  }
+}

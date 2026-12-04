@@ -1,0 +1,134 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-7668E132068B4EA9",
+    "issued_at": "2026-12-04T01:00:20Z",
+    "input_claim": "pypi:httpx",
+    "claim_type": "package",
+    "predicates": [
+      {
+        "kind": "software_package",
+        "ecosystem": "pypi",
+        "package": "httpx",
+        "version": null
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 2,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 2,
+      "independent_authorities_queried": 3,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for package target 'pypi:httpx' reached CORROBORATED across 2 independent authorities (deps_dev, pypi) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "deps_dev",
+        "url": "https://api.deps.dev/v3/systems/pypi/packages/httpx",
+        "fetched_at": "2026-12-04T01:00:20Z",
+        "http_status": 200,
+        "raw_sha256": "f3fa46d77c1de1c37d74842149899ab8b4b5f28b0b4cdaa9bf2398b02141524e",
+        "tls_leaf_sha256": "06bf8d154348e440f7db4fc6fe4d29ea13b994652d0713e918f138c4423b7b2e",
+        "verbatim_excerpt": "deps.dev indexed pypi:httpx (77 versions)",
+        "finding": "corroborates",
+        "latency_ms": 662.31,
+        "structured": {
+          "ecosystem": "pypi",
+          "package": "httpx",
+          "version_count": 77,
+          "claimed_version_found": true
+        }
+      },
+      {
+        "authority": "google_osv",
+        "url": "https://api.osv.dev/v1/query",
+        "fetched_at": "2026-12-04T01:00:20Z",
+        "http_status": 200,
+        "raw_sha256": "840b024f98a84483feefa60c56263411ce4ff166af0e5b1abc8a7f260364ce46",
+        "tls_leaf_sha256": "f0017307c53b7ad1229d068b2f3e956117e5c71513becc397435196aec7eca04",
+        "verbatim_excerpt": "Google OSV queried PyPI:httpx: 2 advisories (historical across all versions)",
+        "finding": "neutral",
+        "latency_ms": 813.42,
+        "structured": {
+          "ecosystem": "PyPI",
+          "package": "httpx",
+          "version": null,
+          "vuln_count": 2,
+          "vuln_ids": [
+            "GHSA-h8pj-cxx2-jfg2",
+            "PYSEC-2022-183"
+          ]
+        }
+      },
+      {
+        "authority": "pypi",
+        "url": "https://pypi.org/pypi/httpx/json",
+        "fetched_at": "2026-12-04T01:00:20Z",
+        "http_status": 200,
+        "raw_sha256": "117dfe205e97c505896660609c1248a87b41d0ef681274324bf99d5f1ec1b8e4",
+        "tls_leaf_sha256": "15581c41023f078985314e7d4c4f8acabf05c7f697aeefcd3024e09839e20ce6",
+        "verbatim_excerpt": "pypi package httpx latest=0.29.0 summary='The next generation HTTP client.'",
+        "finding": "corroborates",
+        "latency_ms": 630.36,
+        "structured": {
+          "ecosystem": "pypi",
+          "package": "httpx",
+          "latest_version": "0.29.0",
+          "claimed_version": null,
+          "found": true
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "1af9778bf09d09e7fdb1f1b8caf54eef66a1d45fcfbebce58fc8b3a55089c75b",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEYCIQD37ZLm997LyCVkoTfE3oySLG3eSQs25A8QHmc8IGDdRwIhAPYl8bM7NJ2IEqXqtIgDIfrkPyGq4zJnH+hpxjmJpHCi",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677a3a598650f19292c50609917393f5359e87552db50e80b4c988933c0899ca3b94",
+    "log_index": 4240209421,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796346035,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240209421",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiIxYWY5Nzc4YmYwOWQwOWU3ZmRiMWYxYjhjYWY1NGVlZjY2YTFkNDVmY2ZiZWJjZTU4ZmM4YjNhNTUwODljNzViIn19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FWUNJUUQzN1pMbTk5N0x5Q1Zrb1RmRTNveVNMRzNlU1FzMjVBOFFIbWM4SUdEZFJ3SWhBUFlsOGJNN05KMklFcVhxdElnRElmcmtQeUdxNHpKbkgraHB4am1KcEhDaSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118305164\nL80Zs+hJcbaS4D7+PEdQR451zfI5f9KHHuwMSgX7T3k=\n\n— rekor.sigstore.dev wNI9ajBEAiB1ZxBiPl6yPWk8c5RH73yAbhRFbmKe0Ve63fUGkgPUKAIgFs7uihf9+5klq2XLnuEpyz+BPO8rJhJx790sAL+NjbQ=\n",
+      "hashes": [
+        "3023fa3ce30187d9600acb24ad47da3cc51a839bcd2102d4b9a2ead0cf20a7a1",
+        "61af5ae842b466fee904422801209afb471965a1fb2ed3c21c2d04b4811dd3c9",
+        "481e06f32121801690cb4aac84bb8187d24343b9e9a32a6bfe4d7e77122540f8",
+        "8d4569730ca746ddf4773c545fbf5856bfe4b6d61a5a9f3de98e6a3d14b306aa",
+        "34b1775e21c9d68055265a8f18c5d2a7aeedb08b8d5fa46773f88b33897f454d",
+        "2a0e5dc854b14f929fc70cc85dac542aa38fdbfb4c1ec22acb73bc522cf5557c",
+        "4e104efc4725ecc782002360ce90fb6cd26ef4dd5ae4eaf6803b85a3c6bfc853",
+        "fca22b7579f28e16659110c78f4a2f1a6451a3d0ac545d4f8002a23653f43b7b",
+        "e9bbb6da9a9957d00759d11fe6679de51f28d7de2a17b1028b5e39a1ceefe05a",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118305159,
+      "rootHash": "2fcd19b3e84971b692e03efe3c4750478e75cdf2397fd2871eec0c4a05fb4f79",
+      "treeSize": 4118305164
+    },
+    "signed_entry_timestamp": "MEQCIDHZNeYlwzVGkqzNLz8sCWMK6GrjBpkskhbvSsQheRVIAiBJTPUe+nVTm8syxXMQchrT9N8TmhVyh4PjHAMwbQ9Y0g=="
+  }
+}

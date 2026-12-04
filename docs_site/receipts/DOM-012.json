@@ -1,0 +1,339 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-4FD4420A64204537",
+    "issued_at": "2026-12-04T01:08:06Z",
+    "input_claim": "openalex.org",
+    "claim_type": "domain",
+    "predicates": [
+      {
+        "kind": "domain_dns",
+        "domain": "openalex.org"
+      },
+      {
+        "kind": "domain_rdap",
+        "domain": "openalex.org"
+      },
+      {
+        "kind": "domain_ct",
+        "domain": "openalex.org"
+      },
+      {
+        "kind": "wayback",
+        "url": "https://openalex.org/",
+        "domain": "openalex.org"
+      },
+      {
+        "kind": "direct_tls",
+        "host": "openalex.org",
+        "port": 443
+      },
+      {
+        "kind": "http_probe",
+        "url": "https://openalex.org/",
+        "host": "openalex.org",
+        "scheme": "https"
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 6,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 6,
+      "independent_authorities_queried": 10,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for domain target 'openalex.org' reached CORROBORATED across 6 independent authorities (certspotter_ct, cloudflare_doh, direct_tls, google_doh, http_probe, icann_rdap) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "certspotter_ct",
+        "url": "https://api.certspotter.com/v1/issuances?domain=openalex.org&include_subdomains=false&expand=dns_names&expand=issuer",
+        "fetched_at": "2026-12-04T01:08:06Z",
+        "http_status": 200,
+        "raw_sha256": "db935b35f1923b50cfb2d1da787213f355507fa8b05ac57005e06da16c47147d",
+        "tls_leaf_sha256": "8fae1268226b46d088115798c1b976a5304dc6d2ee2cc8c7a063b7c585a534fa",
+        "verbatim_excerpt": "Certspotter CT issuances=14 for openalex.org exact_match=True issuers=['Google Trust Services']",
+        "finding": "corroborates",
+        "latency_ms": 7226.51,
+        "structured": {
+          "domain": "openalex.org",
+          "is_subdomain": false,
+          "exact_fqdn_in_ct": true,
+          "certificate_count": 14,
+          "sample_issuers": [
+            "Google Trust Services"
+          ],
+          "dns_names": [
+            "*.mcp.openalex.org",
+            "*.openalex.org",
+            "mcp.openalex.org",
+            "openalex.org"
+          ]
+        }
+      },
+      {
+        "authority": "cloudflare_doh",
+        "url": "https://cloudflare-dns.com/dns-query?name=openalex.org&type=A",
+        "fetched_at": "2026-12-04T01:07:42Z",
+        "http_status": 200,
+        "raw_sha256": "f26b5473abb74af08c3d18083be72dfecfbfc200fa72fc90e7236f28ca98388a",
+        "tls_leaf_sha256": "e3b02826789d653d224d3edacbe4e877cb7286fc4c922672f6226741ca57ad65",
+        "verbatim_excerpt": "Status=0 (NOERROR) AD=False A answers=['172.66.159.136', '104.20.26.229']",
+        "finding": "corroborates",
+        "latency_ms": 2010.93,
+        "structured": {
+          "domain": "openalex.org",
+          "record_type": "A",
+          "dns_status": 0,
+          "dnssec_ad": false,
+          "answers": [
+            "172.66.159.136",
+            "104.20.26.229"
+          ],
+          "answer_count": 2
+        }
+      },
+      {
+        "authority": "crt_sh",
+        "url": "https://crt.sh/?q=openalex.org&output=json",
+        "fetched_at": "2026-12-04T01:07:59Z",
+        "http_status": null,
+        "raw_sha256": "a00dc56303576df9ab3bcd4dc3ce3a4110eea3d92d3423c62e0c10923e61cd36",
+        "tls_leaf_sha256": null,
+        "verbatim_excerpt": "ReadTimeout:",
+        "finding": "error",
+        "latency_ms": 18641.78,
+        "structured": {
+          "error": "ReadTimeout: "
+        }
+      },
+      {
+        "authority": "direct_tls",
+        "url": "tls://openalex.org:443",
+        "fetched_at": "2026-12-04T01:07:42Z",
+        "http_status": null,
+        "raw_sha256": "dd28cc0e8e47028cc574b450286a5064016b431831391293ac673f8464ec8b1a",
+        "tls_leaf_sha256": "dd28cc0e8e47028cc574b450286a5064016b431831391293ac673f8464ec8b1a",
+        "verbatim_excerpt": "TLS TLSv1.3 verified CN=openalex.org issuer=WE1 SANs=['openalex.org', '*.openalex.org'] notAfter=2027-02-17T23:30:49Z",
+        "finding": "corroborates",
+        "latency_ms": 1803.02,
+        "structured": {
+          "leaf_sha256": "dd28cc0e8e47028cc574b450286a5064016b431831391293ac673f8464ec8b1a",
+          "subject": "CN=openalex.org",
+          "subject_cn": "openalex.org",
+          "issuer": "CN=WE1,O=Google Trust Services,C=US",
+          "issuer_cn": "WE1",
+          "sans": [
+            "openalex.org",
+            "*.openalex.org"
+          ],
+          "not_before": "2026-11-19T22:31:25Z",
+          "not_after": "2027-02-17T23:30:49Z",
+          "is_expired": false,
+          "not_yet_valid": false,
+          "is_self_signed": false,
+          "hostname_matches": true,
+          "serial_number": "91cd4d7eecf9a8100eb7be97c620cc1f",
+          "verified": true,
+          "tls_version": "TLSv1.3",
+          "cipher": "TLS_AES_256_GCM_SHA384",
+          "latency_ms": 1803.02
+        }
+      },
+      {
+        "authority": "google_ct_log_list",
+        "url": "https://www.gstatic.com/ct/log_list/v3/log_list.json",
+        "fetched_at": "2026-12-04T01:06:00Z",
+        "http_status": 200,
+        "raw_sha256": "07fd9eeebad20f0d94b8449b926007f978db2b2313e94811de1cfc6300eb0f14",
+        "tls_leaf_sha256": "385c9429b4c8150381d8b92459b422973ccf68d2d4c58f4e9ecd7c4af5ccd351",
+        "verbatim_excerpt": "Google CT Log List v3 version=99.0 operators=11 logs=26",
+        "finding": "neutral",
+        "latency_ms": 0.0,
+        "structured": {
+          "version": "99.0",
+          "operator_count": 11,
+          "log_count": 26
+        }
+      },
+      {
+        "authority": "google_doh",
+        "url": "https://dns.google/resolve?name=openalex.org&type=A",
+        "fetched_at": "2026-12-04T01:07:45Z",
+        "http_status": 200,
+        "raw_sha256": "07aa297ce48ba78434fd5e7166eb8e0d8486108c37b6f64d79533ae2a3470f9c",
+        "tls_leaf_sha256": "fd67aa456d26a858a672a42b526a52b43110c9e8ba187a8d7ecac3bbb18ccfe1",
+        "verbatim_excerpt": "Status=0 (NOERROR) AD=False A answers=['104.20.26.229', '172.66.159.136']",
+        "finding": "corroborates",
+        "latency_ms": 5548.22,
+        "structured": {
+          "domain": "openalex.org",
+          "record_type": "A",
+          "dns_status": 0,
+          "dnssec_ad": false,
+          "answers": [
+            "104.20.26.229",
+            "172.66.159.136"
+          ],
+          "answer_count": 2
+        }
+      },
+      {
+        "authority": "http_probe",
+        "url": "https://openalex.org/",
+        "fetched_at": "2026-12-04T01:07:46Z",
+        "http_status": 200,
+        "raw_sha256": "b7f0098d90eb4876d0bdc07a172a305a1fdff6817d244723533960b54b334f5d",
+        "tls_leaf_sha256": "dd28cc0e8e47028cc574b450286a5064016b431831391293ac673f8464ec8b1a",
+        "verbatim_excerpt": "HTTP 200 (html, 6837B, visible=0c) title='OpenAlex: The open catalog to the global research system'",
+        "finding": "corroborates",
+        "latency_ms": 4345.82,
+        "structured": {
+          "requested_url": "https://openalex.org/",
+          "final_url": "https://openalex.org/",
+          "http_status": 200,
+          "redirect_count": 0,
+          "redirect_chain": [
+            "https://openalex.org/"
+          ],
+          "content_type": "text/html;charset=utf-8",
+          "content_kind": "html",
+          "body_bytes": 6837,
+          "visible_text_len": 0,
+          "title": "OpenAlex: The open catalog to the global research system",
+          "is_editorial": false,
+          "is_fake_200": false,
+          "trap_signals": [],
+          "reachable": true
+        }
+      },
+      {
+        "authority": "icann_rdap",
+        "url": "https://rdap.publicinterestregistry.org/rdap/domain/openalex.org",
+        "fetched_at": "2026-12-04T01:07:41Z",
+        "http_status": 200,
+        "raw_sha256": "1e415d524f153a9c7422d620e7418ac3c5db143deae0d7651063863cc8fcc5a8",
+        "tls_leaf_sha256": "e0855b519d1f0cb1b70a16f811a8d75e9cf33e128cb9d0340600a8758a7a6c6d",
+        "verbatim_excerpt": "RDAP domain=openalex.org registered=2018-03-14T15:39:27.4Z expires=2028-03-14T15:39:27.4Z registrar=GoDaddy.com, LLC status=['client delete prohibited', 'client renew prohibited', 'client transfer prohibited']",
+        "finding": "corroborates",
+        "latency_ms": 1565.62,
+        "structured": {
+          "domain": "openalex.org",
+          "queried_host": "openalex.org",
+          "is_parent_apex_lookup": false,
+          "registered": true,
+          "registration_date": "2018-03-14T15:39:27.4Z",
+          "registration_year": 2018,
+          "expiration_date": "2028-03-14T15:39:27.4Z",
+          "domain_age_days": 3186,
+          "registrar": "GoDaddy.com, LLC",
+          "status": [
+            "client delete prohibited",
+            "client renew prohibited",
+            "client transfer prohibited",
+            "client update prohibited"
+          ],
+          "nameservers": [
+            "adam.ns.cloudflare.com",
+            "melinda.ns.cloudflare.com"
+          ]
+        }
+      },
+      {
+        "authority": "wayback_availability",
+        "url": "https://archive.org/wayback/available?url=https%3A%2F%2Fopenalex.org%2F",
+        "fetched_at": "2026-12-04T01:07:51Z",
+        "http_status": 200,
+        "raw_sha256": "b9fa4fc8db36a8da67ac3860c018d919ac189ab160b6ec4c376677f9b9bb3b11",
+        "tls_leaf_sha256": "5186c5ec3d3e7b93a7466222166194428b7cf889350284a6d0c840e796cb1a4d",
+        "verbatim_excerpt": "Wayback closest snapshot available=True timestamp=20261203040638 status=200",
+        "finding": "neutral",
+        "latency_ms": 10709.52,
+        "structured": {
+          "target": "https://openalex.org/",
+          "has_snapshot": true,
+          "closest_timestamp": "20261203040638",
+          "closest_status": "200",
+          "closest_url": "http://web.archive.org/web/20261203040638/https://openalex.org/"
+        }
+      },
+      {
+        "authority": "wayback_cdx",
+        "url": "https://web.archive.org/cdx/search/cdx?url=https%3A%2F%2Fopenalex.org%2F&output=json&limit=-3&fastLatest=true&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest",
+        "fetched_at": "2026-12-04T01:07:51Z",
+        "http_status": 200,
+        "raw_sha256": "fd867d8e208de753dd866af1f7a07b5dd94e38dee7f930e6da2dd3f290bc5091",
+        "tls_leaf_sha256": "5186c5ec3d3e7b93a7466222166194428b7cf889350284a6d0c840e796cb1a4d",
+        "verbatim_excerpt": "Wayback CDX snapshots=3 timestamps=['20261202190824', '20261203040638', '20261203085109']",
+        "finding": "neutral",
+        "latency_ms": 4105.36,
+        "structured": {
+          "target": "https://openalex.org/",
+          "snapshot_count": 3,
+          "timestamps": [
+            "20261202190824",
+            "20261203040638",
+            "20261203085109"
+          ],
+          "statuses": [
+            "200",
+            "200",
+            "-"
+          ]
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "4b21c2aed3c0708a69f4544ebe147772368141b653a9436d1b3415096b982303",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEYCIQC1nhZHOE8m1BEt1OOcmF7b7d2bEotjQCJ1nuQBQzGbfgIhAIw+X6OjYsBBRF7eNzveoItq6Dhz0bIKJS4LgkKBIgw8",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677aa50eb1b0e8213b393664896d3552bdd20222a78757eb5c75ad7d23111fdc6aa7",
+    "log_index": 4240321075,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796346518,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240321075",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiI0YjIxYzJhZWQzYzA3MDhhNjlmNDU0NGViZTE0Nzc3MjM2ODE0MWI2NTNhOTQzNmQxYjM0MTUwOTZiOTgyMzAzIn19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FWUNJUUMxbmhaSE9FOG0xQkV0MU9PY21GN2I3ZDJiRW90alFDSjFudVFCUXpHYmZnSWhBSXcrWDZPallzQkJSRjdlTnp2ZW9JdHE2RGh6MGJJS0pTNExna0tCSWd3OCIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118416831\nMgdeEOBRm47yUVIIVfXFOgLN2Hp/gq6weVu50cOFX1E=\n\n— rekor.sigstore.dev wNI9ajBGAiEAvZEZrqh6WllWqiBvWKou6Ep2XE7pg6qxLrRN7zN/e7YCIQCQWqrgkBKCnrDp0z5c2bC42x8uRIkcfXtup7xj+qbHVw==\n",
+      "hashes": [
+        "9f3198fbd6ae32501e709f77b80fe69dee261cff4ce206276e42d15c0048ad3a",
+        "ee29e58dfb6f8f2f0e8b4f4adbc05713ab3d52a6019a783d5aa10f2c20389d01",
+        "6ff4196175b549c0a814b07123d50e9ba94edcc3d34415ad4014530fb3856811",
+        "4425d811974893dbccb06cecec57de3f418a8feeb27632ab631965e8bcb11d67",
+        "e40fcf9a3e6f754a1798f696a25711791f7e0613183f01d4cb0f008cb39bf119",
+        "82ce8fed37da8e1c0a6e483a8b5d85ff1a62abf8dff9710e11c12a60b4923675",
+        "87e6c4b31897320a1ecedead68321157fe75bd5488af0a30cae6575896906050",
+        "fa6b60f721622e2030c5c0e28d3b4c4b9594f9cc31f112c745763e0a94e1496d",
+        "2fb01839c69c0c8ee9b8045bfc77acb997bfd2fa735c9e49ab0c73c523fd62fd",
+        "cea90d67e1b48af3e62b607a24c892db7244293910d13ad47abcfa2aeaa34f4e",
+        "b32d1779d6124d06a5457876b1697249b0b9fd809cdb7274e6fac6f7785e9fa7",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118416813,
+      "rootHash": "32075e10e0519b8ef251520855f5c53a02cdd87a7f82aeb0795bb9d1c3855f51",
+      "treeSize": 4118416831
+    },
+    "signed_entry_timestamp": "MEUCIQDnMp1ysiyImPNZD7Z3J0OM4jsZNKlWEc2cGX9k5OhJmwIgclnO20dqR3wU20cVqumyKR1todx7obzMt2ALWJDBi3s="
+  }
+}

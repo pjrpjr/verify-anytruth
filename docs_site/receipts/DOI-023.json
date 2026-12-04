@@ -1,0 +1,127 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-15B0E5E059CE4D6A",
+    "issued_at": "2026-12-04T00:55:46Z",
+    "input_claim": "doi:10.1038/nature14539",
+    "claim_type": "doi",
+    "predicates": [
+      {
+        "kind": "academic_doi",
+        "doi": "10.1038/nature14539"
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 2,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 2,
+      "independent_authorities_queried": 2,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for doi target '10.1038/nature14539' reached CORROBORATED across 2 independent authorities (crossref, openalex) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "crossref",
+        "url": "https://api.crossref.org/works/10.1038%2Fnature14539",
+        "fetched_at": "2026-12-04T00:55:46Z",
+        "http_status": 200,
+        "raw_sha256": "91ba51e860a8fcedd131549af8c6ce60ced83535787f219f28613690c60404a1",
+        "tls_leaf_sha256": "246af379fee8eb945c8260a2a15942eb79891feee11973c6761e618a42b76931",
+        "verbatim_excerpt": "Crossref title='Deep learning' years=[2015] type=journal-article retracted=False authors=['Yann LeCun', 'Yoshua Bengio', 'Geoffrey Hinton']",
+        "finding": "corroborates",
+        "latency_ms": 671.49,
+        "structured": {
+          "doi": "10.1038/nature14539",
+          "title": "Deep learning",
+          "years": [
+            2015
+          ],
+          "type": "journal-article",
+          "publisher": "Springer Science and Business Media LLC",
+          "is_retracted": false,
+          "retraction_detail": null,
+          "authors": [
+            "Yann LeCun",
+            "Yoshua Bengio",
+            "Geoffrey Hinton"
+          ]
+        }
+      },
+      {
+        "authority": "openalex",
+        "url": "https://api.openalex.org/works/https://doi.org/10.1038/nature14539",
+        "fetched_at": "2026-12-04T00:55:46Z",
+        "http_status": 200,
+        "raw_sha256": "31f98313263fe8d0a9d8e4fa50ee0ccee72be755eb99cd498d4964bc1f30664e",
+        "tls_leaf_sha256": "dd28cc0e8e47028cc574b450286a5064016b431831391293ac673f8464ec8b1a",
+        "verbatim_excerpt": "OpenAlex title='Deep learning' year=2015 is_retracted=False authors=['Yann LeCun', 'Yoshua Bengio', 'Geoffrey E. Hinton']",
+        "finding": "corroborates",
+        "latency_ms": 731.05,
+        "structured": {
+          "doi": "10.1038/nature14539",
+          "openalex_id": "https://openalex.org/W2919115771",
+          "title": "Deep learning",
+          "publication_year": 2015,
+          "is_retracted": false,
+          "cited_by_count": 112905,
+          "authors": [
+            "Yann LeCun",
+            "Yoshua Bengio",
+            "Geoffrey E. Hinton"
+          ]
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "9b8ca3862888b0757b2c38a377e1589c901da02da3e73acb8f9f35b0e81b1fa3",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEQCIE2iKiIlraL+H9yA9xwVY6mZhhGVYl/kq4bhluJRYsl3AiA064115eb6Wz6loRf1AniChhob4P+0GEvVOv3wckYHZA==",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677af429c67f6d04feb0e9a20f4acb46c649d55049b8e95e94bb4396f22b475093e4",
+    "log_index": 4240138635,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796345755,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240138635",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiI5YjhjYTM4NjI4ODhiMDc1N2IyYzM4YTM3N2UxNTg5YzkwMWRhMDJkYTNlNzNhY2I4ZjlmMzViMGU4MWIxZmEzIn19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FUUNJRTJpS2lJbHJhTCtIOXlBOXh3Vlk2bVpoaEdWWWwva3E0YmhsdUpSWXNsM0FpQTA2NDExNWViNld6NmxvUmYxQW5pQ2hob2I0UCswR0V2Vk92M3dja1lIWkE9PSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118234378\n5igRNbJsh+tvjBg1KyAsDJE/S8shZgndEF7hon/vJAg=\n\n— rekor.sigstore.dev wNI9ajBGAiEAure4SCExIuafAKXl3BkT2cfiPI7lf2SRx6JCyVck4xECIQDm3cHJZjhoRqs+OZ0RlkMgXXLZP/yDRbwDSB9sXHhk0Q==\n",
+      "hashes": [
+        "1d9897c0d11484cade1a1cb6152db3e7605a08ec2d24a530511959cc6b529f98",
+        "d7000c4b033b45c6c099dc85fe71fa60bf7c5d8396b1ab181d930dfe973ca6f2",
+        "bb46213669a21bdfe1e74e63f7b9088744029f79dddc6aca3d897686be8d2957",
+        "9e9de5407161993fd560bce95a30fadd0eeef3b58d97c8304fb0542e19a62e14",
+        "ad3ede29a62f4ce87cf075296c9e65fc7386ebc473499c28e67bf621c19fc5fe",
+        "66115dbcb2960430ab2b965ec6f3ffe8a6295c076fcb5c64f16b155995615f7f",
+        "63288cadd4cf4d51dea800d9bdc9106a48837e48b6c2e35714567229120a885e",
+        "71cd591a53284f887d20741cfa37fb6fe0df8ffaf9abbb10d418e37fa2cba62c",
+        "0a41a3326df4bab5adef4032962e86bf6a51412804eb44102f1a5d8b1901fbf3",
+        "1b31841a4dea7846e43b4a14919532d18fe07a42d2b34347b8b30f98ea8bac33",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118234373,
+      "rootHash": "e6281135b26c87eb6f8c18352b202c0c913f4bcb216609dd105ee1a27fef2408",
+      "treeSize": 4118234378
+    },
+    "signed_entry_timestamp": "MEUCIC3wzkeSLYbGMDAIDlKsBXB+vYDUT7yvpj0WEHPfgViZAiEAkiy9HZ5fJs0OdZsa99dg6w6ihkzVK/R8vyTg3s1g+KA="
+  }
+}

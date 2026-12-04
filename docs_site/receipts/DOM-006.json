@@ -1,0 +1,345 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-51EEE42E2A934E09",
+    "issued_at": "2026-12-04T01:14:31Z",
+    "input_claim": "npmjs.org",
+    "claim_type": "domain",
+    "predicates": [
+      {
+        "kind": "domain_dns",
+        "domain": "npmjs.org"
+      },
+      {
+        "kind": "domain_rdap",
+        "domain": "npmjs.org"
+      },
+      {
+        "kind": "domain_ct",
+        "domain": "npmjs.org"
+      },
+      {
+        "kind": "wayback",
+        "url": "https://npmjs.org/",
+        "domain": "npmjs.org"
+      },
+      {
+        "kind": "direct_tls",
+        "host": "npmjs.org",
+        "port": 443
+      },
+      {
+        "kind": "http_probe",
+        "url": "https://npmjs.org/",
+        "host": "npmjs.org",
+        "scheme": "https"
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 5,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 5,
+      "independent_authorities_queried": 9,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for domain target 'npmjs.org' reached CORROBORATED across 5 independent authorities (cloudflare_doh, crt_sh, direct_tls, google_doh, icann_rdap) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "cloudflare_doh",
+        "url": "https://cloudflare-dns.com/dns-query?name=npmjs.org&type=A",
+        "fetched_at": "2026-12-04T01:14:15Z",
+        "http_status": 200,
+        "raw_sha256": "b874eff0f7bda3bd20f3ee83216781b359813fd1afb39ac5da11bc8ec72c5a7b",
+        "tls_leaf_sha256": "e3b02826789d653d224d3edacbe4e877cb7286fc4c922672f6226741ca57ad65",
+        "verbatim_excerpt": "Status=0 (NOERROR) AD=False A answers=['104.16.9.34', '104.16.11.34', '104.16.6.34', '104.16.7.34', '104.16.5.34']",
+        "finding": "corroborates",
+        "latency_ms": 1574.22,
+        "structured": {
+          "domain": "npmjs.org",
+          "record_type": "A",
+          "dns_status": 0,
+          "dnssec_ad": false,
+          "answers": [
+            "104.16.9.34",
+            "104.16.11.34",
+            "104.16.6.34",
+            "104.16.7.34",
+            "104.16.5.34",
+            "104.16.4.34",
+            "104.16.0.34",
+            "104.16.2.34",
+            "104.16.10.34",
+            "104.16.8.34",
+            "104.16.3.34",
+            "104.16.1.34"
+          ],
+          "answer_count": 12
+        }
+      },
+      {
+        "authority": "crt_sh",
+        "url": "https://crt.sh/?q=npmjs.org&output=json",
+        "fetched_at": "2026-12-04T01:14:31Z",
+        "http_status": 200,
+        "raw_sha256": "4af00d9ea48ef4e267cbba763f71971fef51492c929bbb96ecf8f36ee8f8e406",
+        "tls_leaf_sha256": "2df480068fd09669247a39a59584e6132a87cff1699407009e5c1ff675965a87",
+        "verbatim_excerpt": "crt.sh CT entries=777 for npmjs.org exact_match=True earliest=2012-05-04T11:59:12 latest_expiry=2026-11-27T01:56:49",
+        "finding": "corroborates",
+        "latency_ms": 16845.69,
+        "structured": {
+          "domain": "npmjs.org",
+          "is_subdomain": false,
+          "exact_fqdn_in_ct": true,
+          "certificate_count": 777,
+          "earliest_not_before": "2012-05-04T11:59:12",
+          "latest_not_after": "2026-11-27T01:56:49",
+          "sample_issuers": [
+            "C=US, O=Google Trust Services, CN=WE1",
+            "C=US, O=Google Trust Services, CN=WR1",
+            "C=US, O=Let's Encrypt, CN=R12",
+            "C=US, O=Let's Encrypt, CN=R13",
+            "C=US, O=Let's Encrypt, CN=YR1"
+          ]
+        }
+      },
+      {
+        "authority": "direct_tls",
+        "url": "tls://npmjs.org:443",
+        "fetched_at": "2026-12-04T01:14:15Z",
+        "http_status": null,
+        "raw_sha256": "2b073c23a7ba0173e57bfe7196a6a15c934aa0fee73c97b4fed0a567b99b0894",
+        "tls_leaf_sha256": "2b073c23a7ba0173e57bfe7196a6a15c934aa0fee73c97b4fed0a567b99b0894",
+        "verbatim_excerpt": "TLS TLSv1.2 verified CN=npmjs.org issuer=WE1 SANs=['npmjs.org', '*.npmjs.org'] notAfter=2027-01-20T11:16:47Z",
+        "finding": "corroborates",
+        "latency_ms": 1543.65,
+        "structured": {
+          "leaf_sha256": "2b073c23a7ba0173e57bfe7196a6a15c934aa0fee73c97b4fed0a567b99b0894",
+          "subject": "CN=npmjs.org",
+          "subject_cn": "npmjs.org",
+          "issuer": "CN=WE1,O=Google Trust Services,C=US",
+          "issuer_cn": "WE1",
+          "sans": [
+            "npmjs.org",
+            "*.npmjs.org"
+          ],
+          "not_before": "2026-10-22T10:16:54Z",
+          "not_after": "2027-01-20T11:16:47Z",
+          "is_expired": false,
+          "not_yet_valid": false,
+          "is_self_signed": false,
+          "hostname_matches": true,
+          "serial_number": "7e39f312b9d00ecd13bc184d4a1b218a",
+          "verified": true,
+          "tls_version": "TLSv1.2",
+          "cipher": "ECDHE-ECDSA-AES128-GCM-SHA256",
+          "latency_ms": 1543.65
+        }
+      },
+      {
+        "authority": "google_ct_log_list",
+        "url": "https://www.gstatic.com/ct/log_list/v3/log_list.json",
+        "fetched_at": "2026-12-04T01:14:15Z",
+        "http_status": 200,
+        "raw_sha256": "07fd9eeebad20f0d94b8449b926007f978db2b2313e94811de1cfc6300eb0f14",
+        "tls_leaf_sha256": "385c9429b4c8150381d8b92459b422973ccf68d2d4c58f4e9ecd7c4af5ccd351",
+        "verbatim_excerpt": "Google CT Log List v3 version=99.0 operators=11 logs=26",
+        "finding": "neutral",
+        "latency_ms": 695.71,
+        "structured": {
+          "version": "99.0",
+          "operator_count": 11,
+          "log_count": 26
+        }
+      },
+      {
+        "authority": "google_doh",
+        "url": "https://dns.google/resolve?name=npmjs.org&type=A",
+        "fetched_at": "2026-12-04T01:14:15Z",
+        "http_status": 200,
+        "raw_sha256": "3c77c256e1861e4a8a63fc54ca2e92b09d946cdbbac12b40f940b29e4c9c884d",
+        "tls_leaf_sha256": "fd67aa456d26a858a672a42b526a52b43110c9e8ba187a8d7ecac3bbb18ccfe1",
+        "verbatim_excerpt": "Status=0 (NOERROR) AD=False A answers=['104.16.7.34', '104.16.3.34', '104.16.6.34', '104.16.2.34', '104.16.1.34']",
+        "finding": "corroborates",
+        "latency_ms": 734.8,
+        "structured": {
+          "domain": "npmjs.org",
+          "record_type": "A",
+          "dns_status": 0,
+          "dnssec_ad": false,
+          "answers": [
+            "104.16.7.34",
+            "104.16.3.34",
+            "104.16.6.34",
+            "104.16.2.34",
+            "104.16.1.34",
+            "104.16.10.34",
+            "104.16.0.34",
+            "104.16.11.34",
+            "104.16.5.34",
+            "104.16.4.34",
+            "104.16.8.34",
+            "104.16.9.34"
+          ],
+          "answer_count": 12
+        }
+      },
+      {
+        "authority": "http_probe",
+        "url": "https://www.npmjs.com/",
+        "fetched_at": "2026-12-04T01:14:27Z",
+        "http_status": 403,
+        "raw_sha256": "18541855b25e0714559cf771eb4541d2b1cbc14a42a511f1c51ee8cfd868c72e",
+        "tls_leaf_sha256": "6f5586d5a271d1ff3463b0ab8a07b17389ce4ac9d56500d8f907d3f1caa94140",
+        "verbatim_excerpt": "HTTP 403 access-control/rate-limit gate at https://www.npmjs.com/",
+        "finding": "neutral",
+        "latency_ms": 12687.42,
+        "structured": {
+          "requested_url": "https://npmjs.org/",
+          "final_url": "https://www.npmjs.com/",
+          "http_status": 403,
+          "redirect_count": 1,
+          "redirect_chain": [
+            "https://npmjs.org/",
+            "https://www.npmjs.com/"
+          ],
+          "content_type": "text/html; charset=UTF-8",
+          "content_kind": "non_2xx",
+          "body_bytes": 5606,
+          "visible_text_len": 0,
+          "title": "",
+          "is_editorial": false,
+          "is_fake_200": false,
+          "trap_signals": [],
+          "reachable": true,
+          "access_gated_or_ratelimited": true
+        }
+      },
+      {
+        "authority": "icann_rdap",
+        "url": "https://rdap.publicinterestregistry.org/rdap/domain/npmjs.org",
+        "fetched_at": "2026-12-04T01:14:21Z",
+        "http_status": 200,
+        "raw_sha256": "4a1761f824bcdaf836b95e240c5571761e01df03cb544493958633cb73cb32ff",
+        "tls_leaf_sha256": "e0855b519d1f0cb1b70a16f811a8d75e9cf33e128cb9d0340600a8758a7a6c6d",
+        "verbatim_excerpt": "RDAP domain=npmjs.org registered=2010-03-19T22:27:58.536Z expires=2031-03-19T22:27:58.536Z registrar=MarkMonitor Inc. status=['client delete prohibited', 'client transfer prohibited', 'client update prohibited']",
+        "finding": "corroborates",
+        "latency_ms": 5746.9,
+        "structured": {
+          "domain": "npmjs.org",
+          "queried_host": "npmjs.org",
+          "is_parent_apex_lookup": false,
+          "registered": true,
+          "registration_date": "2010-03-19T22:27:58.536Z",
+          "registration_year": 2010,
+          "expiration_date": "2031-03-19T22:27:58.536Z",
+          "domain_age_days": 6103,
+          "registrar": "MarkMonitor Inc.",
+          "status": [
+            "client delete prohibited",
+            "client transfer prohibited",
+            "client update prohibited"
+          ],
+          "nameservers": [
+            "bayan.ns.cloudflare.com",
+            "sandy.ns.cloudflare.com"
+          ]
+        }
+      },
+      {
+        "authority": "wayback_availability",
+        "url": "https://archive.org/wayback/available?url=https%3A%2F%2Fnpmjs.org%2F",
+        "fetched_at": "2026-12-04T01:14:15Z",
+        "http_status": 200,
+        "raw_sha256": "a781db3b5dc5cf2b5ce80bfb5f45ea8267915aeddd388485ef3ae10321abb3fd",
+        "tls_leaf_sha256": "5186c5ec3d3e7b93a7466222166194428b7cf889350284a6d0c840e796cb1a4d",
+        "verbatim_excerpt": "Wayback closest snapshot available=True timestamp=20141205134954 status=200",
+        "finding": "neutral",
+        "latency_ms": 1169.08,
+        "structured": {
+          "target": "https://npmjs.org/",
+          "has_snapshot": true,
+          "closest_timestamp": "20141205134954",
+          "closest_status": "200",
+          "closest_url": "http://web.archive.org/web/20141205134954/https://www.npmjs.org/"
+        }
+      },
+      {
+        "authority": "wayback_cdx",
+        "url": "https://web.archive.org/cdx/search/cdx?url=https%3A%2F%2Fnpmjs.org%2F&output=json&limit=-3&fastLatest=true&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest",
+        "fetched_at": "2026-12-04T01:14:15Z",
+        "http_status": 200,
+        "raw_sha256": "57d919f57f8b09412aa54732de57adc1ef3d5b83bfa992def1b8996ca80c5823",
+        "tls_leaf_sha256": "5186c5ec3d3e7b93a7466222166194428b7cf889350284a6d0c840e796cb1a4d",
+        "verbatim_excerpt": "Wayback CDX snapshots=3 timestamps=['20261202090844', '20261202220053', '20261203111014']",
+        "finding": "neutral",
+        "latency_ms": 1364.52,
+        "structured": {
+          "target": "https://npmjs.org/",
+          "snapshot_count": 3,
+          "timestamps": [
+            "20261202090844",
+            "20261202220053",
+            "20261203111014"
+          ],
+          "statuses": [
+            "301",
+            "301",
+            "301"
+          ]
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "e358409c2c0958f714496acf3e27192711a696d45a3242dccc5ef6b63f1fb2c3",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEUCIFDpAxMm9GU0f2yT6l9iww7wSV/f2Yh2bVvpShbsiGlHAiEAkLpgE58q1vNV3lTcaYs5so7sYVm6I36F0nS28NC7I58=",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677acb5d79c189b816a5808e4b92ec7c88735dbf203ac9da1b7cd38d7b7ae2ea49f6",
+    "log_index": 4240399239,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796346877,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240399239",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiJlMzU4NDA5YzJjMDk1OGY3MTQ0OTZhY2YzZTI3MTkyNzExYTY5NmQ0NWEzMjQyZGNjYzVlZjZiNjNmMWZiMmMzIn19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FVUNJRkRwQXhNbTlHVTBmMnlUNmw5aXd3N3dTVi9mMlloMmJWdnBTaGJzaUdsSEFpRUFrTHBnRTU4cTF2TlYzbFRjYVlzNXNvN3NZVm02STM2RjBuUzI4TkM3STU4PSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118494980\n3TXbZJkcOAGDBeVh2pDyjS0UFSXqAftIXuTlYZLYJ+4=\n\n— rekor.sigstore.dev wNI9ajBFAiB/I1ZvTX42xOG6g9aBRPNTui82c+tb62osuSG+dl8JKgIhALx7OMcCClsk7zpXqVVars1BFFe9cjUcgt6SEldCs+V3\n",
+      "hashes": [
+        "df9b609bd711b2ee99810e6eeb7b8dfec6332096ffc7a82500eccca34d188cb1",
+        "2e61d1494ac6e14bb4aec158ba45ba2c9d8ba8a213d1c6ffb4b8c5dd8579a2b0",
+        "9aeffb714074da108034b6c567dc38d7cf020ec122210d1902a0a82920e04662",
+        "5317064b2bb373f0e1315d6b32961f7683a272612b6fcf01f2f3619fdb0e68e8",
+        "9b690b24b633e107bc3fe6caed56dcd4fd853812f9d87f5983d89e92e95f1ee4",
+        "f63e8a4e376d7b85a060d3f411f81a3d60da1c2ed61f30a0769d6d1041ed2f3b",
+        "92c5ea499223735cdc6cb823ce0dca4963805c82047f90c74400789479636e55",
+        "01cdabdf577b9942ca5641e5d47b0dbebbfca741537850270b7d3c08bb902e87",
+        "e29cab2a3cdca5e07bbe84edff40fdd8ec6cbd8e2d25f56efed5a58009a75e04",
+        "b32d1779d6124d06a5457876b1697249b0b9fd809cdb7274e6fac6f7785e9fa7",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118494977,
+      "rootHash": "dd35db64991c38018305e561da90f28d2d141525ea01fb485ee4e56192d827ee",
+      "treeSize": 4118494980
+    },
+    "signed_entry_timestamp": "MEUCIQCwZWUeVyOoXKt8wkJlFpHgt0C3SPpj5FiUfwg3+vnBcgIgQzWRn5peW5l5PbCv6EqZUH+rI+6E7ypEQgkDlK4MJko="
+  }
+}

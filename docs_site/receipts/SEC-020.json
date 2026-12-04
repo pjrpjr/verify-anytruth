@@ -1,0 +1,154 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-ABA8BE8E071E4247",
+    "issued_at": "2026-12-04T00:59:38Z",
+    "input_claim": "sec:INTC FY2025 revenue 52853000000",
+    "claim_type": "sec_claim",
+    "predicates": [
+      {
+        "kind": "sec_filing",
+        "ticker": "INTC",
+        "cik": null,
+        "fiscal_year": 2025,
+        "metric": "revenue",
+        "claimed_value": 52853000000.0
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 2,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 2,
+      "independent_authorities_queried": 3,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for sec_claim target 'INTC' reached CORROBORATED across 2 independent authorities (sec_edgar_submissions, sec_edgar_xbrl) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "sec_edgar_submissions",
+        "url": "https://data.sec.gov/submissions/CIK0000050863.json",
+        "fetched_at": "2026-12-04T00:59:38Z",
+        "http_status": 200,
+        "raw_sha256": "9a17aa0d3a296cc418353bd2a0ccba7f92d4c2bb8e661d7fc32f2301927941e4",
+        "tls_leaf_sha256": "3608e7061392ac1b3a13b9f4f782f0412c8b047411791def96cd8b6213dd871f",
+        "verbatim_excerpt": "SEC EDGAR entity=INTEL CORP CIK0000050863 tickers=['INTC'] latest_10K=['2026-01-23']",
+        "finding": "corroborates",
+        "latency_ms": 6997.84,
+        "structured": {
+          "cik10": "0000050863",
+          "name": "INTEL CORP",
+          "tickers": [
+            "INTC"
+          ],
+          "sic": "3674",
+          "sic_description": "Semiconductors & Related Devices",
+          "recent_annual_filings": [
+            "2026-01-23",
+            "2025-01-31",
+            "2024-01-26",
+            "2023-01-27",
+            "2022-01-27"
+          ]
+        }
+      },
+      {
+        "authority": "sec_edgar_tickers",
+        "url": "https://www.sec.gov/files/company_tickers.json",
+        "fetched_at": "2026-12-04T00:56:42Z",
+        "http_status": 200,
+        "raw_sha256": "fe885ef5c35775914e6f363d0f5008971608a07572d48d4c0eeee6d474e6f87a",
+        "tls_leaf_sha256": "2ffc96e50db9080c3250ff7d16d0a275f8f1c3ab870c828862f0e48e2f42defe",
+        "verbatim_excerpt": "SEC ticker INTC -> CIK0000050863 (INTEL CORP)",
+        "finding": "neutral",
+        "latency_ms": 0.0,
+        "structured": {
+          "ticker": "INTC",
+          "cik10": "0000050863",
+          "title": "INTEL CORP",
+          "found": true
+        }
+      },
+      {
+        "authority": "sec_edgar_xbrl",
+        "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000050863.json",
+        "fetched_at": "2026-12-04T00:59:38Z",
+        "http_status": 200,
+        "raw_sha256": "9c568557a91cfbc234c999183d6434f8bbf7b8ebf2f29577f28d761a9becb59d",
+        "tls_leaf_sha256": "3608e7061392ac1b3a13b9f4f782f0412c8b047411791def96cd8b6213dd871f",
+        "verbatim_excerpt": "SEC XBRL corroborated Intel Corporation RevenueFromContractWithCustomerExcludingAssessedTax=52,853,000,000 USD (end=2025-12-27, form=10-K, filed=2026-01-23)",
+        "finding": "corroborates",
+        "latency_ms": 8278.64,
+        "structured": {
+          "cik10": "0000050863",
+          "entity_name": "Intel Corporation",
+          "metric": "revenue",
+          "fiscal_year": 2025,
+          "xbrl_tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+          "observed_value_usd": 52853000000.0,
+          "period_start": "2024-12-29",
+          "period_end": "2025-12-27",
+          "form": "10-K",
+          "filed": "2026-01-23",
+          "accession": "0000050863-26-000011",
+          "claimed_value_usd": 52853000000.0,
+          "relative_diff": 0.0
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "da26ee36271d190fb976366db76f0fac71e5ae725ba9011d2074b03892606b47",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEUCIQCUSPCUenBmYYHqFp9NoDqBm/H9zrvj9TPaQZVKyrlM6AIgTcw28y9A/RCKLwgAhcRsNBxZ9PoeJatSKsKHJxenKDw=",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677a31814387089b819c5d886b201f0ea5b600b18616fd6943dae78aea3c4ab2a1b1",
+    "log_index": 4240202789,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796345988,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240202789",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiJkYTI2ZWUzNjI3MWQxOTBmYjk3NjM2NmRiNzZmMGZhYzcxZTVhZTcyNWJhOTAxMWQyMDc0YjAzODkyNjA2YjQ3In19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FVUNJUUNVU1BDVWVuQm1ZWUhxRnA5Tm9EcUJtL0g5enJ2ajlUUGFRWlZLeXJsTTZBSWdUY3cyOHk5QS9SQ0tMd2dBaGNSc05CeFo5UG9lSmF0U0tzS0hKeGVuS0R3PSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118298535\nvCns3YDKmkjLHb1FUoLSZ4nKCm6IfMmhQS4SIP7k0h4=\n\n— rekor.sigstore.dev wNI9ajBEAiAtobPJtbDxLWBRPXH4yk3Sraa2E7L4kKy7i888v2odzwIgBu25DMOw23olZaoCbFfPY4I5HhoXXlrEpCj95Acnawg=\n",
+      "hashes": [
+        "e11ebfc03c8d4bad093aa9924b352efd21e8d9da351ad0679f6ec93569cd1ce1",
+        "08367165603b1e0ef5109143750b5f6da1718325bb97a521d0dd29f40e5ca97d",
+        "0d0b6034ffaf310386e1ff5d6ddea2a964461f3f6e3cc71accc54f542945c8a5",
+        "227236e16415247afa10160b3622c6709f2d4d73b422bc037726ac3e4f45b413",
+        "5c17b17f411be72b64a4b01e3c5e242dd9c49f6c4470e85f38d724d151d6e557",
+        "7d963cb315d306afac1cd1556554b37401405f614c0adcc6f165eaff875959bd",
+        "c3e45c1ce226ca05be3ae2942181baa702c9c21f639a9f1d155eda9f6c0be569",
+        "74d745a1b1971325007b9fe56e49919a3b8507f51cc00cf12005c0f4d4334d6b",
+        "873618a0b8b9e709e958ceabab584e34e27f5c6642b4a1573e9da176e10095a2",
+        "57cb2c32399783f219433fcabf7772643bde30cc26b6003237391b521c7d2200",
+        "b239560f3f730a850b7de5474ec595a8b5dad910af479e24f9749f56448ef63b",
+        "5042a386fe0ce3c6007fd0962dc8d2d1571da431110c3f94658980643fcbb5d0",
+        "da1dfef5adaa40bb508dcd554bf1440a4cfe3cc9faf9389b82b5130967a63b88",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118298527,
+      "rootHash": "bc29ecdd80ca9a48cb1dbd455282d26789ca0a6e887cc9a1412e1220fee4d21e",
+      "treeSize": 4118298535
+    },
+    "signed_entry_timestamp": "MEYCIQDH7m64IsAy/9df7gav/ifEwhsPRm2sptGCnzB9K8hHoAIhAKb0EhuLFnw7LU2Zu8hABxgZsTYf1iSnC94hTkW241cB"
+  }
+}

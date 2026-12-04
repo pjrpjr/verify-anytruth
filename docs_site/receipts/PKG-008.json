@@ -1,0 +1,133 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-E8CBE8BDC0394484",
+    "issued_at": "2026-12-04T01:00:55Z",
+    "input_claim": "npm:typescript",
+    "claim_type": "package",
+    "predicates": [
+      {
+        "kind": "software_package",
+        "ecosystem": "npm",
+        "package": "typescript",
+        "version": null
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 2,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 2,
+      "independent_authorities_queried": 3,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for package target 'npm:typescript' reached CORROBORATED across 2 independent authorities (deps_dev, npm) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "deps_dev",
+        "url": "https://api.deps.dev/v3/systems/npm/packages/typescript",
+        "fetched_at": "2026-12-04T01:00:55Z",
+        "http_status": 200,
+        "raw_sha256": "a228d7190a46d6f7fec5ec1567d8358fd7bb8060c7723f692b3ac6c7609b2581",
+        "tls_leaf_sha256": "06bf8d154348e440f7db4fc6fe4d29ea13b994652d0713e918f138c4423b7b2e",
+        "verbatim_excerpt": "deps.dev indexed npm:typescript (3902 versions)",
+        "finding": "corroborates",
+        "latency_ms": 787.47,
+        "structured": {
+          "ecosystem": "npm",
+          "package": "typescript",
+          "version_count": 3902,
+          "claimed_version_found": true
+        }
+      },
+      {
+        "authority": "google_osv",
+        "url": "https://api.osv.dev/v1/query",
+        "fetched_at": "2026-12-04T01:00:55Z",
+        "http_status": 200,
+        "raw_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "tls_leaf_sha256": "f0017307c53b7ad1229d068b2f3e956117e5c71513becc397435196aec7eca04",
+        "verbatim_excerpt": "Google OSV queried npm:typescript: 0 advisories",
+        "finding": "neutral",
+        "latency_ms": 4046.32,
+        "structured": {
+          "ecosystem": "npm",
+          "package": "typescript",
+          "version": null,
+          "vuln_count": 0,
+          "vuln_ids": []
+        }
+      },
+      {
+        "authority": "npm",
+        "url": "https://registry.npmjs.org/typescript",
+        "fetched_at": "2026-12-04T01:00:55Z",
+        "http_status": 200,
+        "raw_sha256": "05a82c15fb65dfda1d9abecfbbed09984e2bf8fd757b23698b3b36d0dac48814",
+        "tls_leaf_sha256": "2b073c23a7ba0173e57bfe7196a6a15c934aa0fee73c97b4fed0a567b99b0894",
+        "verbatim_excerpt": "npm package typescript latest=7.0.2 summary=''",
+        "finding": "corroborates",
+        "latency_ms": 9014.61,
+        "structured": {
+          "ecosystem": "npm",
+          "package": "typescript",
+          "latest_version": "7.0.2",
+          "claimed_version": null,
+          "found": true
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "341df0b2b7ef0a16973a7b9a8e9134004c2436ca999789117ed0aac12a8013be",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEYCIQDbeKCcl4QAL3ILYVHbhJSJ4jc+owDf5Jxot7tR7HamzQIhAKS2gbBD8n9NA6dLv2uXQED1YF1+E/pZBvPvNUKJ8hZR",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677a520984fc3e3c1bc9bcf663dd531f0770ef11e3705651471be99273fefa4d22d4",
+    "log_index": 4240212496,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796346056,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240212496",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiIzNDFkZjBiMmI3ZWYwYTE2OTczYTdiOWE4ZTkxMzQwMDRjMjQzNmNhOTk5Nzg5MTE3ZWQwYWFjMTJhODAxM2JlIn19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FWUNJUURiZUtDY2w0UUFMM0lMWVZIYmhKU0o0amMrb3dEZjVKeG90N3RSN0hhbXpRSWhBS1MyZ2JCRDhuOU5BNmRMdjJ1WFFFRDFZRjErRS9wWkJ2UHZOVUtKOGhaUiIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118308261\nxigufg1dYhboLw44Nw6pnZoEzwiERB9RUXPnJq9evYM=\n\n— rekor.sigstore.dev wNI9ajBEAiBcNnjY4RCwsEAn+nl1kS4Ilx2c1NKEc5p9DZHjDvkKEQIgPzptdxUT4luAl1nVNT8XrnONWypodF5xsD+nWYin7AA=\n",
+      "hashes": [
+        "d180340934e69300763ab4ee7a8d949354ff1f97077bb8ccbf16c78f4702d3df",
+        "a7ff7814b66528674f7d683fc25836afbcd661ab4d45a050fe8da5a9dc3f08d8",
+        "3329f9da31ec5debcd25e890fb22243ee84595a30c441a4da7749fe43345929c",
+        "01c95edb4d77a9248914932bdb9c9a18bb8be63b78ec715491aa1cc57b6e0fb6",
+        "84acbba1ce3e06d2a8c0969ba98bcf9d9da3f106ccee7a463f40bfd502b578eb",
+        "73efa17c414c6fbe92ee3a2c4573cff3910f7fc1cc85a1f8024d130cf9224c98",
+        "7baa165160f0b4b9422fdcc8769e044c43cd4730eeee699b66cc5789b1d0a7be",
+        "8328f57c7393e1e0b8cc0a2303de94092b140e2ca84651e48c532b30a4e6a466",
+        "17d44f08ab79e3f228dc8c44f11400a9d4db26459f3f7452c5084c8341789352",
+        "dcb577b67b84306a396f1fc61a17b3c4b2985bc2abaf2792c2e0c0571ccdf80e",
+        "e9bbb6da9a9957d00759d11fe6679de51f28d7de2a17b1028b5e39a1ceefe05a",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118308234,
+      "rootHash": "c6282e7e0d5d6216e82f0e38370ea99d9a04cf0884441f515173e726af5ebd83",
+      "treeSize": 4118308261
+    },
+    "signed_entry_timestamp": "MEYCIQDpsgSmUkRkYwIQuzUraZUX8yCVmCI2MblgelKcNeKUZwIhAPu720mAeG1odh58Mp6641xJzczsyzQF25ZlbzMw55A+"
+  }
+}

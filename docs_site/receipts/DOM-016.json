@@ -1,0 +1,340 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-C0631749E8704392",
+    "issued_at": "2026-12-04T01:09:08Z",
+    "input_claim": "icann.org",
+    "claim_type": "domain",
+    "predicates": [
+      {
+        "kind": "domain_dns",
+        "domain": "icann.org"
+      },
+      {
+        "kind": "domain_rdap",
+        "domain": "icann.org"
+      },
+      {
+        "kind": "domain_ct",
+        "domain": "icann.org"
+      },
+      {
+        "kind": "wayback",
+        "url": "https://icann.org/",
+        "domain": "icann.org"
+      },
+      {
+        "kind": "direct_tls",
+        "host": "icann.org",
+        "port": 443
+      },
+      {
+        "kind": "http_probe",
+        "url": "https://icann.org/",
+        "host": "icann.org",
+        "scheme": "https"
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 6,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 6,
+      "independent_authorities_queried": 10,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for domain target 'icann.org' reached CORROBORATED across 6 independent authorities (certspotter_ct, cloudflare_doh, direct_tls, google_doh, http_probe, icann_rdap) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "certspotter_ct",
+        "url": "https://api.certspotter.com/v1/issuances?domain=icann.org&include_subdomains=false&expand=dns_names&expand=issuer",
+        "fetched_at": "2026-12-04T01:09:06Z",
+        "http_status": 200,
+        "raw_sha256": "539017a43ee84404d72ff7960c144d9bef8283185d15d73ce836d62e13d7a176",
+        "tls_leaf_sha256": "8fae1268226b46d088115798c1b976a5304dc6d2ee2cc8c7a063b7c585a534fa",
+        "verbatim_excerpt": "Certspotter CT issuances=16 for icann.org exact_match=True issuers=['Amazon Trust Services', \"Let's Encrypt\", 'Sectigo']",
+        "finding": "corroborates",
+        "latency_ms": 29444.32,
+        "structured": {
+          "domain": "icann.org",
+          "is_subdomain": false,
+          "exact_fqdn_in_ct": true,
+          "certificate_count": 16,
+          "sample_issuers": [
+            "Amazon Trust Services",
+            "Let's Encrypt",
+            "Sectigo"
+          ],
+          "dns_names": [
+            "*.icann.org",
+            "icann.org"
+          ]
+        }
+      },
+      {
+        "authority": "cloudflare_doh",
+        "url": "https://cloudflare-dns.com/dns-query?name=icann.org&type=A",
+        "fetched_at": "2026-12-04T01:08:33Z",
+        "http_status": 200,
+        "raw_sha256": "8f2b124edc223aa1a4c44d5e2485ba784359bf1ad66cbf169d37f923142e0135",
+        "tls_leaf_sha256": "e3b02826789d653d224d3edacbe4e877cb7286fc4c922672f6226741ca57ad65",
+        "verbatim_excerpt": "Status=0 (NOERROR) AD=True A answers=['192.0.43.7']",
+        "finding": "corroborates",
+        "latency_ms": 6572.86,
+        "structured": {
+          "domain": "icann.org",
+          "record_type": "A",
+          "dns_status": 0,
+          "dnssec_ad": true,
+          "answers": [
+            "192.0.43.7"
+          ],
+          "answer_count": 1
+        }
+      },
+      {
+        "authority": "crt_sh",
+        "url": "https://crt.sh/?q=icann.org&output=json",
+        "fetched_at": "2026-12-04T01:08:36Z",
+        "http_status": null,
+        "raw_sha256": "ea300f38970a44558575bd849aef738d33fdc608fd54a2ec57c54606e4ba74dc",
+        "tls_leaf_sha256": null,
+        "verbatim_excerpt": "ConnectTimeout:",
+        "finding": "error",
+        "latency_ms": 10020.96,
+        "structured": {
+          "error": "ConnectTimeout: "
+        }
+      },
+      {
+        "authority": "direct_tls",
+        "url": "tls://icann.org:443",
+        "fetched_at": "2026-12-04T01:08:35Z",
+        "http_status": null,
+        "raw_sha256": "2435d2a77b552348c784d841f052a24b98d718f9d3f50d3fcf2810dc59d29c4b",
+        "tls_leaf_sha256": "2435d2a77b552348c784d841f052a24b98d718f9d3f50d3fcf2810dc59d29c4b",
+        "verbatim_excerpt": "TLS TLSv1.3 verified CN=*.icann.org issuer=Sectigo Public Server Authentication CA OV R36 SANs=['*.icann.org', 'icann.org'] notAfter=2027-01-05T23:59:59Z",
+        "finding": "corroborates",
+        "latency_ms": 8257.16,
+        "structured": {
+          "leaf_sha256": "2435d2a77b552348c784d841f052a24b98d718f9d3f50d3fcf2810dc59d29c4b",
+          "subject": "CN=*.icann.org,O=Internet Corporation For Assigned Names and Numbers,ST=California,C=US",
+          "subject_cn": "*.icann.org",
+          "issuer": "CN=Sectigo Public Server Authentication CA OV R36,O=Sectigo Limited,C=GB",
+          "issuer_cn": "Sectigo Public Server Authentication CA OV R36",
+          "sans": [
+            "*.icann.org",
+            "icann.org"
+          ],
+          "not_before": "2025-12-06T00:00:00Z",
+          "not_after": "2027-01-05T23:59:59Z",
+          "is_expired": false,
+          "not_yet_valid": false,
+          "is_self_signed": false,
+          "hostname_matches": true,
+          "serial_number": "e37d01b8df6704734f5b2d3fe0aeb9f0",
+          "verified": true,
+          "tls_version": "TLSv1.3",
+          "cipher": "TLS_AES_256_GCM_SHA384",
+          "latency_ms": 8257.16
+        }
+      },
+      {
+        "authority": "google_ct_log_list",
+        "url": "https://www.gstatic.com/ct/log_list/v3/log_list.json",
+        "fetched_at": "2026-12-04T01:06:00Z",
+        "http_status": 200,
+        "raw_sha256": "07fd9eeebad20f0d94b8449b926007f978db2b2313e94811de1cfc6300eb0f14",
+        "tls_leaf_sha256": "385c9429b4c8150381d8b92459b422973ccf68d2d4c58f4e9ecd7c4af5ccd351",
+        "verbatim_excerpt": "Google CT Log List v3 version=99.0 operators=11 logs=26",
+        "finding": "neutral",
+        "latency_ms": 0.0,
+        "structured": {
+          "version": "99.0",
+          "operator_count": 11,
+          "log_count": 26
+        }
+      },
+      {
+        "authority": "google_doh",
+        "url": "https://dns.google/resolve?name=icann.org&type=A",
+        "fetched_at": "2026-12-04T01:08:48Z",
+        "http_status": 200,
+        "raw_sha256": "3160416ee96d8e7b9f568987cc9d7f10fe44c3071c068c35b046ba2f18171ec2",
+        "tls_leaf_sha256": "fd67aa456d26a858a672a42b526a52b43110c9e8ba187a8d7ecac3bbb18ccfe1",
+        "verbatim_excerpt": "Status=0 (NOERROR) AD=True A answers=['192.0.43.7']",
+        "finding": "corroborates",
+        "latency_ms": 21313.2,
+        "structured": {
+          "domain": "icann.org",
+          "record_type": "A",
+          "dns_status": 0,
+          "dnssec_ad": true,
+          "answers": [
+            "192.0.43.7"
+          ],
+          "answer_count": 1
+        }
+      },
+      {
+        "authority": "http_probe",
+        "url": "https://www.icann.org/",
+        "fetched_at": "2026-12-04T01:09:08Z",
+        "http_status": 200,
+        "raw_sha256": "32af1cf4274b739626462bd390320a403b00548f6a5ec0eee852e1bf51e415ab",
+        "tls_leaf_sha256": "9c73cf76fe093ee1c81316b3817ce9339e0afa5680216491e2533b6d55923d9d",
+        "verbatim_excerpt": "HTTP 200 (html, 202196B, visible=7953c) title='Internet Corporation for Assigned Names and Numbers (ICANN)'",
+        "finding": "corroborates",
+        "latency_ms": 41847.57,
+        "structured": {
+          "requested_url": "https://icann.org/",
+          "final_url": "https://www.icann.org/",
+          "http_status": 200,
+          "redirect_count": 1,
+          "redirect_chain": [
+            "https://icann.org/",
+            "https://www.icann.org/"
+          ],
+          "content_type": "text/html;charset=UTF-8",
+          "content_kind": "html",
+          "body_bytes": 202196,
+          "visible_text_len": 7953,
+          "title": "Internet Corporation for Assigned Names and Numbers (ICANN)",
+          "is_editorial": true,
+          "is_fake_200": false,
+          "trap_signals": [],
+          "reachable": true
+        }
+      },
+      {
+        "authority": "icann_rdap",
+        "url": "https://rdap.publicinterestregistry.org/rdap/domain/icann.org",
+        "fetched_at": "2026-12-04T01:08:36Z",
+        "http_status": 200,
+        "raw_sha256": "1447f7bfddd07a202e5787f8cf4a0f3123d1b35055aeaa8e8bedc8399bb9e659",
+        "tls_leaf_sha256": "e0855b519d1f0cb1b70a16f811a8d75e9cf33e128cb9d0340600a8758a7a6c6d",
+        "verbatim_excerpt": "RDAP domain=icann.org registered=1998-09-14T04:00:00.707Z expires=2028-12-07T17:04:26Z registrar=CSC Corporate Domains, Inc. status=['server delete prohibited', 'client transfer prohibited', 'server transfer prohibited']",
+        "finding": "corroborates",
+        "latency_ms": 9826.03,
+        "structured": {
+          "domain": "icann.org",
+          "queried_host": "icann.org",
+          "is_parent_apex_lookup": false,
+          "registered": true,
+          "registration_date": "1998-09-14T04:00:00.707Z",
+          "registration_year": 1998,
+          "expiration_date": "2028-12-07T17:04:26Z",
+          "domain_age_days": 10307,
+          "registrar": "CSC Corporate Domains, Inc.",
+          "status": [
+            "server delete prohibited",
+            "client transfer prohibited",
+            "server transfer prohibited",
+            "server update prohibited"
+          ],
+          "nameservers": [
+            "ns.icann.org",
+            "a.icann-servers.net",
+            "b.icann-servers.net",
+            "c.icann-servers.net"
+          ]
+        }
+      },
+      {
+        "authority": "wayback_availability",
+        "url": "https://archive.org/wayback/available?url=https%3A%2F%2Ficann.org%2F",
+        "fetched_at": "2026-12-04T01:08:44Z",
+        "http_status": 200,
+        "raw_sha256": "61117e49db161a5084559e54960dd2117f18875068d363c7bf50ca37053787d1",
+        "tls_leaf_sha256": "5186c5ec3d3e7b93a7466222166194428b7cf889350284a6d0c840e796cb1a4d",
+        "verbatim_excerpt": "Wayback closest snapshot available=True timestamp=20261203123437 status=200",
+        "finding": "neutral",
+        "latency_ms": 17733.76,
+        "structured": {
+          "target": "https://icann.org/",
+          "has_snapshot": true,
+          "closest_timestamp": "20261203123437",
+          "closest_status": "200",
+          "closest_url": "http://web.archive.org/web/20261203123437/https://www.icann.org/"
+        }
+      },
+      {
+        "authority": "wayback_cdx",
+        "url": "https://web.archive.org/cdx/search/cdx?url=https%3A%2F%2Ficann.org%2F&output=json&limit=-3&fastLatest=true&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest",
+        "fetched_at": "2026-12-04T01:08:44Z",
+        "http_status": 200,
+        "raw_sha256": "4b0549c6aea8d826400f0ccca6b00f9c25dfc562a29da46b0e2e48bb42a75529",
+        "tls_leaf_sha256": "5186c5ec3d3e7b93a7466222166194428b7cf889350284a6d0c840e796cb1a4d",
+        "verbatim_excerpt": "Wayback CDX snapshots=3 timestamps=['20261203071243', '20261203095658', '20261203123437']",
+        "finding": "neutral",
+        "latency_ms": 17732.02,
+        "structured": {
+          "target": "https://icann.org/",
+          "snapshot_count": 3,
+          "timestamps": [
+            "20261203071243",
+            "20261203095658",
+            "20261203123437"
+          ],
+          "statuses": [
+            "200",
+            "200",
+            "200"
+          ]
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "5cabdd550b3c14adc5863c1e7f23d24ef56655a088ce6de76430d60f14552bcc",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEYCIQCiNXaM/flBBUQqGW/7l5q+Jiq9aDhVxSwADOarivl+zgIhALgGEQgEdTwzLULzL8idhFR6gqMvJygWU75yBZBfG8An",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677a4edb1a22c5a32143a09d5eaa471628b36044187003aeb6038c577eb3eafe1d0d",
+    "log_index": 4240324360,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796346561,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240324360",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiI1Y2FiZGQ1NTBiM2MxNGFkYzU4NjNjMWU3ZjIzZDI0ZWY1NjY1NWEwODhjZTZkZTc2NDMwZDYwZjE0NTUyYmNjIn19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FWUNJUUNpTlhhTS9mbEJCVVFxR1cvN2w1cStKaXE5YURoVnhTd0FET2FyaXZsK3pnSWhBTGdHRVFnRWRUd3pMVUx6TDhpZGhGUjZncU12SnlnV1U3NXlCWkJmRzhBbiIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118420131\nBhmYA1psBmfu+AIzWE8VwpuDEe5d2YL//Gv5i+JzmBQ=\n\n— rekor.sigstore.dev wNI9ajBFAiEA251wvr8x8L2XMkXgJPc5xjEPntQ/Tfud533gsl7GzXgCIEa1K8O2miUmM0V1LoUXC2zDz7JryfO8EAW0idDU2ESU\n",
+      "hashes": [
+        "774cfe75d6565058f53c50b18deb86542dacb57974fe694a42eabf9568d3d4be",
+        "0129da2053e23f8f03b61d549c498952930bf8abfdf4a47d01c662f982aa00b2",
+        "d00224b077c134ec6b80db2133c13a5db829c1979907937b7b28e9a28e0e7985",
+        "f49ec4ae7a8f14050e23af6e0de2f7dfa63af7654ee350ed43d4c86c9dcfe6a3",
+        "bafdbd40c4289a2fb08af674a35ca661b231e5af56ccde9cec8bd94ac8495c5f",
+        "fc8f456e6e2c1bc1709c0204aa9059a19652a012f6549409fb96883fabb63061",
+        "a0b0f9a5ab19a0217a188cdf1e5b748558a0e7f9f234e4783229d96c37e39a03",
+        "c6acbbe666c3060e570f42272ed2a58dae91c7af6847352017655d079341e1e5",
+        "544c79585849ab66516fb1ac2a7519cd0caa27cd0918575ae8f7aa7e6781504e",
+        "c457866555a44ec94918852de297ac7b8a3ad51de1b8601094a44a7466490c1e",
+        "b32d1779d6124d06a5457876b1697249b0b9fd809cdb7274e6fac6f7785e9fa7",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118420098,
+      "rootHash": "061998035a6c0667eef80233584f15c29b8311ee5dd982fffc6bf98be2739814",
+      "treeSize": 4118420131
+    },
+    "signed_entry_timestamp": "MEYCIQCe1HfPk3TIYgQz+g9CxdMnJOlFnkB3TEdYJZzUspikYgIhALq4dFMi3eZA8i1q8Vc5/Z3g4ytOs8+5K4s+Cwk69Aij"
+  }
+}

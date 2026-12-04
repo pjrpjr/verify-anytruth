@@ -1,0 +1,158 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-50B43DDCD63C4DF9",
+    "issued_at": "2026-12-04T00:56:17Z",
+    "input_claim": "doi:10.1056/NEJMoa2007621",
+    "claim_type": "doi",
+    "predicates": [
+      {
+        "kind": "academic_doi",
+        "doi": "10.1056/NEJMoa2007621"
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 0,
+    "contradictions": [
+      {
+        "code": "DOI_RETRACTED",
+        "authority": "crossref",
+        "field": "doi.retraction_status",
+        "claimed": "active non-retracted work (10.1056/NEJMoa2007621)",
+        "observed": "updated-by type='retraction' label='retraction' doi=10.1056/nejmc2021225",
+        "detail": "Authoritative bibliographic record (crossref) flags DOI 10.1056/NEJMoa2007621 as retracted: updated-by type='retraction' label='retraction' doi=10.1056/nejmc2021225.",
+        "is_trap": true
+      },
+      {
+        "code": "DOI_RETRACTED",
+        "authority": "openalex",
+        "field": "doi.retraction_status",
+        "claimed": "active non-retracted work (10.1056/NEJMoa2007621)",
+        "observed": "is_retracted=true in OpenAlex record",
+        "detail": "Authoritative bibliographic record (openalex) flags DOI 10.1056/NEJMoa2007621 as retracted: is_retracted=true in OpenAlex record.",
+        "is_trap": true
+      }
+    ],
+    "verdict_tier": "TRAP_DETECTED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 0,
+      "independent_authorities_queried": 2,
+      "contradiction_count": 2,
+      "trap_signals": [
+        "DOI_RETRACTED"
+      ]
+    },
+    "summary": "Primary-record triangulation for doi target '10.1056/NEJMoa2007621' detected trap/discrepancy signal(s) [DOI_RETRACTED] (reachable=True, corroborated_sources=0, contradictions=2).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "crossref",
+        "url": "https://api.crossref.org/works/10.1056%2FNEJMoa2007621",
+        "fetched_at": "2026-12-04T00:56:17Z",
+        "http_status": 200,
+        "raw_sha256": "ad71d96c6d574673d6734339b4e1ea929a4b904f5375256dbddd5ef3234df5ae",
+        "tls_leaf_sha256": "246af379fee8eb945c8260a2a15942eb79891feee11973c6761e618a42b76931",
+        "verbatim_excerpt": "Crossref title='RETRACTED: Cardiovascular Disease, Drug Therapy, and Mortality in Covid-19' years=[2020] type=journal-article retracted=True authors=['Mandeep R. Mehra', 'Sapan S. Desai', 'SreyRam Kuy']",
+        "finding": "contradicts",
+        "latency_ms": 1517.39,
+        "structured": {
+          "doi": "10.1056/NEJMoa2007621",
+          "title": "RETRACTED: Cardiovascular Disease, Drug Therapy, and Mortality in Covid-19",
+          "years": [
+            2020
+          ],
+          "type": "journal-article",
+          "publisher": "Massachusetts Medical Society",
+          "is_retracted": true,
+          "retraction_detail": "updated-by type='retraction' label='retraction' doi=10.1056/nejmc2021225",
+          "authors": [
+            "Mandeep R. Mehra",
+            "Sapan S. Desai",
+            "SreyRam Kuy",
+            "Timothy D. Henry",
+            "Amit N. Patel"
+          ]
+        }
+      },
+      {
+        "authority": "openalex",
+        "url": "https://api.openalex.org/works/https://doi.org/10.1056/NEJMoa2007621",
+        "fetched_at": "2026-12-04T00:56:17Z",
+        "http_status": 200,
+        "raw_sha256": "5dbed430dddab0476aedfd3e128beaa2a7f0316d6ee995b76373b45cd70af4c3",
+        "tls_leaf_sha256": "dd28cc0e8e47028cc574b450286a5064016b431831391293ac673f8464ec8b1a",
+        "verbatim_excerpt": "OpenAlex title='RETRACTED: Cardiovascular Disease, Drug Therapy, and Mortality in Covid-19' year=2020 is_retracted=True authors=['Mandeep R. Mehra', 'Sapan S. Desai', 'SreyRam Kuy']",
+        "finding": "contradicts",
+        "latency_ms": 2907.52,
+        "structured": {
+          "doi": "10.1056/NEJMoa2007621",
+          "openalex_id": "https://openalex.org/W3023826646",
+          "title": "RETRACTED: Cardiovascular Disease, Drug Therapy, and Mortality in Covid-19",
+          "publication_year": 2020,
+          "is_retracted": true,
+          "cited_by_count": 1503,
+          "authors": [
+            "Mandeep R. Mehra",
+            "Sapan S. Desai",
+            "SreyRam Kuy",
+            "Timothy D. Henry",
+            "Amit N. Patel"
+          ]
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "148c6c85cb0ad5a435e76f4f9c8faf4620da250bc91d994227fc0b26714a26fa",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEUCIQDqYnHpGTdFnxb7N1b30Qjiya9pb3mz71WXLh+Y/lH99AIgAYa2Ml2WcebIsUq4hmYLAhv/PFNJ53QCgVWS4Ngo/qs=",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677a0881390d4b8aad523d36bdb059aeccfc46e3d61fa2ffdf01ffe20afc94129d12",
+    "log_index": 4240143427,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796345782,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240143427",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiIxNDhjNmM4NWNiMGFkNWE0MzVlNzZmNGY5YzhmYWY0NjIwZGEyNTBiYzkxZDk5NDIyN2ZjMGIyNjcxNGEyNmZhIn19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FVUNJUURxWW5IcEdUZEZueGI3TjFiMzBRaml5YTlwYjNtejcxV1hMaCtZL2xIOTlBSWdBWWEyTWwyV2NlYklzVXE0aG1ZTEFodi9QRk5KNTNRQ2dWV1M0TmdvL3FzPSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118239174\nfnetvbDvVmqhQV+t+PxdaIIDb9jK1xfiEHv5qzyKWRc=\n\n— rekor.sigstore.dev wNI9ajBGAiEA/Z1KA/YfK9Tqav9r6/mwjgoorBmPgCtxvteIjvDQVXECIQDKT2LNBUdL+vQetyyt/1R0s/R6o9xbARCe3D4cNmH+AA==\n",
+      "hashes": [
+        "fd09f4ea1e8f234a6278d397536acbff065171c83f985ae0a265cf42b142e7e8",
+        "0672a8df74c406bc426bf70835c849f3f434cc448ac40ea93d4d1e9c2e379e23",
+        "1cd0cbf4ca2863c1abcf249eddbb6f4b0eb8788f47c9c67f85de7aad765ce246",
+        "6b5089414968ae5a2c339c7aa97f53e243f29e5e142babefbebf7d5c11c78ee1",
+        "8e4b1eb5c1bec87c784e9f7e62998f1bc42f593b9d141e92135a574afe44a6a8",
+        "08b44d1d32db13ad0b1aea8ce16f394972ffea6f96ae0baa8ad78808d9e08d22",
+        "e7b728f2b4780cee5cd6bd3dbda30424eba5e29c3116fef8679518af9e564629",
+        "177e791a0005c84aa0b141baf594e6a9d69428204aa7e629df1560b982a3acd8",
+        "3b1b50b3f9cbf72c2968cf263e6cb4983bcd3ea8fa6d98dbe2d8d74fe87a16a8",
+        "43ca02f9b8b81390fa600734eaeb982e773b8042afdabd22ab9f6cbf630b1b8e",
+        "c69a7124b88f9c6a91e4feadc150001626d05ed870d9f2807a9ccc4bf12a330e",
+        "521d7ea59e4d9179543e2af135ec4647170307e01101ddb138b344650da5e96f",
+        "63288cadd4cf4d51dea800d9bdc9106a48837e48b6c2e35714567229120a885e",
+        "71cd591a53284f887d20741cfa37fb6fe0df8ffaf9abbb10d418e37fa2cba62c",
+        "0a41a3326df4bab5adef4032962e86bf6a51412804eb44102f1a5d8b1901fbf3",
+        "1b31841a4dea7846e43b4a14919532d18fe07a42d2b34347b8b30f98ea8bac33",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118239165,
+      "rootHash": "7e77adbdb0ef566aa1415fadf8fc5d6882036fd8cad717e2107bf9ab3c8a5917",
+      "treeSize": 4118239174
+    },
+    "signed_entry_timestamp": "MEYCIQDUdspr04cn1gjYbKOPuao8R8JJwLMCC7j5Nt4G4ZwuvgIhAII7HVD0JwBRlcuOppxV0mH+TGCUqC8O5qd3I6xmxijl"
+  }
+}

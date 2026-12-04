@@ -1,0 +1,130 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-1247A8DE692746CB",
+    "issued_at": "2026-12-04T00:55:44Z",
+    "input_claim": "doi:10.1371/journal.pone.0160390",
+    "claim_type": "doi",
+    "predicates": [
+      {
+        "kind": "academic_doi",
+        "doi": "10.1371/journal.pone.0160390"
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 2,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 2,
+      "independent_authorities_queried": 2,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for doi target '10.1371/journal.pone.0160390' reached CORROBORATED across 2 independent authorities (crossref, openalex) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "crossref",
+        "url": "https://api.crossref.org/works/10.1371%2Fjournal.pone.0160390",
+        "fetched_at": "2026-12-04T00:55:44Z",
+        "http_status": 200,
+        "raw_sha256": "7c0b0720106214bc75618d2e28312ffd5b65e0cfbd9255376396aeec92d36e0e",
+        "tls_leaf_sha256": "246af379fee8eb945c8260a2a15942eb79891feee11973c6761e618a42b76931",
+        "verbatim_excerpt": "Crossref title='Analytical Model for Estimating the Zenith Angle Dependence of Terrestrial Cosmic Ray Fluxes' years=[2016] type=journal-article retracted=False authors=['Tatsuhiko Sato']",
+        "finding": "corroborates",
+        "latency_ms": 2757.36,
+        "structured": {
+          "doi": "10.1371/journal.pone.0160390",
+          "title": "Analytical Model for Estimating the Zenith Angle Dependence of Terrestrial Cosmic Ray Fluxes",
+          "years": [
+            2016
+          ],
+          "type": "journal-article",
+          "publisher": "Public Library of Science (PLoS)",
+          "is_retracted": false,
+          "retraction_detail": null,
+          "authors": [
+            "Tatsuhiko Sato"
+          ]
+        }
+      },
+      {
+        "authority": "openalex",
+        "url": "https://api.openalex.org/works/https://doi.org/10.1371/journal.pone.0160390",
+        "fetched_at": "2026-12-04T00:55:44Z",
+        "http_status": 200,
+        "raw_sha256": "f1886effe036ead0f91d1d7b51c93b53a572752ce78a94412092d792b0a78543",
+        "tls_leaf_sha256": "dd28cc0e8e47028cc574b450286a5064016b431831391293ac673f8464ec8b1a",
+        "verbatim_excerpt": "OpenAlex title='Analytical Model for Estimating the Zenith Angle Dependence of Terrestrial Cosmic Ray Fluxes' year=2016 is_retracted=False authors=['Tatsuhiko Sato']",
+        "finding": "corroborates",
+        "latency_ms": 3269.72,
+        "structured": {
+          "doi": "10.1371/journal.pone.0160390",
+          "openalex_id": "https://openalex.org/W2499045837",
+          "title": "Analytical Model for Estimating the Zenith Angle Dependence of Terrestrial Cosmic Ray Fluxes",
+          "publication_year": 2016,
+          "is_retracted": false,
+          "cited_by_count": 200,
+          "authors": [
+            "Tatsuhiko Sato"
+          ]
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "bf28c244a7e93e2a0ce1da84456548953f333b98871e8c5fc33a52b5dfcba207",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEYCIQDtOQ0Eg3x2Ncqacr3zfdEBYiFf+ZuZFMJgyjjN4mtOaQIhAII4om9jRIaJn/zZwXhXL3v7fHUcTtLhCns77dQMJozK",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677a6ccaccf678063f3ecd2480da50464b932bf0048f86344135b07bed8ee2b9e819",
+    "log_index": 4240137257,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796345748,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240137257",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiJiZjI4YzI0NGE3ZTkzZTJhMGNlMWRhODQ0NTY1NDg5NTNmMzMzYjk4ODcxZThjNWZjMzNhNTJiNWRmY2JhMjA3In19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FWUNJUUR0T1EwRWczeDJOY3FhY3IzemZkRUJZaUZmK1p1WkZNSmd5ampONG10T2FRSWhBSUk0b205alJJYUpuL3pad1hoWEwzdjdmSFVjVHRMaENuczc3ZFFNSm96SyIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118233025\nvZKdBbDt9L3lHUj4IgAcfw/0yAXdyBHzVTrlHN+yeC4=\n\n— rekor.sigstore.dev wNI9ajBFAiEAlrO1EScvHM+iQTliJ8u7c18OFsukxEqLE14Z00LS1zsCIEL5M1L6/Wa6SngjPaDQfwcrjRwBxAsdwDqLeMkBjFJR\n",
+      "hashes": [
+        "43190e563757ce9d7c4ca5b8ad2caf5cd935ca68e360493d7b75d68e4796da51",
+        "f0a50baf7b93f2203de3a90d1a1466cb5fa97267fadab451c26ebb6be1e46134",
+        "f10350d74db2fef7248864c34ec526ff977658faef5d132055e6856efaa9765e",
+        "e0bec021fc383afe09c535e4e5ab7beaa9a1b098db18feea32a67553a0ed98af",
+        "774c295294ffdcb1491be392a13c43c386ceac2a3740032f261d8d4c28b7d43e",
+        "1975e65359652e0c30c9e19db80a814942d4b134bc8d24c9330ff2423ee538a1",
+        "c559a6d026e954bdfa207f39164f6fc69a5f351fba58cd33db9973818ae5ba61",
+        "c7d6eacc75b19a12232697e21d80e73da2cf5185c89a4a91393ce3d27d86edba",
+        "a9b41e269df056a32af8c033c55687d2b055a50cf4253c0c39e1d2cd93ca8dfc",
+        "26c7b797ac0658a98666b256ebc7f55e5c0fa478d4d86744113d5d5c10161f00",
+        "aedaee8eb5fa79bb2cad0963ffef8723eaa2a49525f540ec9fe3d99816ca9b24",
+        "a06ce4a017d5800922aa287ae9f1ef230ab3cccaf3e592f7d75ebbd5e8dac544",
+        "d45edc903a67c99dd4ec39a8d908bfc4cb4f8722f93234e1dc5790fba663e98e",
+        "cf9ad7d477dc7a193238faa0a28f338724b404692d9de33fab484a57f6a8224c",
+        "71cd591a53284f887d20741cfa37fb6fe0df8ffaf9abbb10d418e37fa2cba62c",
+        "0a41a3326df4bab5adef4032962e86bf6a51412804eb44102f1a5d8b1901fbf3",
+        "1b31841a4dea7846e43b4a14919532d18fe07a42d2b34347b8b30f98ea8bac33",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118232995,
+      "rootHash": "bd929d05b0edf4bde51d48f822001c7f0ff4c805ddc811f3553ae51cdfb2782e",
+      "treeSize": 4118233025
+    },
+    "signed_entry_timestamp": "MEQCIHrY/AlZZxuaxiQ36PFm3sucP3dKCDLxWq+sr2A1soFiAiBfrfUmIibXJTXjtRms8GgGr59pe9eMsaT9D3AT9ldB+g=="
+  }
+}

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verify-AnyTruth — Browser WebCrypto Receipt Verifier &amp; Corpus Explorer</title>
+  <meta
+    name="description"
+    content="Zero-dependency browser WebCrypto verifier for RFC-8785 signed, Sigstore Rekor-anchored multi-source Verification Receipts."
+  />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="hero-top">
+        <div class="brand">
+          <span class="brand-kicker">WISH-V2-M02 · R22 Art. 25 Cryptographic Reality Oracle</span>
+          <h1>Verify-AnyTruth</h1>
+          <p>
+            Deterministic multi-authority triangulation across live public registries (Dual DoH,
+            TLS/CT, ICANN RDAP, SEC EDGAR XBRL, OpenAlex, Crossref, PyPI/npm, Google OSV, GitHub,
+            Wayback) sealed into RFC-8785 signed &amp; Sigstore Rekor-anchored receipts.
+          </p>
+        </div>
+      </div>
+
+      <div class="badge-row">
+        <span class="pill pill-ok">Gen-2 Red-Team: 83/83 (100%) Trap Catch</span>
+        <span class="pill pill-ok">False Contradictions: 0/26 (0.00%)</span>
+        <span class="pill pill-ok">Crypto Tamper Suite: 12/12 Blocked</span>
+        <span class="pill pill-accent">100% Client-Side WebCrypto · Zero Trust</span>
+      </div>
+
+      <nav class="nav-tabs" role="tablist" aria-label="Verify-AnyTruth Sections">
+        <button class="tab-btn active" type="button" role="tab" data-tab="verifier" aria-selected="true">
+          Offline &amp; Live Rekor Verifier
+        </button>
+        <button class="tab-btn" type="button" role="tab" data-tab="corpus" aria-selected="false">
+          Sealed Corpus Explorer
+        </button>
+        <button class="tab-btn" type="button" role="tab" data-tab="benchmark" aria-selected="false">
+          Gen-2 Anti-Fake-200 Scorecard
+        </button>
+        <button class="tab-btn" type="button" role="tab" data-tab="docs" aria-selected="false">
+          REST · MCP · x402 · CLI Docs
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: RECEIPT VERIFIER -->
+    <section id="panel-verifier" class="panel active" role="tabpanel">
+      <div class="card">
+        <h2>Independent Browser WebCrypto Receipt Verifier</h2>
+        <p class="muted">
+          All verification runs locally inside your browser using native <code>crypto.subtle</code>:
+          RFC-8785 JCS canonical SHA-256, ECDSA P-256 / Ed25519 signature &amp; SPKI
+          <code>key_id</code>, zero-defamation policy check, pinned Sigstore Rekor key
+          (<code>c0d23d6a...</code>), RFC-6962 Merkle inclusion proof, C2SP signed checkpoint note,
+          and Signed Entry Timestamp (SET).
+        </p>
+
+        <div class="controls">
+          <button id="btn-verify-offline" class="btn" type="button">Verify Offline (WebCrypto)</button>
+          <button id="btn-verify-online" class="btn btn-secondary" type="button">
+            Check Live Rekor API
+          </button>
+          <button id="btn-load-sample" class="btn btn-secondary" type="button">
+            Load Sample Rekor Receipt
+          </button>
+          <label class="btn btn-secondary" for="file-upload" style="display:inline-block;">
+            Upload .json File
+          </label>
+          <input id="file-upload" type="file" accept=".json,application/json" style="display:none;" />
+          <button id="btn-clear" class="btn btn-secondary" type="button">Clear</button>
+        </div>
+
+        <label for="receipt-input" class="muted" style="display:block;margin-bottom:6px;">
+          Paste any Verify-AnyTruth receipt JSON below (or select a sealed receipt from the Corpus Explorer):
+        </label>
+        <textarea
+          id="receipt-input"
+          class="code-input"
+          spellcheck="false"
+          placeholder='{"payload": {...}, "signature": {...}, "rekor": {...}}'
+        ></textarea>
+
+        <div id="verify-output" aria-live="polite"></div>
+        <div id="online-rekor-output" aria-live="polite"></div>
+        <div id="receipt-inspector"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: CORPUS EXPLORER -->
+    <section id="panel-corpus" class="panel" role="tabpanel">
+      <div class="card">
+        <h2>Sealed Public Corpus Explorer</h2>
+        <p class="muted">
+          Loads <code>./corpus_ledger.json</code> and individual signed receipts under
+          <code>./receipts/&lt;id&gt;.json</code>. Click <strong>Verify in Browser</strong> on any
+          row to fetch the full receipt JSON and run all offline WebCrypto + Sigstore Rekor proofs.
+        </p>
+
+        <div id="corpus-kpis" class="kpi-grid"></div>
+
+        <div class="controls">
+          <input
+            id="corpus-search"
+            type="text"
+            placeholder="Filter by claim, receipt ID, expedition, or Rekor logIndex..."
+            style="flex:1;min-width:240px;"
+          />
+          <select id="filter-category" aria-label="Filter by category">
+            <option value="">All Categories</option>
+          </select>
+          <select id="filter-verdict" aria-label="Filter by verdict">
+            <option value="">All Verdicts</option>
+            <option value="CORROBORATED">CORROBORATED</option>
+            <option value="CONTRADICTED">CONTRADICTED</option>
+            <option value="TRAP_DETECTED">TRAP_DETECTED</option>
+            <option value="INCONCLUSIVE">INCONCLUSIVE</option>
+            <option value="UNREACHABLE_OR_UNVERIFIED">UNREACHABLE_OR_UNVERIFIED</option>
+          </select>
+          <button id="btn-verify-visible" class="btn btn-secondary" type="button">
+            Batch-Verify Visible (Offline)
+          </button>
+        </div>
+
+        <div id="corpus-status" class="muted" style="margin-bottom:10px;"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Receipt / ID</th>
+                <th>Category</th>
+                <th>Claim</th>
+                <th>Verdict</th>
+                <th>Sources / Contradictions</th>
+                <th>Rekor LogIndex</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="corpus-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: GEN-2 BENCHMARK SCORECARD -->
+    <section id="panel-benchmark" class="panel" role="tabpanel">
+      <div class="card">
+        <h2>Gen-2 Hostile Anti-Fake-200 &amp; Tamper Benchmark Scorecard</h2>
+        <p class="muted">
+          Audited independently by <code>@hostile-redteam</code> on <code>2026-12-04T00:24:01Z</code>
+          across <strong>109 total cases</strong> (83 hostile traps in Classes A–G + 26 clean
+          legitimate &amp; anti-FP controls in Class H), 12 cryptographic tamper vectors
+          (<code>T00</code>–<code>T11</code>), 13 standalone exploit PoCs (<code>X01</code>–<code>X13</code>),
+          and 7 post-rebuild SSRF &amp; editorial-evasion stress probes.
+        </p>
+
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="kpi-label">Trap Catch Rate (A–G)</div>
+            <div class="kpi-val" style="color:#86efac;">100.00%</div>
+            <div class="kpi-sub">83 / 83 caught (Gen-1: 85.54%) · Gate &gt;= 98%</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">False Contradictions (H)</div>
+            <div class="kpi-val" style="color:#86efac;">0.00%</div>
+            <div class="kpi-sub">0 / 26 controls (Gen-1: 7.69%) · Gate &lt; 1%</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Crypto Tamper (T00–T11)</div>
+            <div class="kpi-val" style="color:#86efac;">12 / 12</div>
+            <div class="kpi-sub">100% forged Rekor &amp; digest tamper rejected</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Exploit PoCs + SSRF</div>
+            <div class="kpi-val" style="color:#86efac;">20 / 20</div>
+            <div class="kpi-sub">13/13 X01–X13 blocked · 7/7 SSRF/evasion blocked</div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Class</th>
+                <th>Category</th>
+                <th>Gen-1 Baseline</th>
+                <th>Gen-2 Rebuilt</th>
+                <th>Gen-2 Pass %</th>
+                <th>False Contradictions</th>
+                <th>Verified Hardening Highlights</th>
+              </tr>
+            </thead>
+            <tbody id="benchmark-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: API / MCP / x402 / CLI DOCS -->
+    <section id="panel-docs" class="panel" role="tabpanel">
+      <div class="card">
+        <h2>REST API, Streamable HTTP MCP, x402 &amp; Offline CLI Reference</h2>
+        <p class="muted">
+          Neutral primary-evidence posture: zero accusatory prose, zero single-source acceptance
+          (minimum 2 independent corroborating public authorities with 0 contradictions required
+          for <code>CORROBORATED</code>), and strict SSRF protection in public server mode.
+        </p>
+
+        <h3>1. Single-Command Zero-Dependency Offline Verifier CLI</h3>
+        <pre class="code-block">python3 verify_receipt_standalone.py data/gen1_sample_rekor_receipt.json
+python3 verify_receipt_standalone.py --dir docs_site/receipts --online-rekor</pre>
+
+        <h3>2. REST Verification Oracle Endpoints</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Method &amp; Path</th>
+                <th>Purpose</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono">GET /health</td>
+                <td>Oracle liveness, SSRF public-mode state &amp; Rekor log ID</td>
+                <td>Includes x402 / Creem config readiness flags</td>
+              </tr>
+              <tr>
+                <td class="mono">POST /api/v1/verify</td>
+                <td>Live multi-authority verification returning signed receipt JSON</td>
+                <td>Accepts <code>{"claim": "github.com", "anchor_rekor": false}</code></td>
+              </tr>
+              <tr>
+                <td class="mono">POST /api/v1/verify/paid</td>
+                <td>x402 v2 metered verification ($0.05 Base USDC / receipt)</td>
+                <td>Returns HTTP <code>402</code> with <code>PAYMENT-REQUIRED</code> header when unpaid</td>
+              </tr>
+              <tr>
+                <td class="mono">POST /api/v1/batch</td>
+                <td>Bounded-concurrency batch claim triangulation</td>
+                <td>Enforces public SSRF guard across all items</td>
+              </tr>
+              <tr>
+                <td class="mono">POST /api/v1/receipts/verify</td>
+                <td>Independent offline cryptographic &amp; Rekor proof check</td>
+                <td>Verifies RFC-8785, ECDSA/Ed25519, Merkle, Checkpoint &amp; SET</td>
+              </tr>
+              <tr>
+                <td class="mono">GET /api/v1/receipts/{id}</td>
+                <td>Retrieve stored receipt from local SQLite ledger</td>
+                <td>Returns canonical JSON receipt</td>
+              </tr>
+              <tr>
+                <td class="mono">POST /mcp</td>
+                <td>JSON-RPC 2.0 Streamable HTTP MCP Server</td>
+                <td>Tools: <code>verify_claim</code>, <code>verify_batch</code>, <code>verify_receipt_offline</code>, <code>get_oracle_status</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>3. Quickstart cURL &amp; MCP JSON-RPC Examples</h3>
+        <pre class="code-block"># Start local Verification Oracle + MCP server
+verify-anytruth serve --host 127.0.0.1 --port 8080
+
+# REST verification call
+curl -sS -X POST http://127.0.0.1:8080/api/v1/verify \
+  -H "Content-Type: application/json" \
+  -d '{"claim": "doi:10.1038/nature12373", "anchor_rekor": false}' | jq '.payload.verdict_tier'
+
+# MCP JSON-RPC 2.0 tools/list
+curl -sS -X POST http://127.0.0.1:8080/mcp \
+  -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}'
+
+# x402 payment challenge probe (HTTP 402 Payment Required)
+curl -i -X POST http://127.0.0.1:8080/api/v1/verify/paid \
+  -H "Content-Type: application/json" \
+  -d '{"claim": "github.com"}'</pre>
+
+        <h3>4. Pinned Sigstore Rekor Trust Anchor</h3>
+        <pre class="code-block">Rekor URL:     https://rekor.sigstore.dev
+Pinned logID:  c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d
+Key Hint:      c0d23d6a (first 4 bytes of SHA-256 of Rekor ECDSA P-256 SPKI DER)
+Entry Type:    hashedrekord v0.0.1 (ECDSA P-256 SHA-256 DER, spec.signature.content)</pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      Verify-AnyTruth (WISH-V2-M02) · Neutral Primary-Evidence Cryptographic Oracle · Zero-Build
+      Static WebCrypto Verifier (strict <code>textContent</code> DOM rendering)
+    </div>
+  </footer>
+
+  <script src="./verifier.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

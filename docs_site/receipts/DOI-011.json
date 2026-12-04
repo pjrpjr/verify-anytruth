@@ -1,0 +1,130 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-3B5CED239C7A45A5",
+    "issued_at": "2026-12-04T00:55:15Z",
+    "input_claim": "doi:10.1186/s12859-020-3475-0",
+    "claim_type": "doi",
+    "predicates": [
+      {
+        "kind": "academic_doi",
+        "doi": "10.1186/s12859-020-3475-0"
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 2,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 2,
+      "independent_authorities_queried": 2,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for doi target '10.1186/s12859-020-3475-0' reached CORROBORATED across 2 independent authorities (crossref, openalex) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "crossref",
+        "url": "https://api.crossref.org/works/10.1186%2Fs12859-020-3475-0",
+        "fetched_at": "2026-12-04T00:55:15Z",
+        "http_status": 200,
+        "raw_sha256": "a25b4dc9805d2d3d596436e896183a9e0b168a15146005083fe98826fa15bbfa",
+        "tls_leaf_sha256": "246af379fee8eb945c8260a2a15942eb79891feee11973c6761e618a42b76931",
+        "verbatim_excerpt": "Crossref title='PACVr: plastome assembly coverage visualization in R' years=[2020] type=journal-article retracted=False authors=['Michael Gruenstaeudl', 'Nils Jenke']",
+        "finding": "corroborates",
+        "latency_ms": 698.74,
+        "structured": {
+          "doi": "10.1186/s12859-020-3475-0",
+          "title": "PACVr: plastome assembly coverage visualization in R",
+          "years": [
+            2020
+          ],
+          "type": "journal-article",
+          "publisher": "Springer Science and Business Media LLC",
+          "is_retracted": false,
+          "retraction_detail": null,
+          "authors": [
+            "Michael Gruenstaeudl",
+            "Nils Jenke"
+          ]
+        }
+      },
+      {
+        "authority": "openalex",
+        "url": "https://api.openalex.org/works/https://doi.org/10.1186/s12859-020-3475-0",
+        "fetched_at": "2026-12-04T00:55:15Z",
+        "http_status": 200,
+        "raw_sha256": "95c3933e37d304a7e40eea6b580d65595204b39b5f783194b6a3e684b6a53520",
+        "tls_leaf_sha256": "dd28cc0e8e47028cc574b450286a5064016b431831391293ac673f8464ec8b1a",
+        "verbatim_excerpt": "OpenAlex title='PACVr: plastome assembly coverage visualization in R' year=2020 is_retracted=False authors=['Michael Gruenstaeudl', 'Nils Jenke']",
+        "finding": "corroborates",
+        "latency_ms": 992.07,
+        "structured": {
+          "doi": "10.1186/s12859-020-3475-0",
+          "openalex_id": "https://openalex.org/W3026538346",
+          "title": "PACVr: plastome assembly coverage visualization in R",
+          "publication_year": 2020,
+          "is_retracted": false,
+          "cited_by_count": 349,
+          "authors": [
+            "Michael Gruenstaeudl",
+            "Nils Jenke"
+          ]
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "6a3567dce9683f00c56a5637a726a8022cf3a3096cc8fd132760c8781ce72346",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEUCIBmEXcNf3Fs6y9NrM3jJ3f8q3c5hkXSW3qVavrzyz+8eAiEAzfJo5lE7I18UnsvULAm4y3YczR6IN7X/VJ9WzeNoSos=",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677a71b9024285d47471c79e70a87daf2e7220ff35782dc6dfdfc25bc2c9d033f07b",
+    "log_index": 4240128377,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796345720,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240128377",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiI2YTM1NjdkY2U5NjgzZjAwYzU2YTU2MzdhNzI2YTgwMjJjZjNhMzA5NmNjOGZkMTMyNzYwYzg3ODFjZTcyMzQ2In19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FVUNJQm1FWGNOZjNGczZ5OU5yTTNqSjNmOHEzYzVoa1hTVzNxVmF2cnp5eis4ZUFpRUF6ZkpvNWxFN0kxOFVuc3ZVTEFtNHkzWWN6UjZJTjdYL1ZKOVd6ZU5vU29zPSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118224135\naYSEoilSWhtdB46ou87rvMyjud6v4gi7utV4fX/k0OA=\n\n— rekor.sigstore.dev wNI9ajBFAiEAtke5s5uk7JREfPzhdJChMpqcJJ2nlaJy99tCHR3Fh0oCIBUkgkZ3DDiSsX7sI2Q1Klq9s6I5Avw6zj0eyeOYMwCm\n",
+      "hashes": [
+        "140e7f81ca7943ca31835e9612cbb3a6cac1c2cd3f4d899a7eb04974eb2da056",
+        "06d89ecd405dbce75b6d4f3bde063f7fd2bffc47b9fd7cd1ee36b5fd4eaee54a",
+        "5d5d573a1f2a96b84a7782b12e4d1fc7bdfa108dc65a3c8111169089ae974007",
+        "6ff6544bffa62a0fbe4318605bbc9c4c561502d6cb6e69a205b74b02d1e20eda",
+        "83b50b9d372c78f47a45f44d6b4ac60cbd9c647af61b6322ac777db0d53aa44f",
+        "1bc4dfa000b252219d6829f0eb561819a3438dfd8013b6790566a3f276dddc8f",
+        "ad6accf2bc9b4658669e3328c018f67680c46ac821c0b31d0a01420dcf4ae054",
+        "fe2153f27fb95eae66475feb0637063e093d6c7b51ae029faa04ac0891e0b9ba",
+        "dda2dc442f0acf392878ff64bd60ddeaa1b26e0de9e6acc6d9a71ad4449e0768",
+        "eb6a6899790232916cb492aff6901ad66b2f67c9481fe8bbd4009c0085860220",
+        "7309be1c69904702b04b427bf8febec794556e4c83935b1746fc20a784cceb92",
+        "f7ba4d5324e2b9c0cbec9b37a39e6a34d34ff2927bf5a2be4b17d8c0d4104c16",
+        "71cd591a53284f887d20741cfa37fb6fe0df8ffaf9abbb10d418e37fa2cba62c",
+        "0a41a3326df4bab5adef4032962e86bf6a51412804eb44102f1a5d8b1901fbf3",
+        "1b31841a4dea7846e43b4a14919532d18fe07a42d2b34347b8b30f98ea8bac33",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118224115,
+      "rootHash": "698484a229525a1b5d078ea8bbceebbccca3b9deafe208bbbad5787d7fe4d0e0",
+      "treeSize": 4118224135
+    },
+    "signed_entry_timestamp": "MEQCICzN1H4O+lEMJvIPoSAG4w1ccyXkml3Xf68zPBU03kREAiA/pXlwm5LEQQwycY3XfcmLNjkNXDc5iyzEK31EDE2ldQ=="
+  }
+}

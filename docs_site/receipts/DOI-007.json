@@ -1,0 +1,138 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-9F7CA959E46241BF",
+    "issued_at": "2026-12-04T00:55:03Z",
+    "input_claim": "doi:10.1016/j.cpc.2024.109483",
+    "claim_type": "doi",
+    "predicates": [
+      {
+        "kind": "academic_doi",
+        "doi": "10.1016/j.cpc.2024.109483"
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 2,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 2,
+      "independent_authorities_queried": 2,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for doi target '10.1016/j.cpc.2024.109483' reached CORROBORATED across 2 independent authorities (crossref, openalex) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "crossref",
+        "url": "https://api.crossref.org/works/10.1016%2Fj.cpc.2024.109483",
+        "fetched_at": "2026-12-04T00:55:03Z",
+        "http_status": 200,
+        "raw_sha256": "efb6e6adf23147e5a55774487f5fc17dc787abd79bb50253351a4830cac1a63d",
+        "tls_leaf_sha256": "246af379fee8eb945c8260a2a15942eb79891feee11973c6761e618a42b76931",
+        "verbatim_excerpt": "Crossref title='AMEP: The active matter evaluation package for Python' years=[2025] type=journal-article retracted=False authors=['Lukas Hecht', 'Kay-Robert Dormann', 'Kai Luca Spanheimer']",
+        "finding": "corroborates",
+        "latency_ms": 4747.37,
+        "structured": {
+          "doi": "10.1016/j.cpc.2024.109483",
+          "title": "AMEP: The active matter evaluation package for Python",
+          "years": [
+            2025
+          ],
+          "type": "journal-article",
+          "publisher": "Elsevier BV",
+          "is_retracted": false,
+          "retraction_detail": null,
+          "authors": [
+            "Lukas Hecht",
+            "Kay-Robert Dormann",
+            "Kai Luca Spanheimer",
+            "Mahdieh Ebrahimi",
+            "Malte Cordts",
+            "Suvendu Mandal",
+            "Aritra K. Mukhopadhyay",
+            "Benno Liebchen"
+          ]
+        }
+      },
+      {
+        "authority": "openalex",
+        "url": "https://api.openalex.org/works/https://doi.org/10.1016/j.cpc.2024.109483",
+        "fetched_at": "2026-12-04T00:55:03Z",
+        "http_status": 200,
+        "raw_sha256": "027e2c844b191c11167bd8f232eaca9967f4d2b89f258e5ac51e19e49b49ef91",
+        "tls_leaf_sha256": "dd28cc0e8e47028cc574b450286a5064016b431831391293ac673f8464ec8b1a",
+        "verbatim_excerpt": "OpenAlex title='AMEP: The active matter evaluation package for Python' year=2025 is_retracted=False authors=['Lukas Hecht', 'Kay-Robert Dormann', 'Kai Luca Spanheimer']",
+        "finding": "corroborates",
+        "latency_ms": 4269.54,
+        "structured": {
+          "doi": "10.1016/j.cpc.2024.109483",
+          "openalex_id": "https://openalex.org/W4406053588",
+          "title": "AMEP: The active matter evaluation package for Python",
+          "publication_year": 2025,
+          "is_retracted": false,
+          "cited_by_count": 6,
+          "authors": [
+            "Lukas Hecht",
+            "Kay-Robert Dormann",
+            "Kai Luca Spanheimer",
+            "Mahdieh Ebrahimi",
+            "Malte Cordts",
+            "Suvendu Mandal",
+            "Aritra K. Mukhopadhyay",
+            "Benno Liebchen"
+          ]
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "a97226da94182404221dc14ba2dc4bcb090859675afbdbeb9c9e0c6e293e3961",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEQCIFt4zumV/9x8QHGSur7CeSw+VgpvbXgnHyacmfWUQvdlAiB2CpXaYNJy2W7nbVUKCz+ZNCUmMjJkgUB8JY38sDaWUw==",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677a97c0a71203cc2fe9866cabc2c9ae8be0be4d078190c5f60b640fbf1bccf23d5d",
+    "log_index": 4240125231,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796345713,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240125231",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiJhOTcyMjZkYTk0MTgyNDA0MjIxZGMxNGJhMmRjNGJjYjA5MDg1OTY3NWFmYmRiZWI5YzllMGM2ZTI5M2UzOTYxIn19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FUUNJRnQ0enVtVi85eDhRSEdTdXI3Q2VTdytWZ3B2Ylhnbkh5YWNtZldVUXZkbEFpQjJDcFhhWU5KeTJXN25iVlVLQ3orWk5DVW1NakprZ1VCOEpZMzhzRGFXVXc9PSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118220991\nNVxnKRBX8qUpyu9Wqru151OyebeTMIMRtN7iiURR0pE=\n\n— rekor.sigstore.dev wNI9ajBGAiEAgHqm3rtBTLWXrX+0LnO+MGIKn1NoUlj0lyG0+1qylMYCIQCBfQyZ0SgijG2axS/SU7tBPJC6Bh36JPihvaY3MzLZYA==\n",
+      "hashes": [
+        "942148a5bd53e5c2d51a3cf5207c15a6813b1f8bba340499843d487c4e9a8eb4",
+        "5c707eabf8c4de9749712a6c6111dfe6b14aafee8ba9f7b590fcd0542eebda4d",
+        "f85f68f4a714f244b133507529804808066f18e945538c0b08819f95818799ca",
+        "9d8b1fbdd2190e2b127587b184bbd41146c8d8fe68bd08dd62b5c05e22531d84",
+        "0956cfe09c2327c998aa0a87626b4f3ffe17ec861d960376f2bf568adbcdd5e6",
+        "780b05272c60c326e266ac1edce88aca2be3903923a30091a32ecd1043890f1b",
+        "13fb5ad2b8106ceb375987486caf34123c24aefa3cb9356c7a86093a2b67f1b3",
+        "f7ba4d5324e2b9c0cbec9b37a39e6a34d34ff2927bf5a2be4b17d8c0d4104c16",
+        "71cd591a53284f887d20741cfa37fb6fe0df8ffaf9abbb10d418e37fa2cba62c",
+        "0a41a3326df4bab5adef4032962e86bf6a51412804eb44102f1a5d8b1901fbf3",
+        "1b31841a4dea7846e43b4a14919532d18fe07a42d2b34347b8b30f98ea8bac33",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118220969,
+      "rootHash": "355c67291057f2a529caef56aabbb5e753b279b793308311b4dee2894451d291",
+      "treeSize": 4118220991
+    },
+    "signed_entry_timestamp": "MEQCIAxhgiPl7mXG2DaPLmKu+GwvQ9nThvHamzUYTbDGFC4rAiAoLCYShVA3S4n8MIIhlIYtwDkXRw7uXAbYznxMyO5Cbg=="
+  }
+}

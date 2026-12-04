@@ -1,0 +1,128 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-8018B66AB8AD465C",
+    "issued_at": "2026-12-04T01:02:45Z",
+    "input_claim": "github:LayerZero-Labs/LayerZero-v2@9c741e7f9790639537b1710a203bcdfd73b0b9ac",
+    "claim_type": "commit",
+    "predicates": [
+      {
+        "kind": "github_commit",
+        "owner": "LayerZero-Labs",
+        "repo": "LayerZero-v2",
+        "ref": "9c741e7f9790639537b1710a203bcdfd73b0b9ac"
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 3,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 3,
+      "independent_authorities_queried": 3,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for commit target 'github:LayerZero-Labs/LayerZero-v2@9c741e7f9790639537b1710a203bcdfd73b0b9ac' reached CORROBORATED across 3 independent authorities (github_commit_api, github_repo_api, github_web) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "github_commit_api",
+        "url": "https://api.github.com/repos/LayerZero-Labs/LayerZero-v2/commits/9c741e7f9790639537b1710a203bcdfd73b0b9ac",
+        "fetched_at": "2026-12-04T01:02:45Z",
+        "http_status": 200,
+        "raw_sha256": "f1fde00c7bf5efbd4a4001e6a603356e85483c63ca21c89c8e072f8476efe112",
+        "tls_leaf_sha256": "30988ded7e78994b5c3fc151977c0205cb15ee1eb247639751c5334f2b630e32",
+        "verbatim_excerpt": "GitHub commit 9c741e7f9790 date=2026-02-27T07:56:33Z msg='sync modules (#202)'",
+        "finding": "corroborates",
+        "latency_ms": 38645.5,
+        "structured": {
+          "sha": "9c741e7f9790639537b1710a203bcdfd73b0b9ac",
+          "date": "2026-02-27T07:56:33Z",
+          "message": "sync modules (#202)"
+        }
+      },
+      {
+        "authority": "github_repo_api",
+        "url": "https://api.github.com/repos/LayerZero-Labs/LayerZero-v2",
+        "fetched_at": "2026-12-04T01:02:45Z",
+        "http_status": 200,
+        "raw_sha256": "8ed05a2d9530093a5f2072058e3dca2b276e5f2d460da9363823e2df68ec4419",
+        "tls_leaf_sha256": "30988ded7e78994b5c3fc151977c0205cb15ee1eb247639751c5334f2b630e32",
+        "verbatim_excerpt": "GitHub repo LayerZero-Labs/LayerZero-v2 default_branch=main stars=808",
+        "finding": "corroborates",
+        "latency_ms": 31162.39,
+        "structured": {
+          "full_name": "LayerZero-Labs/LayerZero-v2",
+          "default_branch": "main",
+          "stars": 808,
+          "archived": false
+        }
+      },
+      {
+        "authority": "github_web",
+        "url": "https://github.com/LayerZero-Labs/LayerZero-v2/commit/9c741e7f9790639537b1710a203bcdfd73b0b9ac",
+        "fetched_at": "2026-12-04T01:02:45Z",
+        "http_status": 200,
+        "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tls_leaf_sha256": "7dc4d85cf1e310971225bc9a9257679043a243d70a3cc2a91cc5d389892c2776",
+        "verbatim_excerpt": "GitHub web HTTP 200 verified https://github.com/LayerZero-Labs/LayerZero-v2/commit/9c741e7f9790639537b1710a203bcdfd73b0b9ac",
+        "finding": "corroborates",
+        "latency_ms": 18663.43,
+        "structured": {
+          "url": "https://github.com/LayerZero-Labs/LayerZero-v2/commit/9c741e7f9790639537b1710a203bcdfd73b0b9ac",
+          "http_status": 200
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "9d2b32f6ead30e120481cff27194e8fade41e570786d8cd8819023fde31c5c84",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEUCIDH5w4cfSgCdgVs7CEyBclWywd/fAhq+DdKCG1u4tVS4AiEAo4eOM0bvjQF3Lh7ks9kVFFdHsSIkfUf1Jziz/j4O3WM=",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677a02fd94808e0e78f324c9d8431716d3e87f311c4992518bad4067583e98174870",
+    "log_index": 4240258147,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796346237,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240258147",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiI5ZDJiMzJmNmVhZDMwZTEyMDQ4MWNmZjI3MTk0ZThmYWRlNDFlNTcwNzg2ZDhjZDg4MTkwMjNmZGUzMWM1Yzg0In19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FVUNJREg1dzRjZlNnQ2RnVnM3Q0V5QmNsV3l3ZC9mQWhxK0RkS0NHMXU0dFZTNEFpRUFvNGVPTTBidmpRRjNMaDdrczlrVkZGZEhzU0lrZlVmMUp6aXovajRPM1dNPSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118353886\nGDMklUTLcfqspFZAm44BOoU3BqmzEa9+ovYRMLbBKjY=\n\n— rekor.sigstore.dev wNI9ajBFAiBWxznaSXrFA50zYUkcBHJ5bXlmdUB9jtXS6qQZzKfp5AIhAJ9uQXs6D8hXa4Y56oLr9jnEPbP3iA7NeZQOScguAyv8\n",
+      "hashes": [
+        "8ae31bc97d7a03eb465958bfdd47bc52469236f38870f1b8f23f5561fc070ede",
+        "bf7bcb0c0516bd714fe4b56a488d4ee68b40b1267b1f6c20018358bb8028999a",
+        "d15d09bf03c94a8834725e814fb7a704bb9d3ef7d3c220309573a9a5a0c3f7d5",
+        "bfc5792a7f44d46762fd05d08425a0c6005b73760bf5c6ddb0429c9bdb939d26",
+        "347ffe004cd0e41553fdecd98fefd839a04ad7451eac0a04877977c7f70b5c4e",
+        "7feb7d5f11e0fdc270a3ae1a89d72bdd154b5be5d5787cb148ea6d07fd34093a",
+        "3da1455202512ac0a76491682b3a153b57a16dca0ace75ff9483b405c5b504a9",
+        "121db75847dea57cfebf5f1d17fc1e463c249629b9e4d6e29078c521179ca39c",
+        "9a06cfb96c566a77c338c5169e8ce9b252dba2697a69901fdc6b403463615322",
+        "2594c4c334d9e62e400df01df19071c83eaecda9429304258024ddea860cea09",
+        "6a8015732f0b478f4b3b566d061dc7672a826d437a6f02441a7d3091e04d9702",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118353885,
+      "rootHash": "1833249544cb71faaca456409b8e013a853706a9b311af7ea2f61130b6c12a36",
+      "treeSize": 4118353886
+    },
+    "signed_entry_timestamp": "MEUCIQDmW+aqJGEppru0+8SoSgPDP8Sv93xwrA617Ide0fLwQAIgUAU/E7W8TMByFlEaYBKG+1LvjzA9XhgUc60npeoyQSw="
+  }
+}

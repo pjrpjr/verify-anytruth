@@ -1,0 +1,308 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-EA4528D33E204485",
+    "issued_at": "2026-12-04T01:08:03Z",
+    "input_claim": "sigstore.dev",
+    "claim_type": "domain",
+    "predicates": [
+      {
+        "kind": "domain_dns",
+        "domain": "sigstore.dev"
+      },
+      {
+        "kind": "domain_rdap",
+        "domain": "sigstore.dev"
+      },
+      {
+        "kind": "domain_ct",
+        "domain": "sigstore.dev"
+      },
+      {
+        "kind": "wayback",
+        "url": "https://sigstore.dev/",
+        "domain": "sigstore.dev"
+      },
+      {
+        "kind": "direct_tls",
+        "host": "sigstore.dev",
+        "port": 443
+      },
+      {
+        "kind": "http_probe",
+        "url": "https://sigstore.dev/",
+        "host": "sigstore.dev",
+        "scheme": "https"
+      }
+    ],
+    "reachable": false,
+    "corroborated_sources": 5,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": false,
+      "corroborated_sources": 5,
+      "independent_authorities_queried": 9,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for domain target 'sigstore.dev' reached CORROBORATED across 5 independent authorities (cloudflare_doh, crt_sh, direct_tls, google_doh, icann_rdap) with 0 contradictions (reachable=False).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "cloudflare_doh",
+        "url": "https://cloudflare-dns.com/dns-query?name=sigstore.dev&type=A",
+        "fetched_at": "2026-12-04T01:07:59Z",
+        "http_status": 200,
+        "raw_sha256": "f714de908874d3686645e8bb227daba0901f00eb1fb7999cae8ba3dac0f196fe",
+        "tls_leaf_sha256": "e3b02826789d653d224d3edacbe4e877cb7286fc4c922672f6226741ca57ad65",
+        "verbatim_excerpt": "Status=0 (NOERROR) AD=False A answers=['75.2.60.5', '99.83.231.61']",
+        "finding": "corroborates",
+        "latency_ms": 16914.32,
+        "structured": {
+          "domain": "sigstore.dev",
+          "record_type": "A",
+          "dns_status": 0,
+          "dnssec_ad": false,
+          "answers": [
+            "75.2.60.5",
+            "99.83.231.61"
+          ],
+          "answer_count": 2
+        }
+      },
+      {
+        "authority": "crt_sh",
+        "url": "https://crt.sh/?q=sigstore.dev&output=json",
+        "fetched_at": "2026-12-04T01:08:03Z",
+        "http_status": 200,
+        "raw_sha256": "ea0324b9cac3a25690a3205e53da1e5873562e24ae55495de049d0223dd656c6",
+        "tls_leaf_sha256": "2df480068fd09669247a39a59584e6132a87cff1699407009e5c1ff675965a87",
+        "verbatim_excerpt": "crt.sh CT entries=683 for sigstore.dev exact_match=True earliest=2021-03-03T19:12:39 latest_expiry=2026-11-29T07:59:24",
+        "finding": "corroborates",
+        "latency_ms": 21275.69,
+        "structured": {
+          "domain": "sigstore.dev",
+          "is_subdomain": false,
+          "exact_fqdn_in_ct": true,
+          "certificate_count": 683,
+          "earliest_not_before": "2021-03-03T19:12:39",
+          "latest_not_after": "2026-11-29T07:59:24",
+          "sample_issuers": [
+            "C=US, O=Google Trust Services, CN=WR3",
+            "C=US, O=Let's Encrypt, CN=YE1",
+            "C=US, O=Let's Encrypt, CN=YE2",
+            "C=US, O=Let's Encrypt, CN=YR1",
+            "C=US, O=Let's Encrypt, CN=YR2"
+          ]
+        }
+      },
+      {
+        "authority": "direct_tls",
+        "url": "tls://sigstore.dev:443",
+        "fetched_at": "2026-12-04T01:07:50Z",
+        "http_status": null,
+        "raw_sha256": "a1de325680acaa9f068503d52f760e016a4496705db8221a8897deb8dcec4eff",
+        "tls_leaf_sha256": "a1de325680acaa9f068503d52f760e016a4496705db8221a8897deb8dcec4eff",
+        "verbatim_excerpt": "TLS TLSv1.3 verified CN=www.sigstore.dev issuer=YE1 SANs=['sigstore.dev', 'www.sigstore.dev'] notAfter=2027-02-08T11:03:45Z",
+        "finding": "corroborates",
+        "latency_ms": 7854.42,
+        "structured": {
+          "leaf_sha256": "a1de325680acaa9f068503d52f760e016a4496705db8221a8897deb8dcec4eff",
+          "subject": "CN=www.sigstore.dev",
+          "subject_cn": "www.sigstore.dev",
+          "issuer": "CN=YE1,O=Let's Encrypt,C=US",
+          "issuer_cn": "YE1",
+          "sans": [
+            "sigstore.dev",
+            "www.sigstore.dev"
+          ],
+          "not_before": "2026-11-10T11:03:46Z",
+          "not_after": "2027-02-08T11:03:45Z",
+          "is_expired": false,
+          "not_yet_valid": false,
+          "is_self_signed": false,
+          "hostname_matches": true,
+          "serial_number": "5ee5a1dbf6716e0093afd0ce5de5dc20d6c",
+          "verified": true,
+          "tls_version": "TLSv1.3",
+          "cipher": "TLS_AES_128_GCM_SHA256",
+          "latency_ms": 7854.42
+        }
+      },
+      {
+        "authority": "google_ct_log_list",
+        "url": "https://www.gstatic.com/ct/log_list/v3/log_list.json",
+        "fetched_at": "2026-12-04T01:06:00Z",
+        "http_status": 200,
+        "raw_sha256": "07fd9eeebad20f0d94b8449b926007f978db2b2313e94811de1cfc6300eb0f14",
+        "tls_leaf_sha256": "385c9429b4c8150381d8b92459b422973ccf68d2d4c58f4e9ecd7c4af5ccd351",
+        "verbatim_excerpt": "Google CT Log List v3 version=99.0 operators=11 logs=26",
+        "finding": "neutral",
+        "latency_ms": 0.0,
+        "structured": {
+          "version": "99.0",
+          "operator_count": 11,
+          "log_count": 26
+        }
+      },
+      {
+        "authority": "google_doh",
+        "url": "https://dns.google/resolve?name=sigstore.dev&type=A",
+        "fetched_at": "2026-12-04T01:07:52Z",
+        "http_status": 200,
+        "raw_sha256": "83752c86bd69547678a239fbc5e01bfa4f693f6a9bbbbaa3dc6faf5a88938479",
+        "tls_leaf_sha256": "fd67aa456d26a858a672a42b526a52b43110c9e8ba187a8d7ecac3bbb18ccfe1",
+        "verbatim_excerpt": "Status=0 (NOERROR) AD=False A answers=['99.83.231.61', '75.2.60.5']",
+        "finding": "corroborates",
+        "latency_ms": 10134.41,
+        "structured": {
+          "domain": "sigstore.dev",
+          "record_type": "A",
+          "dns_status": 0,
+          "dnssec_ad": false,
+          "answers": [
+            "99.83.231.61",
+            "75.2.60.5"
+          ],
+          "answer_count": 2
+        }
+      },
+      {
+        "authority": "http_probe",
+        "url": "https://sigstore.dev/",
+        "fetched_at": "2026-12-04T01:07:59Z",
+        "http_status": null,
+        "raw_sha256": "4706a5d13c3e75de857751fb946a504c2659e9eb11e060affc31fa2b67ed9021",
+        "tls_leaf_sha256": null,
+        "verbatim_excerpt": "RemoteProtocolError: Server disconnected without sending a response.",
+        "finding": "error",
+        "latency_ms": 17157.63,
+        "structured": {
+          "reachable": false,
+          "tls_error": false,
+          "error": "RemoteProtocolError: Server disconnected without sending a response."
+        }
+      },
+      {
+        "authority": "icann_rdap",
+        "url": "https://pubapi.registry.google/rdap/domain/sigstore.dev",
+        "fetched_at": "2026-12-04T01:07:49Z",
+        "http_status": 200,
+        "raw_sha256": "9ded3d2aa254d153e06881a99a2db21271ef469b529fb0d1eec6a7d39e6882e2",
+        "tls_leaf_sha256": "b4b83109aa19d4bff24baff3ca38a57a7e6daa2791139b3ff3771aaca9f22d22",
+        "verbatim_excerpt": "RDAP domain=sigstore.dev registered=2021-02-18T20:44:18.826Z expires=2027-02-18T20:44:18.826Z registrar=1API GmbH status=['client transfer prohibited']",
+        "finding": "corroborates",
+        "latency_ms": 7300.42,
+        "structured": {
+          "domain": "sigstore.dev",
+          "queried_host": "sigstore.dev",
+          "is_parent_apex_lookup": false,
+          "registered": true,
+          "registration_date": "2021-02-18T20:44:18.826Z",
+          "registration_year": 2021,
+          "expiration_date": "2027-02-18T20:44:18.826Z",
+          "domain_age_days": 2114,
+          "registrar": "1API GmbH",
+          "status": [
+            "client transfer prohibited"
+          ],
+          "nameservers": [
+            "ns-cloud-a1.googledomains.com",
+            "ns-cloud-a2.googledomains.com",
+            "ns-cloud-a3.googledomains.com",
+            "ns-cloud-a4.googledomains.com"
+          ]
+        }
+      },
+      {
+        "authority": "wayback_availability",
+        "url": "https://archive.org/wayback/available?url=https%3A%2F%2Fsigstore.dev%2F",
+        "fetched_at": "2026-12-04T01:07:50Z",
+        "http_status": 200,
+        "raw_sha256": "de2f9d86122d8622e2464c2c705b7e484746987b760699f50795721ef2908d56",
+        "tls_leaf_sha256": "5186c5ec3d3e7b93a7466222166194428b7cf889350284a6d0c840e796cb1a4d",
+        "verbatim_excerpt": "Wayback closest snapshot available=True timestamp=20261202104148 status=200",
+        "finding": "neutral",
+        "latency_ms": 7457.72,
+        "structured": {
+          "target": "https://sigstore.dev/",
+          "has_snapshot": true,
+          "closest_timestamp": "20261202104148",
+          "closest_status": "200",
+          "closest_url": "http://web.archive.org/web/20261202104148/https://www.sigstore.dev/"
+        }
+      },
+      {
+        "authority": "wayback_cdx",
+        "url": "https://web.archive.org/cdx/search/cdx?url=https%3A%2F%2Fsigstore.dev%2F&output=json&limit=-3&fastLatest=true&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest",
+        "fetched_at": "2026-12-04T01:07:50Z",
+        "http_status": 200,
+        "raw_sha256": "feaaab135d2a21ddf2eb3be853242b716ade0fe886e2474962c0d32b28491e04",
+        "tls_leaf_sha256": "5186c5ec3d3e7b93a7466222166194428b7cf889350284a6d0c840e796cb1a4d",
+        "verbatim_excerpt": "Wayback CDX snapshots=3 timestamps=['20261202051227', '20261202074203', '20261202104148']",
+        "finding": "neutral",
+        "latency_ms": 4920.31,
+        "structured": {
+          "target": "https://sigstore.dev/",
+          "snapshot_count": 3,
+          "timestamps": [
+            "20261202051227",
+            "20261202074203",
+            "20261202104148"
+          ],
+          "statuses": [
+            "200",
+            "200",
+            "200"
+          ]
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "de8d7d0f759723f9cf2146cd1d3b6dbd22566571fc849b0d5b09397108b7920b",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEYCIQCcD/zZUQG8y6QkQ80V0306vG0bMI10qgjO0Mk06qZWCAIhAM6N7cKcjBD+ai42gzcGkKuJyIUjklT6yWk/MAJxFjQs",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677a1be8c32886f03087972b4a53a5b0c7d4155ce2ff39b9732e0c0ff959c955319d",
+    "log_index": 4240320282,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796346503,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240320282",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiJkZThkN2QwZjc1OTcyM2Y5Y2YyMTQ2Y2QxZDNiNmRiZDIyNTY2NTcxZmM4NDliMGQ1YjA5Mzk3MTA4Yjc5MjBiIn19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FWUNJUUNjRC96WlVRRzh5NlFrUTgwVjAzMDZ2RzBiTUkxMHFnak8wTWswNnFaV0NBSWhBTTZON2NLY2pCRCthaTQyZ3pjR2tLdUp5SVVqa2xUNnlXay9NQUp4RmpRcyIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118416023\nIjIl7cSYTXuLioxpzoKoE4Vcll1FBQO0QJfS2FfJkyU=\n\n— rekor.sigstore.dev wNI9ajBEAiBVwzfFJ0zBigZk9XMysSskYUAoFLvPW7o1XBezIe/MfAIgEXXPVWwE/DSfGOYvA13uhztajT2pnpK7+pEXq96hCsw=\n",
+      "hashes": [
+        "a3484679d4233e4d3715070f17b6ce8902e5e83b25be23bb6012bb16a6861e31",
+        "2b98937889f381156d61160f432fe8bee8fe85b7c08d7f104932b7745faaa6b5",
+        "3eef2022741b1b3d5bfb522bc6ee841984ee41b504cca6835b3d2f6a271c5837",
+        "12de88a22f4ae3928d7a5bf7a1be7f4c97014055e0e4af33c9924875d5d7f8c0",
+        "096de3d5da29cfbfc6990fe90ddf1365c99be57a942c4f6a6a8c7129fae9d21e",
+        "d5006ec78bc932c1a54271c56e54dddf0c5aafe27bd1ccf0af7ab9637d239e28",
+        "cea90d67e1b48af3e62b607a24c892db7244293910d13ad47abcfa2aeaa34f4e",
+        "b32d1779d6124d06a5457876b1697249b0b9fd809cdb7274e6fac6f7785e9fa7",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118416020,
+      "rootHash": "223225edc4984d7b8b8a8c69ce82a813855c965d450503b44097d2d857c99325",
+      "treeSize": 4118416023
+    },
+    "signed_entry_timestamp": "MEUCIQCzLgRrLnBXk9LloaxFfjXtV5K0xaVAkQUEKuvTanf7EAIgcEpunFDMQjdKEAAUYpywl1COUZuQQgKSoVMOWK1eaRg="
+  }
+}

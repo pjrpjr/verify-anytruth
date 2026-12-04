@@ -1,0 +1,148 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-24A4B65840D14106",
+    "issued_at": "2026-12-04T01:00:13Z",
+    "input_claim": "sec:TXN FY2025 revenue 17682000000",
+    "claim_type": "sec_claim",
+    "predicates": [
+      {
+        "kind": "sec_filing",
+        "ticker": "TXN",
+        "cik": null,
+        "fiscal_year": 2025,
+        "metric": "revenue",
+        "claimed_value": 17682000000.0
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 2,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 2,
+      "independent_authorities_queried": 3,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for sec_claim target 'TXN' reached CORROBORATED across 2 independent authorities (sec_edgar_submissions, sec_edgar_xbrl) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "sec_edgar_submissions",
+        "url": "https://data.sec.gov/submissions/CIK0000097476.json",
+        "fetched_at": "2026-12-04T01:00:13Z",
+        "http_status": 200,
+        "raw_sha256": "7400115d6a6d7208ea93ed4ca45c785ca937a317fd9ed6a4d0276dca05f2d329",
+        "tls_leaf_sha256": "3608e7061392ac1b3a13b9f4f782f0412c8b047411791def96cd8b6213dd871f",
+        "verbatim_excerpt": "SEC EDGAR entity=TEXAS INSTRUMENTS INC CIK0000097476 tickers=['TXN'] latest_10K=['2026-02-06']",
+        "finding": "corroborates",
+        "latency_ms": 717.07,
+        "structured": {
+          "cik10": "0000097476",
+          "name": "TEXAS INSTRUMENTS INC",
+          "tickers": [
+            "TXN"
+          ],
+          "sic": "3674",
+          "sic_description": "Semiconductors & Related Devices",
+          "recent_annual_filings": [
+            "2026-02-06",
+            "2025-02-14",
+            "2024-02-02",
+            "2023-02-03",
+            "2022-02-04"
+          ]
+        }
+      },
+      {
+        "authority": "sec_edgar_tickers",
+        "url": "https://www.sec.gov/files/company_tickers.json",
+        "fetched_at": "2026-12-04T00:56:42Z",
+        "http_status": 200,
+        "raw_sha256": "fe885ef5c35775914e6f363d0f5008971608a07572d48d4c0eeee6d474e6f87a",
+        "tls_leaf_sha256": "2ffc96e50db9080c3250ff7d16d0a275f8f1c3ab870c828862f0e48e2f42defe",
+        "verbatim_excerpt": "SEC ticker TXN -> CIK0000097476 (TEXAS INSTRUMENTS INC)",
+        "finding": "neutral",
+        "latency_ms": 0.0,
+        "structured": {
+          "ticker": "TXN",
+          "cik10": "0000097476",
+          "title": "TEXAS INSTRUMENTS INC",
+          "found": true
+        }
+      },
+      {
+        "authority": "sec_edgar_xbrl",
+        "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000097476.json",
+        "fetched_at": "2026-12-04T01:00:13Z",
+        "http_status": 200,
+        "raw_sha256": "5ac0e3044f2368fe3dcce665440317bda9ce766feb27fd382e563593192ee80d",
+        "tls_leaf_sha256": "3608e7061392ac1b3a13b9f4f782f0412c8b047411791def96cd8b6213dd871f",
+        "verbatim_excerpt": "SEC XBRL corroborated TEXAS INSTRUMENTS INC RevenueFromContractWithCustomerExcludingAssessedTax=17,682,000,000 USD (end=2025-12-31, form=10-K, filed=2026-02-06)",
+        "finding": "corroborates",
+        "latency_ms": 878.69,
+        "structured": {
+          "cik10": "0000097476",
+          "entity_name": "TEXAS INSTRUMENTS INC",
+          "metric": "revenue",
+          "fiscal_year": 2025,
+          "xbrl_tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+          "observed_value_usd": 17682000000.0,
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "form": "10-K",
+          "filed": "2026-02-06",
+          "accession": "0000097476-26-000059",
+          "claimed_value_usd": 17682000000.0,
+          "relative_diff": 0.0
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "188cc975e5fe3cd6421ded19d21f005c0170bbc6352d6ce1f45a7a7bd191d23f",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEYCIQDk2huFUtlC5sf98zAsZnGBo5/iykEnVGcLn6g2SORwngIhAOpErUpC//7/0Lo9vjPVuniPnYDelFgpMOMrAV+JtdBp",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677a53735d8abdfd92242dba7001adc45b09568b295b3b56ca5e4fdaa083e11128b8",
+    "log_index": 4240207522,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796346020,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240207522",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiIxODhjYzk3NWU1ZmUzY2Q2NDIxZGVkMTlkMjFmMDA1YzAxNzBiYmM2MzUyZDZjZTFmNDVhN2E3YmQxOTFkMjNmIn19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FWUNJUURrMmh1RlV0bEM1c2Y5OHpBc1puR0JvNS9peWtFblZHY0xuNmcyU09Sd25nSWhBT3BFclVwQy8vNy8wTG85dmpQVnVuaVBuWURlbEZncE1PTXJBVitKdGRCcCIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118303262\nMA+pu2YvW6unRnUqJRrXb9WVRP4AV/FdXmw3FudwIrM=\n\n— rekor.sigstore.dev wNI9ajBFAiEAygHdD9NpMA5X7xBxDXgmmBGN9F0VRaCFllA85nWnJTYCIDmVTkEVkmEhL1h0TYT665G6JZn30Z8lt7nnMfn8usdR\n",
+      "hashes": [
+        "adb7624a78364f6868551060c59b049be4fbc840136d73fe7266580ad1f54c61",
+        "ad700d22fb9473b6127742c58ea6f8c4e8f333bb3bed31892caf1a68e3f4d95c",
+        "51a9d887dde52968e723b80a696fe66e0cf7a385694e59f9e92755f6e3d1bd3a",
+        "b14b4db332ff0ebd86b1a0aa5e5caef3f502bc07421acfdb92a42267482fffad",
+        "e459bc9bd56925f7b3b4009a89f06fe3e5eba35ad678e424779189a748b974ad",
+        "fca22b7579f28e16659110c78f4a2f1a6451a3d0ac545d4f8002a23653f43b7b",
+        "e9bbb6da9a9957d00759d11fe6679de51f28d7de2a17b1028b5e39a1ceefe05a",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118303260,
+      "rootHash": "300fa9bb662f5baba746752a251ad76fd59544fe0057f15d5e6c3716e77022b3",
+      "treeSize": 4118303262
+    },
+    "signed_entry_timestamp": "MEYCIQChQPMmaN/Y/NfcU5j+8g4QLM2X9Yx0xr+uWhxwX0zTUQIhAJvqp6HmqWKDUOMmuyYv4/nNxT0+tIU6hK++0PXJa07F"
+  }
+}

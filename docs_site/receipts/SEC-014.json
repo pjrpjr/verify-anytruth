@@ -1,0 +1,150 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-066D6E60B0204AD6",
+    "issued_at": "2026-12-04T00:58:58Z",
+    "input_claim": "sec:PANW FY2026 revenue 11480000000",
+    "claim_type": "sec_claim",
+    "predicates": [
+      {
+        "kind": "sec_filing",
+        "ticker": "PANW",
+        "cik": null,
+        "fiscal_year": 2026,
+        "metric": "revenue",
+        "claimed_value": 11480000000.0
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 2,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 2,
+      "independent_authorities_queried": 3,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for sec_claim target 'PANW' reached CORROBORATED across 2 independent authorities (sec_edgar_submissions, sec_edgar_xbrl) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "sec_edgar_submissions",
+        "url": "https://data.sec.gov/submissions/CIK0001327567.json",
+        "fetched_at": "2026-12-04T00:58:58Z",
+        "http_status": 200,
+        "raw_sha256": "2b703b9c13fcddbc89ef8c82ffdeb2dabc8c4720c6f2b23163f708e1cd028b9a",
+        "tls_leaf_sha256": "3608e7061392ac1b3a13b9f4f782f0412c8b047411791def96cd8b6213dd871f",
+        "verbatim_excerpt": "SEC EDGAR entity=Palo Alto Networks Inc CIK0001327567 tickers=['PANW'] latest_10K=['2026-09-10']",
+        "finding": "corroborates",
+        "latency_ms": 16591.68,
+        "structured": {
+          "cik10": "0001327567",
+          "name": "Palo Alto Networks Inc",
+          "tickers": [
+            "PANW"
+          ],
+          "sic": "3577",
+          "sic_description": "Computer Peripheral Equipment, NEC",
+          "recent_annual_filings": [
+            "2026-09-10",
+            "2025-08-29",
+            "2024-09-06",
+            "2023-09-01",
+            "2022-09-06"
+          ]
+        }
+      },
+      {
+        "authority": "sec_edgar_tickers",
+        "url": "https://www.sec.gov/files/company_tickers.json",
+        "fetched_at": "2026-12-04T00:56:42Z",
+        "http_status": 200,
+        "raw_sha256": "fe885ef5c35775914e6f363d0f5008971608a07572d48d4c0eeee6d474e6f87a",
+        "tls_leaf_sha256": "2ffc96e50db9080c3250ff7d16d0a275f8f1c3ab870c828862f0e48e2f42defe",
+        "verbatim_excerpt": "SEC ticker PANW -> CIK0001327567 (Palo Alto Networks Inc)",
+        "finding": "neutral",
+        "latency_ms": 0.0,
+        "structured": {
+          "ticker": "PANW",
+          "cik10": "0001327567",
+          "title": "Palo Alto Networks Inc",
+          "found": true
+        }
+      },
+      {
+        "authority": "sec_edgar_xbrl",
+        "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001327567.json",
+        "fetched_at": "2026-12-04T00:58:58Z",
+        "http_status": 200,
+        "raw_sha256": "a1e58d53a63189c6a2ff057acc503008366212e312d0eb429c0cdea613c5561c",
+        "tls_leaf_sha256": "3608e7061392ac1b3a13b9f4f782f0412c8b047411791def96cd8b6213dd871f",
+        "verbatim_excerpt": "SEC XBRL corroborated PALO ALTO NETWORKS, INC RevenueFromContractWithCustomerExcludingAssessedTax=11,480,000,000 USD (end=2026-07-31, form=10-K, filed=2026-09-10)",
+        "finding": "corroborates",
+        "latency_ms": 18244.03,
+        "structured": {
+          "cik10": "0001327567",
+          "entity_name": "PALO ALTO NETWORKS, INC",
+          "metric": "revenue",
+          "fiscal_year": 2026,
+          "xbrl_tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+          "observed_value_usd": 11480000000.0,
+          "period_start": "2025-08-01",
+          "period_end": "2026-07-31",
+          "form": "10-K",
+          "filed": "2026-09-10",
+          "accession": "0001327567-26-000023",
+          "claimed_value_usd": 11480000000.0,
+          "relative_diff": 0.0
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "6a240b20083e2973ec7624f108c36d34599fc3a0448c4a1015c1306878640e78",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEUCID1zGPA/pnpqDmrXiOoP+aEFlqY4BjFnSnYEoXdnZi8+AiEA3+U/ilUJhwH/df+nbapjMZGKNlvD4D0n9XbJm2OOso8=",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677a644061d1b0b2941c76154cc12b3138e49c11a27d96c88c3213a53d50c407a361",
+    "log_index": 4240197339,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796345953,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240197339",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiI2YTI0MGIyMDA4M2UyOTczZWM3NjI0ZjEwOGMzNmQzNDU5OWZjM2EwNDQ4YzRhMTAxNWMxMzA2ODc4NjQwZTc4In19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FVUNJRDF6R1BBL3BucHFEbXJYaU9vUCthRUZscVk0QmpGblNuWUVvWGRuWmk4K0FpRUEzK1UvaWxVSmh3SC9kZituYmFwak1aR0tObHZENEQwbjlYYkptMk9Pc284PSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118293086\nI0DehlKuG3ZNr0sNi7C10Nbf5iunqCwmgfbCaBcmTXQ=\n\n— rekor.sigstore.dev wNI9ajBEAiAmwJDQX7nWJ5pJY7EZFxGxNJBGP2SCnIPRwviEPDlIvQIgJppFHO3UU3I5Yhu4FeNSictQmTk/OVE5F4v5sQv6OSI=\n",
+      "hashes": [
+        "84228ad858062feae7ad3db42348b17a4375334e7844a47d36d6b8206f555c8d",
+        "3b09e0e1508a05b878c755adbd0b3d20039d848c45743096553ef50caa8f52b9",
+        "836d058b0c3e09d06d8f94d297ca2ea2f3097102cdacc952721f20176cf61fa4",
+        "06f90aa6aeba49db82ec0facb7286d758a83143bd5ecf90054f70ecc64dc8c49",
+        "1b6453f884105f27f73917717cf3882492ba1f3d7ec63549b90658a6d2a5a2b4",
+        "e1a7fe56e90937354a9e36423c5f956ecc076e76e3a9a3e0ae780ce5170aee47",
+        "08168e52f13fe93531e89def3a76ad139e7a8946e3b29214d95279759d467b07",
+        "5c0c0cac9455fd348e8d1db751637b2962af62e7d32d3ffddb010282e1d2fa09",
+        "da1dfef5adaa40bb508dcd554bf1440a4cfe3cc9faf9389b82b5130967a63b88",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118293077,
+      "rootHash": "2340de8652ae1b764daf4b0d8bb0b5d0d6dfe62ba7a82c2681f6c26817264d74",
+      "treeSize": 4118293086
+    },
+    "signed_entry_timestamp": "MEYCIQCvldn4jr/I2clTfAfSK95G6TPVi8ONJZw7sdTc1WyGTgIhAPstjR3sJnfqCFfbszg6J0ayAc1XoQZdkwfitdJJhr96"
+  }
+}

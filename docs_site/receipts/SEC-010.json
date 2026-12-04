@@ -1,0 +1,152 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-9FC1A702E5B84A9F",
+    "issued_at": "2026-12-04T00:58:16Z",
+    "input_claim": "sec:SNOW FY2026 revenue 4683946000",
+    "claim_type": "sec_claim",
+    "predicates": [
+      {
+        "kind": "sec_filing",
+        "ticker": "SNOW",
+        "cik": null,
+        "fiscal_year": 2026,
+        "metric": "revenue",
+        "claimed_value": 4683946000.0
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 2,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 2,
+      "independent_authorities_queried": 3,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for sec_claim target 'SNOW' reached CORROBORATED across 2 independent authorities (sec_edgar_submissions, sec_edgar_xbrl) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "sec_edgar_submissions",
+        "url": "https://data.sec.gov/submissions/CIK0001640147.json",
+        "fetched_at": "2026-12-04T00:58:16Z",
+        "http_status": 200,
+        "raw_sha256": "0d44351f2bebed6a8f8b5a34874fa49e85e26b0cd5eee86238c0e93d05ae0ffb",
+        "tls_leaf_sha256": "3608e7061392ac1b3a13b9f4f782f0412c8b047411791def96cd8b6213dd871f",
+        "verbatim_excerpt": "SEC EDGAR entity=Snowflake Inc. CIK0001640147 tickers=['SNOW'] latest_10K=['2026-03-20']",
+        "finding": "corroborates",
+        "latency_ms": 8840.16,
+        "structured": {
+          "cik10": "0001640147",
+          "name": "Snowflake Inc.",
+          "tickers": [
+            "SNOW"
+          ],
+          "sic": "7372",
+          "sic_description": "Services-Prepackaged Software",
+          "recent_annual_filings": [
+            "2026-03-20",
+            "2025-03-21",
+            "2024-03-26",
+            "2023-03-29"
+          ]
+        }
+      },
+      {
+        "authority": "sec_edgar_tickers",
+        "url": "https://www.sec.gov/files/company_tickers.json",
+        "fetched_at": "2026-12-04T00:56:42Z",
+        "http_status": 200,
+        "raw_sha256": "fe885ef5c35775914e6f363d0f5008971608a07572d48d4c0eeee6d474e6f87a",
+        "tls_leaf_sha256": "2ffc96e50db9080c3250ff7d16d0a275f8f1c3ab870c828862f0e48e2f42defe",
+        "verbatim_excerpt": "SEC ticker SNOW -> CIK0001640147 (Snowflake Inc.)",
+        "finding": "neutral",
+        "latency_ms": 0.0,
+        "structured": {
+          "ticker": "SNOW",
+          "cik10": "0001640147",
+          "title": "Snowflake Inc.",
+          "found": true
+        }
+      },
+      {
+        "authority": "sec_edgar_xbrl",
+        "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001640147.json",
+        "fetched_at": "2026-12-04T00:58:16Z",
+        "http_status": 200,
+        "raw_sha256": "9d2289f4d9810ef19dfd4f5eef8c90b406db14947ca4b6fcb36dca6c41383144",
+        "tls_leaf_sha256": "3608e7061392ac1b3a13b9f4f782f0412c8b047411791def96cd8b6213dd871f",
+        "verbatim_excerpt": "SEC XBRL corroborated SNOWFLAKE INC. RevenueFromContractWithCustomerExcludingAssessedTax=4,683,946,000 USD (end=2026-01-31, form=10-K, filed=2026-03-20)",
+        "finding": "corroborates",
+        "latency_ms": 19822.96,
+        "structured": {
+          "cik10": "0001640147",
+          "entity_name": "SNOWFLAKE INC.",
+          "metric": "revenue",
+          "fiscal_year": 2026,
+          "xbrl_tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+          "observed_value_usd": 4683946000.0,
+          "period_start": "2025-02-01",
+          "period_end": "2026-01-31",
+          "form": "10-K",
+          "filed": "2026-03-20",
+          "accession": "0001640147-26-000008",
+          "claimed_value_usd": 4683946000.0,
+          "relative_diff": 0.0
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "6d8e5a3c7f75b6ac17f4746a1a9f2acc5d33445438e5311aa2a0cd8b421e56ad",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEUCIBX+gc5U1jYSMMSDhxSkl5AYZOrwTTI978rA/eXWPXMMAiEA0taXOsVxG4C6v0Y5eZ0la33rxYyMkLlVdXM9fR4Auos=",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677ad02d9f822e29c123e0b69ee584c8c9b9a467167c8b01841106dd1ee8e8a3ab14",
+    "log_index": 4240190564,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796345919,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240190564",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiI2ZDhlNWEzYzdmNzViNmFjMTdmNDc0NmExYTlmMmFjYzVkMzM0NDU0MzhlNTMxMWFhMmEwY2Q4YjQyMWU1NmFkIn19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FVUNJQlgrZ2M1VTFqWVNNTVNEaHhTa2w1QVlaT3J3VFRJOTc4ckEvZVhXUFhNTUFpRUEwdGFYT3NWeEc0QzZ2MFk1ZVowbGEzM3J4WXlNa0xsVmRYTTlmUjRBdW9zPSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118286310\njGAdz2/pT5roYH8+59QcEOUYYH/DvUgVk2jJDEvfS2k=\n\n— rekor.sigstore.dev wNI9ajBEAiACYTsePWDCceDEromAne5R0fSmQxGDddyOFXqPPamQNwIgFZrvp/l/8luGG3aug2FLl0cbeqhJNCyNVBr/dsTLuFI=\n",
+      "hashes": [
+        "6a6c19bef73988d969dffa65013976c6ee6ddd7406921de4052bc64786d909e8",
+        "e7a0feab600e8d220b8458b8947cbcc61af667af91912bfef847b73f4bcb8efa",
+        "9570b5019a1bd2a018a83e2e642a53fcd821bbf37f6a759508107af242e128b9",
+        "b44275867b3f9f30a0f389f21549a68dbed335409dcbfdf573a4c4acda8eec33",
+        "f1c89f5e77db61b629d125c96cb1d559ab65f189c8e34a3f8d0f965a1bb4c256",
+        "0d8500e61c488daaae43580b3ca8bd3539d6cf46187fc1e25c69d5fae7b286d6",
+        "04fe2685f469b281d2db641b9fc3b358684235e437325ee63917af2b7f666d11",
+        "2f923fe85aead752284894755a994801bc33254112a1d2d7e7e876bc5c2d7576",
+        "7886a5ceccbff4dfdd6f0c7bc838e36573d21b1c01a94530de747442f169d0fd",
+        "0908f73bb565553a900fbaea4d4493c8a28fd94a5e407190de795c2bd4dc70bd",
+        "e03b1a8cd46ee3bc2b195cb0bb51ad37436b94e44465c5417a844fecfba51fe5",
+        "7dd3a4950caa371cd49749be3554a5e9d4797f7ac7717a7fef4a6010fa9d47ad",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118286302,
+      "rootHash": "8c601dcf6fe94f9ae8607f3ee7d41c10e518607fc3bd48159368c90c4bdf4b69",
+      "treeSize": 4118286310
+    },
+    "signed_entry_timestamp": "MEQCICyVhhN+oouqrblVi51mNcHm1NrVg7VQAaFdpQzO5Xh7AiAzl9nxF/OL0ss3lMCqjUW1p0h31vhw9zAzncyVUHbZvA=="
+  }
+}

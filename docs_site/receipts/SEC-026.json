@@ -1,0 +1,153 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-E974CB05FD564402",
+    "issued_at": "2026-12-04T01:00:04Z",
+    "input_claim": "sec:V FY2026 revenue 45903000000",
+    "claim_type": "sec_claim",
+    "predicates": [
+      {
+        "kind": "sec_filing",
+        "ticker": "V",
+        "cik": null,
+        "fiscal_year": 2026,
+        "metric": "revenue",
+        "claimed_value": 45903000000.0
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 2,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 2,
+      "independent_authorities_queried": 3,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for sec_claim target 'V' reached CORROBORATED across 2 independent authorities (sec_edgar_submissions, sec_edgar_xbrl) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "sec_edgar_submissions",
+        "url": "https://data.sec.gov/submissions/CIK0001403161.json",
+        "fetched_at": "2026-12-04T01:00:04Z",
+        "http_status": 200,
+        "raw_sha256": "a4dadd56ff8b5a09c19cd7a86d385ec38197aae0379223c395d56b5f00ac6913",
+        "tls_leaf_sha256": "3608e7061392ac1b3a13b9f4f782f0412c8b047411791def96cd8b6213dd871f",
+        "verbatim_excerpt": "SEC EDGAR entity=VISA INC. CIK0001403161 tickers=['V'] latest_10K=['2026-11-05']",
+        "finding": "corroborates",
+        "latency_ms": 762.12,
+        "structured": {
+          "cik10": "0001403161",
+          "name": "VISA INC.",
+          "tickers": [
+            "V"
+          ],
+          "sic": "7389",
+          "sic_description": "Services-Business Services, NEC",
+          "recent_annual_filings": [
+            "2026-11-05",
+            "2025-11-06",
+            "2024-11-13",
+            "2023-11-15",
+            "2022-11-16"
+          ]
+        }
+      },
+      {
+        "authority": "sec_edgar_tickers",
+        "url": "https://www.sec.gov/files/company_tickers.json",
+        "fetched_at": "2026-12-04T00:56:42Z",
+        "http_status": 200,
+        "raw_sha256": "fe885ef5c35775914e6f363d0f5008971608a07572d48d4c0eeee6d474e6f87a",
+        "tls_leaf_sha256": "2ffc96e50db9080c3250ff7d16d0a275f8f1c3ab870c828862f0e48e2f42defe",
+        "verbatim_excerpt": "SEC ticker V -> CIK0001403161 (VISA INC.)",
+        "finding": "neutral",
+        "latency_ms": 0.0,
+        "structured": {
+          "ticker": "V",
+          "cik10": "0001403161",
+          "title": "VISA INC.",
+          "found": true
+        }
+      },
+      {
+        "authority": "sec_edgar_xbrl",
+        "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001403161.json",
+        "fetched_at": "2026-12-04T01:00:04Z",
+        "http_status": 200,
+        "raw_sha256": "ac85fe9b07ad93c9794908d5537c5ebe2f3551af882c3b84fba87bd1b0d76023",
+        "tls_leaf_sha256": "3608e7061392ac1b3a13b9f4f782f0412c8b047411791def96cd8b6213dd871f",
+        "verbatim_excerpt": "SEC XBRL corroborated VISA INC. RevenueFromContractWithCustomerExcludingAssessedTax=45,903,000,000 USD (end=2026-09-30, form=10-K, filed=2026-11-05)",
+        "finding": "corroborates",
+        "latency_ms": 1389.47,
+        "structured": {
+          "cik10": "0001403161",
+          "entity_name": "VISA INC.",
+          "metric": "revenue",
+          "fiscal_year": 2026,
+          "xbrl_tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+          "observed_value_usd": 45903000000.0,
+          "period_start": "2025-10-01",
+          "period_end": "2026-09-30",
+          "form": "10-K",
+          "filed": "2026-11-05",
+          "accession": "0001403161-26-000134",
+          "claimed_value_usd": 45903000000.0,
+          "relative_diff": 0.0
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "4d4488210b475133a8a0d8381f2055e266a0e5d12c386f1eceb028389c058bcb",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEUCIQDo+wHVWa4nc4iKDcugqOlKAyID5WcYpyRf06/eaclP/AIgaMJYWavRyfhWdcbbMlkR3Q8wBeJJfBkx3+SfxZ8ujAE=",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677a9a5d45f2a721e47b24c7854d044ae1ab0ce8de6f115194187d1b249bfdc073e3",
+    "log_index": 4240206698,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796346013,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240206698",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiI0ZDQ0ODgyMTBiNDc1MTMzYThhMGQ4MzgxZjIwNTVlMjY2YTBlNWQxMmMzODZmMWVjZWIwMjgzODljMDU4YmNiIn19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FVUNJUURvK3dIVldhNG5jNGlLRGN1Z3FPbEtBeUlENVdjWXB5UmYwNi9lYWNsUC9BSWdhTUpZV2F2UnlmaFdkY2JiTWxrUjNROHdCZUpKZkJreDMrU2Z4Wjh1akFFPSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118302458\nB3hB235QDzlL2oHASLUZM0TQvsVzsCEN5y08gycv7ko=\n\n— rekor.sigstore.dev wNI9ajBFAiAn/FrAZV1e7TBoH3vAXbnnxIp7gCNlI61Bj9Ka330JYAIhAP5Vc8O1bkAnQNsRcZb0/nfOww0qXqYWu67H57nyiZDl\n",
+      "hashes": [
+        "82cc22cd788e9932f368d306ec56389f04dae46505917c6af351667bae81aa7c",
+        "157cc7e9e51a86840c0f0caf2b6ca0c90345929fd3fc8f9cec8a22344ad4a6e3",
+        "f2023e36f480d7e23da9f73a8da12837c8b18f823c3a3ce977c0d1b6c18497e2",
+        "3acb53301c8666205097ccdba24be6e9f7f963f0293a8956fbd23fa56e122782",
+        "b3882ffe1e5eae3b97f582b357d0d55e1bb676c1019702e7752665db5812df3a",
+        "93caa846381a189763e552541dfa35e687ae91e3974bbb2cfc3219ac390f0dac",
+        "d63bf953a3c8beea5f046b1ad1347c73cc3f84c59469c24905ee90e8fb10aa31",
+        "16e0756cbd4023627484b1c6c3a1c0335419aab057b5c86ce3e3f6ed4a4eb2f0",
+        "3fc92cb16968c488cbebed5c67d008d7c1ac251205033065474824052277c385",
+        "a5628f65b3c1f32bb3353ca93dbfd96dc9d7cc4e16f5a0c4f7954323eb6af756",
+        "912a2a29518322d5711cd8d57dbe31a53a5a758f17a9c189a08d58b7c9e64baf",
+        "e9bbb6da9a9957d00759d11fe6679de51f28d7de2a17b1028b5e39a1ceefe05a",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118302436,
+      "rootHash": "077841db7e500f394bda81c048b5193344d0bec573b0210de72d3c83272fee4a",
+      "treeSize": 4118302458
+    },
+    "signed_entry_timestamp": "MEQCIFdTSIBAbp8mkBng9m4YuMhinzSu6ygqCe8n+Gm4mvyEAiBgxfucrwAs4hOa/aX8KOVXX1g8kvx5B7h8oDEOCzya2Q=="
+  }
+}

@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling>=1.24.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "verify-anytruth"
+version = "0.1.0"
+description = "Universal multi-source reality triangulation oracle issuing RFC-8785 canonical cryptographically signed Verification Receipts anchored to Sigstore Rekor."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "httpx[http2,socks]>=0.27.0",
+    "cryptography>=43.0.0",
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "pydantic>=2.9.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+]
+
+[project.scripts]
+verify-anytruth = "verify_anytruth.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["verify_anytruth"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+filterwarnings = [
+    "error",
+]

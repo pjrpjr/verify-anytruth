@@ -1,0 +1,147 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-8A37D065E9F1445E",
+    "issued_at": "2026-12-04T01:00:38Z",
+    "input_claim": "pypi:cryptography",
+    "claim_type": "package",
+    "predicates": [
+      {
+        "kind": "software_package",
+        "ecosystem": "pypi",
+        "package": "cryptography",
+        "version": null
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 2,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 2,
+      "independent_authorities_queried": 3,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for package target 'pypi:cryptography' reached CORROBORATED across 2 independent authorities (deps_dev, pypi) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "deps_dev",
+        "url": "https://api.deps.dev/v3/systems/pypi/packages/cryptography",
+        "fetched_at": "2026-12-04T01:00:38Z",
+        "http_status": 200,
+        "raw_sha256": "fec9c931996050bbaac6a85cf3211f09e4542f94ba9561f5c2946705a0ee2c22",
+        "tls_leaf_sha256": "06bf8d154348e440f7db4fc6fe4d29ea13b994652d0713e918f138c4423b7b2e",
+        "verbatim_excerpt": "deps.dev indexed pypi:cryptography (161 versions)",
+        "finding": "corroborates",
+        "latency_ms": 10168.42,
+        "structured": {
+          "ecosystem": "pypi",
+          "package": "cryptography",
+          "version_count": 161,
+          "claimed_version_found": true
+        }
+      },
+      {
+        "authority": "google_osv",
+        "url": "https://api.osv.dev/v1/query",
+        "fetched_at": "2026-12-04T01:00:38Z",
+        "http_status": 200,
+        "raw_sha256": "a40ca332d2fe7eca0036118531236a12db578f68be92644fe8227a075523c7a1",
+        "tls_leaf_sha256": "f0017307c53b7ad1229d068b2f3e956117e5c71513becc397435196aec7eca04",
+        "verbatim_excerpt": "Google OSV queried PyPI:cryptography: 42 advisories (historical across all versions)",
+        "finding": "neutral",
+        "latency_ms": 5366.05,
+        "structured": {
+          "ecosystem": "PyPI",
+          "package": "cryptography",
+          "version": null,
+          "vuln_count": 42,
+          "vuln_ids": [
+            "GHSA-39hc-v87j-747x",
+            "GHSA-3ww4-gg4f-jr7f",
+            "GHSA-537c-gmf6-5ccf",
+            "GHSA-5cpq-8wj7-hf2v",
+            "GHSA-6vqw-3v5j-54x4",
+            "GHSA-79v4-65xg-pq4g",
+            "GHSA-9v9h-cgj8-h64p",
+            "GHSA-cf7p-gm2m-833m",
+            "GHSA-fcf9-3qw3-gxmj",
+            "GHSA-g6cj-pr64-35w5"
+          ]
+        }
+      },
+      {
+        "authority": "pypi",
+        "url": "https://pypi.org/pypi/cryptography/json",
+        "fetched_at": "2026-12-04T01:00:38Z",
+        "http_status": 200,
+        "raw_sha256": "1c3f4fea9ecfbfce3d6b03f9507dcbea9c1db81afb40cbbc20bd0e3349e212d7",
+        "tls_leaf_sha256": "15581c41023f078985314e7d4c4f8acabf05c7f697aeefcd3024e09839e20ce6",
+        "verbatim_excerpt": "pypi package cryptography latest=51.0.0 summary='cryptography is a package which provides cryptographic recipes and primitives to Python developers.'",
+        "finding": "corroborates",
+        "latency_ms": 6022.01,
+        "structured": {
+          "ecosystem": "pypi",
+          "package": "cryptography",
+          "latest_version": "51.0.0",
+          "claimed_version": null,
+          "found": true
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "228b5cca9a00af2a96e5a7e6ce841ff41283f9461e6e37b46ae069eba04f0ee5",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEYCIQCybFsUdkmGXfR2o36qvwvGygwkxAdP9rKdMn5GNoD5DQIhAOI0NPNCAPytN0vy/A2UEQtJQOjLPlc8UdJ0oq6RW/6r",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677a78f9843777ac951f553760e423e8056904fc9d5703fa6f4bd0949c29db35398c",
+    "log_index": 4240210970,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796346047,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240210970",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiIyMjhiNWNjYTlhMDBhZjJhOTZlNWE3ZTZjZTg0MWZmNDEyODNmOTQ2MWU2ZTM3YjQ2YWUwNjllYmEwNGYwZWU1In19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FWUNJUUN5YkZzVWRrbUdYZlIybzM2cXZ3dkd5Z3dreEFkUDlyS2RNbjVHTm9ENURRSWhBT0kwTlBOQ0FQeXROMHZ5L0EyVUVRdEpRT2pMUGxjOFVkSjBvcTZSVy82ciIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118306766\nuoRPqBmu+RzXThZduBxSxWCF4gkg9YQ+iMlLjElu6ME=\n\n— rekor.sigstore.dev wNI9ajBFAiAZiWnr7O3NW6+phckMgIlDnX06hxqZptyYWBVw6qp7cwIhALuFZEK58doGXbRMnLNcgHt07Iu8Xt6Aq0xJmsw6usxE\n",
+      "hashes": [
+        "6750bf10ff84f2b835b97944e8a98f25ba507e7746174dbb9e339e176505294a",
+        "d5658b1c6e8ec0dbca8ffa9c4f878498a94426612beb50aac4333224ed72da1b",
+        "b2d8d3e5264c33406c6924eb10a61c4199b175ab684ef10d4e6fb89d8e28d3e8",
+        "f31bfe47d6e1999b40a475f5540fe39ccfcf4224f902da9e50d5ab27f7efb08c",
+        "c16fecd14df5e1f613adbc099e0821724ad89ae4d306fc756499d10108905607",
+        "406a948954aa3c0d6541e9cf453adfd3796f1a70d55cf8a9b490898a2c7eadb5",
+        "ed9a3f3417009d60573aef5b868fc9c966765d4ca179e8d45f9b9dac997d3723",
+        "67e83f1a9bb925b48609c29f65d871cac0eb9c226befbae8b123578b6dc3ddfd",
+        "24c1fb786f47175305d0c679575a6a31f0b4a41df72b3c7f12cb8c6dface3755",
+        "78b96aeb0fe7ee85fc06187588199a429f3d380ecdeffeec23f7b93abe85e8c8",
+        "416c891c4a5c28850f38667f15db1ccca3649b69a9a678502dfc18d278a5d97d",
+        "4e104efc4725ecc782002360ce90fb6cd26ef4dd5ae4eaf6803b85a3c6bfc853",
+        "fca22b7579f28e16659110c78f4a2f1a6451a3d0ac545d4f8002a23653f43b7b",
+        "e9bbb6da9a9957d00759d11fe6679de51f28d7de2a17b1028b5e39a1ceefe05a",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118306708,
+      "rootHash": "ba844fa819aef91cd74e165db81c52c56085e20920f5843e88c94b8c496ee8c1",
+      "treeSize": 4118306766
+    },
+    "signed_entry_timestamp": "MEYCIQC2BfB9ef2PFZnLPqIhnUOpFbAomhndVvSDjN2qrZQHQwIhAJwM7ISZeLE0yDPLZs6wbEspl/YRzu8m5fOJEkyuhjl2"
+  }
+}

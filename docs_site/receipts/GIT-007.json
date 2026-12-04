@@ -1,0 +1,128 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-27CF8211C9274F89",
+    "issued_at": "2026-12-04T01:03:42Z",
+    "input_claim": "github:RustCrypto/AEADs@1ad3316086100abe545d3233bf30065fa54d78f7",
+    "claim_type": "commit",
+    "predicates": [
+      {
+        "kind": "github_commit",
+        "owner": "RustCrypto",
+        "repo": "AEADs",
+        "ref": "1ad3316086100abe545d3233bf30065fa54d78f7"
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 3,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 3,
+      "independent_authorities_queried": 3,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for commit target 'github:RustCrypto/AEADs@1ad3316086100abe545d3233bf30065fa54d78f7' reached CORROBORATED across 3 independent authorities (github_commit_api, github_repo_api, github_web) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "github_commit_api",
+        "url": "https://api.github.com/repos/RustCrypto/AEADs/commits/1ad3316086100abe545d3233bf30065fa54d78f7",
+        "fetched_at": "2026-12-04T01:03:42Z",
+        "http_status": 200,
+        "raw_sha256": "06d26c555ef773b7b4252d04153084234b40b4317ff08c3414850100084eb39f",
+        "tls_leaf_sha256": "30988ded7e78994b5c3fc151977c0205cb15ee1eb247639751c5334f2b630e32",
+        "verbatim_excerpt": "GitHub commit 1ad331608610 date=2026-11-13T19:33:45Z msg='Zero out in-place buffers on authentication failure (#897)'",
+        "finding": "corroborates",
+        "latency_ms": 14948.22,
+        "structured": {
+          "sha": "1ad3316086100abe545d3233bf30065fa54d78f7",
+          "date": "2026-11-13T19:33:45Z",
+          "message": "Zero out in-place buffers on authentication failure (#897)"
+        }
+      },
+      {
+        "authority": "github_repo_api",
+        "url": "https://api.github.com/repos/RustCrypto/AEADs",
+        "fetched_at": "2026-12-04T01:03:42Z",
+        "http_status": 200,
+        "raw_sha256": "44134a23fc8cb63baf3210eed8ede5c0730be7684468382d1288806cc5b6fba9",
+        "tls_leaf_sha256": "30988ded7e78994b5c3fc151977c0205cb15ee1eb247639751c5334f2b630e32",
+        "verbatim_excerpt": "GitHub repo RustCrypto/AEADs default_branch=master stars=978",
+        "finding": "corroborates",
+        "latency_ms": 5949.06,
+        "structured": {
+          "full_name": "RustCrypto/AEADs",
+          "default_branch": "master",
+          "stars": 978,
+          "archived": false
+        }
+      },
+      {
+        "authority": "github_web",
+        "url": "https://github.com/RustCrypto/AEADs/commit/1ad3316086100abe545d3233bf30065fa54d78f7",
+        "fetched_at": "2026-12-04T01:03:42Z",
+        "http_status": 200,
+        "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tls_leaf_sha256": "7dc4d85cf1e310971225bc9a9257679043a243d70a3cc2a91cc5d389892c2776",
+        "verbatim_excerpt": "GitHub web HTTP 200 verified https://github.com/RustCrypto/AEADs/commit/1ad3316086100abe545d3233bf30065fa54d78f7",
+        "finding": "corroborates",
+        "latency_ms": 9663.17,
+        "structured": {
+          "url": "https://github.com/RustCrypto/AEADs/commit/1ad3316086100abe545d3233bf30065fa54d78f7",
+          "http_status": 200
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "da3cd3fa58c8383505c25f7a502bdd48041d60dda329131fae7700c05f1441d5",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEQCIGbAdBiBLoq1p1ocZ+mf1XSFJP4phEl7+mIwh5ewB9NOAiAVxMlQkQJCyC3p/QR9I6acnLP+Y46qiZvKi74ZG1o4xw==",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677aec73551b59b1eae959b4a7327291e0a482266fac161aae645b3e5d14c57dd963",
+    "log_index": 4240259706,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796346248,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240259706",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiJkYTNjZDNmYTU4YzgzODM1MDVjMjVmN2E1MDJiZGQ0ODA0MWQ2MGRkYTMyOTEzMWZhZTc3MDBjMDVmMTQ0MWQ1In19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FUUNJR2JBZEJpQkxvcTFwMW9jWittZjFYU0ZKUDRwaEVsNyttSXdoNWV3QjlOT0FpQVZ4TWxRa1FKQ3lDM3AvUVI5STZhY25MUCtZNDZxaVp2S2k3NFpHMW80eHc9PSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118355446\n1SOfgp09GVPNZx4KZ6ee3Ng1XojNcReE9WZpueadegk=\n\n— rekor.sigstore.dev wNI9ajBFAiEAut0SaDWYM6Ez4/pSkMIy7N7LqgiJSTpb7dTZdcUEAIICIEMeqNL2yVosfMlJ/sFdNNTHVTtTstWSUHbvyHguM47V\n",
+      "hashes": [
+        "a683a10308393d7eaac9e5682629e6159220dcc17c3dc6ffb25569244dfdc566",
+        "d1c5ee3a08368bc8699353bac41c77948059a548f08a03aa68d23a89fe975226",
+        "87557cd7b561338845ab71ea1155c3c96b1ffadec505a5f0002c362e3d61803f",
+        "67c4ae7d6d2fe5dba6a3667488b718e03825b6b2138fbd416069d43931cd547a",
+        "60255a1fb67ab72a43ff6595c1feef1b120aa86a17eb485a95346c157a55dace",
+        "02f5394c90152610ace3d0a594172fb09d84d8fa5ede2c3a932c81396682b203",
+        "c30886fa4fcaa20ac1ec2264050a9ea76b4bd51b85da6b6077ce494ad6b54637",
+        "f8426921d69d3c8cdec6a51368a33164d87b0b68f11757f8b8fdd1aec6b0a56d",
+        "c767561d9bc3e61325f01b345ac1a68a7c72b328846e6a90ed51f9431dd5a5c2",
+        "2594c4c334d9e62e400df01df19071c83eaecda9429304258024ddea860cea09",
+        "6a8015732f0b478f4b3b566d061dc7672a826d437a6f02441a7d3091e04d9702",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118355444,
+      "rootHash": "d5239f829d3d1953cd671e0a67a79edcd8355e88cd711784f56669b9e69d7a09",
+      "treeSize": 4118355446
+    },
+    "signed_entry_timestamp": "MEUCIE7jZBejMgJOpvL2oAp1dXjWTEzwRLPy5bFHNtJKK+3PAiEAmaDy2VjfIxIkhv7g+dW4LIOQqGLE1igeMH5MhAf1Ib8="
+  }
+}

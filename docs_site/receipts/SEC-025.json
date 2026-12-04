@@ -1,0 +1,154 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-4761D197353B41AD",
+    "issued_at": "2026-12-04T01:00:02Z",
+    "input_claim": "sec:JNJ FY2025 revenue 94193000000",
+    "claim_type": "sec_claim",
+    "predicates": [
+      {
+        "kind": "sec_filing",
+        "ticker": "JNJ",
+        "cik": null,
+        "fiscal_year": 2025,
+        "metric": "revenue",
+        "claimed_value": 94193000000.0
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 2,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 2,
+      "independent_authorities_queried": 3,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for sec_claim target 'JNJ' reached CORROBORATED across 2 independent authorities (sec_edgar_submissions, sec_edgar_xbrl) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "sec_edgar_submissions",
+        "url": "https://data.sec.gov/submissions/CIK0000200406.json",
+        "fetched_at": "2026-12-04T01:00:02Z",
+        "http_status": 200,
+        "raw_sha256": "451ee55f1edad40883c7dd50b7fa9aebdc30cdffdbb79842397730ffa1eaf3dc",
+        "tls_leaf_sha256": "3608e7061392ac1b3a13b9f4f782f0412c8b047411791def96cd8b6213dd871f",
+        "verbatim_excerpt": "SEC EDGAR entity=JOHNSON & JOHNSON CIK0000200406 tickers=['JNJ'] latest_10K=['2026-02-11']",
+        "finding": "corroborates",
+        "latency_ms": 845.85,
+        "structured": {
+          "cik10": "0000200406",
+          "name": "JOHNSON & JOHNSON",
+          "tickers": [
+            "JNJ"
+          ],
+          "sic": "2834",
+          "sic_description": "Pharmaceutical Preparations",
+          "recent_annual_filings": [
+            "2026-02-11",
+            "2025-02-13",
+            "2024-02-16",
+            "2023-02-16",
+            "2022-02-17"
+          ]
+        }
+      },
+      {
+        "authority": "sec_edgar_tickers",
+        "url": "https://www.sec.gov/files/company_tickers.json",
+        "fetched_at": "2026-12-04T00:56:42Z",
+        "http_status": 200,
+        "raw_sha256": "fe885ef5c35775914e6f363d0f5008971608a07572d48d4c0eeee6d474e6f87a",
+        "tls_leaf_sha256": "2ffc96e50db9080c3250ff7d16d0a275f8f1c3ab870c828862f0e48e2f42defe",
+        "verbatim_excerpt": "SEC ticker JNJ -> CIK0000200406 (JOHNSON & JOHNSON)",
+        "finding": "neutral",
+        "latency_ms": 0.0,
+        "structured": {
+          "ticker": "JNJ",
+          "cik10": "0000200406",
+          "title": "JOHNSON & JOHNSON",
+          "found": true
+        }
+      },
+      {
+        "authority": "sec_edgar_xbrl",
+        "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000200406.json",
+        "fetched_at": "2026-12-04T01:00:02Z",
+        "http_status": 200,
+        "raw_sha256": "9ce98e50414e9a6704eaf485e1868c2298c6ae36acc85a82c0a3737485303be7",
+        "tls_leaf_sha256": "3608e7061392ac1b3a13b9f4f782f0412c8b047411791def96cd8b6213dd871f",
+        "verbatim_excerpt": "SEC XBRL corroborated Johnson & Johnson RevenueFromContractWithCustomerExcludingAssessedTax=94,193,000,000 USD (end=2025-12-28, form=10-K, filed=2026-02-11)",
+        "finding": "corroborates",
+        "latency_ms": 1372.49,
+        "structured": {
+          "cik10": "0000200406",
+          "entity_name": "Johnson & Johnson",
+          "metric": "revenue",
+          "fiscal_year": 2025,
+          "xbrl_tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+          "observed_value_usd": 94193000000.0,
+          "period_start": "2024-12-30",
+          "period_end": "2025-12-28",
+          "form": "10-K",
+          "filed": "2026-02-11",
+          "accession": "0000200406-26-000016",
+          "claimed_value_usd": 94193000000.0,
+          "relative_diff": 0.0
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "3f82cad6e5a6f4caff5fde615354ec6115a310e665bef8100043d4b98b6fdce1",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEQCIHEJ2hjPlxTMlO83dHRZssuOMiZXyTFkYFy92W5JbegFAiAEtZmRmUF7+ORL30HrPXDKwZQnwkpLCqNShGEEGwJ3wQ==",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677a5912ef8a3110c265607a8411353cf7a4cc2ce2468358f8348cc0745014457670",
+    "log_index": 4240206462,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796346011,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240206462",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiIzZjgyY2FkNmU1YTZmNGNhZmY1ZmRlNjE1MzU0ZWM2MTE1YTMxMGU2NjViZWY4MTAwMDQzZDRiOThiNmZkY2UxIn19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FUUNJSEVKMmhqUGx4VE1sTzgzZEhSWnNzdU9NaVpYeVRGa1lGeTkyVzVKYmVnRkFpQUV0Wm1SbVVGNytPUkwzMEhyUFhES3daUW53a3BMQ3FOU2hHRUVHd0ozd1E9PSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118302220\ngEASSJoxlTgHZ64bB9k9r72JaHpiaQ2LW5KOnSdiAP4=\n\n— rekor.sigstore.dev wNI9ajBEAiBsnCjvex5zuMaQNHZpBisJ5AnMa1akPh9C1cmx5jyWcAIgAUzCC1yDd4IVlZYXdVmGj6nNLNz16lLytmeuiuUnCX0=\n",
+      "hashes": [
+        "bbbd6b73e0dbdddaa9badc2b780067af676d26a1289488672ecf5701a234192d",
+        "622f2cbbdaf3dc2d6b3bf9d33e02c75314056e82bf6f6d22216ffdc66292c757",
+        "397866f555d94141440e7711dd176219ea075253787225a71188250e3a00c829",
+        "1626188c13cfc866602f33f7477d2697b20d95841291af920bd1f9a0a00401d7",
+        "8a38f6f2f223444bc603b2e83cdc3ca21989ac43cf15480003e98bd2d29ca72c",
+        "62c6d856025866f4022d71be94cec804dd3675e5303091ddc69c7fd1a95fc583",
+        "32e1cfe77cde027a26855cd4393c78a3aea7b0b056b0be4ea8fe7bd1b3c3b8b4",
+        "4433a380fa36033c6b2e18a9d73e911321eabfd437e71070ef57a389c40744da",
+        "4157d11fb5ab58212fb7a63121a91283e6f505a7bb5db105c2531c2f9384f88c",
+        "9161634798e1dd8043ff461c904da67d0cf9c32a8401c35c27997d7fc484e39a",
+        "a5628f65b3c1f32bb3353ca93dbfd96dc9d7cc4e16f5a0c4f7954323eb6af756",
+        "912a2a29518322d5711cd8d57dbe31a53a5a758f17a9c189a08d58b7c9e64baf",
+        "e9bbb6da9a9957d00759d11fe6679de51f28d7de2a17b1028b5e39a1ceefe05a",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118302200,
+      "rootHash": "804012489a3195380767ae1b07d93dafbd89687a62690d8b5b928e9d276200fe",
+      "treeSize": 4118302220
+    },
+    "signed_entry_timestamp": "MEUCIQCYDY0qxdC+tjhBblcdEc7xuqr1ZOk6w4aOc7Uz5Pt/EQIgXA8Us1orimNdAVLXjCGqwIu8d8ZFb9d1XDUKD3qmBQc="
+  }
+}

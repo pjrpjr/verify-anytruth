@@ -1,0 +1,142 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-5C5DB824092B4585",
+    "issued_at": "2026-12-04T01:14:12Z",
+    "input_claim": "doi:10.1038/s41467-022-28034-z",
+    "claim_type": "doi",
+    "predicates": [
+      {
+        "kind": "academic_doi",
+        "doi": "10.1038/s41467-022-28034-z"
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 2,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 2,
+      "independent_authorities_queried": 2,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for doi target '10.1038/s41467-022-28034-z' reached CORROBORATED across 2 independent authorities (crossref, openalex) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "crossref",
+        "url": "https://api.crossref.org/works/10.1038%2Fs41467-022-28034-z",
+        "fetched_at": "2026-12-04T01:14:12Z",
+        "http_status": 200,
+        "raw_sha256": "b45dbc7661d24a0dd2c5ffcb07618613d186b968ee3891e2d3286af700c70170",
+        "tls_leaf_sha256": "246af379fee8eb945c8260a2a15942eb79891feee11973c6761e618a42b76931",
+        "verbatim_excerpt": "Crossref title='Microbiome differential abundance methods produce different results across 38 datasets' years=[2022] type=journal-article retracted=False authors=['Jacob T. Nearing', 'Gavin M. Douglas', 'Molly G. Hayes']",
+        "finding": "corroborates",
+        "latency_ms": 1231.28,
+        "structured": {
+          "doi": "10.1038/s41467-022-28034-z",
+          "title": "Microbiome differential abundance methods produce different results across 38 datasets",
+          "years": [
+            2022
+          ],
+          "type": "journal-article",
+          "publisher": "Springer Science and Business Media LLC",
+          "is_retracted": false,
+          "retraction_detail": null,
+          "authors": [
+            "Jacob T. Nearing",
+            "Gavin M. Douglas",
+            "Molly G. Hayes",
+            "Jocelyn MacDonald",
+            "Dhwani K. Desai",
+            "Nicole Allward",
+            "Casey M. A. Jones",
+            "Robyn J. Wright",
+            "Akhilesh S. Dhanani",
+            "André M. Comeau"
+          ]
+        }
+      },
+      {
+        "authority": "openalex",
+        "url": "https://api.openalex.org/works/https://doi.org/10.1038/s41467-022-28034-z",
+        "fetched_at": "2026-12-04T01:14:12Z",
+        "http_status": 200,
+        "raw_sha256": "2104b0f0fdec2e8a6050b7ddf0c165831ece1418d4a41370008a1d0ed54d856a",
+        "tls_leaf_sha256": "dd28cc0e8e47028cc574b450286a5064016b431831391293ac673f8464ec8b1a",
+        "verbatim_excerpt": "OpenAlex title='Microbiome differential abundance methods produce different results across 38 datasets' year=2022 is_retracted=False authors=['Jacob T. Nearing', 'Gavin M. Douglas', 'Molly G. Hayes']",
+        "finding": "corroborates",
+        "latency_ms": 1663.01,
+        "structured": {
+          "doi": "10.1038/s41467-022-28034-z",
+          "openalex_id": "https://openalex.org/W4205364647",
+          "title": "Microbiome differential abundance methods produce different results across 38 datasets",
+          "publication_year": 2022,
+          "is_retracted": false,
+          "cited_by_count": 1255,
+          "authors": [
+            "Jacob T. Nearing",
+            "Gavin M. Douglas",
+            "Molly G. Hayes",
+            "Jocelyn MacDonald",
+            "Dhwani Desai",
+            "Nicole E. McCormick",
+            "Casey M. A. Jones",
+            "Robyn Wright",
+            "Akhilesh S. Dhanani",
+            "A. Comeau"
+          ]
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "37024c8c3439ed2c6b6455a1ed19db776bef9e381024561c3032da745f2bc08d",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEYCIQCKTHD920YwVnWLi2lIjvQs391XZA3rnzaNiUCiawpZ0AIhAKZ95+YB8gdpip0N5UO9Ew0+O4/Ebnrbm9k46iKxnlA8",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677a4666b44550a1929fdfc9525b43cb736fd835a11d60f633574fb244b0b83132ac",
+    "log_index": 4240396723,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796346856,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240396723",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiIzNzAyNGM4YzM0MzllZDJjNmI2NDU1YTFlZDE5ZGI3NzZiZWY5ZTM4MTAyNDU2MWMzMDMyZGE3NDVmMmJjMDhkIn19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FWUNJUUNLVEhEOTIwWXdWbldMaTJsSWp2UXMzOTFYWkEzcm56YU5pVUNpYXdwWjBBSWhBS1o5NStZQjhnZHBpcDBONVVPOUV3MCtPNC9FYm5yYm05azQ2aUt4bmxBOCIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118492462\npFqXjqze1MywkjYGZGuPfw0Fg5mlKO5OjSQxwFugo3Y=\n\n— rekor.sigstore.dev wNI9ajBFAiACELAI0Syyf1op+phXlV5Zo0+UiAXoh9rkm2BXm6IDbAIhAMaf4/pIPL4CXe+CC4+qj/2JC/Z6n5nH6D3SMmyyiGbV\n",
+      "hashes": [
+        "ccaa0183094cb12befcd388208309b7add762a113d87aec702a65f7603a3c912",
+        "461a0f21ce709cdfda535f0d51be1da66e73fe77f3da56823d17e7d5bc850563",
+        "93f9e5c547c6027981ba12c566ef994639b633afae98436af098275123fd0667",
+        "263bc2bd08cde2ad3f997f053b4c1a5df35dbb02806377dccb3a4ced3d609e6b",
+        "360c371d8ae481495e3993dbbe8ce14ee6f0914babc42f5c774574c20eca227e",
+        "96a01500781ecef3d32e539437aeef43a367fa443e7d9fa65f16a7a4615f78e6",
+        "92c5ea499223735cdc6cb823ce0dca4963805c82047f90c74400789479636e55",
+        "01cdabdf577b9942ca5641e5d47b0dbebbfca741537850270b7d3c08bb902e87",
+        "e29cab2a3cdca5e07bbe84edff40fdd8ec6cbd8e2d25f56efed5a58009a75e04",
+        "b32d1779d6124d06a5457876b1697249b0b9fd809cdb7274e6fac6f7785e9fa7",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118492461,
+      "rootHash": "a45a978eacded4ccb0923606646b8f7f0d058399a528ee4e8d2431c05ba0a376",
+      "treeSize": 4118492462
+    },
+    "signed_entry_timestamp": "MEQCIDByUHbDnQpMV3OjwI9Ezr93ihka1iD/LjjP/iyq7AdZAiAiizWHX7WNfFZF669Oa+lMk53KHVco/7/flK/WWM2UUw=="
+  }
+}

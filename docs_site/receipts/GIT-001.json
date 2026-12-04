@@ -1,0 +1,127 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-7ED7968045FB440F",
+    "issued_at": "2026-12-04T01:01:16Z",
+    "input_claim": "github:transmissions11/solmate@89365b880c4f3c786bdd453d4b8e8fe410344a69",
+    "claim_type": "commit",
+    "predicates": [
+      {
+        "kind": "github_commit",
+        "owner": "transmissions11",
+        "repo": "solmate",
+        "ref": "89365b880c4f3c786bdd453d4b8e8fe410344a69"
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 3,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 3,
+      "independent_authorities_queried": 3,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for commit target 'github:transmissions11/solmate@89365b880c4f3c786bdd453d4b8e8fe410344a69' reached CORROBORATED across 3 independent authorities (github_commit_api, github_repo_api, github_web) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "github_commit_api",
+        "url": "https://api.github.com/repos/transmissions11/solmate/commits/89365b880c4f3c786bdd453d4b8e8fe410344a69",
+        "fetched_at": "2026-12-04T01:01:16Z",
+        "http_status": 200,
+        "raw_sha256": "011f279970a1a489680285ddff67e61dc96a54b7a4f3acebc6286618a1e6c655",
+        "tls_leaf_sha256": "30988ded7e78994b5c3fc151977c0205cb15ee1eb247639751c5334f2b630e32",
+        "verbatim_excerpt": "GitHub commit 89365b880c4f date=2025-07-21T22:24:38Z msg='📝 Update LICENSE'",
+        "finding": "corroborates",
+        "latency_ms": 10260.7,
+        "structured": {
+          "sha": "89365b880c4f3c786bdd453d4b8e8fe410344a69",
+          "date": "2025-07-21T22:24:38Z",
+          "message": "📝 Update LICENSE"
+        }
+      },
+      {
+        "authority": "github_repo_api",
+        "url": "https://api.github.com/repos/transmissions11/solmate",
+        "fetched_at": "2026-12-04T01:01:16Z",
+        "http_status": 200,
+        "raw_sha256": "48551d3509085c51995ef2618b7c983ce8bc80b5dc21b0e24dadb82bba558629",
+        "tls_leaf_sha256": "30988ded7e78994b5c3fc151977c0205cb15ee1eb247639751c5334f2b630e32",
+        "verbatim_excerpt": "GitHub repo transmissions11/solmate default_branch=main stars=4292",
+        "finding": "corroborates",
+        "latency_ms": 9187.92,
+        "structured": {
+          "full_name": "transmissions11/solmate",
+          "default_branch": "main",
+          "stars": 4292,
+          "archived": false
+        }
+      },
+      {
+        "authority": "github_web",
+        "url": "https://github.com/transmissions11/solmate/commit/89365b880c4f3c786bdd453d4b8e8fe410344a69",
+        "fetched_at": "2026-12-04T01:01:16Z",
+        "http_status": 200,
+        "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tls_leaf_sha256": "7dc4d85cf1e310971225bc9a9257679043a243d70a3cc2a91cc5d389892c2776",
+        "verbatim_excerpt": "GitHub web HTTP 200 verified https://github.com/transmissions11/solmate/commit/89365b880c4f3c786bdd453d4b8e8fe410344a69",
+        "finding": "corroborates",
+        "latency_ms": 10037.62,
+        "structured": {
+          "url": "https://github.com/transmissions11/solmate/commit/89365b880c4f3c786bdd453d4b8e8fe410344a69",
+          "http_status": 200
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "c194e361fd1c3fa8d45ac71d48f9cc9295a558e66dd7a0c518529b51a1097187",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEQCIHtARteXfBH6NEpHJyX1OrcqmHgjadIJL72WbTTqAVPJAiBdBewzj/ox2iaqrvzoW4bZ6NakGVeASgWp+oPL3vHbCA==",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677a924ea6814e8b7d520eb3a24c74fafdce9174af9c7157e1fba9863c0ba1f649e4",
+    "log_index": 4240228251,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796346123,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240228251",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiJjMTk0ZTM2MWZkMWMzZmE4ZDQ1YWM3MWQ0OGY5Y2M5Mjk1YTU1OGU2NmRkN2EwYzUxODUyOWI1MWExMDk3MTg3In19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FUUNJSHRBUnRlWGZCSDZORXBISnlYMU9yY3FtSGdqYWRJSkw3MldiVFRxQVZQSkFpQmRCZXd6ai9veDJpYXFydnpvVzRiWjZOYWtHVmVBU2dXcCtvUEwzdkhiQ0E9PSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118324022\ntFtQyd3ROhCDJKhTGWeO+WvOQUt2NVx21iUmydTqXgQ=\n\n— rekor.sigstore.dev wNI9ajBFAiEA6oKqEJB056T85uTVsBvy85WSBhLuvhXwX6RJOIOGFmkCIFNd4HHflKFWq0FdQ/Co2tRZ0P5lzxQGqg4N8U1/v/5z\n",
+      "hashes": [
+        "8b45cb3759526d02dffbbc9e887ca24c0d1f4a50f76a2dcc3319383506a0807e",
+        "030b928230c090406022827dd76810e9aa8c7d03e09cf4af0688dde571a2eb6b",
+        "b55218f67c5c3af2df7bcdfa3a1d8af13b148ef7567cd479f32dafdd8ed35100",
+        "88d378d75f786136233d7735c0b37914ead3c173a6be6fda8c761e831e279917",
+        "739197f584431bc8f771d375fa349d5c4ef9f084a6db946b5249b4f0786188d1",
+        "8ac5bcda6a6859b27a2590fa80e031ad10d4b6abb6ef18fde8f37b4e7ec01681",
+        "112d2de5235892110846e1fbdc47a07cfafd7d31bafcbeb434de5dfaa61c936e",
+        "47fc2c97f7fe032e87c2d41ab4051c5562a83ef68e223a6eb896a1d650845052",
+        "eedc1af1c4ad128bb858e097c6e9c3e43433bd62cc679115076a94f638456368",
+        "06a1f9bcfd3c5c0447bfdbe0aea71bef8121e1022ba57e56f42ebaa59839a0b0",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118323989,
+      "rootHash": "b45b50c9ddd13a108324a85319678ef96bce414b76355c76d62526c9d4ea5e04",
+      "treeSize": 4118324022
+    },
+    "signed_entry_timestamp": "MEUCIQCn0U4byrBGqIKjQAL3PYUmKaSTogPBx2CT3UYgy3fbFwIgHo93uR7UEenOuJhF1jMOkVEjWLE59xZiAbodLvK52D0="
+  }
+}

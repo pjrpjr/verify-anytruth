@@ -1,0 +1,351 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-41DE024D39C3469F",
+    "issued_at": "2026-12-04T01:15:02Z",
+    "input_claim": "coinbase.com",
+    "claim_type": "domain",
+    "predicates": [
+      {
+        "kind": "domain_dns",
+        "domain": "coinbase.com"
+      },
+      {
+        "kind": "domain_rdap",
+        "domain": "coinbase.com"
+      },
+      {
+        "kind": "domain_ct",
+        "domain": "coinbase.com"
+      },
+      {
+        "kind": "wayback",
+        "url": "https://coinbase.com/",
+        "domain": "coinbase.com"
+      },
+      {
+        "kind": "direct_tls",
+        "host": "coinbase.com",
+        "port": 443
+      },
+      {
+        "kind": "http_probe",
+        "url": "https://coinbase.com/",
+        "host": "coinbase.com",
+        "scheme": "https"
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 5,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 5,
+      "independent_authorities_queried": 10,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for domain target 'coinbase.com' reached CORROBORATED across 5 independent authorities (certspotter_ct, cloudflare_doh, direct_tls, google_doh, icann_rdap) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "certspotter_ct",
+        "url": "https://api.certspotter.com/v1/issuances?domain=coinbase.com&include_subdomains=false&expand=dns_names&expand=issuer",
+        "fetched_at": "2026-12-04T01:15:02Z",
+        "http_status": 200,
+        "raw_sha256": "16b7c55402504dfd379d30345612518b5a6b367023eb9e8436dcef5b65f232cf",
+        "tls_leaf_sha256": "8fae1268226b46d088115798c1b976a5304dc6d2ee2cc8c7a063b7c585a534fa",
+        "verbatim_excerpt": "Certspotter CT issuances=31 for coinbase.com exact_match=True issuers=['Amazon Trust Services', 'Google Trust Services']",
+        "finding": "corroborates",
+        "latency_ms": 7219.52,
+        "structured": {
+          "domain": "coinbase.com",
+          "is_subdomain": false,
+          "exact_fqdn_in_ct": true,
+          "certificate_count": 31,
+          "sample_issuers": [
+            "Amazon Trust Services",
+            "Google Trust Services"
+          ],
+          "dns_names": [
+            "*.base.app",
+            "*.base.dev",
+            "*.cdp.coinbase.com",
+            "*.cloud.coinbase.com",
+            "*.coinbase-corp.com",
+            "*.coinbase-external.com",
+            "*.coinbase.com",
+            "*.commerce.coinbase.com",
+            "*.console.cloud.coinbase.com",
+            "*.consumer.coinbase.com"
+          ]
+        }
+      },
+      {
+        "authority": "cloudflare_doh",
+        "url": "https://cloudflare-dns.com/dns-query?name=coinbase.com&type=A",
+        "fetched_at": "2026-12-04T01:14:45Z",
+        "http_status": 200,
+        "raw_sha256": "85dbb2a5685441dad7c1e200536a1f9d91c21f9a4986e97a2e96d9925312c411",
+        "tls_leaf_sha256": "e3b02826789d653d224d3edacbe4e877cb7286fc4c922672f6226741ca57ad65",
+        "verbatim_excerpt": "Status=0 (NOERROR) AD=False A answers=['104.18.35.15', '172.64.152.241']",
+        "finding": "corroborates",
+        "latency_ms": 4556.75,
+        "structured": {
+          "domain": "coinbase.com",
+          "record_type": "A",
+          "dns_status": 0,
+          "dnssec_ad": false,
+          "answers": [
+            "104.18.35.15",
+            "172.64.152.241"
+          ],
+          "answer_count": 2
+        }
+      },
+      {
+        "authority": "crt_sh",
+        "url": "https://crt.sh/?q=coinbase.com&output=json",
+        "fetched_at": "2026-12-04T01:14:55Z",
+        "http_status": null,
+        "raw_sha256": "a00dc56303576df9ab3bcd4dc3ce3a4110eea3d92d3423c62e0c10923e61cd36",
+        "tls_leaf_sha256": null,
+        "verbatim_excerpt": "ReadTimeout:",
+        "finding": "error",
+        "latency_ms": 14555.71,
+        "structured": {
+          "error": "ReadTimeout: "
+        }
+      },
+      {
+        "authority": "direct_tls",
+        "url": "tls://coinbase.com:443",
+        "fetched_at": "2026-12-04T01:14:44Z",
+        "http_status": null,
+        "raw_sha256": "88113a06a08c5810c163e855dc71def97b48f6eb4e398c00d4412a978f757c5f",
+        "tls_leaf_sha256": "88113a06a08c5810c163e855dc71def97b48f6eb4e398c00d4412a978f757c5f",
+        "verbatim_excerpt": "TLS TLSv1.3 verified CN=coinbase.com issuer=WE1 SANs=['coinbase.com', '*.cdp.coinbase.com'] notAfter=2027-02-17T03:13:05Z",
+        "finding": "corroborates",
+        "latency_ms": 3994.01,
+        "structured": {
+          "leaf_sha256": "88113a06a08c5810c163e855dc71def97b48f6eb4e398c00d4412a978f757c5f",
+          "subject": "CN=coinbase.com",
+          "subject_cn": "coinbase.com",
+          "issuer": "CN=WE1,O=Google Trust Services,C=US",
+          "issuer_cn": "WE1",
+          "sans": [
+            "coinbase.com",
+            "*.cdp.coinbase.com"
+          ],
+          "not_before": "2026-11-19T02:13:20Z",
+          "not_after": "2027-02-17T03:13:05Z",
+          "is_expired": false,
+          "not_yet_valid": false,
+          "is_self_signed": false,
+          "hostname_matches": true,
+          "serial_number": "4d817ca21d2c550e97cf102ab4e93d",
+          "verified": true,
+          "tls_version": "TLSv1.3",
+          "cipher": "TLS_AES_256_GCM_SHA384",
+          "latency_ms": 3994.01
+        }
+      },
+      {
+        "authority": "google_ct_log_list",
+        "url": "https://www.gstatic.com/ct/log_list/v3/log_list.json",
+        "fetched_at": "2026-12-04T01:14:15Z",
+        "http_status": 200,
+        "raw_sha256": "07fd9eeebad20f0d94b8449b926007f978db2b2313e94811de1cfc6300eb0f14",
+        "tls_leaf_sha256": "385c9429b4c8150381d8b92459b422973ccf68d2d4c58f4e9ecd7c4af5ccd351",
+        "verbatim_excerpt": "Google CT Log List v3 version=99.0 operators=11 logs=26",
+        "finding": "neutral",
+        "latency_ms": 0.0,
+        "structured": {
+          "version": "99.0",
+          "operator_count": 11,
+          "log_count": 26
+        }
+      },
+      {
+        "authority": "google_doh",
+        "url": "https://dns.google/resolve?name=coinbase.com&type=A",
+        "fetched_at": "2026-12-04T01:14:44Z",
+        "http_status": 200,
+        "raw_sha256": "daa28ee03469720d2127b6f6da2c6ce5e02ed093bce86678bd2263085578ce4f",
+        "tls_leaf_sha256": "fd67aa456d26a858a672a42b526a52b43110c9e8ba187a8d7ecac3bbb18ccfe1",
+        "verbatim_excerpt": "Status=0 (NOERROR) AD=False A answers=['172.64.152.241', '104.18.35.15']",
+        "finding": "corroborates",
+        "latency_ms": 4067.3,
+        "structured": {
+          "domain": "coinbase.com",
+          "record_type": "A",
+          "dns_status": 0,
+          "dnssec_ad": false,
+          "answers": [
+            "172.64.152.241",
+            "104.18.35.15"
+          ],
+          "answer_count": 2
+        }
+      },
+      {
+        "authority": "http_probe",
+        "url": "https://www.coinbase.com/",
+        "fetched_at": "2026-12-04T01:14:45Z",
+        "http_status": 403,
+        "raw_sha256": "0a5b17cb354a60ace7d1d9eb893486af4a3d83363212d7b31287e2dc9292f29e",
+        "tls_leaf_sha256": "b701b853a5bfbe3e339b40e481e9a7324709b5a113bc5f40313049c9eaa14d48",
+        "verbatim_excerpt": "HTTP 403 access-control/rate-limit gate at https://www.coinbase.com/",
+        "finding": "neutral",
+        "latency_ms": 5015.33,
+        "structured": {
+          "requested_url": "https://coinbase.com/",
+          "final_url": "https://www.coinbase.com/",
+          "http_status": 403,
+          "redirect_count": 1,
+          "redirect_chain": [
+            "https://coinbase.com/",
+            "https://www.coinbase.com/"
+          ],
+          "content_type": "text/html; charset=UTF-8",
+          "content_kind": "non_2xx",
+          "body_bytes": 5588,
+          "visible_text_len": 0,
+          "title": "",
+          "is_editorial": false,
+          "is_fake_200": false,
+          "trap_signals": [],
+          "reachable": true,
+          "access_gated_or_ratelimited": true
+        }
+      },
+      {
+        "authority": "icann_rdap",
+        "url": "https://rdap.verisign.com/com/v1/domain/coinbase.com",
+        "fetched_at": "2026-12-04T01:14:44Z",
+        "http_status": 200,
+        "raw_sha256": "5e6d6d8ba4aebf2f12ce6f557b738754d0baa0ac5080f167e0882716089ff07c",
+        "tls_leaf_sha256": "838234f672849da03c1ebdf529f480ae1933422dfea68888fff1b26ac887d2a4",
+        "verbatim_excerpt": "RDAP domain=coinbase.com registered=2011-07-02T18:23:22Z expires=2028-07-02T18:23:22Z registrar=MarkMonitor Inc. status=['client delete prohibited', 'client transfer prohibited', 'client update prohibited']",
+        "finding": "corroborates",
+        "latency_ms": 4295.58,
+        "structured": {
+          "domain": "coinbase.com",
+          "queried_host": "coinbase.com",
+          "is_parent_apex_lookup": false,
+          "registered": true,
+          "registration_date": "2011-07-02T18:23:22Z",
+          "registration_year": 2011,
+          "expiration_date": "2028-07-02T18:23:22Z",
+          "domain_age_days": 5633,
+          "registrar": "MarkMonitor Inc.",
+          "status": [
+            "client delete prohibited",
+            "client transfer prohibited",
+            "client update prohibited",
+            "server delete prohibited",
+            "server transfer prohibited",
+            "server update prohibited"
+          ],
+          "nameservers": [
+            "sam.ns.cloudflare.com",
+            "sue.ns.cloudflare.com"
+          ]
+        }
+      },
+      {
+        "authority": "wayback_availability",
+        "url": "https://archive.org/wayback/available?url=https%3A%2F%2Fcoinbase.com%2F",
+        "fetched_at": "2026-12-04T01:14:44Z",
+        "http_status": 200,
+        "raw_sha256": "8a64b3c569e12860b21c274d55e2d2b9b0f6372af04cef595c6d0f3828255400",
+        "tls_leaf_sha256": "5186c5ec3d3e7b93a7466222166194428b7cf889350284a6d0c840e796cb1a4d",
+        "verbatim_excerpt": "Wayback closest snapshot available=True timestamp=20261202144207 status=200",
+        "finding": "neutral",
+        "latency_ms": 4424.24,
+        "structured": {
+          "target": "https://coinbase.com/",
+          "has_snapshot": true,
+          "closest_timestamp": "20261202144207",
+          "closest_status": "200",
+          "closest_url": "http://web.archive.org/web/20261202144207/https://www.coinbase.com/"
+        }
+      },
+      {
+        "authority": "wayback_cdx",
+        "url": "https://web.archive.org/cdx/search/cdx?url=https%3A%2F%2Fcoinbase.com%2F&output=json&limit=-3&fastLatest=true&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest",
+        "fetched_at": "2026-12-04T01:14:44Z",
+        "http_status": 200,
+        "raw_sha256": "508f05ad82fc0ed1c286a7aadc85f611de9bc24bd4eb53e03264f74e6aef961a",
+        "tls_leaf_sha256": "5186c5ec3d3e7b93a7466222166194428b7cf889350284a6d0c840e796cb1a4d",
+        "verbatim_excerpt": "Wayback CDX snapshots=3 timestamps=['20261201114718', '20261202041817', '20261202144207']",
+        "finding": "neutral",
+        "latency_ms": 4435.97,
+        "structured": {
+          "target": "https://coinbase.com/",
+          "snapshot_count": 3,
+          "timestamps": [
+            "20261201114718",
+            "20261202041817",
+            "20261202144207"
+          ],
+          "statuses": [
+            "403",
+            "403",
+            "200"
+          ]
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "f4f6e473d5271add2743eb07f162a9a6190c22a2dcc4591b2561fc7d04448b31",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEYCIQCpUjdEzrxSOugf9mA0rKUMj9AJvjnA6Py1oJNK711TXAIhAIuunWJu/9wiDlVpUMPg1iH+N2TsCIaLaM2f8+FPM9fN",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677ab574e41024c8c726a3fe267b31133369cf95ba8d74b817d66bc4088dafb7883f",
+    "log_index": 4240402464,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796346908,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240402464",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiJmNGY2ZTQ3M2Q1MjcxYWRkMjc0M2ViMDdmMTYyYTlhNjE5MGMyMmEyZGNjNDU5MWIyNTYxZmM3ZDA0NDQ4YjMxIn19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FWUNJUUNwVWpkRXpyeFNPdWdmOW1BMHJLVU1qOUFKdmpuQTZQeTFvSk5LNzExVFhBSWhBSXV1bldKdS85d2lEbFZwVU1QZzFpSCtOMlRzQ0lhTGFNMmY4K0ZQTTlmTiIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118498208\n2AerPetjmJiQMJW7Z1Hegx6NHt9o7+koJZzzvjhb8vM=\n\n— rekor.sigstore.dev wNI9ajBGAiEAjB/LxJyfO/Y7PeUV97q2BadO24LySj+KCnqb0vLGp5cCIQD9+ljZuIzyQFAMzGhhMZtxaQf0w6mHT7ucuZB7OQF6KA==\n",
+      "hashes": [
+        "a6f989caf868ca3815ea4ad9643bfddb8884b99759c82c35d097a2bde6af36ed",
+        "e7703802fee4cc642817e51828d5bf622279babffc903efa9607c2ab64ba4ca7",
+        "60acf97c30c827c173245f6b3783db0840581ba80467820a29a8ccd32e6b3beb",
+        "662b5969ebb26af0a4716fea902ce41c6702beaca1cdddceda0a277293a18b74",
+        "e71a2957a3deddaae9a6ebb4fdd52181eca96daba232f0881cc7f2066d4bd7cc",
+        "d64f0147e80f070fc224b54d8c25f4273762fd37e9919732aff5bae5f76b9e6f",
+        "7c858ee96111d851445cb6313238829dea921f8952dfc9f87d50aefe137dd01c",
+        "d2df2340b3aa521c8e11115e9bd85a14a779b746ca138e169526c85d2fa7eb56",
+        "aecfa24116a8a67acb1aee3d70a0558cbcfe7d5968920386f926c6341ae3a889",
+        "9585c3a77e562a84b530dc03eb166bb882171bb6480af9b4ff75dabdb5b4a906",
+        "e29cab2a3cdca5e07bbe84edff40fdd8ec6cbd8e2d25f56efed5a58009a75e04",
+        "b32d1779d6124d06a5457876b1697249b0b9fd809cdb7274e6fac6f7785e9fa7",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118498202,
+      "rootHash": "d807ab3deb639898903095bb6751de831e8d1edf68efe928259cf3be385bf2f3",
+      "treeSize": 4118498208
+    },
+    "signed_entry_timestamp": "MEUCIGOlbzS/qnSF9kjmSRAv8upTz/hgEyHom+VLt5HDvM9EAiEAkbLal8HVkrpG+gpuUgL8Sn1c7wDYZVIUD6aojd5KRG0="
+  }
+}

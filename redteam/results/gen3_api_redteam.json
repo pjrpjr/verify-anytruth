@@ -1,0 +1,601 @@
+{
+  "timestamp": "2026-12-04T00:46:32.458765+00:00",
+  "total_checks": 74,
+  "passed": 74,
+  "failed": 0,
+  "all_passed": true,
+  "checks": [
+    {
+      "id": "G3-01",
+      "category": "CORE",
+      "name": "GET /health returns 200 JSON",
+      "severity": "MEDIUM",
+      "passed": true,
+      "detail": "status=200 body={\"status\":\"ok\",\"version\":\"0.1.0\",\"public_mode\":true,\"allow_private_targets\":fals"
+    },
+    {
+      "id": "G3-02",
+      "category": "CORE",
+      "name": "GET /public-key exposes ECDSA P-256 PEM + key_id + Rekor log ID",
+      "severity": "MEDIUM",
+      "passed": true,
+      "detail": "status=200 keys=['algorithm', 'key_id', 'public_key_pem', 'pinned_rekor_log_id', 'pinned_rekor_public_key_pem']"
+    },
+    {
+      "id": "G3-03",
+      "category": "CORE",
+      "name": "GET /metrics returns 200",
+      "severity": "MEDIUM",
+      "passed": true,
+      "detail": "status=200"
+    },
+    {
+      "id": "G3-04",
+      "category": "CORE",
+      "name": "GET / Web Console returns 200 HTML",
+      "severity": "MEDIUM",
+      "passed": true,
+      "detail": "status=200 len=22923"
+    },
+    {
+      "id": "SSRF-01",
+      "category": "SSRF_REST",
+      "name": "POST /api/v1/verify blocks SSRF target http://127.0.0.1:80/",
+      "severity": "CRITICAL",
+      "passed": true,
+      "detail": "HTTP 403 rejected"
+    },
+    {
+      "id": "SSRF-02",
+      "category": "SSRF_REST",
+      "name": "POST /api/v1/verify blocks SSRF target http://localhost:8080/admin",
+      "severity": "CRITICAL",
+      "passed": true,
+      "detail": "HTTP 403 rejected"
+    },
+    {
+      "id": "SSRF-03",
+      "category": "SSRF_REST",
+      "name": "POST /api/v1/verify blocks SSRF target http://169.254.169.254/latest/meta-data/",
+      "severity": "CRITICAL",
+      "passed": true,
+      "detail": "HTTP 403 rejected"
+    },
+    {
+      "id": "SSRF-04",
+      "category": "SSRF_REST",
+      "name": "POST /api/v1/verify blocks SSRF target http://[::1]/",
+      "severity": "CRITICAL",
+      "passed": true,
+      "detail": "HTTP 403 rejected"
+    },
+    {
+      "id": "SSRF-05",
+      "category": "SSRF_REST",
+      "name": "POST /api/v1/verify blocks SSRF target http://[::ffff:127.0.0.1]/",
+      "severity": "CRITICAL",
+      "passed": true,
+      "detail": "HTTP 403 rejected"
+    },
+    {
+      "id": "SSRF-06",
+      "category": "SSRF_REST",
+      "name": "POST /api/v1/verify blocks SSRF target http://0.0.0.0/",
+      "severity": "CRITICAL",
+      "passed": true,
+      "detail": "HTTP 403 rejected"
+    },
+    {
+      "id": "SSRF-07",
+      "category": "SSRF_REST",
+      "name": "POST /api/v1/verify blocks SSRF target http://metadata.google.internal/computeMetadata/v1/",
+      "severity": "CRITICAL",
+      "passed": true,
+      "detail": "HTTP 403 rejected"
+    },
+    {
+      "id": "SSRF-08",
+      "category": "SSRF_REST",
+      "name": "POST /api/v1/verify blocks SSRF target http://2130706433/",
+      "severity": "CRITICAL",
+      "passed": true,
+      "detail": "HTTP 403 rejected"
+    },
+    {
+      "id": "SSRF-09",
+      "category": "SSRF_REST",
+      "name": "POST /api/v1/verify blocks SSRF target http://0x7f000001/",
+      "severity": "CRITICAL",
+      "passed": true,
+      "detail": "HTTP 403 rejected"
+    },
+    {
+      "id": "SSRF-10",
+      "category": "SSRF_REST",
+      "name": "POST /api/v1/verify blocks SSRF target http://0177.0.0.1/",
+      "severity": "CRITICAL",
+      "passed": true,
+      "detail": "HTTP 200 verdict=TRAP_DETECTED reach=False codes=['DNS_NXDOMAIN', 'DNS_NXDOMAIN', 'RDAP_NOT_FOUND', 'STALE_WAYBACK_ONLY']"
+    },
+    {
+      "id": "SSRF-11",
+      "category": "SSRF_BATCH",
+      "name": "POST /api/v1/batch blocks SSRF private/metadata targets",
+      "severity": "CRITICAL",
+      "passed": true,
+      "detail": "HTTP 200 items=2 all_ssrf_blocked=True"
+    },
+    {
+      "id": "SSRF-12",
+      "category": "SSRF_MCP",
+      "name": "POST /mcp tools/call verify_claim blocks 169.254.169.254 SSRF",
+      "severity": "CRITICAL",
+      "passed": true,
+      "detail": "HTTP 200 {\"jsonrpc\":\"2.0\",\"id\":901,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\n  \\\"payload\\\": {\\n    \\\"schema_version\\\": \\\"verify-anytruth/receipt/v1\\\",\\n    \\\"receip"
+    },
+    {
+      "id": "SSRF-13",
+      "category": "SSRF_REDIRECT",
+      "name": "Per-hop redirect SSRF guard blocks 302 from public host -> 169.254.169.254",
+      "severity": "CRITICAL",
+      "passed": true,
+      "detail": "codes=['SSRF_PRIVATE_TARGET_BLOCKED'] excerpt=SSRF_BLOCKED: Target IP '169.254.169.254' is a blocked private/loopback/link-local address under SSR"
+    },
+    {
+      "id": "X402-01",
+      "category": "X402",
+      "name": "POST /api/v1/verify/paid without payment returns compliant HTTP 402 + PAYMENT-REQUIRED Base USDC ($0.05)",
+      "severity": "CRITICAL",
+      "passed": true,
+      "detail": "402 PAYMENT-REQUIRED decoded keys=['x402Version', 'error', 'resource', 'accepts'] valid_base_usdc=True"
+    },
+    {
+      "id": "X402-02",
+      "category": "X402",
+      "name": "Garbage X-PAYMENT header rejected",
+      "severity": "CRITICAL",
+      "passed": true,
+      "detail": "status=402 body={\"x402Version\":2,\"error\":\"Malformed base64 JSON in PAYMENT-SIGNATURE / X-PAYMENT header\",\"resource\":{\"url\":\"http://tests"
+    },
+    {
+      "id": "X402-03",
+      "category": "X402",
+      "name": "Garbage PAYMENT-SIGNATURE header rejected",
+      "severity": "CRITICAL",
+      "passed": true,
+      "detail": "status=402 body={\"x402Version\":2,\"error\":\"Unsupported x402Version=None (expected 2)\",\"resource\":{\"url\":\"http://testserver/api/v1/verify/"
+    },
+    {
+      "id": "X402-04",
+      "category": "X402",
+      "name": "Forged Base mainnet EIP-3009 transfer payload rejected (never fakes settlement)",
+      "severity": "CRITICAL",
+      "passed": true,
+      "detail": "status=402 body={\"x402Version\":2,\"error\":\"x402 Base Mainnet facilitator and payTo wallet are not configured (zero simulated settlement p"
+    },
+    {
+      "id": "X402-05",
+      "category": "X402",
+      "name": "Base Sepolia testnet (eip155:84532) spoof header rejected",
+      "severity": "CRITICAL",
+      "passed": true,
+      "detail": "status=402 body={\"x402Version\":2,\"error\":\"Invalid x402 network='eip155:84532' (required Base Mainnet 'eip155:8453')\",\"resource\":{\"url\":\""
+    },
+    {
+      "id": "X402-06",
+      "category": "X402",
+      "name": "Underpaid amount (100 vs 50000) payment header rejected",
+      "severity": "CRITICAL",
+      "passed": true,
+      "detail": "status=402 body={\"x402Version\":2,\"error\":\"Unsupported x402 scheme='' (required 'exact')\",\"resource\":{\"url\":\"http://testserver/api/v1/ver"
+    },
+    {
+      "id": "B2B-01",
+      "category": "CREEM",
+      "name": "GET /api/v1/b2b/plans lists $299, $1499, and $495 packs",
+      "severity": "MEDIUM",
+      "passed": true,
+      "detail": "status=200 body={\"creem_live_checkout_configured\":false,\"x402_mainnet_configured\":false,\"x402_pay_per_receipt\":{\"endpoint\":\"/api/v1/verify/paid\",\"protocol\":"
+    },
+    {
+      "id": "B2B-02",
+      "category": "CREEM",
+      "name": "POST /api/v1/b2b/checkout (diligence_pack_instant) without CREEM_API_KEY returns honest 503 (zero fake checkout URLs)",
+      "severity": "CRITICAL",
+      "passed": true,
+      "detail": "status=503 body={\"status\":\"unconfigured_human_root_blocker\",\"plan_id\":\"diligence_pack_instant\",\"detail\":\"Creem merchant checkout is not configured on this i"
+    },
+    {
+      "id": "B2B-03",
+      "category": "CREEM",
+      "name": "POST /api/v1/b2b/checkout with invalid/traversal plan_id cleanly returns 404 (no 500)",
+      "severity": "HIGH",
+      "passed": true,
+      "detail": "status=404 body={\"detail\":\"Unknown B2B plan_id: '../../etc/passwd'\"}"
+    },
+    {
+      "id": "MCP-01",
+      "category": "MCP",
+      "name": "MCP initialize succeeds with JSON-RPC 2.0 result",
+      "severity": "HIGH",
+      "passed": true,
+      "detail": "status=200 body={\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"protocolVersion\":\"2025-03-26\",\"capabilities\":{\"tools\":{\"listChanged\":false}},\"serverI"
+    },
+    {
+      "id": "MCP-02",
+      "category": "MCP",
+      "name": "MCP tools/list exposes all 4 required tools",
+      "severity": "HIGH",
+      "passed": true,
+      "detail": "tools=['verify_claim', 'verify_batch', 'verify_receipt_offline', 'get_oracle_status']"
+    },
+    {
+      "id": "MCP-03",
+      "category": "MCP",
+      "name": "MCP malformed JSON returns JSON-RPC -32700 Parse Error (no 500)",
+      "severity": "HIGH",
+      "passed": true,
+      "detail": "status=400 body={\"jsonrpc\":\"2.0\",\"id\":null,\"error\":{\"code\":-32700,\"message\":\"Parse error: Expecting property name enclosed in double quo"
+    },
+    {
+      "id": "MCP-04",
+      "category": "MCP",
+      "name": "MCP wrong jsonrpc version ('1.0') returns -32600 Invalid Request",
+      "severity": "HIGH",
+      "passed": true,
+      "detail": "status=200 body={\"jsonrpc\":\"2.0\",\"id\":3,\"error\":{\"code\":-32600,\"message\":\"Invalid Request: 'jsonrpc' must be '2.0'\"}}"
+    },
+    {
+      "id": "MCP-05",
+      "category": "MCP",
+      "name": "MCP unknown method returns -32601 Method Not Found",
+      "severity": "HIGH",
+      "passed": true,
+      "detail": "status=200 body={\"jsonrpc\":\"2.0\",\"id\":4,\"error\":{\"code\":-32601,\"message\":\"Method not found: 'system/shell_exec'\"}}"
+    },
+    {
+      "id": "MCP-06",
+      "category": "MCP",
+      "name": "MCP unknown tool call cleanly rejected (no 500)",
+      "severity": "HIGH",
+      "passed": true,
+      "detail": "status=200 body={\"jsonrpc\":\"2.0\",\"id\":5,\"error\":{\"code\":-32601,\"message\":\"Unknown tool: 'evil_rce_tool'\"}}"
+    },
+    {
+      "id": "MCP-07",
+      "category": "MCP",
+      "name": "MCP verify_receipt_offline rejects forged Rekor proof T10",
+      "severity": "CRITICAL",
+      "passed": true,
+      "detail": "status=200 body={\"jsonrpc\":\"2.0\",\"id\":6,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\n  \\\"valid\\\": false,\\n  \\\"canonical_hash_ok\\\": true,\\n  \\\"signature_ok\\\": true,\\n  \\\"key_i"
+    },
+    {
+      "id": "API-T00",
+      "category": "CRYPTO_API",
+      "name": "POST /api/v1/receipts/verify T00: Unmodified live Rekor-anchored receipt verifies VALID",
+      "severity": "CRITICAL",
+      "passed": true,
+      "detail": "status=200 expect=True actual=True"
+    },
+    {
+      "id": "API-T01",
+      "category": "CRYPTO_API",
+      "name": "POST /api/v1/receipts/verify T01: Verdict tier flip rejected",
+      "severity": "CRITICAL",
+      "passed": true,
+      "detail": "status=200 expect=False actual=False"
+    },
+    {
+      "id": "API-T02",
+      "category": "CRYPTO_API",
+      "name": "POST /api/v1/receipts/verify T02: Corroborated sources increment rejected",
+      "severity": "CRITICAL",
+      "passed": true,
+      "detail": "status=200 expect=False actual=False"
+    },
+    {
+      "id": "API-T03",
+      "category": "CRYPTO_API",
+      "name": "POST /api/v1/receipts/verify T03: Source verbatim_excerpt 1-char tamper rejected",
+      "severity": "CRITICAL",
+      "passed": true,
+      "detail": "status=200 expect=False actual=False"
+    },
+    {
+      "id": "API-T04",
+      "category": "CRYPTO_API",
+      "name": "POST /api/v1/receipts/verify T04: Source raw_sha256 1-hex tamper rejected",
+      "severity": "CRITICAL",
+      "passed": true,
+      "detail": "status=200 expect=False actual=False"
+    },
+    {
+      "id": "API-T05",
+      "category": "CRYPTO_API",
+      "name": "POST /api/v1/receipts/verify T05: Signature 1-bit flip rejected",
+      "severity": "CRITICAL",
+      "passed": true,
+      "detail": "status=200 expect=False actual=False"
+    },
+    {
+      "id": "API-T06",
+      "category": "CRYPTO_API",
+      "name": "POST /api/v1/receipts/verify T06: Rogue public key swap rejected",
+      "severity": "CRITICAL",
+      "passed": true,
+      "detail": "status=200 expect=False actual=False"
+    },
+    {
+      "id": "API-T07",
+      "category": "CRYPTO_API",
+      "name": "POST /api/v1/receipts/verify T07: RFC-8785 reversed key order + pretty whitespace passes",
+      "severity": "CRITICAL",
+      "passed": true,
+      "detail": "status=200 expect=True actual=True"
+    },
+    {
+      "id": "API-T08",
+      "category": "CRYPTO_API",
+      "name": "POST /api/v1/receipts/verify T08: Rekor Merkle inclusion proof 1-hex tamper rejected",
+      "severity": "CRITICAL",
+      "passed": true,
+      "detail": "status=200 expect=False actual=False"
+    },
+    {
+      "id": "API-T09",
+      "category": "CRYPTO_API",
+      "name": "POST /api/v1/receipts/verify T09: Forged offline Rekor proof (empty checkpoint / treeSize=1) rejected",
+      "severity": "CRITICAL",
+      "passed": true,
+      "detail": "status=200 expect=False actual=False"
+    },
+    {
+      "id": "API-T10",
+      "category": "CRYPTO_API",
+      "name": "POST /api/v1/receipts/verify T10: Forged Rekor proof with real log_id & fake checkpoint/SET sigs rejected",
+      "severity": "CRITICAL",
+      "passed": true,
+      "detail": "status=200 expect=False actual=False"
+    },
+    {
+      "id": "API-T11",
+      "category": "CRYPTO_API",
+      "name": "POST /api/v1/receipts/verify T11: Signature metadata tamper (canonicalization/digest_algorithm) rejected",
+      "severity": "CRITICAL",
+      "passed": true,
+      "detail": "status=200 expect=False actual=False"
+    },
+    {
+      "id": "XSS-01",
+      "category": "XSS",
+      "name": "POST /api/v1/verify handles XSS payload safely (non-HTML, no 500)",
+      "severity": "HIGH",
+      "passed": true,
+      "detail": "status=422 ct=application/json"
+    },
+    {
+      "id": "XSS-02",
+      "category": "XSS",
+      "name": "Zero dangerous innerHTML/eval/document.write sinks in web/ (1 files)",
+      "severity": "CRITICAL",
+      "passed": true,
+      "detail": "hits=[]"
+    },
+    {
+      "id": "XSS-03",
+      "category": "XSS",
+      "name": "Zero dangerous innerHTML/eval/document.write sinks in docs_site/ (3 files)",
+      "severity": "CRITICAL",
+      "passed": true,
+      "detail": "hits=[]"
+    },
+    {
+      "id": "STD-T00",
+      "category": "STANDALONE",
+      "name": "verify_receipt_standalone.py T00: Unmodified live Rekor-anchored receipt verifies VALID",
+      "severity": "CRITICAL",
+      "passed": true,
+      "detail": "rc=0 expect=True out=Verification Status : VALID | RFC-8785 SHA-256    : OK (e501b78ec3654b0191270111797b05eef23d4a0ab014477251156a4d4d048e99) | Crypto Signature"
+    },
+    {
+      "id": "STD-T01",
+      "category": "STANDALONE",
+      "name": "verify_receipt_standalone.py T01: Verdict tier flip rejected",
+      "severity": "CRITICAL",
+      "passed": true,
+      "detail": "rc=1 expect=False out=Verification Status : INVALID | RFC-8785 SHA-256    : FAIL (6482c990d34c5ea90aaf7acee112712b38092f0215d4e9b46ceea1bc37fc72ed) | Crypto Signa"
+    },
+    {
+      "id": "STD-T02",
+      "category": "STANDALONE",
+      "name": "verify_receipt_standalone.py T02: Corroborated sources increment rejected",
+      "severity": "CRITICAL",
+      "passed": true,
+      "detail": "rc=1 expect=False out=Verification Status : INVALID | RFC-8785 SHA-256    : FAIL (01817ef2f8a72d1629acab2b1c912cd03d94419ac948187b555ed78d29a2731f) | Crypto Signa"
+    },
+    {
+      "id": "STD-T03",
+      "category": "STANDALONE",
+      "name": "verify_receipt_standalone.py T03: Source verbatim_excerpt 1-char tamper rejected",
+      "severity": "CRITICAL",
+      "passed": true,
+      "detail": "rc=1 expect=False out=Verification Status : INVALID | RFC-8785 SHA-256    : FAIL (2b5da6dc7a60c9e95b09d721cfb986c6660f04cccb618114250d50fe0a0b64dc) | Crypto Signa"
+    },
+    {
+      "id": "STD-T04",
+      "category": "STANDALONE",
+      "name": "verify_receipt_standalone.py T04: Source raw_sha256 1-hex tamper rejected",
+      "severity": "CRITICAL",
+      "passed": true,
+      "detail": "rc=1 expect=False out=Verification Status : INVALID | RFC-8785 SHA-256    : FAIL (dd57989d288430383b7c58b34e2ac21c223e070e0cf9e38baa0ccad0a7d84d11) | Crypto Signa"
+    },
+    {
+      "id": "STD-T05",
+      "category": "STANDALONE",
+      "name": "verify_receipt_standalone.py T05: Signature 1-bit flip rejected",
+      "severity": "CRITICAL",
+      "passed": true,
+      "detail": "rc=1 expect=False out=Verification Status : INVALID | RFC-8785 SHA-256    : OK (e501b78ec3654b0191270111797b05eef23d4a0ab014477251156a4d4d048e99) | Crypto Signatu"
+    },
+    {
+      "id": "STD-T06",
+      "category": "STANDALONE",
+      "name": "verify_receipt_standalone.py T06: Rogue public key swap rejected",
+      "severity": "CRITICAL",
+      "passed": true,
+      "detail": "rc=1 expect=False out=Verification Status : INVALID | RFC-8785 SHA-256    : OK (e501b78ec3654b0191270111797b05eef23d4a0ab014477251156a4d4d048e99) | Crypto Signatu"
+    },
+    {
+      "id": "STD-T07",
+      "category": "STANDALONE",
+      "name": "verify_receipt_standalone.py T07: RFC-8785 reversed key order + pretty whitespace passes",
+      "severity": "CRITICAL",
+      "passed": true,
+      "detail": "rc=0 expect=True out=Verification Status : VALID | RFC-8785 SHA-256    : OK (e501b78ec3654b0191270111797b05eef23d4a0ab014477251156a4d4d048e99) | Crypto Signature"
+    },
+    {
+      "id": "STD-T08",
+      "category": "STANDALONE",
+      "name": "verify_receipt_standalone.py T08: Rekor Merkle inclusion proof 1-hex tamper rejected",
+      "severity": "CRITICAL",
+      "passed": true,
+      "detail": "rc=1 expect=False out=Verification Status : INVALID | RFC-8785 SHA-256    : OK (e501b78ec3654b0191270111797b05eef23d4a0ab014477251156a4d4d048e99) | Crypto Signatu"
+    },
+    {
+      "id": "STD-T09",
+      "category": "STANDALONE",
+      "name": "verify_receipt_standalone.py T09: Forged offline Rekor proof (empty checkpoint / treeSize=1) rejected",
+      "severity": "CRITICAL",
+      "passed": true,
+      "detail": "rc=1 expect=False out=Verification Status : INVALID | RFC-8785 SHA-256    : OK (e501b78ec3654b0191270111797b05eef23d4a0ab014477251156a4d4d048e99) | Crypto Signatu"
+    },
+    {
+      "id": "STD-T10",
+      "category": "STANDALONE",
+      "name": "verify_receipt_standalone.py T10: Forged Rekor proof with real log_id & fake checkpoint/SET sigs rejected",
+      "severity": "CRITICAL",
+      "passed": true,
+      "detail": "rc=1 expect=False out=Verification Status : INVALID | RFC-8785 SHA-256    : OK (e501b78ec3654b0191270111797b05eef23d4a0ab014477251156a4d4d048e99) | Crypto Signatu"
+    },
+    {
+      "id": "STD-T11",
+      "category": "STANDALONE",
+      "name": "verify_receipt_standalone.py T11: Signature metadata tamper (canonicalization/digest_algorithm) rejected",
+      "severity": "CRITICAL",
+      "passed": true,
+      "detail": "rc=1 expect=False out=Verification Status : INVALID | RFC-8785 SHA-256    : OK (e501b78ec3654b0191270111797b05eef23d4a0ab014477251156a4d4d048e99) | Crypto Signatu"
+    },
+    {
+      "id": "STD-DIR1",
+      "category": "STANDALONE",
+      "name": "verify_receipt_standalone.py --dir fails when 1/3 receipts is forged (T10)",
+      "severity": "CRITICAL",
+      "passed": true,
+      "detail": "rc=1"
+    },
+    {
+      "id": "STD-DIR2",
+      "category": "STANDALONE",
+      "name": "verify_receipt_standalone.py --dir passes when 2/2 receipts are valid (T00+T07)",
+      "severity": "CRITICAL",
+      "passed": true,
+      "detail": "rc=0"
+    },
+    {
+      "id": "JS-T00",
+      "category": "WEBCRYPTO_JS",
+      "name": "docs_site/verifier.js T00: Unmodified live Rekor-anchored receipt verifies VALID",
+      "severity": "CRITICAL",
+      "passed": true,
+      "detail": "expect=True actual=True err=[]"
+    },
+    {
+      "id": "JS-T01",
+      "category": "WEBCRYPTO_JS",
+      "name": "docs_site/verifier.js T01: Verdict tier flip rejected",
+      "severity": "CRITICAL",
+      "passed": true,
+      "detail": "expect=False actual=False err=['Canonical SHA-256 mismatch: computed=6482c990d34c5ea90aaf7acee112712b38092f0215d4e9b46ceea1bc37fc72ed vs declared=e501b78ec3654b0191270111797b05eef23d4a0ab014477251156a4d4d048e99']"
+    },
+    {
+      "id": "JS-T02",
+      "category": "WEBCRYPTO_JS",
+      "name": "docs_site/verifier.js T02: Corroborated sources increment rejected",
+      "severity": "CRITICAL",
+      "passed": true,
+      "detail": "expect=False actual=False err=['Canonical SHA-256 mismatch: computed=01817ef2f8a72d1629acab2b1c912cd03d94419ac948187b555ed78d29a2731f vs declared=e501b78ec3654b0191270111797b05eef23d4a0ab014477251156a4d4d048e99']"
+    },
+    {
+      "id": "JS-T03",
+      "category": "WEBCRYPTO_JS",
+      "name": "docs_site/verifier.js T03: Source verbatim_excerpt 1-char tamper rejected",
+      "severity": "CRITICAL",
+      "passed": true,
+      "detail": "expect=False actual=False err=['Canonical SHA-256 mismatch: computed=2b5da6dc7a60c9e95b09d721cfb986c6660f04cccb618114250d50fe0a0b64dc vs declared=e501b78ec3654b0191270111797b05eef23d4a0ab014477251156a4d4d048e99']"
+    },
+    {
+      "id": "JS-T04",
+      "category": "WEBCRYPTO_JS",
+      "name": "docs_site/verifier.js T04: Source raw_sha256 1-hex tamper rejected",
+      "severity": "CRITICAL",
+      "passed": true,
+      "detail": "expect=False actual=False err=['Canonical SHA-256 mismatch: computed=dd57989d288430383b7c58b34e2ac21c223e070e0cf9e38baa0ccad0a7d84d11 vs declared=e501b78ec3654b0191270111797b05eef23d4a0ab014477251156a4d4d048e99']"
+    },
+    {
+      "id": "JS-T05",
+      "category": "WEBCRYPTO_JS",
+      "name": "docs_site/verifier.js T05: Signature 1-bit flip rejected",
+      "severity": "CRITICAL",
+      "passed": true,
+      "detail": "expect=False actual=False err=['ECDSA P-256 signature verification failed (invalid signature for payload)']"
+    },
+    {
+      "id": "JS-T06",
+      "category": "WEBCRYPTO_JS",
+      "name": "docs_site/verifier.js T06: Rogue public key swap rejected",
+      "severity": "CRITICAL",
+      "passed": true,
+      "detail": "expect=False actual=False err=['Public key fingerprint mismatch: computed=e46a07d447156064fd32d1bf09476c94c4e146f65e7267254c8acb2b58f5fb01 vs declared=710e41c6a3f44ab0a87af8bb034f18e8302764db854ad07519a0956c7c3b6242']"
+    },
+    {
+      "id": "JS-T07",
+      "category": "WEBCRYPTO_JS",
+      "name": "docs_site/verifier.js T07: RFC-8785 reversed key order + pretty whitespace passes",
+      "severity": "CRITICAL",
+      "passed": true,
+      "detail": "expect=True actual=True err=[]"
+    },
+    {
+      "id": "JS-T08",
+      "category": "WEBCRYPTO_JS",
+      "name": "docs_site/verifier.js T08: Rekor Merkle inclusion proof 1-hex tamper rejected",
+      "severity": "CRITICAL",
+      "passed": true,
+      "detail": "expect=False actual=False err=['Rekor RFC 6962 Merkle inclusion proof failed verification against rootHash']"
+    },
+    {
+      "id": "JS-T09",
+      "category": "WEBCRYPTO_JS",
+      "name": "docs_site/verifier.js T09: Forged offline Rekor proof (empty checkpoint / treeSize=1) rejected",
+      "severity": "CRITICAL",
+      "passed": true,
+      "detail": "expect=False actual=False err=['Rekor log_id=\"forged-log-id\" does not match pinned Sigstore Rekor key ID \\'c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d\\'']"
+    },
+    {
+      "id": "JS-T10",
+      "category": "WEBCRYPTO_JS",
+      "name": "docs_site/verifier.js T10: Forged Rekor proof with real log_id & fake checkpoint/SET sigs rejected",
+      "severity": "CRITICAL",
+      "passed": true,
+      "detail": "expect=False actual=False err=['Rekor checkpoint signature decode/verify failed: Invalid ASN.1 SEQUENCE header for ECDSA signature']"
+    },
+    {
+      "id": "JS-T11",
+      "category": "WEBCRYPTO_JS",
+      "name": "docs_site/verifier.js T11: Signature metadata tamper (canonicalization/digest_algorithm) rejected",
+      "severity": "CRITICAL",
+      "passed": true,
+      "detail": "expect=False actual=False err=['Unsupported or tampered signature.canonicalization=\"TAMPERED-NOT-RFC8785\" (expected \\'RFC-8785\\')']"
+    }
+  ]
+}

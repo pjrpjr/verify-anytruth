@@ -1,0 +1,127 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-EC2FBDACEB6A4C3F",
+    "issued_at": "2026-12-04T01:05:48Z",
+    "input_claim": "github:sigstore/rekor@14138ac688c766d278a24ab90af7600369a2696c",
+    "claim_type": "commit",
+    "predicates": [
+      {
+        "kind": "github_commit",
+        "owner": "sigstore",
+        "repo": "rekor",
+        "ref": "14138ac688c766d278a24ab90af7600369a2696c"
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 3,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 3,
+      "independent_authorities_queried": 3,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for commit target 'github:sigstore/rekor@14138ac688c766d278a24ab90af7600369a2696c' reached CORROBORATED across 3 independent authorities (github_commit_api, github_repo_api, github_web) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "github_commit_api",
+        "url": "https://api.github.com/repos/sigstore/rekor/commits/14138ac688c766d278a24ab90af7600369a2696c",
+        "fetched_at": "2026-12-04T01:05:48Z",
+        "http_status": 200,
+        "raw_sha256": "b372dedb67a2d2e43dcda2afc26e4f6d5cb0cad291c9b5977b2d7a88e39608d9",
+        "tls_leaf_sha256": "30988ded7e78994b5c3fc151977c0205cb15ee1eb247639751c5334f2b630e32",
+        "verbatim_excerpt": "GitHub commit 14138ac688c7 date=2026-12-02T19:14:45Z msg='Fix typos in test name and comment (#3089)'",
+        "finding": "corroborates",
+        "latency_ms": 8465.9,
+        "structured": {
+          "sha": "14138ac688c766d278a24ab90af7600369a2696c",
+          "date": "2026-12-02T19:14:45Z",
+          "message": "Fix typos in test name and comment (#3089)"
+        }
+      },
+      {
+        "authority": "github_repo_api",
+        "url": "https://api.github.com/repos/sigstore/rekor",
+        "fetched_at": "2026-12-04T01:05:48Z",
+        "http_status": 200,
+        "raw_sha256": "96c00ac46876d4cfe54b3b04424e75eafd23061995b2dcfe6281e98032ba1e10",
+        "tls_leaf_sha256": "30988ded7e78994b5c3fc151977c0205cb15ee1eb247639751c5334f2b630e32",
+        "verbatim_excerpt": "GitHub repo sigstore/rekor default_branch=main stars=1242",
+        "finding": "corroborates",
+        "latency_ms": 7117.15,
+        "structured": {
+          "full_name": "sigstore/rekor",
+          "default_branch": "main",
+          "stars": 1242,
+          "archived": false
+        }
+      },
+      {
+        "authority": "github_web",
+        "url": "https://github.com/sigstore/rekor/commit/14138ac688c766d278a24ab90af7600369a2696c",
+        "fetched_at": "2026-12-04T01:05:48Z",
+        "http_status": 200,
+        "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tls_leaf_sha256": "7dc4d85cf1e310971225bc9a9257679043a243d70a3cc2a91cc5d389892c2776",
+        "verbatim_excerpt": "GitHub web HTTP 200 verified https://github.com/sigstore/rekor/commit/14138ac688c766d278a24ab90af7600369a2696c",
+        "finding": "corroborates",
+        "latency_ms": 6305.39,
+        "structured": {
+          "url": "https://github.com/sigstore/rekor/commit/14138ac688c766d278a24ab90af7600369a2696c",
+          "http_status": 200
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "e61840e072fca9ce1cc6a9f649f64405017275c081cfd4583d167c0c0c1937c1",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEUCIQCWtgatPgJeYwMOdJ9D0fOpZbIfaVDOXMgXwtPeKGeObwIgY+zaVKlSHLWlXnSa+RlHSIadGEg7QendIaClx8cK7GM=",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677ad95fecf87ef237d881092e4c676dbf71cce6912276ad1920882f821812600ee9",
+    "log_index": 4240289613,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796346372,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240289613",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiJlNjE4NDBlMDcyZmNhOWNlMWNjNmE5ZjY0OWY2NDQwNTAxNzI3NWMwODFjZmQ0NTgzZDE2N2MwYzBjMTkzN2MxIn19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FVUNJUUNXdGdhdFBnSmVZd01PZEo5RDBmT3BaYklmYVZET1hNZ1h3dFBlS0dlT2J3SWdZK3phVktsU0hMV2xYblNhK1JsSFNJYWRHRWc3UWVuZElhQ2x4OGNLN0dNPSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118385359\nec0gKlWALHJjcyGRMBXKYwTa9b1bfrkmhC5/VDaH55s=\n\n— rekor.sigstore.dev wNI9ajBGAiEAlT0rLMR1fsO4QdAvWz5EiRzqfaiPFKZqbPBAsqTQybsCIQDdt/mIbMEPwzC/9vQABfdmBCPeZVSezvEhl3SH+M4fYg==\n",
+      "hashes": [
+        "687ca8828986a3c63ad66a0216b6db3cfb1ecf964527dbb74292fee0f5fed0cb",
+        "feeec983813eae06b415f6ac75c0e91b370217017c3bf21ec40d3e23c229f712",
+        "3003b87e3103fd8ff68bd63714126d24c49a0da06078d3c5da72ceb7528db6a0",
+        "c837037539f7bedc1f7a10e646f151c63e1d0a55df1c52f8616fcb4669d192a1",
+        "b8d92c32e7265b7ba264c710f5a2817058ebfd409085b7de40b21a8c6d96016e",
+        "d29d0b9e1958c26da54677ab1888cc8bdbc4501832430a2ed93ea80ab9133977",
+        "71f6f99ef4809d7299a2001ce96a47dc3442a8d5926d856ebc4a34a75e66a3bb",
+        "d1f5f4f101591832cb20052d0d27507c26b88c8c76b8684eb8e7df19b601bc28",
+        "e2bd18a0c00e354acad9f0e8941e3b13465b0b3b5c4b70212634d783ab541b69",
+        "6a8015732f0b478f4b3b566d061dc7672a826d437a6f02441a7d3091e04d9702",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118385351,
+      "rootHash": "79cd202a55802c72637321913015ca6304daf5bd5b7eb926842e7f543687e79b",
+      "treeSize": 4118385359
+    },
+    "signed_entry_timestamp": "MEUCIQC7HNLJYkjvcj8WNcouVMRYtNGFreU6uRVGALmXYOGCYQIgAwQBzmEKKaKue/+EV7LdBDcyKn3gfvbDZamLUPZhzDo="
+  }
+}

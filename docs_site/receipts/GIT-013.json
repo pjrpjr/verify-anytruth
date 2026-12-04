@@ -1,0 +1,128 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-49201E2C04384CCC",
+    "issued_at": "2026-12-04T01:04:58Z",
+    "input_claim": "github:punkpeye/fastmcp@527e612ae69c915cdda53a1a2749b44b7ce843f1",
+    "claim_type": "commit",
+    "predicates": [
+      {
+        "kind": "github_commit",
+        "owner": "punkpeye",
+        "repo": "fastmcp",
+        "ref": "527e612ae69c915cdda53a1a2749b44b7ce843f1"
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 3,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 3,
+      "independent_authorities_queried": 3,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for commit target 'github:punkpeye/fastmcp@527e612ae69c915cdda53a1a2749b44b7ce843f1' reached CORROBORATED across 3 independent authorities (github_commit_api, github_repo_api, github_web) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "github_commit_api",
+        "url": "https://api.github.com/repos/punkpeye/fastmcp/commits/527e612ae69c915cdda53a1a2749b44b7ce843f1",
+        "fetched_at": "2026-12-04T01:04:58Z",
+        "http_status": 200,
+        "raw_sha256": "67767b4c43ee236fa973c28c5cb7bf82a88f122da246ca894c63d7ecf9e45ae2",
+        "tls_leaf_sha256": "30988ded7e78994b5c3fc151977c0205cb15ee1eb247639751c5334f2b630e32",
+        "verbatim_excerpt": "GitHub commit 527e612ae69c date=2026-12-03T19:54:38Z msg='fix(edge): reject a JSON-RPC batch larger than 100 messages (#600)'",
+        "finding": "corroborates",
+        "latency_ms": 18079.05,
+        "structured": {
+          "sha": "527e612ae69c915cdda53a1a2749b44b7ce843f1",
+          "date": "2026-12-03T19:54:38Z",
+          "message": "fix(edge): reject a JSON-RPC batch larger than 100 messages (#600)"
+        }
+      },
+      {
+        "authority": "github_repo_api",
+        "url": "https://api.github.com/repos/punkpeye/fastmcp",
+        "fetched_at": "2026-12-04T01:04:58Z",
+        "http_status": 200,
+        "raw_sha256": "f0ae05ec19ba273dd10897af2e10071426d176a4bbfc811567252a483ae5abf7",
+        "tls_leaf_sha256": "30988ded7e78994b5c3fc151977c0205cb15ee1eb247639751c5334f2b630e32",
+        "verbatim_excerpt": "GitHub repo punkpeye/fastmcp default_branch=main stars=3289",
+        "finding": "corroborates",
+        "latency_ms": 10057.3,
+        "structured": {
+          "full_name": "punkpeye/fastmcp",
+          "default_branch": "main",
+          "stars": 3289,
+          "archived": false
+        }
+      },
+      {
+        "authority": "github_web",
+        "url": "https://github.com/punkpeye/fastmcp/commit/527e612ae69c915cdda53a1a2749b44b7ce843f1",
+        "fetched_at": "2026-12-04T01:04:58Z",
+        "http_status": 200,
+        "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tls_leaf_sha256": "7dc4d85cf1e310971225bc9a9257679043a243d70a3cc2a91cc5d389892c2776",
+        "verbatim_excerpt": "GitHub web HTTP 200 verified https://github.com/punkpeye/fastmcp/commit/527e612ae69c915cdda53a1a2749b44b7ce843f1",
+        "finding": "corroborates",
+        "latency_ms": 18082.71,
+        "structured": {
+          "url": "https://github.com/punkpeye/fastmcp/commit/527e612ae69c915cdda53a1a2749b44b7ce843f1",
+          "http_status": 200
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "780e6b965d9f8af042c44bb64d2a77ee3c5b49633f28b312e8dc01032fc1126f",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEYCIQD2LbVMYf+/C1olMqhCcAskW9vE/+SP/NuJNq0KOn96XwIhANab7CLPiqee06lwuB+TzS2Ke2uIEiNE6jKzSn5MIKg8",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677a9a9a11fd69619c7862f942fde6b3aaf28088f7fa98b1a619c519be019e8fe0e2",
+    "log_index": 4240279707,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796346331,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240279707",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiI3ODBlNmI5NjVkOWY4YWYwNDJjNDRiYjY0ZDJhNzdlZTNjNWI0OTYzM2YyOGIzMTJlOGRjMDEwMzJmYzExMjZmIn19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FWUNJUUQyTGJWTVlmKy9DMW9sTXFoQ2NBc2tXOXZFLytTUC9OdUpOcTBLT245Nlh3SWhBTmFiN0NMUGlxZWUwNmx3dUIrVHpTMktlMnVJRWlORTZqS3pTbjVNSUtnOCIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118375483\nHM0ucoTWckWzeXB/TJGmO1tB8i3uoslcEa9AoIrns2E=\n\n— rekor.sigstore.dev wNI9ajBEAiA7FI57XtsuSgpCa2ljS9QVJvcHSklwJ/zJc6M/8ac/cwIgD+9vWrEc1d7SECs2tnzgddOkwOTK/SwS/1kPenqVCOg=\n",
+      "hashes": [
+        "51e64c143af39b47001b35c3b9c98ded37c8d4fa8344c7e94db4816db3fdf8ee",
+        "1b2abc72b26e3795f9df9361e59a1c4770cd0d32f8d0231b11e2686d6a47a56f",
+        "e55ba319d42f136b1cdd3fb9981e28c4a1e2d9f7f6f074c54ecc5a28f348ce6f",
+        "3edd6c61be160c304e570581e99767dbcd429d21a69f7115c4c6f5a2bba553e5",
+        "49559a8bcacdfc6580a21088b0b0e1c6d5121d6509fedc5a304ddf80b43795dd",
+        "0ddb88504b3bf55e01f81bd18be1ead4d4f9b2583e88e216f3ce4f36531d6d1a",
+        "b9e9fab4d9e76a36ba28da4801e4e0adc083b6a109782cd101e53f51cd0b53cf",
+        "1f6ab5b612591a66515f1abef6731e147a44cc24cb6bcfcf5e2b6ed5b1783e7b",
+        "d5942aae5b1753e875f96d84cb44d16878b329e742de0187cddaeacd9f481efa",
+        "c75f62ced985fde2597d42d9a371ece7655af920fa34cb3a7b794cdd88e02af9",
+        "6a8015732f0b478f4b3b566d061dc7672a826d437a6f02441a7d3091e04d9702",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118375445,
+      "rootHash": "1ccd2e7284d67245b379707f4c91a63b5b41f22deea2c95c11af40a08ae7b361",
+      "treeSize": 4118375483
+    },
+    "signed_entry_timestamp": "MEYCIQCD/diRZUdxDd/m6lnk01b/6rSVQ505ryPNM7lOMgZPMgIhAPAtaFtRgsUthF9gKqNdsRg+nsSsSbaIzWFmOulMR0Ms"
+  }
+}

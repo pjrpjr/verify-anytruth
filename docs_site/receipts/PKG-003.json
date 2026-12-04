@@ -1,0 +1,140 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-4807881D8E694A22",
+    "issued_at": "2026-12-04T01:00:22Z",
+    "input_claim": "pypi:fastapi",
+    "claim_type": "package",
+    "predicates": [
+      {
+        "kind": "software_package",
+        "ecosystem": "pypi",
+        "package": "fastapi",
+        "version": null
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 2,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 2,
+      "independent_authorities_queried": 3,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for package target 'pypi:fastapi' reached CORROBORATED across 2 independent authorities (deps_dev, pypi) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "deps_dev",
+        "url": "https://api.deps.dev/v3/systems/pypi/packages/fastapi",
+        "fetched_at": "2026-12-04T01:00:22Z",
+        "http_status": 200,
+        "raw_sha256": "f7b50759b19e52ac546eaa18b94f3a0c3fff2e840589af7e9982c8bdc15520ef",
+        "tls_leaf_sha256": "06bf8d154348e440f7db4fc6fe4d29ea13b994652d0713e918f138c4423b7b2e",
+        "verbatim_excerpt": "deps.dev indexed pypi:fastapi (372 versions)",
+        "finding": "corroborates",
+        "latency_ms": 1493.11,
+        "structured": {
+          "ecosystem": "pypi",
+          "package": "fastapi",
+          "version_count": 372,
+          "claimed_version_found": true
+        }
+      },
+      {
+        "authority": "google_osv",
+        "url": "https://api.osv.dev/v1/query",
+        "fetched_at": "2026-12-04T01:00:22Z",
+        "http_status": 200,
+        "raw_sha256": "0bbe7069ac6e29aefeb7235d24040212d878468b40066b7c2e03d429498054c8",
+        "tls_leaf_sha256": "f0017307c53b7ad1229d068b2f3e956117e5c71513becc397435196aec7eca04",
+        "verbatim_excerpt": "Google OSV queried PyPI:fastapi: 3 advisories (historical across all versions)",
+        "finding": "neutral",
+        "latency_ms": 1418.37,
+        "structured": {
+          "ecosystem": "PyPI",
+          "package": "fastapi",
+          "version": null,
+          "vuln_count": 3,
+          "vuln_ids": [
+            "GHSA-8h2j-cgx8-6xv7",
+            "PYSEC-2021-100",
+            "PYSEC-2024-38"
+          ]
+        }
+      },
+      {
+        "authority": "pypi",
+        "url": "https://pypi.org/pypi/fastapi/json",
+        "fetched_at": "2026-12-04T01:00:22Z",
+        "http_status": 200,
+        "raw_sha256": "b7a39c55c166d955778fbfe8eedde3881eff40a974767bfc4baadc0a330991f3",
+        "tls_leaf_sha256": "15581c41023f078985314e7d4c4f8acabf05c7f697aeefcd3024e09839e20ce6",
+        "verbatim_excerpt": "pypi package fastapi latest=0.165.1 summary='FastAPI framework, high performance, easy to learn, fast to code, ready for production'",
+        "finding": "corroborates",
+        "latency_ms": 1257.16,
+        "structured": {
+          "ecosystem": "pypi",
+          "package": "fastapi",
+          "latest_version": "0.165.1",
+          "claimed_version": null,
+          "found": true
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "46a4d000b5592358c03573d55ec882563a1e5fc5eefd35645fb48e59f76cddff",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEQCID1Lg0Gts3r6o5p2842PezwxQpC9WA+K6x+QIxELsTLrAiB5Bg3QCBl4x6LgD2+ot6UN1XhVw/lK2WgjVtgBaREhxQ==",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677a89594eb0c88f575f7a2b3e9564e6f0367b80a98a1d1b45b26064c2414dbc2b76",
+    "log_index": 4240210046,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796346041,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240210046",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiI0NmE0ZDAwMGI1NTkyMzU4YzAzNTczZDU1ZWM4ODI1NjNhMWU1ZmM1ZWVmZDM1NjQ1ZmI0OGU1OWY3NmNkZGZmIn19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FUUNJRDFMZzBHdHMzcjZvNXAyODQyUGV6d3hRcEM5V0ErSzZ4K1FJeEVMc1RMckFpQjVCZzNRQ0JsNHg2TGdEMitvdDZVTjFYaFZ3L2xLMldnalZ0Z0JhUkVoeFE9PSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118305818\n0NykoVGw9Jh+NIxnX3tKyAC234QH1z0rVjNy+K2U+Xs=\n\n— rekor.sigstore.dev wNI9ajBGAiEAlnIX4aLKqCyR0DhDyY8BGj28Zi5wh2prZm/rtJxHIw8CIQDgWb69hP3KoLre+4FY28/qrIp0cTaHSv2gaGFztDOSVw==\n",
+      "hashes": [
+        "9c4f43cf41662d0c865b1038cc48cea4f91a15bf472f4ab09495af6c97875ab4",
+        "d856f40058d324eecc7c7210029f70686aff53e838732b39f8b99e6bbf8b5e1f",
+        "87f7a2ba4162b17e123ffaf1919e28bde0ba6db40e2db4ae1110c458c8fedc7c",
+        "515cb35bfac6328da4f096ebf1f23de543d63489a6e279b2b06aa8ce05b40c88",
+        "922503262e098df3a78e4b6246e746430c3a6633f6af79093c612f469fd3a6e7",
+        "c59a37f2b0a334d4153bb126fb8fdceabb0bc7ae9dfc9174d5120886d494af40",
+        "3e7b6b44df3b9eb4ecf247d943c6cf22e796fe90c90e3bd8d84f1dd13f5fbfa4",
+        "7d1fd8574d85fa7c1b831ba340f38970a2ca1e53cb6a24c6da37cc55c65c6adf",
+        "a4259d4639317287004e7e61500bef11557f68b0aa1a008ddbee906698d2b935",
+        "ee158574126fcaf3c1ffc235275b1ae6bf168f21b974b35be8929c5a1d69ce6e",
+        "e6d65c4acf9722d75e83d5687afc297709d5957bcdee9789d9b956ee2b5ae40a",
+        "4e104efc4725ecc782002360ce90fb6cd26ef4dd5ae4eaf6803b85a3c6bfc853",
+        "fca22b7579f28e16659110c78f4a2f1a6451a3d0ac545d4f8002a23653f43b7b",
+        "e9bbb6da9a9957d00759d11fe6679de51f28d7de2a17b1028b5e39a1ceefe05a",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118305784,
+      "rootHash": "d0dca4a151b0f4987e348c675f7b4ac800b6df8407d73d2b563372f8ad94f97b",
+      "treeSize": 4118305818
+    },
+    "signed_entry_timestamp": "MEUCIBbBrYgo5MqKNp8kFd+TQaONcIZK9oF2Z+nYrAcMf4pgAiEA4MxcKG4bJhVGJ1Wh86RkeQCaomYWYfmiHc0ghT8oKGA="
+  }
+}

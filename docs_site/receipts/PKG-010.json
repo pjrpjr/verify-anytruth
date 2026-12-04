@@ -1,0 +1,134 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-CD0F5A9F3DED4251",
+    "issued_at": "2026-12-04T01:00:57Z",
+    "input_claim": "npm:zod",
+    "claim_type": "package",
+    "predicates": [
+      {
+        "kind": "software_package",
+        "ecosystem": "npm",
+        "package": "zod",
+        "version": null
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 2,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 2,
+      "independent_authorities_queried": 3,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for package target 'npm:zod' reached CORROBORATED across 2 independent authorities (deps_dev, npm) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "deps_dev",
+        "url": "https://api.deps.dev/v3/systems/npm/packages/zod",
+        "fetched_at": "2026-12-04T01:00:57Z",
+        "http_status": 200,
+        "raw_sha256": "4292848986dba9c09dae265409790fa76f4723fe7dc650521a895448d7e029e6",
+        "tls_leaf_sha256": "06bf8d154348e440f7db4fc6fe4d29ea13b994652d0713e918f138c4423b7b2e",
+        "verbatim_excerpt": "deps.dev indexed npm:zod (1013 versions)",
+        "finding": "corroborates",
+        "latency_ms": 2400.95,
+        "structured": {
+          "ecosystem": "npm",
+          "package": "zod",
+          "version_count": 1013,
+          "claimed_version_found": true
+        }
+      },
+      {
+        "authority": "google_osv",
+        "url": "https://api.osv.dev/v1/query",
+        "fetched_at": "2026-12-04T01:00:57Z",
+        "http_status": 200,
+        "raw_sha256": "d298254320407fb384fd5619c22307b536dfb2dfddb3a21fd74b4f142a0c029a",
+        "tls_leaf_sha256": "f0017307c53b7ad1229d068b2f3e956117e5c71513becc397435196aec7eca04",
+        "verbatim_excerpt": "Google OSV queried npm:zod: 2 advisories (historical across all versions)",
+        "finding": "neutral",
+        "latency_ms": 2586.6,
+        "structured": {
+          "ecosystem": "npm",
+          "package": "zod",
+          "version": null,
+          "vuln_count": 2,
+          "vuln_ids": [
+            "GHSA-m95q-7qp3-xv42",
+            "GHSA-mrhx-c7xc-m3w5"
+          ]
+        }
+      },
+      {
+        "authority": "npm",
+        "url": "https://registry.npmjs.org/zod",
+        "fetched_at": "2026-12-04T01:00:57Z",
+        "http_status": 200,
+        "raw_sha256": "edd8593bf629411dde720ccac25924b145f794821f438e00503b7771e27fb3db",
+        "tls_leaf_sha256": "2b073c23a7ba0173e57bfe7196a6a15c934aa0fee73c97b4fed0a567b99b0894",
+        "verbatim_excerpt": "npm package zod latest=4.6.7 summary=''",
+        "finding": "corroborates",
+        "latency_ms": 5932.88,
+        "structured": {
+          "ecosystem": "npm",
+          "package": "zod",
+          "latest_version": "4.6.7",
+          "claimed_version": null,
+          "found": true
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "aa8754bf464f644d908510ef19bedc8813712786b0570fb595b5a469ee6e32e6",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEQCIHjwC8PnXy4uwHKA43I5/X7+JNxgCxaaEZsgUK+tA85PAiAnCKK2ICwsQuv3oG3CY+jCqrhOAhU1VGg7KCqli5jfAg==",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677a0b19a87781a2552b53721d78effa616810d08c1a1bfbf08b8071e24c3676a65f",
+    "log_index": 4240215202,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796346068,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240215202",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiJhYTg3NTRiZjQ2NGY2NDRkOTA4NTEwZWYxOWJlZGM4ODEzNzEyNzg2YjA1NzBmYjU5NWI1YTQ2OWVlNmUzMmU2In19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FUUNJSGp3QzhQblh5NHV3SEtBNDNJNS9YNytKTnhnQ3hhYUVac2dVSyt0QTg1UEFpQW5DS0sySUN3c1F1djNvRzNDWStqQ3FyaE9BaFUxVkdnN0tDcWxpNWpmQWc9PSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118310952\nAHPa0QaAIvSMF74oElT38RW7PCAIwWpMbkVR5V7CCPY=\n\n— rekor.sigstore.dev wNI9ajBFAiEAnmwf5mQG1UNTORPgpiWZlhnoBwYAQRahAqwq4xB4D+oCIBdHdsgMNG5hkMlEBOumJFszo1SCoPUEqqqR/5DmFX65\n",
+      "hashes": [
+        "4da67c43120adaf32fcb93d90be1610a9ee5c3be802055475a9019711c8c5d0b",
+        "0bf3f6f2f72059364588dc571d82619e227d406f5ece0ee1011b1a1321bc0e86",
+        "8f5c0d1cb6e4c0a51dd3455b2205767ff4251682917bfa026ef0b6350d195b30",
+        "7f63738c0a2c5285188c4b13fa0345c1e8e0625ee02a017a3ddec375dc920c93",
+        "7f342e70b96c00ba0bde9e41de2edb6807818731c040a16cea3d4b2d4eeb0b7f",
+        "ae252c6523295ec3c22fcdeb1e395b6fcea985d0594bbaf09d36364f1e530faa",
+        "ec61326c51b7e14c76f4fb57de6162adb769396111f722e25fb9758801ed8ab4",
+        "dcb577b67b84306a396f1fc61a17b3c4b2985bc2abaf2792c2e0c0571ccdf80e",
+        "e9bbb6da9a9957d00759d11fe6679de51f28d7de2a17b1028b5e39a1ceefe05a",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118310940,
+      "rootHash": "0073dad1068022f48c17be281254f7f115bb3c2008c16a4c6e4551e55ec208f6",
+      "treeSize": 4118310952
+    },
+    "signed_entry_timestamp": "MEQCIE0+EHVf0x/gGfyEMwoANoT9Nu/lu/GYdecKtCAKh6o0AiAPXUWb2NUNTcIh6SeJqlXJsMsmg3XF2ZgcqfpQNS6rmA=="
+  }
+}

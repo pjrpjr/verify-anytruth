@@ -1,0 +1,314 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-0AF97F2E19B0438C",
+    "issued_at": "2026-12-04T01:15:09Z",
+    "input_claim": "https://pjrpjr.github.io/cds-audit-prescan/",
+    "claim_type": "url",
+    "predicates": [
+      {
+        "kind": "domain_dns",
+        "domain": "pjrpjr.github.io"
+      },
+      {
+        "kind": "domain_rdap",
+        "domain": "pjrpjr.github.io"
+      },
+      {
+        "kind": "domain_ct",
+        "domain": "pjrpjr.github.io"
+      },
+      {
+        "kind": "wayback",
+        "url": "https://pjrpjr.github.io/cds-audit-prescan/",
+        "domain": "pjrpjr.github.io"
+      },
+      {
+        "kind": "direct_tls",
+        "host": "pjrpjr.github.io",
+        "port": 443
+      },
+      {
+        "kind": "http_probe",
+        "url": "https://pjrpjr.github.io/cds-audit-prescan/",
+        "host": "pjrpjr.github.io",
+        "scheme": "https"
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 4,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 4,
+      "independent_authorities_queried": 10,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for url target 'https://pjrpjr.github.io/cds-audit-prescan/' reached CORROBORATED across 4 independent authorities (cloudflare_doh, direct_tls, google_doh, http_probe) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "certspotter_ct",
+        "url": "https://api.certspotter.com/v1/issuances?domain=pjrpjr.github.io&include_subdomains=false&expand=dns_names&expand=issuer",
+        "fetched_at": "2026-12-04T01:15:09Z",
+        "http_status": 200,
+        "raw_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "tls_leaf_sha256": "8fae1268226b46d088115798c1b976a5304dc6d2ee2cc8c7a063b7c585a534fa",
+        "verbatim_excerpt": "Certspotter returned 0 CT issuances for pjrpjr.github.io",
+        "finding": "neutral",
+        "latency_ms": 746.66,
+        "structured": {
+          "domain": "pjrpjr.github.io",
+          "certificate_count": 0,
+          "exact_fqdn_in_ct": false
+        }
+      },
+      {
+        "authority": "cloudflare_doh",
+        "url": "https://cloudflare-dns.com/dns-query?name=pjrpjr.github.io&type=A",
+        "fetched_at": "2026-12-04T01:15:08Z",
+        "http_status": 200,
+        "raw_sha256": "e4e8803be045a8df26107203821403012f841b6f7d81d95098cac660373f82fc",
+        "tls_leaf_sha256": "e3b02826789d653d224d3edacbe4e877cb7286fc4c922672f6226741ca57ad65",
+        "verbatim_excerpt": "Status=0 (NOERROR) AD=False A answers=['185.199.108.153', '185.199.109.153', '185.199.110.153', '185.199.111.153']",
+        "finding": "corroborates",
+        "latency_ms": 625.74,
+        "structured": {
+          "domain": "pjrpjr.github.io",
+          "record_type": "A",
+          "dns_status": 0,
+          "dnssec_ad": false,
+          "answers": [
+            "185.199.108.153",
+            "185.199.109.153",
+            "185.199.110.153",
+            "185.199.111.153"
+          ],
+          "answer_count": 4
+        }
+      },
+      {
+        "authority": "crt_sh",
+        "url": "https://crt.sh/?q=pjrpjr.github.io&output=json",
+        "fetched_at": "2026-12-04T01:15:09Z",
+        "http_status": 502,
+        "raw_sha256": "61b30d408583991fd69f3dec694e154cb652471e663328ad9c8482c9021ab5db",
+        "tls_leaf_sha256": "2df480068fd09669247a39a59584e6132a87cff1699407009e5c1ff675965a87",
+        "verbatim_excerpt": "crt.sh returned HTTP 502 for pjrpjr.github.io",
+        "finding": "error",
+        "latency_ms": 1196.7,
+        "structured": {
+          "domain": "pjrpjr.github.io",
+          "http_status": 502
+        }
+      },
+      {
+        "authority": "direct_tls",
+        "url": "tls://pjrpjr.github.io:443",
+        "fetched_at": "2026-12-04T01:15:08Z",
+        "http_status": null,
+        "raw_sha256": "f2f9a159ce50a0a168b3eaeaf2fced5addd49ba38e2bf63248f057a139fc7856",
+        "tls_leaf_sha256": "f2f9a159ce50a0a168b3eaeaf2fced5addd49ba38e2bf63248f057a139fc7856",
+        "verbatim_excerpt": "TLS TLSv1.3 verified CN=*.github.io issuer=YR1 SANs=['*.github.com', '*.github.io', '*.githubusercontent.com', 'github.com'] notAfter=2026-12-29T23:44:45Z",
+        "finding": "corroborates",
+        "latency_ms": 313.13,
+        "structured": {
+          "leaf_sha256": "f2f9a159ce50a0a168b3eaeaf2fced5addd49ba38e2bf63248f057a139fc7856",
+          "subject": "CN=*.github.io",
+          "subject_cn": "*.github.io",
+          "issuer": "CN=YR1,O=Let's Encrypt,C=US",
+          "issuer_cn": "YR1",
+          "sans": [
+            "*.github.com",
+            "*.github.io",
+            "*.githubusercontent.com",
+            "github.com",
+            "github.io",
+            "githubusercontent.com"
+          ],
+          "not_before": "2026-09-30T23:44:46Z",
+          "not_after": "2026-12-29T23:44:45Z",
+          "is_expired": false,
+          "not_yet_valid": false,
+          "is_self_signed": false,
+          "hostname_matches": true,
+          "serial_number": "6a65e5d3279ba564a4de74eb5d64478dbb8",
+          "verified": true,
+          "tls_version": "TLSv1.3",
+          "cipher": "TLS_AES_128_GCM_SHA256",
+          "latency_ms": 313.13
+        }
+      },
+      {
+        "authority": "google_ct_log_list",
+        "url": "https://www.gstatic.com/ct/log_list/v3/log_list.json",
+        "fetched_at": "2026-12-04T01:14:15Z",
+        "http_status": 200,
+        "raw_sha256": "07fd9eeebad20f0d94b8449b926007f978db2b2313e94811de1cfc6300eb0f14",
+        "tls_leaf_sha256": "385c9429b4c8150381d8b92459b422973ccf68d2d4c58f4e9ecd7c4af5ccd351",
+        "verbatim_excerpt": "Google CT Log List v3 version=99.0 operators=11 logs=26",
+        "finding": "neutral",
+        "latency_ms": 0.0,
+        "structured": {
+          "version": "99.0",
+          "operator_count": 11,
+          "log_count": 26
+        }
+      },
+      {
+        "authority": "google_doh",
+        "url": "https://dns.google/resolve?name=pjrpjr.github.io&type=A",
+        "fetched_at": "2026-12-04T01:15:08Z",
+        "http_status": 200,
+        "raw_sha256": "b123bbbdfdd494d20b20048cd96caa5e13df44f2eb2a39270a7b7258bdce4d41",
+        "tls_leaf_sha256": "fd67aa456d26a858a672a42b526a52b43110c9e8ba187a8d7ecac3bbb18ccfe1",
+        "verbatim_excerpt": "Status=0 (NOERROR) AD=False A answers=['185.199.110.153', '185.199.109.153', '185.199.108.153', '185.199.111.153']",
+        "finding": "corroborates",
+        "latency_ms": 644.34,
+        "structured": {
+          "domain": "pjrpjr.github.io",
+          "record_type": "A",
+          "dns_status": 0,
+          "dnssec_ad": false,
+          "answers": [
+            "185.199.110.153",
+            "185.199.109.153",
+            "185.199.108.153",
+            "185.199.111.153"
+          ],
+          "answer_count": 4
+        }
+      },
+      {
+        "authority": "http_probe",
+        "url": "https://pjrpjr.github.io/cds-audit-prescan/",
+        "fetched_at": "2026-12-04T01:15:08Z",
+        "http_status": 200,
+        "raw_sha256": "94e7a424ab6038d84ceeb6b044cbe662fffff4557d7d99cd971de2d7ad14ca1d",
+        "tls_leaf_sha256": "f2f9a159ce50a0a168b3eaeaf2fced5addd49ba38e2bf63248f057a139fc7856",
+        "verbatim_excerpt": "HTTP 200 (html, 10154B, visible=3945c) title='Standalone Chromatography Audit Trail Pre-Inspection Screen'",
+        "finding": "corroborates",
+        "latency_ms": 658.71,
+        "structured": {
+          "requested_url": "https://pjrpjr.github.io/cds-audit-prescan/",
+          "final_url": "https://pjrpjr.github.io/cds-audit-prescan/",
+          "http_status": 200,
+          "redirect_count": 0,
+          "redirect_chain": [
+            "https://pjrpjr.github.io/cds-audit-prescan/"
+          ],
+          "content_type": "text/html; charset=utf-8",
+          "content_kind": "html",
+          "body_bytes": 10154,
+          "visible_text_len": 3945,
+          "title": "Standalone Chromatography Audit Trail Pre-Inspection Screen",
+          "is_editorial": true,
+          "is_fake_200": false,
+          "trap_signals": [],
+          "reachable": true
+        }
+      },
+      {
+        "authority": "icann_rdap",
+        "url": "https://rdap.org/domain/github.io",
+        "fetched_at": "2026-12-04T01:15:08Z",
+        "http_status": 404,
+        "raw_sha256": "d0c3b1e47dc26d893e10380845ab877cfd11d34bb98fa44c8798c5c79abac0d9",
+        "tls_leaf_sha256": "6a021c1dc33499a262d9f2774f7ea575c7bc822746eea9734ce79e6fffae863d",
+        "verbatim_excerpt": "No IANA-bootstrapped authoritative RDAP server for .io (fallback https://rdap.org/ returned HTTP 404)",
+        "finding": "neutral",
+        "latency_ms": 688.99,
+        "structured": {
+          "domain": "github.io",
+          "tld": "io",
+          "iana_rdap_supported": false,
+          "rdap_base": "https://rdap.org/"
+        }
+      },
+      {
+        "authority": "wayback_availability",
+        "url": "https://archive.org/wayback/available?url=https%3A%2F%2Fpjrpjr.github.io%2Fcds-audit-prescan%2F",
+        "fetched_at": "2026-12-04T01:15:08Z",
+        "http_status": 200,
+        "raw_sha256": "fdf11c4b4c3dd36d6729495508ae8c096e5c4c09336ac4eecf79b14c16ff0256",
+        "tls_leaf_sha256": "5186c5ec3d3e7b93a7466222166194428b7cf889350284a6d0c840e796cb1a4d",
+        "verbatim_excerpt": "Wayback closest snapshot available=False timestamp=None status=None",
+        "finding": "neutral",
+        "latency_ms": 786.26,
+        "structured": {
+          "target": "https://pjrpjr.github.io/cds-audit-prescan/",
+          "has_snapshot": false,
+          "closest_timestamp": null,
+          "closest_status": null,
+          "closest_url": null
+        }
+      },
+      {
+        "authority": "wayback_cdx",
+        "url": "https://web.archive.org/cdx/search/cdx?url=https%3A%2F%2Fpjrpjr.github.io%2Fcds-audit-prescan%2F&output=json&limit=-3&fastLatest=true&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest",
+        "fetched_at": "2026-12-04T01:15:08Z",
+        "http_status": 200,
+        "raw_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "tls_leaf_sha256": "5186c5ec3d3e7b93a7466222166194428b7cf889350284a6d0c840e796cb1a4d",
+        "verbatim_excerpt": "Wayback CDX snapshots=0 timestamps=[]",
+        "finding": "neutral",
+        "latency_ms": 995.27,
+        "structured": {
+          "target": "https://pjrpjr.github.io/cds-audit-prescan/",
+          "snapshot_count": 0,
+          "timestamps": [],
+          "statuses": []
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "16f92da6fd6bc03984ceb598c89a466187445e4a4484b675e0e0c637a04d2d36",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEUCIQDOMrIUCxtzj5DuU7M6vwcvXmIjx+AKjWgeum9kNsT4twIgJNf1ixTZKyhRhPUoesDNxGupiZK8vwdcj9RFWnthvUw=",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677ab1b8277bfeddbdd690d794266e7899c170a18c8c940c43f9249d854d5e70697a",
+    "log_index": 4240402824,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796346911,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240402824",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiIxNmY5MmRhNmZkNmJjMDM5ODRjZWI1OThjODlhNDY2MTg3NDQ1ZTRhNDQ4NGI2NzVlMGUwYzYzN2EwNGQyZDM2In19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FVUNJUURPTXJJVUN4dHpqNUR1VTdNNnZ3Y3ZYbUlqeCtBS2pXZ2V1bTlrTnNUNHR3SWdKTmYxaXhUWkt5aFJoUFVvZXNETnhHdXBpWks4dndkY2o5UkZXbnRodlV3PSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118498574\nOoMIV4qePFaCuhQz2P9J5P+xvmsN7PKLyHdfR9tphH4=\n\n— rekor.sigstore.dev wNI9ajBFAiEAjMorB1N458dSZjjk06NBAaeJsb502hynxZu2IaHUqCoCICDubwJ3ltRI2PsjMt1qZU1/sadc0co8A87uNxW6ous5\n",
+      "hashes": [
+        "bbb57e015d0c37513ae9e392b570ad5fad0ea7e790b8d56e7e9e2820a0dbc363",
+        "94d354ab11fd5569e58747c5daa6713d8adb6787e92d6e8b8159ef740d59035b",
+        "64dead1de7dc3aa58459f23baa559621e96010912cfb8f79d723772d37537fc0",
+        "d910fd5adb8ab9dd6cf2200f5fa519658086969ab9dd0bd15ebc33d82c16e350",
+        "fd66fb7b451e5892e7728080ded4887cc8f2f9dc2d10f9daec4305de5b20051d",
+        "1106f83de1419dfca98902a19585293eecfec667c6bafc51032aeace822c7bf8",
+        "aecfa24116a8a67acb1aee3d70a0558cbcfe7d5968920386f926c6341ae3a889",
+        "9585c3a77e562a84b530dc03eb166bb882171bb6480af9b4ff75dabdb5b4a906",
+        "e29cab2a3cdca5e07bbe84edff40fdd8ec6cbd8e2d25f56efed5a58009a75e04",
+        "b32d1779d6124d06a5457876b1697249b0b9fd809cdb7274e6fac6f7785e9fa7",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118498562,
+      "rootHash": "3a8308578a9e3c5682ba1433d8ff49e4ffb1be6b0decf28bc8775f47db69847e",
+      "treeSize": 4118498574
+    },
+    "signed_entry_timestamp": "MEQCICyw6+0OHN3geYPaKdqqNLRZS/Cowu2jAMVE7SVmYDH6AiAVJEU5sY/jpjJbG0a3b2BRtngs7vOUj25T0CbY+xo3zA=="
+  }
+}

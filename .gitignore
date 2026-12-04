@@ -1,0 +1,40 @@
+# Isolated virtual environment
+.venv/
+venv/
+
+# Local signing keys & certificates (0600, NEVER commit)
+.keys/
+redteam/.certs/
+*.pem
+*.key
+
+# Expedition internal state & war orders (NEVER publish to public repo)
+WAR_ORDER.md
+WISH_STATE.json
+state/
+
+# SQLite databases & journals
+*.db
+*.db*
+*.db-wal
+*.db-shm
+data/*.sqlite
+data/*.sqlite3
+data/*.db
+
+# Python caches & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+
+# Logs & temporary runtime artifacts
+*.log
+.DS_Store
+.env
+.env.*

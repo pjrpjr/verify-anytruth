@@ -1,0 +1,143 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-DB8CE11EFE4943D3",
+    "issued_at": "2026-12-04T00:55:52Z",
+    "input_claim": "doi:10.1038/s41586-021-03819-2",
+    "claim_type": "doi",
+    "predicates": [
+      {
+        "kind": "academic_doi",
+        "doi": "10.1038/s41586-021-03819-2"
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 2,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 2,
+      "independent_authorities_queried": 2,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for doi target '10.1038/s41586-021-03819-2' reached CORROBORATED across 2 independent authorities (crossref, openalex) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "crossref",
+        "url": "https://api.crossref.org/works/10.1038%2Fs41586-021-03819-2",
+        "fetched_at": "2026-12-04T00:55:52Z",
+        "http_status": 200,
+        "raw_sha256": "00e5f62523f22325e4f7b92145398ddcbd8e647cee5dd6fb4e65c597c51efd5b",
+        "tls_leaf_sha256": "246af379fee8eb945c8260a2a15942eb79891feee11973c6761e618a42b76931",
+        "verbatim_excerpt": "Crossref title='Highly accurate protein structure prediction with AlphaFold' years=[2021] type=journal-article retracted=False authors=['John Jumper', 'Richard Evans', 'Alexander Pritzel']",
+        "finding": "corroborates",
+        "latency_ms": 3592.91,
+        "structured": {
+          "doi": "10.1038/s41586-021-03819-2",
+          "title": "Highly accurate protein structure prediction with AlphaFold",
+          "years": [
+            2021
+          ],
+          "type": "journal-article",
+          "publisher": "Springer Science and Business Media LLC",
+          "is_retracted": false,
+          "retraction_detail": null,
+          "authors": [
+            "John Jumper",
+            "Richard Evans",
+            "Alexander Pritzel",
+            "Tim Green",
+            "Michael Figurnov",
+            "Olaf Ronneberger",
+            "Kathryn Tunyasuvunakool",
+            "Russ Bates",
+            "Augustin Žídek",
+            "Anna Potapenko"
+          ]
+        }
+      },
+      {
+        "authority": "openalex",
+        "url": "https://api.openalex.org/works/https://doi.org/10.1038/s41586-021-03819-2",
+        "fetched_at": "2026-12-04T00:55:52Z",
+        "http_status": 200,
+        "raw_sha256": "2f076d40e09f9805fb5db1872debcaecd7466648ad657abbf8bffd609f2e8701",
+        "tls_leaf_sha256": "dd28cc0e8e47028cc574b450286a5064016b431831391293ac673f8464ec8b1a",
+        "verbatim_excerpt": "OpenAlex title='Highly accurate protein structure prediction with AlphaFold' year=2021 is_retracted=False authors=['John Jumper', 'Richard Evans', 'Alexander Pritzel']",
+        "finding": "corroborates",
+        "latency_ms": 2436.47,
+        "structured": {
+          "doi": "10.1038/s41586-021-03819-2",
+          "openalex_id": "https://openalex.org/W3177828909",
+          "title": "Highly accurate protein structure prediction with AlphaFold",
+          "publication_year": 2021,
+          "is_retracted": false,
+          "cited_by_count": 52035,
+          "authors": [
+            "John Jumper",
+            "Richard Evans",
+            "Alexander Pritzel",
+            "Tim Green",
+            "Michael Figurnov",
+            "Olaf Ronneberger",
+            "Kathryn Tunyasuvunakool",
+            "Russ Bates",
+            "Augustin Žídek",
+            "Anna Potapenko"
+          ]
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "0f7c5259a0b40c162ec9c7a5b09e243d6806bfbb5b00193d0de2f21d92f25590",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEUCIQDHYMEgmBFpNJzoPklTApsFzmDFf1Dv7aeu7Nn5V2YMyAIgfFFRP7s55aTprMAirQB8OzjZoQvHKWuYKqcIO6usAYQ=",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677ae268a6fc7db862c40bd9f7e56646303ffe504e72147667ec527d8414b72ead84",
+    "log_index": 4240139767,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796345761,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240139767",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiIwZjdjNTI1OWEwYjQwYzE2MmVjOWM3YTViMDllMjQzZDY4MDZiZmJiNWIwMDE5M2QwZGUyZjIxZDkyZjI1NTkwIn19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FVUNJUURIWU1FZ21CRnBOSnpvUGtsVEFwc0Z6bURGZjFEdjdhZXU3Tm41VjJZTXlBSWdmRkZSUDdzNTVhVHByTUFpclFCOE96alpvUXZIS1d1WUtxY0lPNnVzQVlRPSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118235511\nnRhCJuV2yLCUU9y3sAA5YdIyV4bQKbXiwxfHaNZK+Tg=\n\n— rekor.sigstore.dev wNI9ajBFAiA97hG7Ug+f283pNqvnF+M6KLbTDUWxgPwYcKX0vmed9gIhAOB0IKrIk8BXSiCjXIgjomRomyTZdq2ADBvUkbP+Mtne\n",
+      "hashes": [
+        "876bb1f42ccf23a07b1328c97c1f1ff8b97acb2a09f5b7e0c83ac3577a9e7100",
+        "714790e85432dc4b7fcbcd648c9a52c4d97ed7c098648766e78de90c5877d3c0",
+        "48097b692314263b10820d679473a3198bfcb0c62606ceed19e100eb6ff2e8d0",
+        "a9838dcf5f5c92f794e68f268c96909f495ca905ff6be7fe8d8b592d632af4ad",
+        "1f73093aabb36109e767a11508b017a376cadfc5f15587e264554310c1eb9510",
+        "8b98bf0b9c95731a05e2c1f2515d0dbfac7afc30779d8c2ddb3ad9986ca3c1d5",
+        "a6e648553329db642377844721cfa00da00b6efd0410331858a0cd894afc3434",
+        "588f7565c40d95f3b19bc49f2673be926ea81d0b1e05ff2e3c00d9b1823b8a6d",
+        "63288cadd4cf4d51dea800d9bdc9106a48837e48b6c2e35714567229120a885e",
+        "71cd591a53284f887d20741cfa37fb6fe0df8ffaf9abbb10d418e37fa2cba62c",
+        "0a41a3326df4bab5adef4032962e86bf6a51412804eb44102f1a5d8b1901fbf3",
+        "1b31841a4dea7846e43b4a14919532d18fe07a42d2b34347b8b30f98ea8bac33",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118235505,
+      "rootHash": "9d184226e576c8b09453dcb7b0003961d2325786d029b5e2c317c768d64af938",
+      "treeSize": 4118235511
+    },
+    "signed_entry_timestamp": "MEUCIAWx5lpCzQQSJUHCIohAqHQttvWFGZZ3MoB0TfweQ3inAiEA4K77Tp8AM27VEyxYmkwmwgGjD8fuqZr+Xr79tVGMX9U="
+  }
+}

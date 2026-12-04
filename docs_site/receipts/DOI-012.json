@@ -1,0 +1,135 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-EB5F368C3ED64189",
+    "issued_at": "2026-12-04T00:55:17Z",
+    "input_claim": "doi:10.1186/s12859-021-04034-6",
+    "claim_type": "doi",
+    "predicates": [
+      {
+        "kind": "academic_doi",
+        "doi": "10.1186/s12859-021-04034-6"
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 2,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 2,
+      "independent_authorities_queried": 2,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for doi target '10.1186/s12859-021-04034-6' reached CORROBORATED across 2 independent authorities (crossref, openalex) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "crossref",
+        "url": "https://api.crossref.org/works/10.1186%2Fs12859-021-04034-6",
+        "fetched_at": "2026-12-04T00:55:17Z",
+        "http_status": 200,
+        "raw_sha256": "8f6974dc0fe07202a294e1fa46efa731b0f2bba9b1fefce268f8653a416aeb79",
+        "tls_leaf_sha256": "246af379fee8eb945c8260a2a15942eb79891feee11973c6761e618a42b76931",
+        "verbatim_excerpt": "Crossref title='PnB Designer: a web application to design prime and base editor guide RNAs for animals and plants' years=[2021] type=journal-article retracted=False authors=['Sebastian M. Siegner', 'Mehmet E. Karasu', 'Markus S. Schröder']",
+        "finding": "corroborates",
+        "latency_ms": 1152.73,
+        "structured": {
+          "doi": "10.1186/s12859-021-04034-6",
+          "title": "PnB Designer: a web application to design prime and base editor guide RNAs for animals and plants",
+          "years": [
+            2021
+          ],
+          "type": "journal-article",
+          "publisher": "Springer Science and Business Media LLC",
+          "is_retracted": false,
+          "retraction_detail": null,
+          "authors": [
+            "Sebastian M. Siegner",
+            "Mehmet E. Karasu",
+            "Markus S. Schröder",
+            "Zacharias Kontarakis",
+            "Jacob E. Corn"
+          ]
+        }
+      },
+      {
+        "authority": "openalex",
+        "url": "https://api.openalex.org/works/https://doi.org/10.1186/s12859-021-04034-6",
+        "fetched_at": "2026-12-04T00:55:17Z",
+        "http_status": 200,
+        "raw_sha256": "f4840778e0497784c5990eeedbe5928fb25779442444ab5a84b65295c1775a25",
+        "tls_leaf_sha256": "dd28cc0e8e47028cc574b450286a5064016b431831391293ac673f8464ec8b1a",
+        "verbatim_excerpt": "OpenAlex title='PnB Designer: a web application to design prime and base editor guide RNAs for animals and plants' year=2021 is_retracted=False authors=['Sebastian M. Siegner', 'Mehmet E. Karasu', 'Markus Schröder']",
+        "finding": "corroborates",
+        "latency_ms": 1172.45,
+        "structured": {
+          "doi": "10.1186/s12859-021-04034-6",
+          "openalex_id": "https://openalex.org/W3135625811",
+          "title": "PnB Designer: a web application to design prime and base editor guide RNAs for animals and plants",
+          "publication_year": 2021,
+          "is_retracted": false,
+          "cited_by_count": 448,
+          "authors": [
+            "Sebastian M. Siegner",
+            "Mehmet E. Karasu",
+            "Markus Schröder",
+            "Zacharias Kontarakis",
+            "Jacob E. Corn"
+          ]
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "fd9eaa565ec35ae2568a0e48fe8ea2799f65679e9bc11f046d3c9742893c63c4",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEQCIB4YlrfeUHmNPXV+SoQuUpveS7DaRTEhpMx7Bfw8inrxAiATxlLEaU83eQFNPq8VhH7IQSmil7DfxrFcEY8ttd6IIQ==",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677a7b0fb16270626dba54edc1fc0d1f7e99e3101f9c961cccc2f951584a83bb450a",
+    "log_index": 4240130546,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796345725,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240130546",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiJmZDllYWE1NjVlYzM1YWUyNTY4YTBlNDhmZThlYTI3OTlmNjU2NzllOWJjMTFmMDQ2ZDNjOTc0Mjg5M2M2M2M0In19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FUUNJQjRZbHJmZVVIbU5QWFYrU29RdVVwdmVTN0RhUlRFaHBNeDdCZnc4aW5yeEFpQVR4bExFYVU4M2VRRk5QcThWaEg3SVFTbWlsN0RmeHJGY0VZOHR0ZDZJSVE9PSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118226321\nPJOApJhIL0nye/PKkmRdEBEhAeH85Hc16FV+sgKo3uI=\n\n— rekor.sigstore.dev wNI9ajBEAiBy9xG4IiDPZGqOyE3qHrfyI8G/FOt5jLxheLwfAouXwAIgEfY9ac3oK2A0jiJHh1c+AX12iNKS720R35UWfwA4A1c=\n",
+      "hashes": [
+        "78f0217ed465d5f5a029b48c17576690d668cc6532376a60f12209eaaf479d13",
+        "c2be36367c7e4073f7edb851e13c7f183e57c2328ae6d73695a17388df8612aa",
+        "79c4552fe79f803d96015c2db9a9b2016fe8230af9e593332a7e92d821d9b189",
+        "dc68200b867b2f6fc514696ba8e25ddeb0e7b8cadca8dbaafa204d8f49a08ee2",
+        "8d224532f70c18bc73b7393f9b1471c48bde5b24815f74b14455d4d83a789e6b",
+        "e436fb2654d84ad53ecdb8ac2697657d80c884f2592df96df04d49ca87a9e4e6",
+        "4f39d556371ca5aeacc5815ee0cb8825a4f5c19b5bed1eb07ea4435491c18a22",
+        "1272ae008a49029ab32d0c9fade82210971885c9d5c166b7660c0a749f2172f6",
+        "b7e5764d077c5d749b8dd74d769633baf761a8c840805e75980656fdaf7e55df",
+        "79c377035619703fc19d4afd129b6c9b40ecef974f39e504688d600bb534231b",
+        "cf9ad7d477dc7a193238faa0a28f338724b404692d9de33fab484a57f6a8224c",
+        "71cd591a53284f887d20741cfa37fb6fe0df8ffaf9abbb10d418e37fa2cba62c",
+        "0a41a3326df4bab5adef4032962e86bf6a51412804eb44102f1a5d8b1901fbf3",
+        "1b31841a4dea7846e43b4a14919532d18fe07a42d2b34347b8b30f98ea8bac33",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118226284,
+      "rootHash": "3c9380a498482f49f27bf3ca92645d10112101e1fce47735e8557eb202a8dee2",
+      "treeSize": 4118226321
+    },
+    "signed_entry_timestamp": "MEQCIFbwPbnP6p+GC3NpTktt0gZjwJP/PS3195ATiMEr5RyZAiBtHS1Xp0nk97oGa2ysJp7o7jhUK9eR7fT4N5gHhdWJXA=="
+  }
+}

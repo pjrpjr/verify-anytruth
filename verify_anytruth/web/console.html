@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Verify-AnyTruth — Multi-Source Cryptographic Verification Oracle</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #121932;
+      --panel-2: #182242;
+      --border: #26345e;
+      --text: #e6ecf8;
+      --muted: #93a4c7;
+      --accent: #4cc9f0;
+      --ok: #2ec4b6;
+      --warn: #f4a261;
+      --bad: #ef476f;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 24px 20px 64px; }
+    header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 20px;
+    }
+    h1 { margin: 0; font-size: 1.45rem; letter-spacing: 0.01em; }
+    .subtitle { color: var(--muted); font-size: 0.92rem; margin-top: 4px; }
+    .badge {
+      display: inline-block; padding: 4px 10px; border-radius: 999px;
+      font-size: 0.78rem; font-weight: 600; font-family: var(--mono);
+      background: var(--panel-2); border: 1px solid var(--border); color: var(--accent);
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .tab-btn {
+      background: var(--panel); color: var(--muted); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: 600;
+    }
+    .tab-btn.active { background: var(--panel-2); color: var(--text); border-color: var(--accent); }
+    .panel {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+      padding: 18px; margin-bottom: 18px;
+    }
+    .hidden { display: none; }
+    label { display: block; font-size: 0.88rem; color: var(--muted); margin-bottom: 6px; }
+    input[type="text"], textarea {
+      width: 100%; background: #0c1328; color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 10px 12px; font-family: var(--mono); font-size: 0.9rem;
+    }
+    textarea { min-height: 130px; resize: vertical; }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px; }
+    .btn {
+      background: var(--accent); color: #06101f; border: none; border-radius: 8px;
+      padding: 9px 16px; font-weight: 700; cursor: pointer;
+    }
+    .btn.secondary { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .chip {
+      background: #0d1630; color: var(--muted); border: 1px solid var(--border);
+      padding: 4px 10px; border-radius: 6px; font-size: 0.78rem; font-family: var(--mono); cursor: pointer;
+    }
+    .chip:hover { color: var(--text); border-color: var(--accent); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 14px 0; }
+    .metric {
+      background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px;
+    }
+    .metric .k { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .metric .v { font-size: 1.15rem; font-weight: 700; font-family: var(--mono); margin-top: 4px; word-break: break-all; }
+    .v-CORROBORATED { color: var(--ok); }
+    .v-TRAP_DETECTED, .v-CONTRADICTED { color: var(--bad); }
+    .v-INCONCLUSIVE, .v-UNREACHABLE_OR_UNVERIFIED { color: var(--warn); }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.84rem; }
+    th, td { border-bottom: 1px solid var(--border); padding: 8px 6px; text-align: left; vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; }
+    td.mono, code { font-family: var(--mono); font-size: 0.8rem; word-break: break-all; }
+    .status-msg { margin-top: 10px; font-family: var(--mono); font-size: 0.85rem; color: var(--muted); }
+    .notice {
+      font-size: 0.82rem; color: var(--muted); border-left: 3px solid var(--accent);
+      padding: 8px 12px; background: #0e1630; border-radius: 4px; margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Verify-AnyTruth Oracle</h1>
+        <div class="subtitle">Multi-Authority Reality Triangulation &bull; RFC-8785 Signed Receipts &bull; Sigstore Rekor Anchoring</div>
+      </div>
+      <div>
+        <span class="badge" id="oracle-status-badge">Loading oracle status...</span>
+      </div>
+    </header>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="single">MM-01 Verify Claim</button>
+      <button class="tab-btn" data-tab="batch">Batch Diligence Compiler</button>
+      <button class="tab-btn" data-tab="verify">Verify Receipt</button>
+      <button class="tab-btn" data-tab="api">REST / MCP / x402 / B2B</button>
+    </div>
+
+    <section id="tab-single" class="panel">
+      <label for="claim-input">Claim or Entity (domain, https://url, DOI/citation, SEC XBRL claim, pypi:/npm:/github:, or vendor JSON)</label>
+      <input id="claim-input" type="text" placeholder="e.g. github.com | doi:10.1038/nature12373 | sec:AAPL FY2024 revenue 391035000000 | pypi:requests" />
+      <div class="presets" id="preset-chips"></div>
+      <div class="row">
+        <button class="btn" id="btn-verify">Verify Across Live Authorities</button>
+        <label style="display:inline-flex;align-items:center;gap:6px;margin:0;cursor:pointer;">
+          <input type="checkbox" id="chk-rekor" />
+          <span>Anchor to live Sigstore Rekor</span>
+        </label>
+        <button class="btn secondary hidden" id="btn-download-receipt">Download Signed JSON Receipt</button>
+      </div>
+      <div class="status-msg" id="single-status"></div>
+      <div id="single-result" class="hidden"></div>
+      <div class="notice">
+        Neutral Primary-Evidence Posture (MM-04): Verdicts strictly report objective primary-record observations, SHA-256 digests, and multi-source quorum metrics (&ge; 2 independent authorities, 0 contradictions) with zero accusatory or legal commentary.
+      </div>
+    </section>
+
+    <section id="tab-batch" class="panel hidden">
+      <label for="batch-input">Paste a list of claims (one per line) or a Markdown vendor/research dossier</label>
+      <textarea id="batch-input" placeholder="github.com&#10;doi:10.1038/nature12373&#10;sec:AAPL FY2024 revenue 391035000000&#10;pypi:requests"></textarea>
+      <div class="row">
+        <button class="btn" id="btn-batch">Run Batch Diligence Sweep</button>
+        <button class="btn secondary hidden" id="btn-download-batch">Download Batch JSON Bundle</button>
+      </div>
+      <div class="status-msg" id="batch-status"></div>
+      <div id="batch-result" class="hidden"></div>
+    </section>
+
+    <section id="tab-verify" class="panel hidden">
+      <label for="verify-input">Paste Signed Verification Receipt JSON</label>
+      <textarea id="verify-input" placeholder='{"payload": {...}, "signature": {...}, "rekor": ...}'></textarea>
+      <div class="row">
+        <button class="btn" id="btn-verify-receipt">Verify Cryptographic Integrity</button>
+        <label style="display:inline-flex;align-items:center;gap:6px;margin:0;cursor:pointer;">
+          <input type="checkbox" id="chk-online-rekor" />
+          <span>Also re-check live Sigstore Rekor API</span>
+        </label>
+      </div>
+      <div class="status-msg" id="verify-status"></div>
+      <div id="verify-result" class="hidden"></div>
+    </section>
+
+    <section id="tab-api" class="panel hidden">
+      <h2 style="margin-top:0;font-size:1.1rem;">Programmatic Endpoints &amp; Agent Infrastructure</h2>
+      <table>
+        <thead><tr><th>Endpoint</th><th>Protocol</th><th>Description</th></tr></thead>
+        <tbody id="api-table-body"></tbody>
+      </table>
+      <h3 style="margin-top:18px;font-size:1rem;">B2B Diligence Plans &amp; Metered Agent Access</h3>
+      <div id="plans-container" class="grid"></div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      function el(tag, attrs, text) {
+        const node = document.createElement(tag);
+        if (attrs) {
+          for (const [k, v] of Object.entries(attrs)) {
+            if (k === "className") node.className = v;
+            else node.setAttribute(k, v);
+          }
+        }
+        if (text !== undefined && text !== null) node.textContent = String(text);
+        return node;
+      }
+
+      function clearNode(node) {
+        while (node.firstChild) node.removeChild(node.firstChild);
+      }
+
+      function addMetricCard(grid, label, value, extraClass) {
+        const card = el("div", { className: "metric" });
+        card.appendChild(el("div", { className: "k" }, label));
+        card.appendChild(el("div", { className: "v " + (extraClass || "") }, value));
+        grid.appendChild(card);
+      }
+
+      // Tabs
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const target = btn.getAttribute("data-tab");
+          ["single", "batch", "verify", "api"].forEach((name) => {
+            document.getElementById("tab-" + name).classList.toggle("hidden", name !== target);
+          });
+        });
+      });
+
+      // Presets
+      const presets = [
+        "github.com",
+        "doi:10.1038/nature12373",
+        "doi:10.1016/S0140-6736(97)11096-0",
+        "sec:AAPL FY2024 revenue 391035000000",
+        "pypi:requests",
+        "npm:express"
+      ];
+      const presetWrap = document.getElementById("preset-chips");
+      presets.forEach((p) => {
+        const chip = el("button", { type: "button", className: "chip" }, p);
+        chip.addEventListener("click", () => {
+          document.getElementById("claim-input").value = p;
+        });
+        presetWrap.appendChild(chip);
+      });
+
+      // Load health & plans
+      fetch("/health")
+        .then((r) => r.json())
+        .then((h) => {
+          document.getElementById("oracle-status-badge").textContent =
+            "LIVE | receipts=" + h.receipt_count + " | key=" + String(h.signing_key_id || "").slice(0, 12);
+        })
+        .catch(() => {
+          document.getElementById("oracle-status-badge").textContent = "Oracle status unavailable";
+        });
+
+      const apiRows = [
+        ["POST /api/v1/verify", "REST JSON", "Triangulate a single claim across >= 8 public registries into an RFC-8785 signed receipt."],
+        ["POST /api/v1/verify/paid", "x402 v2 (Base USDC)", "$0.05/receipt (50000 atomic USDC on eip155:8453) with PAYMENT-REQUIRED header."],
+        ["POST /api/v1/batch", "REST JSON", "Batch vendor/document diligence compiler (claims list or Markdown dossier)."],
+        ["POST /api/v1/receipts/verify", "REST JSON", "Offline RFC-8785 + ECDSA + pinned Sigstore Rekor Merkle/Checkpoint/SET verification."],
+        ["GET /public-key", "REST JSON", "Oracle ECDSA P-256 public key PEM, key_id, and pinned Rekor log public key."],
+        ["POST /mcp", "JSON-RPC 2.0 MCP", "Streamable HTTP MCP server exposing verify_claim, verify_batch, verify_receipt_offline, get_oracle_status."]
+      ];
+      const apiTbody = document.getElementById("api-table-body");
+      apiRows.forEach((row) => {
+        const tr = el("tr");
+        tr.appendChild(el("td", { className: "mono" }, row[0]));
+        tr.appendChild(el("td", { className: "mono" }, row[1]));
+        tr.appendChild(el("td", null, row[2]));
+        apiTbody.appendChild(tr);
+      });
+
+      fetch("/api/v1/b2b/plans")
+        .then((r) => r.json())
+        .then((data) => {
+          const wrap = document.getElementById("plans-container");
+          clearNode(wrap);
+          (data.plans || []).forEach((pl) => {
+            const card = el("div", { className: "metric" });
+            card.appendChild(el("div", { className: "k" }, pl.billing_cycle + " (" + pl.provider + ")"));
+            card.appendChild(el("div", { className: "v" }, pl.price_display));
+            card.appendChild(el("div", { style: "margin-top:6px;font-weight:600;" }, pl.name));
+            card.appendChild(el("div", { style: "margin-top:4px;font-size:0.82rem;color:#93a4c7;" }, pl.description));
+            wrap.appendChild(card);
+          });
+        })
+        .catch(() => {});
+
+      let lastReceipt = null;
+      const dlBtn = document.getElementById("btn-download-receipt");
+      dlBtn.addEventListener("click", () => {
+        if (!lastReceipt) return;
+        const blob = new Blob([JSON.stringify(lastReceipt, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = el("a", { href: url, download: (lastReceipt.payload.receipt_id || "receipt") + ".json" });
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      });
+
+      function renderReceipt(container, receipt) {
+        clearNode(container);
+        const p = receipt.payload || {};
+        const s = receipt.signature || {};
+        const grid = el("div", { className: "grid" });
+        addMetricCard(grid, "Verdict Tier", p.verdict_tier || "UNKNOWN", "v-" + (p.verdict_tier || ""));
+        addMetricCard(grid, "Reachable", String(p.reachable));
+        addMetricCard(grid, "Corroborated Sources", String(p.corroborated_sources) + " / " + String((p.metrics || {}).independent_authorities_queried || 0));
+        addMetricCard(grid, "Contradictions", String((p.contradictions || []).length));
+        container.appendChild(grid);
+
+        container.appendChild(el("p", null, p.summary || ""));
+        const meta = el("div", { className: "mono", style: "font-size:0.8rem;color:#93a4c7;" });
+        meta.textContent = "Receipt ID: " + (p.receipt_id || "") + " | RFC-8785 SHA-256: " + (s.canonical_sha256 || "");
+        container.appendChild(meta);
+
+        if (receipt.rekor) {
+          const rkDiv = el("div", { className: "mono", style: "margin-top:6px;font-size:0.8rem;color:#2ec4b6;" });
+          rkDiv.textContent = "Sigstore Rekor Anchored: logIndex=" + receipt.rekor.log_index + " | " + receipt.rekor.entry_url;
+          container.appendChild(rkDiv);
+        }
+
+        if ((p.contradictions || []).length > 0) {
+          container.appendChild(el("h3", { style: "margin:14px 0 6px;font-size:0.95rem;color:#ef476f;" }, "Primary-Record Contradictions & Trap Signals"));
+          const ul = el("ul");
+          p.contradictions.forEach((c) => {
+            ul.appendChild(el("li", null, "[" + c.code + "] (" + c.authority + "): " + c.detail));
+          });
+          container.appendChild(ul);
+        }
+
+        const tbl = el("table");
+        const thead = el("thead");
+        const htr = el("tr");
+        ["Authority", "Finding", "HTTP", "Latency", "Raw SHA-256", "Verbatim Excerpt"].forEach((col) => {
+          htr.appendChild(el("th", null, col));
+        });
+        thead.appendChild(htr);
+        tbl.appendChild(thead);
+
+        const tbody = el("tbody");
+        (p.evidence || []).forEach((ev) => {
+          const tr = el("tr");
+          tr.appendChild(el("td", { className: "mono" }, ev.authority));
+          tr.appendChild(el("td", { className: "mono" }, ev.finding));
+          tr.appendChild(el("td", { className: "mono" }, ev.http_status === null ? "-" : ev.http_status));
+          tr.appendChild(el("td", { className: "mono" }, ev.latency_ms + "ms"));
+          tr.appendChild(el("td", { className: "mono" }, String(ev.raw_sha256 || "").slice(0, 16) + "..."));
+          tr.appendChild(el("td", null, ev.verbatim_excerpt || ""));
+          tbody.appendChild(tr);
+        });
+        tbl.appendChild(tbody);
+        container.appendChild(tbl);
+        container.classList.remove("hidden");
+      }
+
+      document.getElementById("btn-verify").addEventListener("click", async () => {
+        const claim = document.getElementById("claim-input").value.trim();
+        const anchor = document.getElementById("chk-rekor").checked;
+        const statusEl = document.getElementById("single-status");
+        const resultEl = document.getElementById("single-result");
+        if (!claim) {
+          statusEl.textContent = "Enter a claim to verify.";
+          return;
+        }
+        statusEl.textContent = "Triangulating live public authorities...";
+        dlBtn.classList.add("hidden");
+        try {
+          const resp = await fetch("/api/v1/verify", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ claim: claim, anchor_rekor: anchor })
+          });
+          const data = await resp.json();
+          if (data && data.payload && data.signature) {
+            lastReceipt = data;
+            dlBtn.classList.remove("hidden");
+            statusEl.textContent = resp.ok ? "Verification sealed." : ("Blocked/Error (HTTP " + resp.status + ") — signed receipt issued.");
+            renderReceipt(resultEl, data);
+          } else {
+            statusEl.textContent = "Error (HTTP " + resp.status + "): " + (data.detail || JSON.stringify(data));
+          }
+        } catch (err) {
+          statusEl.textContent = "Request failed: " + String(err);
+        }
+      });
+
+      let lastBatch = null;
+      const dlBatchBtn = document.getElementById("btn-download-batch");
+      dlBatchBtn.addEventListener("click", () => {
+        if (!lastBatch) return;
+        const blob = new Blob([JSON.stringify(lastBatch, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = el("a", { href: url, download: (lastBatch.batch_id || "batch") + ".json" });
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      });
+
+      document.getElementById("btn-batch").addEventListener("click", async () => {
+        const rawText = document.getElementById("batch-input").value.trim();
+        const statusEl = document.getElementById("batch-status");
+        const resultEl = document.getElementById("batch-result");
+        if (!rawText) { statusEl.textContent = "Paste claims or dossier text first."; return; }
+        statusEl.textContent = "Running bounded-concurrency batch verification...";
+        dlBatchBtn.classList.add("hidden");
+        try {
+          const resp = await fetch("/api/v1/batch", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ dossier_text: rawText })
+          });
+          const data = await resp.json();
+          if (!resp.ok) {
+            statusEl.textContent = "Batch error (HTTP " + resp.status + "): " + (data.detail || JSON.stringify(data));
+            return;
+          }
+          lastBatch = data;
+          dlBatchBtn.classList.remove("hidden");
+          statusEl.textContent = "Batch complete: " + data.summary.sealed + " sealed.";
+          clearNode(resultEl);
+          const tbl = el("table");
+          const thead = el("thead");
+          const htr = el("tr");
+          ["ID", "Claim", "Verdict", "Reachable", "Corroborated", "Contradictions"].forEach((c) => htr.appendChild(el("th", null, c)));
+          thead.appendChild(htr);
+          tbl.appendChild(thead);
+          const tbody = el("tbody");
+          (data.entries || []).forEach((e) => {
+            const tr = el("tr");
+            tr.appendChild(el("td", { className: "mono" }, e.id));
+            tr.appendChild(el("td", { className: "mono" }, e.claim));
+            tr.appendChild(el("td", { className: "mono v-" + e.verdict_tier }, e.verdict_tier));
+            tr.appendChild(el("td", { className: "mono" }, String(e.reachable)));
+            tr.appendChild(el("td", { className: "mono" }, String(e.corroborated_sources)));
+            tr.appendChild(el("td", { className: "mono" }, String(e.contradiction_count)));
+            tbody.appendChild(tr);
+          });
+          tbl.appendChild(tbody);
+          resultEl.appendChild(tbl);
+          resultEl.classList.remove("hidden");
+        } catch (err) {
+          statusEl.textContent = "Batch request failed: " + String(err);
+        }
+      });
+
+      document.getElementById("btn-verify-receipt").addEventListener("click", async () => {
+        const raw = document.getElementById("verify-input").value.trim();
+        const online = document.getElementById("chk-online-rekor").checked;
+        const statusEl = document.getElementById("verify-status");
+        const resultEl = document.getElementById("verify-result");
+        let parsed;
+        try {
+          parsed = JSON.parse(raw);
+        } catch (e) {
+          statusEl.textContent = "Invalid JSON: " + String(e);
+          return;
+        }
+        statusEl.textContent = "Verifying RFC-8785 digest, ECDSA signature, and Rekor Merkle/Checkpoint/SET...";
+        try {
+          const resp = await fetch("/api/v1/receipts/verify", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ receipt: parsed, online_rekor: online })
+          });
+          const data = await resp.json();
+          clearNode(resultEl);
+          const grid = el("div", { className: "grid" });
+          addMetricCard(grid, "Status", data.valid ? "VALID" : "INVALID", data.valid ? "v-CORROBORATED" : "v-TRAP_DETECTED");
+          addMetricCard(grid, "RFC-8785 SHA-256", data.canonical_hash_ok ? "OK" : "FAIL");
+          addMetricCard(grid, "Signature", data.signature_ok ? "OK" : "FAIL");
+          addMetricCard(grid, "Zero-Defamation", data.defamation_ok ? "OK" : "FAIL");
+          if (data.rekor_present) {
+            addMetricCard(grid, "Rekor Merkle", data.rekor_merkle_proof_ok ? "OK" : "FAIL");
+            addMetricCard(grid, "Checkpoint Sig", data.rekor_checkpoint_sig_ok ? "OK" : "FAIL");
+            addMetricCard(grid, "SET Sig", data.rekor_set_sig_ok ? "OK" : "FAIL");
+          }
+          resultEl.appendChild(grid);
+          if ((data.errors || []).length > 0) {
+            const ul = el("ul");
+            data.errors.forEach((err) => ul.appendChild(el("li", null, err)));
+            resultEl.appendChild(ul);
+          }
+          resultEl.classList.remove("hidden");
+          statusEl.textContent = data.valid ? "All cryptographic & policy checks passed." : "Verification FAILED.";
+        } catch (err) {
+          statusEl.textContent = "Verification request failed: " + String(err);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

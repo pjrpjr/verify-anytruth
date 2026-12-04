@@ -1,0 +1,151 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-FD29407048784C73",
+    "issued_at": "2026-12-04T01:00:01Z",
+    "input_claim": "sec:UNH FY2025 revenue 447567000000",
+    "claim_type": "sec_claim",
+    "predicates": [
+      {
+        "kind": "sec_filing",
+        "ticker": "UNH",
+        "cik": null,
+        "fiscal_year": 2025,
+        "metric": "revenue",
+        "claimed_value": 447567000000.0
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 2,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 2,
+      "independent_authorities_queried": 3,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for sec_claim target 'UNH' reached CORROBORATED across 2 independent authorities (sec_edgar_submissions, sec_edgar_xbrl) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "sec_edgar_submissions",
+        "url": "https://data.sec.gov/submissions/CIK0000731766.json",
+        "fetched_at": "2026-12-04T01:00:01Z",
+        "http_status": 200,
+        "raw_sha256": "107ef2ef4734d0d33baf58332a7521cbef51ef831a697f92445de701591d0be0",
+        "tls_leaf_sha256": "3608e7061392ac1b3a13b9f4f782f0412c8b047411791def96cd8b6213dd871f",
+        "verbatim_excerpt": "SEC EDGAR entity=UNITEDHEALTH GROUP INC CIK0000731766 tickers=['UNH'] latest_10K=['2026-03-02']",
+        "finding": "corroborates",
+        "latency_ms": 6192.68,
+        "structured": {
+          "cik10": "0000731766",
+          "name": "UNITEDHEALTH GROUP INC",
+          "tickers": [
+            "UNH"
+          ],
+          "sic": "6324",
+          "sic_description": "Hospital & Medical Service Plans",
+          "recent_annual_filings": [
+            "2026-03-02",
+            "2025-02-27",
+            "2024-02-28",
+            "2023-02-24",
+            "2022-02-15"
+          ]
+        }
+      },
+      {
+        "authority": "sec_edgar_tickers",
+        "url": "https://www.sec.gov/files/company_tickers.json",
+        "fetched_at": "2026-12-04T00:56:42Z",
+        "http_status": 200,
+        "raw_sha256": "fe885ef5c35775914e6f363d0f5008971608a07572d48d4c0eeee6d474e6f87a",
+        "tls_leaf_sha256": "2ffc96e50db9080c3250ff7d16d0a275f8f1c3ab870c828862f0e48e2f42defe",
+        "verbatim_excerpt": "SEC ticker UNH -> CIK0000731766 (UNITEDHEALTH GROUP INC)",
+        "finding": "neutral",
+        "latency_ms": 0.0,
+        "structured": {
+          "ticker": "UNH",
+          "cik10": "0000731766",
+          "title": "UNITEDHEALTH GROUP INC",
+          "found": true
+        }
+      },
+      {
+        "authority": "sec_edgar_xbrl",
+        "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000731766.json",
+        "fetched_at": "2026-12-04T01:00:01Z",
+        "http_status": 200,
+        "raw_sha256": "d75b31039d2282ac4c9725f96571a0acab3742ca8a34c034f625adaabdebe63b",
+        "tls_leaf_sha256": "3608e7061392ac1b3a13b9f4f782f0412c8b047411791def96cd8b6213dd871f",
+        "verbatim_excerpt": "SEC XBRL corroborated UnitedHealth Group Incorporated Revenues=447,567,000,000 USD (end=2025-12-31, form=10-K, filed=2026-03-02)",
+        "finding": "corroborates",
+        "latency_ms": 11185.55,
+        "structured": {
+          "cik10": "0000731766",
+          "entity_name": "UnitedHealth Group Incorporated",
+          "metric": "revenue",
+          "fiscal_year": 2025,
+          "xbrl_tag": "Revenues",
+          "observed_value_usd": 447567000000.0,
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "form": "10-K",
+          "filed": "2026-03-02",
+          "accession": "0000731766-26-000062",
+          "claimed_value_usd": 447567000000.0,
+          "relative_diff": 0.0
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "20aa55b4843496ece50e74667b3812f9a7976ed8fdf8ac4c6b5f49ad2a8f106c",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEYCIQDP+M8JDsw9gFIupZNAQ6aoeV1UfqEENFW6K5Wm+6zHlQIhALWw5HDzIm8eN8pS2uuFOkbWPKmYEcKVHQB6dqd0YHmP",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677a814550e3f9bc18ae1713b28c3365e62f68500fbcb6c57e2e422c2d8e14cc3a45",
+    "log_index": 4240205359,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796346005,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240205359",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiIyMGFhNTViNDg0MzQ5NmVjZTUwZTc0NjY3YjM4MTJmOWE3OTc2ZWQ4ZmRmOGFjNGM2YjVmNDlhZDJhOGYxMDZjIn19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FWUNJUURQK004SkRzdzlnRkl1cFpOQVE2YW9lVjFVZnFFRU5GVzZLNVdtKzZ6SGxRSWhBTFd3NUhEekltOGVOOHBTMnV1Rk9rYldQS21ZRWNLVkhRQjZkcWQwWUhtUCIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118301117\ndPiqx6XrWC+ssvudZZLnfur1kzRqtjW9wA8CYgHgZ0A=\n\n— rekor.sigstore.dev wNI9ajBEAiBK7I4a4FxqS3Z++gmjuyem17eua6qJLru9V/Dzo0hfZAIgcICadLDIyXd4qc44+tZrrJj2shapnvLiKCqz9xhfiZY=\n",
+      "hashes": [
+        "d2519bc1b7a33afb827a9fb7bf6414e5e8ad5e506f631834794155cc6dc6e205",
+        "73493b659afc54710aa24a26074ce1f1aae8901b3fa18b138266d64e550779a6",
+        "cfc9e28305fd1089ba010f15e52f409138306166b6fb50d4cee4dd5462a58d33",
+        "180107e726b2d7e973ad40dd08972ac8c7eec7ddf5eabb51958320018e8c6213",
+        "40f89cb2bcbd44d2b274d64c4e8a44829f060ebae3b2975b0a19cfd59b521fae",
+        "ab92bb3c164010f95060aa5118968d458229fc0d6efb464a2a5b43e087834956",
+        "455cb98ea75ef190e35b17b45355b44c3ae354c3fbd1732f3d04095ae4b5dcde",
+        "07c5fe6b5ba7e7e2d2cabb34f4e0149b72131acaa88a88a77279a1ef776cf958",
+        "912a2a29518322d5711cd8d57dbe31a53a5a758f17a9c189a08d58b7c9e64baf",
+        "e9bbb6da9a9957d00759d11fe6679de51f28d7de2a17b1028b5e39a1ceefe05a",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118301097,
+      "rootHash": "74f8aac7a5eb582facb2fb9d6592e77eeaf593346ab635bdc00f026201e06740",
+      "treeSize": 4118301117
+    },
+    "signed_entry_timestamp": "MEUCIQDVyPNvI7gMGG3e6vA2vfqfGYvKq6WuhdKHMUGGvc8NtgIgGGqvwiszCURxh+PZlkEORPFsVJZbgIW49q6a4khu3R8="
+  }
+}

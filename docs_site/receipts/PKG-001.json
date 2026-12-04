@@ -1,0 +1,146 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-CEEBB8A5504B4508",
+    "issued_at": "2026-12-04T01:00:17Z",
+    "input_claim": "pypi:requests",
+    "claim_type": "package",
+    "predicates": [
+      {
+        "kind": "software_package",
+        "ecosystem": "pypi",
+        "package": "requests",
+        "version": null
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 2,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 2,
+      "independent_authorities_queried": 3,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for package target 'pypi:requests' reached CORROBORATED across 2 independent authorities (deps_dev, pypi) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "deps_dev",
+        "url": "https://api.deps.dev/v3/systems/pypi/packages/requests",
+        "fetched_at": "2026-12-04T01:00:17Z",
+        "http_status": 200,
+        "raw_sha256": "1a5310b009523069786bfec3c4f1fe9a4773face6eb449de08dcf91410de28c5",
+        "tls_leaf_sha256": "06bf8d154348e440f7db4fc6fe4d29ea13b994652d0713e918f138c4423b7b2e",
+        "verbatim_excerpt": "deps.dev indexed pypi:requests (161 versions)",
+        "finding": "corroborates",
+        "latency_ms": 2328.2,
+        "structured": {
+          "ecosystem": "pypi",
+          "package": "requests",
+          "version_count": 161,
+          "claimed_version_found": true
+        }
+      },
+      {
+        "authority": "google_osv",
+        "url": "https://api.osv.dev/v1/query",
+        "fetched_at": "2026-12-04T01:00:17Z",
+        "http_status": 200,
+        "raw_sha256": "d280f819bda9687afa2055f15207ce3b16dc7698db822d21e9f2ef0e16de56c8",
+        "tls_leaf_sha256": "f0017307c53b7ad1229d068b2f3e956117e5c71513becc397435196aec7eca04",
+        "verbatim_excerpt": "Google OSV queried PyPI:requests: 16 advisories (historical across all versions)",
+        "finding": "neutral",
+        "latency_ms": 2823.57,
+        "structured": {
+          "ecosystem": "PyPI",
+          "package": "requests",
+          "version": null,
+          "vuln_count": 16,
+          "vuln_ids": [
+            "GHSA-652x-xj99-gmcc",
+            "GHSA-9hjg-9r4m-mvj7",
+            "GHSA-9wx4-h78v-vm56",
+            "GHSA-cfj3-7x9c-4p3h",
+            "GHSA-gc5v-m9x4-r6x2",
+            "GHSA-j8r2-6x86-q33q",
+            "GHSA-pg2w-x9wp-vw92",
+            "GHSA-x84v-xcm2-53pg",
+            "PYSEC-2014-13",
+            "PYSEC-2014-14"
+          ]
+        }
+      },
+      {
+        "authority": "pypi",
+        "url": "https://pypi.org/pypi/requests/json",
+        "fetched_at": "2026-12-04T01:00:17Z",
+        "http_status": 200,
+        "raw_sha256": "bcfc6a202592e4e90f5a28ff002694eaa7c58ba741b76077f432b8bee1480111",
+        "tls_leaf_sha256": "15581c41023f078985314e7d4c4f8acabf05c7f697aeefcd3024e09839e20ce6",
+        "verbatim_excerpt": "pypi package requests latest=2.34.2 summary='Python HTTP for Humans.'",
+        "finding": "corroborates",
+        "latency_ms": 1809.8,
+        "structured": {
+          "ecosystem": "pypi",
+          "package": "requests",
+          "latest_version": "2.34.2",
+          "claimed_version": null,
+          "found": true
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "cea8ba5a78c7702e3e0c0da0e7caa9d7f6837db8a720a4a491467775026c75f6",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEUCIDFobHmt5mwF/cw5Ecl1oLyZLPlK+850VjdLC42j3+2BAiEAwou1olxhaxoA6jQRs4A1zFC7cWGt5/58Ak8VVQzdwjI=",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677a31dee5d17eebe4b4538d4ca7c16a0516ee9a97560cfb2708def9c49563135592",
+    "log_index": 4240208502,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796346028,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240208502",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiJjZWE4YmE1YTc4Yzc3MDJlM2UwYzBkYTBlN2NhYTlkN2Y2ODM3ZGI4YTcyMGE0YTQ5MTQ2Nzc3NTAyNmM3NWY2In19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FVUNJREZvYkhtdDVtd0YvY3c1RWNsMW9MeVpMUGxLKzg1MFZqZExDNDJqMysyQkFpRUF3b3Uxb2x4aGF4b0E2alFSczRBMXpGQzdjV0d0NS81OEFrOFZWUXpkd2pJPSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118304277\n58r/GlFfkpSZFHxtjPkX6ycqhvR7Qz2nxA1WTGEvgbs=\n\n— rekor.sigstore.dev wNI9ajBGAiEAxkCWiOgIz+H6iWhMKqXop3NreUP5SpxRC2LNTgs4p94CIQDHtzSU5Q1K613iyy7jfxw16bUxJ0Hn33/6rGxPf1sDww==\n",
+      "hashes": [
+        "e0a647db5465b2f6d3de8d140195c9b90cfcb038f98e2a70508e304dd49ad7b5",
+        "6bc2ce4f57fcb7504150946ed989d7c4ea5e45c416a65481239133d05b7898e8",
+        "aa808c4954ccc5dea75bea4832f131faaf283edba33dbde74665b2e6635ce6d3",
+        "bb69e0f4f8a6f5d25aca681de4f9b35be6423dc237827f203dd5d9da50f3a215",
+        "f1f1f5cb70147a6c6627615af02abccf04270449915f992530c14e75d57a0de9",
+        "865efe7d5d6ed2b96fb8d91a03f79b26f4051fa77684e1e4a702f03f0af8345b",
+        "dd2790abb859eeac7fa59f186152c083490adfd91f87adf3d4333c5bf6aff596",
+        "5b096ea3c77e4547f29ee4c5083b501c5e2e1f132bf1688c1f032132a320ef48",
+        "46603bbcf54155121def84155581cc99dd2f58e22b6db29e87b58872cc661ae8",
+        "ccb46a785c9ea777914d33654ff0e6d342cebe4340dcfd705db261db365fc9d5",
+        "3f8c76342fa747cb937516e40273b3c3a5a7dfb3f3ea8264f9f03de50be955f9",
+        "fca22b7579f28e16659110c78f4a2f1a6451a3d0ac545d4f8002a23653f43b7b",
+        "e9bbb6da9a9957d00759d11fe6679de51f28d7de2a17b1028b5e39a1ceefe05a",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118304240,
+      "rootHash": "e7caff1a515f929499147c6d8cf917eb272a86f47b433da7c40d564c612f81bb",
+      "treeSize": 4118304277
+    },
+    "signed_entry_timestamp": "MEUCIQCXWHyFWH2mzR1YWlTFPOSt4I4200RyPfOPhzWd4QzqpgIgfPHj+oZnqmVyNhI4c2Sjzqmcum5EgBewHu8rX3gyquY="
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-C66EC0EB2A6443FC",
+    "issued_at": "2026-12-04T01:02:01Z",
+    "input_claim": "github:sky-ecosystem/dss@fa4f6630afb0624d04a003e920b0d71a00331d98",
+    "claim_type": "commit",
+    "predicates": [
+      {
+        "kind": "github_commit",
+        "owner": "sky-ecosystem",
+        "repo": "dss",
+        "ref": "fa4f6630afb0624d04a003e920b0d71a00331d98"
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 3,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 3,
+      "independent_authorities_queried": 3,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for commit target 'github:sky-ecosystem/dss@fa4f6630afb0624d04a003e920b0d71a00331d98' reached CORROBORATED across 3 independent authorities (github_commit_api, github_repo_api, github_web) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "github_commit_api",
+        "url": "https://api.github.com/repos/sky-ecosystem/dss/commits/fa4f6630afb0624d04a003e920b0d71a00331d98",
+        "fetched_at": "2026-12-04T01:02:01Z",
+        "http_status": 200,
+        "raw_sha256": "96aa4fe45f099cebf38e91959ce80e13e59cf612dbfa6c566f7e7b2e8033a60c",
+        "tls_leaf_sha256": "30988ded7e78994b5c3fc151977c0205cb15ee1eb247639751c5334f2b630e32",
+        "verbatim_excerpt": "GitHub commit fa4f6630afb0 date=2022-05-18T14:07:24Z msg='Add Cure (#247)'",
+        "finding": "corroborates",
+        "latency_ms": 8547.67,
+        "structured": {
+          "sha": "fa4f6630afb0624d04a003e920b0d71a00331d98",
+          "date": "2022-05-18T14:07:24Z",
+          "message": "Add Cure (#247)"
+        }
+      },
+      {
+        "authority": "github_repo_api",
+        "url": "https://api.github.com/repos/sky-ecosystem/dss",
+        "fetched_at": "2026-12-04T01:02:01Z",
+        "http_status": 200,
+        "raw_sha256": "7a9af1aa59e4613a5eca2b28ef084457dc5c04d3453218f8eaa2a65b6ce2251a",
+        "tls_leaf_sha256": "30988ded7e78994b5c3fc151977c0205cb15ee1eb247639751c5334f2b630e32",
+        "verbatim_excerpt": "GitHub repo sky-ecosystem/dss default_branch=master stars=839",
+        "finding": "corroborates",
+        "latency_ms": 9172.95,
+        "structured": {
+          "full_name": "sky-ecosystem/dss",
+          "default_branch": "master",
+          "stars": 839,
+          "archived": false
+        }
+      },
+      {
+        "authority": "github_web",
+        "url": "https://github.com/sky-ecosystem/dss/commit/fa4f6630afb0624d04a003e920b0d71a00331d98",
+        "fetched_at": "2026-12-04T01:02:01Z",
+        "http_status": 200,
+        "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tls_leaf_sha256": "7dc4d85cf1e310971225bc9a9257679043a243d70a3cc2a91cc5d389892c2776",
+        "verbatim_excerpt": "GitHub web HTTP 200 verified https://github.com/sky-ecosystem/dss/commit/fa4f6630afb0624d04a003e920b0d71a00331d98",
+        "finding": "corroborates",
+        "latency_ms": 19357.69,
+        "structured": {
+          "url": "https://github.com/sky-ecosystem/dss/commit/fa4f6630afb0624d04a003e920b0d71a00331d98",
+          "http_status": 200
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "c5a0c657c6c2786619e31c7c56410c2ef8209e346a9da9bac6a6d1974b9340e0",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEUCIHlHCHTXpOzNAOLS3SWK43tyWSHgusq8d06LEB8FhA+zAiEAxAYdR8f0ZRUL0EfTPpUbQfenx/kfyRQd7LcNnELjFFU=",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677ace07b4b71a63904a31e8aa95a5eb2011b0982789a6c231956a3300ef664e080a",
+    "log_index": 4240254338,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796346212,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240254338",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiJjNWEwYzY1N2M2YzI3ODY2MTllMzFjN2M1NjQxMGMyZWY4MjA5ZTM0NmE5ZGE5YmFjNmE2ZDE5NzRiOTM0MGUwIn19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FVUNJSGxIQ0hUWHBPek5BT0xTM1NXSzQzdHlXU0hndXNxOGQwNkxFQjhGaEErekFpRUF4QVlkUjhmMFpSVUwwRWZUUHBVYlFmZW54L2tmeVJRZDdMY05uRUxqRkZVPSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118350078\n/gqkPLrTGKPa3w+IWBVicFQfNBp66Ab5zuJ3ns+7Hkg=\n\n— rekor.sigstore.dev wNI9ajBGAiEAoADIJNDLuh8LgPNoJWZKnKZ/PHI+sMdfxDlZF3TMoLYCIQD1mvzKRbb01tap7rSRlHbT9UxO0ZFie1uzqbOUpLJTmA==\n",
+      "hashes": [
+        "7f2bfeda8c08134b224af6015663e924e7c1459dd74be61c037cf8b35fe82437",
+        "3a175fba304bdae363ff3abe696bfe8fe92849a51fefc6f426d040e7cf9efe7d",
+        "738b7c8d237817f63b712b2857765e2427ee3c77e5b289b22b1929bf851239c1",
+        "2dd3bdb68f16cef77677a7b84a08d418440f1c048102e463fde7120916f89435",
+        "093d6e5d107daf94765c7f4cc20c3b4d9509d633c498a94ea16656a7df1a0e35",
+        "ec408b9001b139eee7b2e092a56d429575c6b927b9daea51647e960f62a199a8",
+        "cfd731e7de1a323170ac3a76b745717e156c4e8e6d42687cc0b1da4543866d05",
+        "ce6881957e5d07e07eded0347a1ac8385d52e562ada717aef4598fc8f30c4029",
+        "6a8015732f0b478f4b3b566d061dc7672a826d437a6f02441a7d3091e04d9702",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118350076,
+      "rootHash": "fe0aa43cbad318a3dadf0f8858156270541f341a7ae806f9cee2779ecfbb1e48",
+      "treeSize": 4118350078
+    },
+    "signed_entry_timestamp": "MEQCIAZ5QSGd/JCuY93l4qD4ql2BH11TB19DeUvlwsx8BqInAiB2IV7zPzyAy/UAEePWO4n8ATM1Rgxy0Hp6QssdozZQ3g=="
+  }
+}

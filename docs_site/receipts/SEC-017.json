@@ -1,0 +1,151 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-D7D7B6062C8B4583",
+    "issued_at": "2026-12-04T00:59:17Z",
+    "input_claim": "sec:IBM FY2025 revenue 67535000000",
+    "claim_type": "sec_claim",
+    "predicates": [
+      {
+        "kind": "sec_filing",
+        "ticker": "IBM",
+        "cik": null,
+        "fiscal_year": 2025,
+        "metric": "revenue",
+        "claimed_value": 67535000000.0
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 2,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 2,
+      "independent_authorities_queried": 3,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for sec_claim target 'IBM' reached CORROBORATED across 2 independent authorities (sec_edgar_submissions, sec_edgar_xbrl) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "sec_edgar_submissions",
+        "url": "https://data.sec.gov/submissions/CIK0000051143.json",
+        "fetched_at": "2026-12-04T00:59:17Z",
+        "http_status": 200,
+        "raw_sha256": "907ec3ea2e8ddf2e7e29dc6057a9169eae8391b165b4914e71b434711246f1c2",
+        "tls_leaf_sha256": "3608e7061392ac1b3a13b9f4f782f0412c8b047411791def96cd8b6213dd871f",
+        "verbatim_excerpt": "SEC EDGAR entity=INTERNATIONAL BUSINESS MACHINES CORP CIK0000051143 tickers=['IBM'] latest_10K=['2026-02-24']",
+        "finding": "corroborates",
+        "latency_ms": 6420.02,
+        "structured": {
+          "cik10": "0000051143",
+          "name": "INTERNATIONAL BUSINESS MACHINES CORP",
+          "tickers": [
+            "IBM"
+          ],
+          "sic": "3570",
+          "sic_description": "Computer & office Equipment",
+          "recent_annual_filings": [
+            "2026-02-24",
+            "2025-02-25",
+            "2024-02-26",
+            "2023-02-28",
+            "2022-02-22"
+          ]
+        }
+      },
+      {
+        "authority": "sec_edgar_tickers",
+        "url": "https://www.sec.gov/files/company_tickers.json",
+        "fetched_at": "2026-12-04T00:56:42Z",
+        "http_status": 200,
+        "raw_sha256": "fe885ef5c35775914e6f363d0f5008971608a07572d48d4c0eeee6d474e6f87a",
+        "tls_leaf_sha256": "2ffc96e50db9080c3250ff7d16d0a275f8f1c3ab870c828862f0e48e2f42defe",
+        "verbatim_excerpt": "SEC ticker IBM -> CIK0000051143 (INTERNATIONAL BUSINESS MACHINES CORP)",
+        "finding": "neutral",
+        "latency_ms": 0.0,
+        "structured": {
+          "ticker": "IBM",
+          "cik10": "0000051143",
+          "title": "INTERNATIONAL BUSINESS MACHINES CORP",
+          "found": true
+        }
+      },
+      {
+        "authority": "sec_edgar_xbrl",
+        "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000051143.json",
+        "fetched_at": "2026-12-04T00:59:17Z",
+        "http_status": 200,
+        "raw_sha256": "1bfd701ddbd3a171d7e1279a78f8ba305d85784ff0335a3c736ffec460750ab2",
+        "tls_leaf_sha256": "3608e7061392ac1b3a13b9f4f782f0412c8b047411791def96cd8b6213dd871f",
+        "verbatim_excerpt": "SEC XBRL corroborated INTERNATIONAL BUSINESS MACHINES CORP Revenues=67,535,000,000 USD (end=2025-12-31, form=10-K, filed=2026-02-24)",
+        "finding": "corroborates",
+        "latency_ms": 7985.65,
+        "structured": {
+          "cik10": "0000051143",
+          "entity_name": "INTERNATIONAL BUSINESS MACHINES CORP",
+          "metric": "revenue",
+          "fiscal_year": 2025,
+          "xbrl_tag": "Revenues",
+          "observed_value_usd": 67535000000.0,
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "form": "10-K",
+          "filed": "2026-02-24",
+          "accession": "0000051143-26-000010",
+          "claimed_value_usd": 67535000000.0,
+          "relative_diff": 0.0
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "0b45ac379e162e02cc2926a6df2dbef7c572deeb8a13cceb0edd5a27cfa81004",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEUCIQDLpfiwaCH1cX7ej3tkRwZViOYnHMJSO8wK06baounPeQIgJndc3YN6ldb2LBrkP61voQYXkLJjOaB6jpOq9NpMPkI=",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677a0b322a85779b6da72e3c1d904af5d6573dd0333887d529efc4011d65b0b8857e",
+    "log_index": 4240200142,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796345971,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240200142",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiIwYjQ1YWMzNzllMTYyZTAyY2MyOTI2YTZkZjJkYmVmN2M1NzJkZWViOGExM2NjZWIwZWRkNWEyN2NmYTgxMDA0In19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FVUNJUURMcGZpd2FDSDFjWDdlajN0a1J3WlZpT1luSE1KU084d0swNmJhb3VuUGVRSWdKbmRjM1lONmxkYjJMQnJrUDYxdm9RWVhrTEpqT2FCNmpwT3E5TnBNUGtJPSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118295890\npxu4G3W0ZW92tsRq9oZg8jyJp7pCZakZz8VYqNInRU8=\n\n— rekor.sigstore.dev wNI9ajBFAiEAhyQgBh85bHy6oecWN0Gcuh2EOnN8cA3kDoM/+wJ8LVgCIFW0IglYZ6Jv4zpNt7Y+Ub3+sOW3nVExjU4WNZKaSGpw\n",
+      "hashes": [
+        "01d915a6f885bde7fc5226cb97bc8db5a768d8a70514669486f2acdc2edafe8e",
+        "dc4367e700308fe9d15c6cfd563d5aa9b5010c3832a2f340f33b7452f5e5805c",
+        "120d895a72be6092e49c5e0eb01b0fb17b28ea9cd52bc132d0b8ce64af49152a",
+        "778687a7a4918131524abe91ed81961c4d2df570131f9f3b1b795d8919df8182",
+        "3101f7f045b7ce138439fc10be940098f121812d86017b04e555cf0cc3588427",
+        "6325e0e6b9052aaea07113427d67d69272950fdd99290d97362dbee4027b9daf",
+        "019e5cdb45505b8977a794f569c57251a603de21c588164d1e5b98d9025a3475",
+        "020244f475bc7dacc088b79fe288a1b7e8b558086571a375927e7cb9e26e010b",
+        "5042a386fe0ce3c6007fd0962dc8d2d1571da431110c3f94658980643fcbb5d0",
+        "da1dfef5adaa40bb508dcd554bf1440a4cfe3cc9faf9389b82b5130967a63b88",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118295880,
+      "rootHash": "a71bb81b75b4656f76b6c46af68660f23c89a7ba4265a919cfc558a8d227454f",
+      "treeSize": 4118295890
+    },
+    "signed_entry_timestamp": "MEYCIQCYrSJLyIk6jyEKJcohFUDKpaoZA5imkY+ICYyetioyWwIhAIjBs/tJj2Pidpca7yAotBMpL5IN6AQ/CBQc6jyD7cfK"
+  }
+}

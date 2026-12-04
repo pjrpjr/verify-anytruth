@@ -1,0 +1,345 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-24287D887CCB4699",
+    "issued_at": "2026-12-04T01:09:35Z",
+    "input_claim": "rust-lang.org",
+    "claim_type": "domain",
+    "predicates": [
+      {
+        "kind": "domain_dns",
+        "domain": "rust-lang.org"
+      },
+      {
+        "kind": "domain_rdap",
+        "domain": "rust-lang.org"
+      },
+      {
+        "kind": "domain_ct",
+        "domain": "rust-lang.org"
+      },
+      {
+        "kind": "wayback",
+        "url": "https://rust-lang.org/",
+        "domain": "rust-lang.org"
+      },
+      {
+        "kind": "direct_tls",
+        "host": "rust-lang.org",
+        "port": 443
+      },
+      {
+        "kind": "http_probe",
+        "url": "https://rust-lang.org/",
+        "host": "rust-lang.org",
+        "scheme": "https"
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 6,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 6,
+      "independent_authorities_queried": 10,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for domain target 'rust-lang.org' reached CORROBORATED across 6 independent authorities (certspotter_ct, cloudflare_doh, direct_tls, google_doh, http_probe, icann_rdap) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "certspotter_ct",
+        "url": "https://api.certspotter.com/v1/issuances?domain=rust-lang.org&include_subdomains=false&expand=dns_names&expand=issuer",
+        "fetched_at": "2026-12-04T01:09:35Z",
+        "http_status": 200,
+        "raw_sha256": "9b165b72e9157485396f0d25786f62cadbc34f5e7e29161fe841518df72199cb",
+        "tls_leaf_sha256": "8fae1268226b46d088115798c1b976a5304dc6d2ee2cc8c7a063b7c585a534fa",
+        "verbatim_excerpt": "Certspotter CT issuances=3 for rust-lang.org exact_match=True issuers=['Amazon Trust Services', \"Let's Encrypt\"]",
+        "finding": "corroborates",
+        "latency_ms": 6826.31,
+        "structured": {
+          "domain": "rust-lang.org",
+          "is_subdomain": false,
+          "exact_fqdn_in_ct": true,
+          "certificate_count": 3,
+          "sample_issuers": [
+            "Amazon Trust Services",
+            "Let's Encrypt"
+          ],
+          "dns_names": [
+            "rust-lang.org",
+            "www.rust-lang.com",
+            "www.rust-lang.net",
+            "www.rust-lang.org",
+            "www.rustlang.com",
+            "www.rustlang.net",
+            "www.rustlang.org"
+          ]
+        }
+      },
+      {
+        "authority": "cloudflare_doh",
+        "url": "https://cloudflare-dns.com/dns-query?name=rust-lang.org&type=A",
+        "fetched_at": "2026-12-04T01:09:16Z",
+        "http_status": 200,
+        "raw_sha256": "7f1ff84e14639a68a64e4a4a2ada829f82c474ec98d24d33ef19d0a1c4697d4d",
+        "tls_leaf_sha256": "e3b02826789d653d224d3edacbe4e877cb7286fc4c922672f6226741ca57ad65",
+        "verbatim_excerpt": "Status=0 (NOERROR) AD=False A answers=['185.199.109.153', '185.199.111.153', '185.199.110.153', '185.199.108.153']",
+        "finding": "corroborates",
+        "latency_ms": 1430.77,
+        "structured": {
+          "domain": "rust-lang.org",
+          "record_type": "A",
+          "dns_status": 0,
+          "dnssec_ad": false,
+          "answers": [
+            "185.199.109.153",
+            "185.199.111.153",
+            "185.199.110.153",
+            "185.199.108.153"
+          ],
+          "answer_count": 4
+        }
+      },
+      {
+        "authority": "crt_sh",
+        "url": "https://crt.sh/?q=rust-lang.org&output=json",
+        "fetched_at": "2026-12-04T01:09:29Z",
+        "http_status": null,
+        "raw_sha256": "a00dc56303576df9ab3bcd4dc3ce3a4110eea3d92d3423c62e0c10923e61cd36",
+        "tls_leaf_sha256": null,
+        "verbatim_excerpt": "ReadTimeout:",
+        "finding": "error",
+        "latency_ms": 14370.35,
+        "structured": {
+          "error": "ReadTimeout: "
+        }
+      },
+      {
+        "authority": "direct_tls",
+        "url": "tls://rust-lang.org:443",
+        "fetched_at": "2026-12-04T01:09:17Z",
+        "http_status": null,
+        "raw_sha256": "30493bf9e54ea7d416db31e7284c4928b7677d99490aba94a9817ae72704dcad",
+        "tls_leaf_sha256": "30493bf9e54ea7d416db31e7284c4928b7677d99490aba94a9817ae72704dcad",
+        "verbatim_excerpt": "TLS TLSv1.3 verified CN=rust-lang.org issuer=YR2 SANs=['rust-lang.org', 'www.rust-lang.org'] notAfter=2027-02-19T00:50:21Z",
+        "finding": "corroborates",
+        "latency_ms": 2993.39,
+        "structured": {
+          "leaf_sha256": "30493bf9e54ea7d416db31e7284c4928b7677d99490aba94a9817ae72704dcad",
+          "subject": "CN=rust-lang.org",
+          "subject_cn": "rust-lang.org",
+          "issuer": "CN=YR2,O=Let's Encrypt,C=US",
+          "issuer_cn": "YR2",
+          "sans": [
+            "rust-lang.org",
+            "www.rust-lang.org"
+          ],
+          "not_before": "2026-11-21T00:50:22Z",
+          "not_after": "2027-02-19T00:50:21Z",
+          "is_expired": false,
+          "not_yet_valid": false,
+          "is_self_signed": false,
+          "hostname_matches": true,
+          "serial_number": "6de0eec2228fd4507c149469554a2de6305",
+          "verified": true,
+          "tls_version": "TLSv1.3",
+          "cipher": "TLS_AES_128_GCM_SHA256",
+          "latency_ms": 2993.39
+        }
+      },
+      {
+        "authority": "google_ct_log_list",
+        "url": "https://www.gstatic.com/ct/log_list/v3/log_list.json",
+        "fetched_at": "2026-12-04T01:06:00Z",
+        "http_status": 200,
+        "raw_sha256": "07fd9eeebad20f0d94b8449b926007f978db2b2313e94811de1cfc6300eb0f14",
+        "tls_leaf_sha256": "385c9429b4c8150381d8b92459b422973ccf68d2d4c58f4e9ecd7c4af5ccd351",
+        "verbatim_excerpt": "Google CT Log List v3 version=99.0 operators=11 logs=26",
+        "finding": "neutral",
+        "latency_ms": 0.0,
+        "structured": {
+          "version": "99.0",
+          "operator_count": 11,
+          "log_count": 26
+        }
+      },
+      {
+        "authority": "google_doh",
+        "url": "https://dns.google/resolve?name=rust-lang.org&type=A",
+        "fetched_at": "2026-12-04T01:09:34Z",
+        "http_status": 200,
+        "raw_sha256": "7148a9245fb87086ab07d7ec3a0a5d448061c883c41b9d69cec73ad6106ac115",
+        "tls_leaf_sha256": "fd67aa456d26a858a672a42b526a52b43110c9e8ba187a8d7ecac3bbb18ccfe1",
+        "verbatim_excerpt": "Status=0 (NOERROR) AD=False A answers=['185.199.108.153', '185.199.109.153', '185.199.111.153', '185.199.110.153']",
+        "finding": "corroborates",
+        "latency_ms": 20007.32,
+        "structured": {
+          "domain": "rust-lang.org",
+          "record_type": "A",
+          "dns_status": 0,
+          "dnssec_ad": false,
+          "answers": [
+            "185.199.108.153",
+            "185.199.109.153",
+            "185.199.111.153",
+            "185.199.110.153"
+          ],
+          "answer_count": 4
+        }
+      },
+      {
+        "authority": "http_probe",
+        "url": "https://rust-lang.org/",
+        "fetched_at": "2026-12-04T01:09:22Z",
+        "http_status": 200,
+        "raw_sha256": "d3066c4717b48ef1b86c7e8c691607f015ee571db08928d5ec14e4d83dc60eba",
+        "tls_leaf_sha256": "30493bf9e54ea7d416db31e7284c4928b7677d99490aba94a9817ae72704dcad",
+        "verbatim_excerpt": "HTTP 200 (html, 18595B, visible=3453c) title='Rust Programming Language'",
+        "finding": "corroborates",
+        "latency_ms": 7451.07,
+        "structured": {
+          "requested_url": "https://rust-lang.org/",
+          "final_url": "https://rust-lang.org/",
+          "http_status": 200,
+          "redirect_count": 0,
+          "redirect_chain": [
+            "https://rust-lang.org/"
+          ],
+          "content_type": "text/html; charset=utf-8",
+          "content_kind": "html",
+          "body_bytes": 18595,
+          "visible_text_len": 3453,
+          "title": "Rust Programming Language",
+          "is_editorial": true,
+          "is_fake_200": false,
+          "trap_signals": [],
+          "reachable": true
+        }
+      },
+      {
+        "authority": "icann_rdap",
+        "url": "https://rdap.publicinterestregistry.org/rdap/domain/rust-lang.org",
+        "fetched_at": "2026-12-04T01:09:20Z",
+        "http_status": 200,
+        "raw_sha256": "02e286df1f6b01af9876e79854a014539cd7fbfa0b2481683d407c2147b0652e",
+        "tls_leaf_sha256": "e0855b519d1f0cb1b70a16f811a8d75e9cf33e128cb9d0340600a8758a7a6c6d",
+        "verbatim_excerpt": "RDAP domain=rust-lang.org registered=2010-03-30T20:47:25.223Z expires=2027-03-30T20:47:25.223Z registrar=Amazon Registrar, Inc. status=['client transfer prohibited']",
+        "finding": "corroborates",
+        "latency_ms": 5292.59,
+        "structured": {
+          "domain": "rust-lang.org",
+          "queried_host": "rust-lang.org",
+          "is_parent_apex_lookup": false,
+          "registered": true,
+          "registration_date": "2010-03-30T20:47:25.223Z",
+          "registration_year": 2010,
+          "expiration_date": "2027-03-30T20:47:25.223Z",
+          "domain_age_days": 6092,
+          "registrar": "Amazon Registrar, Inc.",
+          "status": [
+            "client transfer prohibited"
+          ],
+          "nameservers": [
+            "ns-1493.awsdns-58.org",
+            "ns-177.awsdns-22.com",
+            "ns-1800.awsdns-33.co.uk",
+            "ns-683.awsdns-21.net"
+          ]
+        }
+      },
+      {
+        "authority": "wayback_availability",
+        "url": "https://archive.org/wayback/available?url=https%3A%2F%2Frust-lang.org%2F",
+        "fetched_at": "2026-12-04T01:09:31Z",
+        "http_status": 200,
+        "raw_sha256": "d4cc249735d9be9c6f7f0cb105ad095fb3b81bae5122eab9dbdf0a0907784301",
+        "tls_leaf_sha256": "5186c5ec3d3e7b93a7466222166194428b7cf889350284a6d0c840e796cb1a4d",
+        "verbatim_excerpt": "Wayback closest snapshot available=True timestamp=20261203093503 status=200",
+        "finding": "neutral",
+        "latency_ms": 16875.04,
+        "structured": {
+          "target": "https://rust-lang.org/",
+          "has_snapshot": true,
+          "closest_timestamp": "20261203093503",
+          "closest_status": "200",
+          "closest_url": "http://web.archive.org/web/20261203093503/https://rust-lang.org/"
+        }
+      },
+      {
+        "authority": "wayback_cdx",
+        "url": "https://web.archive.org/cdx/search/cdx?url=https%3A%2F%2Frust-lang.org%2F&output=json&limit=-3&fastLatest=true&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest",
+        "fetched_at": "2026-12-04T01:09:31Z",
+        "http_status": 200,
+        "raw_sha256": "b939a56a35021a49a4c1b9baf6e1c8cbf8ca6018d708e1f72c2f1cac8e190353",
+        "tls_leaf_sha256": "5186c5ec3d3e7b93a7466222166194428b7cf889350284a6d0c840e796cb1a4d",
+        "verbatim_excerpt": "Wayback CDX snapshots=3 timestamps=['20261202220200', '20261203093458', '20261203093503']",
+        "finding": "neutral",
+        "latency_ms": 4710.4,
+        "structured": {
+          "target": "https://rust-lang.org/",
+          "snapshot_count": 3,
+          "timestamps": [
+            "20261202220200",
+            "20261203093458",
+            "20261203093503"
+          ],
+          "statuses": [
+            "301",
+            "301",
+            "200"
+          ]
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "e6570561046cc20941188411dc7915fe9b90fcf0ce51b4c2c744243da35891e1",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEUCIQDIAjYgtXjsumJGFhW05qzYDwckDHp+rDUOT9ZnTRCgbAIga9VP0SgB+uAQlQvKBe5cYX8/1hIjsKWI1q4ZuNKRPSs=",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677a207ac61336db85f69e42d729db783ad3fc9e4c5b664e6adc3149bbec18ca1b4d",
+    "log_index": 4240329011,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796346583,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240329011",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiJlNjU3MDU2MTA0NmNjMjA5NDExODg0MTFkYzc5MTVmZTliOTBmY2YwY2U1MWI0YzJjNzQ0MjQzZGEzNTg5MWUxIn19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FVUNJUURJQWpZZ3RYanN1bUpHRmhXMDVxellEd2NrREhwK3JEVU9UOVpuVFJDZ2JBSWdhOVZQMFNnQit1QVFsUXZLQmU1Y1lYOC8xaElqc0tXSTFxNFp1TktSUFNzPSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118424752\nqKpIEaEaDU+yrZey684MQk/S7ruU+HDpS2Pp7XxYfqw=\n\n— rekor.sigstore.dev wNI9ajBFAiEAsSaFb38udJSxDIFpDhyp/HGdxVFDPIk1YxtL2tLOQmoCIFa+n7XcjnWi7/Ix+mWwabh2gFW7MXRGZwRZcVZ6vILP\n",
+      "hashes": [
+        "b7bcc7cffba6d7077c8e9f41b6be8623d2a50d9ca997e6809ccfef99c944e75f",
+        "0c72b4e570b2e6d5eaaf0b0eadf4d333fe1760b5ca531baf3d90a7a96c3efd3b",
+        "46e3e5a8b9853ad64e73a2ab225d1e66e593e4060c2c3298ae26841972545711",
+        "f0c15e2e58acf755ec974dce5c1f04e9efca782de1266aa4146e18ac25232f1c",
+        "497ff71bedabb34b13f4cf367bdd3e1ec63fab6e26522f1327952c48f01f0175",
+        "63edb745c441820612a48ba975f1801dee99acee0622b2c0b610b0637d2f94ec",
+        "d250fba73fc9fd7546c8e3c031c38eb35183c1da02f5baf4aeafd5e976c9d92d",
+        "7a6937538549bc1814e9fdfd8348d160cfeddd3b69553104c6f9e2c2ac57808d",
+        "2aa0a53f4bd075c2dd1bba48d63e39b4f9b70191df28b8e06e73769afd984818",
+        "b32d1779d6124d06a5457876b1697249b0b9fd809cdb7274e6fac6f7785e9fa7",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118424749,
+      "rootHash": "a8aa4811a11a0d4fb2ad97b2ebce0c424fd2eebb94f870e94b63e9ed7c587eac",
+      "treeSize": 4118424752
+    },
+    "signed_entry_timestamp": "MEUCIC4UBRoLJZRQdkUTFnl7hE4oYa9sP70SujslgRvl4xEUAiEA4oma/g+VlMtY7nP1CrIJ8m0M/XKdMivHwUu8JpQkBHo="
+  }
+}

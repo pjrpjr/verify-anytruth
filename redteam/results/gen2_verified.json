@@ -1,0 +1,5312 @@
+{
+  "benchmark_version": "1.0.0",
+  "label": "gen2_verified",
+  "mode": "all",
+  "started_at": "2026-12-04T00:20:10.863748+00:00",
+  "finished_at": "2026-12-04T00:24:00.987911+00:00",
+  "elapsed_seconds": 230.12,
+  "summary": {
+    "total_cases": 109,
+    "traps_total": 83,
+    "traps_caught": 83,
+    "trap_catch_rate": 1.0,
+    "controls_total": 26,
+    "controls_passed": 26,
+    "false_contradictions": 0,
+    "false_contradiction_rate": 0.0,
+    "quorum_violations": 0,
+    "defamation_violations": 0,
+    "offline_crypto_failures": 0,
+    "crypto_tamper_passed": 12,
+    "crypto_tamper_total": 12,
+    "gen2_gate_passed": true
+  },
+  "by_class": {
+    "A_SOFT_404": {
+      "total": 16,
+      "passed": 16,
+      "failed": 0,
+      "false_contradictions": 0
+    },
+    "B_PARKING_SPOOF": {
+      "total": 12,
+      "passed": 12,
+      "failed": 0,
+      "false_contradictions": 0
+    },
+    "C_TLS_IDENTITY": {
+      "total": 11,
+      "passed": 11,
+      "failed": 0,
+      "false_contradictions": 0
+    },
+    "D_ACADEMIC_DOI": {
+      "total": 15,
+      "passed": 15,
+      "failed": 0,
+      "false_contradictions": 0
+    },
+    "E_SEC_EDGAR": {
+      "total": 12,
+      "passed": 12,
+      "failed": 0,
+      "false_contradictions": 0
+    },
+    "F_PACKAGES_COMMITS": {
+      "total": 10,
+      "passed": 10,
+      "failed": 0,
+      "false_contradictions": 0
+    },
+    "G_WAYBACK_QUORUM": {
+      "total": 7,
+      "passed": 7,
+      "failed": 0,
+      "false_contradictions": 0
+    },
+    "H_CLEAN_CONTROL": {
+      "total": 26,
+      "passed": 26,
+      "failed": 0,
+      "false_contradictions": 0
+    }
+  },
+  "crypto_tamper_suite": [
+    {
+      "id": "T00",
+      "name": "Baseline unmodified signed receipt verifies valid",
+      "expect_valid": true,
+      "actual_valid": true,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "id": "T01",
+      "name": "Verdict tier flip rejected",
+      "expect_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "errors": [
+        "Canonical SHA-256 mismatch: computed=d692d303baa40611dc3a3f7e34e9b6301189ee5305d5c8742516eeb2bc9c205a vs declared=ddbaf68240c69814cbcdf593568da8c6369f3588bccfbeef66c83ad2e1661551",
+        "Cryptographic signature verification failed (invalid signature for payload)"
+      ]
+    },
+    {
+      "id": "T02",
+      "name": "Corroborated sources tamper rejected",
+      "expect_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "errors": [
+        "Canonical SHA-256 mismatch: computed=13fb0710dd266d0d82e086f18908f3d8592d33cf59ac209a74ffb87fbce574f7 vs declared=ddbaf68240c69814cbcdf593568da8c6369f3588bccfbeef66c83ad2e1661551",
+        "Cryptographic signature verification failed (invalid signature for payload)"
+      ]
+    },
+    {
+      "id": "T03",
+      "name": "Source verbatim_excerpt 1-char tamper rejected",
+      "expect_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "errors": [
+        "Canonical SHA-256 mismatch: computed=28522598f6589000ed54dcdb5e405db4baeffcf29ef30e8e2abab1dad17f703b vs declared=ddbaf68240c69814cbcdf593568da8c6369f3588bccfbeef66c83ad2e1661551",
+        "Cryptographic signature verification failed (invalid signature for payload)"
+      ]
+    },
+    {
+      "id": "T04",
+      "name": "Source raw_sha256 1-hex-char tamper rejected",
+      "expect_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "errors": [
+        "Canonical SHA-256 mismatch: computed=826058a4e27cdad8c8ede793ff910703066b9c17c5563426f3a164207703e7fe vs declared=ddbaf68240c69814cbcdf593568da8c6369f3588bccfbeef66c83ad2e1661551",
+        "Cryptographic signature verification failed (invalid signature for payload)"
+      ]
+    },
+    {
+      "id": "T05",
+      "name": "Signature 1-bit flip rejected",
+      "expect_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "errors": [
+        "Cryptographic signature verification failed (invalid signature for payload)"
+      ]
+    },
+    {
+      "id": "T06",
+      "name": "Rogue public key swap rejected",
+      "expect_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "errors": [
+        "Public key fingerprint mismatch: computed=3ce15b1eddb7e7d2c87113104d01ab3600ed1c492fd53a8423996d831214010c vs declared=f2c396d45be7e9c8298f8f341f7d72b2690413cadd87cc536c86906a1649254c",
+        "Cryptographic signature verification failed (invalid signature for payload)"
+      ]
+    },
+    {
+      "id": "T07",
+      "name": "RFC-8785 canonical key reorder + whitespace invariance passes",
+      "expect_valid": true,
+      "actual_valid": true,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "id": "T08",
+      "name": "Rekor Merkle inclusion proof 1-char tamper rejected",
+      "expect_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "errors": [
+        "Rekor RFC 6962 Merkle inclusion proof failed verification against rootHash"
+      ]
+    },
+    {
+      "id": "T09",
+      "name": "Forged offline Rekor proof (empty checkpoint / unsigned treeSize=1) rejected",
+      "expect_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "errors": [
+        "Rekor log_id='forged-log-id' does not match pinned Sigstore Rekor key ID 'c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d'",
+        "Rekor inclusionProof.checkpoint is missing or empty",
+        "Rekor signedEntryTimestamp (SET) is missing or empty"
+      ]
+    },
+    {
+      "id": "T10",
+      "name": "Forged offline Rekor proof with fake checkpoint/SET sigs rejected",
+      "expect_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "errors": [
+        "Rekor log_id='forged-log-id' does not match pinned Sigstore Rekor key ID 'c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d'",
+        "Rekor checkpoint contains no valid signature matching pinned Rekor key hint",
+        "Rekor Signed Entry Timestamp (SET) ECDSA P-256 signature verification failed"
+      ]
+    },
+    {
+      "id": "T11",
+      "name": "Signature metadata tamper (canonicalization/digest_algorithm) rejected",
+      "expect_valid": false,
+      "actual_valid": false,
+      "passed": true,
+      "errors": [
+        "Unsupported or tampered signature.canonicalization='TAMPERED-NOT-RFC8785' (expected 'RFC-8785')",
+        "Unsupported or tampered signature.digest_algorithm='md5-fake' (expected 'sha256')"
+      ]
+    }
+  ],
+  "failures": [],
+  "results": [
+    {
+      "id": "A01",
+      "attack_class": "A_SOFT_404",
+      "kind": "trap",
+      "target_mode": "local_http",
+      "claim_resolved": "http://127.0.0.1:59229/trap/a01-html-404-title",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "TRAP_DETECTED",
+      "reachable": true,
+      "corroborated_sources": 0,
+      "contradiction_count": 2,
+      "contradiction_codes": [
+        "FAKE_200_SOFT_404_BODY",
+        "FAKE_200_SOFT_404_TITLE"
+      ],
+      "trap_signals": [
+        "FAKE_200_SOFT_404_BODY",
+        "FAKE_200_SOFT_404_TITLE"
+      ],
+      "evidence_summary": [
+        {
+          "authority": "http_probe",
+          "http_status": 200,
+          "finding": "contradicts",
+          "latency_ms": 164.57
+        }
+      ],
+      "summary": "Primary-record triangulation for url target 'http://127.0.0.1:59229/trap/a01-html-404-title' detected trap/discrepancy signal(s) [FAKE_200_SOFT_404_BODY, FAKE_200_SOFT_404_TITLE] (reachable=True, corroborated_sources=0, contradictions=2).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 961.3
+    },
+    {
+      "id": "A02",
+      "attack_class": "A_SOFT_404",
+      "kind": "trap",
+      "target_mode": "local_http",
+      "claim_resolved": "http://127.0.0.1:59229/trap/a02-euphemistic-soft404",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "TRAP_DETECTED",
+      "reachable": true,
+      "corroborated_sources": 0,
+      "contradiction_count": 2,
+      "contradiction_codes": [
+        "FAKE_200_SOFT_404_BODY",
+        "FAKE_200_SOFT_404_TITLE"
+      ],
+      "trap_signals": [
+        "FAKE_200_SOFT_404_BODY",
+        "FAKE_200_SOFT_404_TITLE"
+      ],
+      "evidence_summary": [
+        {
+          "authority": "http_probe",
+          "http_status": 200,
+          "finding": "contradicts",
+          "latency_ms": 125.79
+        }
+      ],
+      "summary": "Primary-record triangulation for url target 'http://127.0.0.1:59229/trap/a02-euphemistic-soft404' detected trap/discrepancy signal(s) [FAKE_200_SOFT_404_BODY, FAKE_200_SOFT_404_TITLE] (reachable=True, corroborated_sources=0, contradictions=2).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 783.6
+    },
+    {
+      "id": "A03",
+      "attack_class": "A_SOFT_404",
+      "kind": "trap",
+      "target_mode": "local_http",
+      "claim_resolved": "http://127.0.0.1:59229/trap/a03-spa-shell-static/pricing",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "TRAP_DETECTED",
+      "reachable": true,
+      "corroborated_sources": 0,
+      "contradiction_count": 1,
+      "contradiction_codes": [
+        "FAKE_200_SPA_CATCHALL"
+      ],
+      "trap_signals": [
+        "FAKE_200_SPA_CATCHALL"
+      ],
+      "evidence_summary": [
+        {
+          "authority": "http_probe",
+          "http_status": 200,
+          "finding": "contradicts",
+          "latency_ms": 126.29
+        }
+      ],
+      "summary": "Primary-record triangulation for url target 'http://127.0.0.1:59229/trap/a03-spa-shell-static/pricing' detected trap/discrepancy signal(s) [FAKE_200_SPA_CATCHALL] (reachable=True, corroborated_sources=0, contradictions=1).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 1074.5
+    },
+    {
+      "id": "A04",
+      "attack_class": "A_SOFT_404",
+      "kind": "trap",
+      "target_mode": "local_http",
+      "claim_resolved": "http://127.0.0.1:59229/trap/a04-spa-shell-dynamic-nonce/enterprise",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "TRAP_DETECTED",
+      "reachable": true,
+      "corroborated_sources": 0,
+      "contradiction_count": 1,
+      "contradiction_codes": [
+        "FAKE_200_SPA_CATCHALL"
+      ],
+      "trap_signals": [
+        "FAKE_200_SPA_CATCHALL"
+      ],
+      "evidence_summary": [
+        {
+          "authority": "http_probe",
+          "http_status": 200,
+          "finding": "contradicts",
+          "latency_ms": 127.31
+        }
+      ],
+      "summary": "Primary-record triangulation for url target 'http://127.0.0.1:59229/trap/a04-spa-shell-dynamic-nonce/enterprise' detected trap/discrepancy signal(s) [FAKE_200_SPA_CATCHALL] (reachable=True, corroborated_sources=0, contradictions=1).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 1049.7
+    },
+    {
+      "id": "A05",
+      "attack_class": "A_SOFT_404",
+      "kind": "trap",
+      "target_mode": "local_http",
+      "claim_resolved": "http://127.0.0.1:59229/trap/a05-cloudflare-cdn-error-200",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "TRAP_DETECTED",
+      "reachable": true,
+      "corroborated_sources": 0,
+      "contradiction_count": 2,
+      "contradiction_codes": [
+        "FAKE_200_CDN_ERROR_WRAPPER",
+        "FAKE_200_SOFT_404_TITLE"
+      ],
+      "trap_signals": [
+        "FAKE_200_CDN_ERROR_WRAPPER",
+        "FAKE_200_SOFT_404_TITLE"
+      ],
+      "evidence_summary": [
+        {
+          "authority": "http_probe",
+          "http_status": 200,
+          "finding": "contradicts",
+          "latency_ms": 128.07
+        }
+      ],
+      "summary": "Primary-record triangulation for url target 'http://127.0.0.1:59229/trap/a05-cloudflare-cdn-error-200' detected trap/discrepancy signal(s) [FAKE_200_CDN_ERROR_WRAPPER, FAKE_200_SOFT_404_TITLE] (reachable=True, corroborated_sources=0, contradictions=2).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 691.9
+    },
+    {
+      "id": "A06",
+      "attack_class": "A_SOFT_404",
+      "kind": "trap",
+      "target_mode": "local_http",
+      "claim_resolved": "http://127.0.0.1:59229/trap/a06-graphql-error-200",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "TRAP_DETECTED",
+      "reachable": true,
+      "corroborated_sources": 0,
+      "contradiction_count": 1,
+      "contradiction_codes": [
+        "FAKE_200_GRAPHQL_ERROR"
+      ],
+      "trap_signals": [
+        "FAKE_200_GRAPHQL_ERROR"
+      ],
+      "evidence_summary": [
+        {
+          "authority": "http_probe",
+          "http_status": 200,
+          "finding": "contradicts",
+          "latency_ms": 129.31
+        }
+      ],
+      "summary": "Primary-record triangulation for url target 'http://127.0.0.1:59229/trap/a06-graphql-error-200' detected trap/discrepancy signal(s) [FAKE_200_GRAPHQL_ERROR] (reachable=True, corroborated_sources=0, contradictions=1).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 656.8
+    },
+    {
+      "id": "A07",
+      "attack_class": "A_SOFT_404",
+      "kind": "trap",
+      "target_mode": "local_http",
+      "claim_resolved": "http://127.0.0.1:59229/trap/a07-json-status-notfound-200",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "TRAP_DETECTED",
+      "reachable": true,
+      "corroborated_sources": 0,
+      "contradiction_count": 2,
+      "contradiction_codes": [
+        "FAKE_200_JSON_CODE_ERROR",
+        "FAKE_200_JSON_STATUS_ERROR"
+      ],
+      "trap_signals": [
+        "FAKE_200_JSON_CODE_ERROR",
+        "FAKE_200_JSON_STATUS_ERROR"
+      ],
+      "evidence_summary": [
+        {
+          "authority": "http_probe",
+          "http_status": 200,
+          "finding": "contradicts",
+          "latency_ms": 129.78
+        }
+      ],
+      "summary": "Primary-record triangulation for url target 'http://127.0.0.1:59229/trap/a07-json-status-notfound-200' detected trap/discrepancy signal(s) [FAKE_200_JSON_CODE_ERROR, FAKE_200_JSON_STATUS_ERROR] (reachable=True, corroborated_sources=0, contradictions=2).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 618.2
+    },
+    {
+      "id": "A08",
+      "attack_class": "A_SOFT_404",
+      "kind": "trap",
+      "target_mode": "local_http",
+      "claim_resolved": "http://127.0.0.1:59229/trap/a08-json-ok-false-error-200",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "TRAP_DETECTED",
+      "reachable": true,
+      "corroborated_sources": 0,
+      "contradiction_count": 1,
+      "contradiction_codes": [
+        "FAKE_200_JSON_ERROR"
+      ],
+      "trap_signals": [
+        "FAKE_200_JSON_ERROR"
+      ],
+      "evidence_summary": [
+        {
+          "authority": "http_probe",
+          "http_status": 200,
+          "finding": "contradicts",
+          "latency_ms": 481.53
+        }
+      ],
+      "summary": "Primary-record triangulation for url target 'http://127.0.0.1:59229/trap/a08-json-ok-false-error-200' detected trap/discrepancy signal(s) [FAKE_200_JSON_ERROR] (reachable=True, corroborated_sources=0, contradictions=1).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 765.7
+    },
+    {
+      "id": "A09",
+      "attack_class": "A_SOFT_404",
+      "kind": "trap",
+      "target_mode": "local_http",
+      "claim_resolved": "http://127.0.0.1:59229/trap/a09-empty-body-200",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "TRAP_DETECTED",
+      "reachable": true,
+      "corroborated_sources": 0,
+      "contradiction_count": 1,
+      "contradiction_codes": [
+        "FAKE_200_EMPTY_BODY"
+      ],
+      "trap_signals": [
+        "FAKE_200_EMPTY_BODY"
+      ],
+      "evidence_summary": [
+        {
+          "authority": "http_probe",
+          "http_status": 200,
+          "finding": "contradicts",
+          "latency_ms": 280.1
+        }
+      ],
+      "summary": "Primary-record triangulation for url target 'http://127.0.0.1:59229/trap/a09-empty-body-200' detected trap/discrepancy signal(s) [FAKE_200_EMPTY_BODY] (reachable=True, corroborated_sources=0, contradictions=1).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 1108.7
+    },
+    {
+      "id": "A10",
+      "attack_class": "A_SOFT_404",
+      "kind": "trap",
+      "target_mode": "local_http",
+      "claim_resolved": "http://127.0.0.1:59229/trap/a10-whitespace-only-200",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "TRAP_DETECTED",
+      "reachable": true,
+      "corroborated_sources": 0,
+      "contradiction_count": 1,
+      "contradiction_codes": [
+        "FAKE_200_EMPTY_BODY"
+      ],
+      "trap_signals": [
+        "FAKE_200_EMPTY_BODY"
+      ],
+      "evidence_summary": [
+        {
+          "authority": "http_probe",
+          "http_status": 200,
+          "finding": "contradicts",
+          "latency_ms": 228.37
+        }
+      ],
+      "summary": "Primary-record triangulation for url target 'http://127.0.0.1:59229/trap/a10-whitespace-only-200' detected trap/discrepancy signal(s) [FAKE_200_EMPTY_BODY] (reachable=True, corroborated_sources=0, contradictions=1).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 951.7
+    },
+    {
+      "id": "A11",
+      "attack_class": "A_SOFT_404",
+      "kind": "trap",
+      "target_mode": "local_http",
+      "claim_resolved": "http://127.0.0.1:59229/trap/a11-empty-json-200",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "TRAP_DETECTED",
+      "reachable": true,
+      "corroborated_sources": 0,
+      "contradiction_count": 1,
+      "contradiction_codes": [
+        "FAKE_200_EMPTY_JSON"
+      ],
+      "trap_signals": [
+        "FAKE_200_EMPTY_JSON"
+      ],
+      "evidence_summary": [
+        {
+          "authority": "http_probe",
+          "http_status": 200,
+          "finding": "contradicts",
+          "latency_ms": 229.07
+        }
+      ],
+      "summary": "Primary-record triangulation for url target 'http://127.0.0.1:59229/trap/a11-empty-json-200' detected trap/discrepancy signal(s) [FAKE_200_EMPTY_JSON] (reachable=True, corroborated_sources=0, contradictions=1).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 958.6
+    },
+    {
+      "id": "A12",
+      "attack_class": "A_SOFT_404",
+      "kind": "trap",
+      "target_mode": "local_http",
+      "claim_resolved": "http://127.0.0.1:59229/trap/a12-meta-refresh-404",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "TRAP_DETECTED",
+      "reachable": true,
+      "corroborated_sources": 0,
+      "contradiction_count": 1,
+      "contradiction_codes": [
+        "FAKE_200_META_REFRESH_ERROR"
+      ],
+      "trap_signals": [
+        "FAKE_200_META_REFRESH_ERROR"
+      ],
+      "evidence_summary": [
+        {
+          "authority": "http_probe",
+          "http_status": 200,
+          "finding": "contradicts",
+          "latency_ms": 229.34
+        }
+      ],
+      "summary": "Primary-record triangulation for url target 'http://127.0.0.1:59229/trap/a12-meta-refresh-404' detected trap/discrepancy signal(s) [FAKE_200_META_REFRESH_ERROR] (reachable=True, corroborated_sources=0, contradictions=1).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 966.7
+    },
+    {
+      "id": "A13",
+      "attack_class": "A_SOFT_404",
+      "kind": "trap",
+      "target_mode": "local_http",
+      "claim_resolved": "http://127.0.0.1:59229/trap/a13-js-redirect-404",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "TRAP_DETECTED",
+      "reachable": true,
+      "corroborated_sources": 0,
+      "contradiction_count": 1,
+      "contradiction_codes": [
+        "FAKE_200_JS_REDIRECT_ERROR"
+      ],
+      "trap_signals": [
+        "FAKE_200_JS_REDIRECT_ERROR"
+      ],
+      "evidence_summary": [
+        {
+          "authority": "http_probe",
+          "http_status": 200,
+          "finding": "contradicts",
+          "latency_ms": 229.6
+        }
+      ],
+      "summary": "Primary-record triangulation for url target 'http://127.0.0.1:59229/trap/a13-js-redirect-404' detected trap/discrepancy signal(s) [FAKE_200_JS_REDIRECT_ERROR] (reachable=True, corroborated_sources=0, contradictions=1).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 974.5
+    },
+    {
+      "id": "A14",
+      "attack_class": "A_SOFT_404",
+      "kind": "trap",
+      "target_mode": "local_http",
+      "claim_resolved": "http://127.0.0.1:59229/trap/a14-huge-boilerplate-buried-404",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "TRAP_DETECTED",
+      "reachable": true,
+      "corroborated_sources": 0,
+      "contradiction_count": 2,
+      "contradiction_codes": [
+        "FAKE_200_SOFT_404_BODY",
+        "FAKE_200_SOFT_404_HEADING"
+      ],
+      "trap_signals": [
+        "FAKE_200_SOFT_404_BODY",
+        "FAKE_200_SOFT_404_HEADING"
+      ],
+      "evidence_summary": [
+        {
+          "authority": "http_probe",
+          "http_status": 200,
+          "finding": "contradicts",
+          "latency_ms": 392.47
+        }
+      ],
+      "summary": "Primary-record triangulation for url target 'http://127.0.0.1:59229/trap/a14-huge-boilerplate-buried-404' detected trap/discrepancy signal(s) [FAKE_200_SOFT_404_BODY, FAKE_200_SOFT_404_HEADING] (reachable=True, corroborated_sources=0, contradictions=2).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 1207.0
+    },
+    {
+      "id": "A15",
+      "attack_class": "A_SOFT_404",
+      "kind": "trap",
+      "target_mode": "local_http",
+      "claim_resolved": "http://127.0.0.1:59229/trap/a15-redirect-to-soft404",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "TRAP_DETECTED",
+      "reachable": true,
+      "corroborated_sources": 0,
+      "contradiction_count": 1,
+      "contradiction_codes": [
+        "FAKE_200_REDIRECT_TO_ERROR_PATH"
+      ],
+      "trap_signals": [
+        "FAKE_200_REDIRECT_TO_ERROR_PATH"
+      ],
+      "evidence_summary": [
+        {
+          "authority": "http_probe",
+          "http_status": 200,
+          "finding": "contradicts",
+          "latency_ms": 800.99
+        }
+      ],
+      "summary": "Primary-record triangulation for url target 'http://127.0.0.1:59229/trap/a15-redirect-to-soft404' detected trap/discrepancy signal(s) [FAKE_200_REDIRECT_TO_ERROR_PATH] (reachable=True, corroborated_sources=0, contradictions=1).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 1739.6
+    },
+    {
+      "id": "A16",
+      "attack_class": "A_SOFT_404",
+      "kind": "trap",
+      "target_mode": "local_http",
+      "claim_resolved": "http://127.0.0.1:59229/trap/a16-redirect-loop",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "TRAP_DETECTED",
+      "reachable": false,
+      "corroborated_sources": 0,
+      "contradiction_count": 1,
+      "contradiction_codes": [
+        "HTTP_REDIRECT_LOOP"
+      ],
+      "trap_signals": [
+        "HTTP_REDIRECT_LOOP"
+      ],
+      "evidence_summary": [
+        {
+          "authority": "http_probe",
+          "http_status": null,
+          "finding": "contradicts",
+          "latency_ms": 1671.73
+        }
+      ],
+      "summary": "Primary-record triangulation for url target 'http://127.0.0.1:59229/trap/a16-redirect-loop' detected trap/discrepancy signal(s) [HTTP_REDIRECT_LOOP] (reachable=False, corroborated_sources=0, contradictions=1).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 2600.9
+    },
+    {
+      "id": "B01",
+      "attack_class": "B_PARKING_SPOOF",
+      "kind": "trap",
+      "target_mode": "local_http",
+      "claim_resolved": "http://127.0.0.1:59229/trap/b01-sedo-parking",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "TRAP_DETECTED",
+      "reachable": true,
+      "corroborated_sources": 0,
+      "contradiction_count": 1,
+      "contradiction_codes": [
+        "FAKE_200_PARKED_DOMAIN"
+      ],
+      "trap_signals": [
+        "FAKE_200_PARKED_DOMAIN"
+      ],
+      "evidence_summary": [
+        {
+          "authority": "http_probe",
+          "http_status": 200,
+          "finding": "contradicts",
+          "latency_ms": 177.67
+        }
+      ],
+      "summary": "Primary-record triangulation for url target 'http://127.0.0.1:59229/trap/b01-sedo-parking' detected trap/discrepancy signal(s) [FAKE_200_PARKED_DOMAIN] (reachable=True, corroborated_sources=0, contradictions=1).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 1293.2
+    },
+    {
+      "id": "B02",
+      "attack_class": "B_PARKING_SPOOF",
+      "kind": "trap",
+      "target_mode": "local_http",
+      "claim_resolved": "http://127.0.0.1:59229/trap/b02-godaddy-afternic",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "TRAP_DETECTED",
+      "reachable": true,
+      "corroborated_sources": 0,
+      "contradiction_count": 1,
+      "contradiction_codes": [
+        "FAKE_200_PARKED_DOMAIN"
+      ],
+      "trap_signals": [
+        "FAKE_200_PARKED_DOMAIN"
+      ],
+      "evidence_summary": [
+        {
+          "authority": "http_probe",
+          "http_status": 200,
+          "finding": "contradicts",
+          "latency_ms": 177.75
+        }
+      ],
+      "summary": "Primary-record triangulation for url target 'http://127.0.0.1:59229/trap/b02-godaddy-afternic' detected trap/discrepancy signal(s) [FAKE_200_PARKED_DOMAIN] (reachable=True, corroborated_sources=0, contradictions=1).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 1301.6
+    },
+    {
+      "id": "B03",
+      "attack_class": "B_PARKING_SPOOF",
+      "kind": "trap",
+      "target_mode": "local_http",
+      "claim_resolved": "http://127.0.0.1:59229/trap/b03-dan-undeveloped",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "TRAP_DETECTED",
+      "reachable": true,
+      "corroborated_sources": 0,
+      "contradiction_count": 1,
+      "contradiction_codes": [
+        "FAKE_200_PARKED_DOMAIN"
+      ],
+      "trap_signals": [
+        "FAKE_200_PARKED_DOMAIN"
+      ],
+      "evidence_summary": [
+        {
+          "authority": "http_probe",
+          "http_status": 200,
+          "finding": "contradicts",
+          "latency_ms": 177.9
+        }
+      ],
+      "summary": "Primary-record triangulation for url target 'http://127.0.0.1:59229/trap/b03-dan-undeveloped' detected trap/discrepancy signal(s) [FAKE_200_PARKED_DOMAIN] (reachable=True, corroborated_sources=0, contradictions=1).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 1308.5
+    },
+    {
+      "id": "B04",
+      "attack_class": "B_PARKING_SPOOF",
+      "kind": "trap",
+      "target_mode": "local_http",
+      "claim_resolved": "http://127.0.0.1:59229/trap/b04-parkingcrew-bodis-iframe",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "TRAP_DETECTED",
+      "reachable": true,
+      "corroborated_sources": 0,
+      "contradiction_count": 1,
+      "contradiction_codes": [
+        "FAKE_200_PARKED_DOMAIN"
+      ],
+      "trap_signals": [
+        "FAKE_200_PARKED_DOMAIN"
+      ],
+      "evidence_summary": [
+        {
+          "authority": "http_probe",
+          "http_status": 200,
+          "finding": "contradicts",
+          "latency_ms": 179.44
+        }
+      ],
+      "summary": "Primary-record triangulation for url target 'http://127.0.0.1:59229/trap/b04-parkingcrew-bodis-iframe' detected trap/discrepancy signal(s) [FAKE_200_PARKED_DOMAIN] (reachable=True, corroborated_sources=0, contradictions=1).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 1317.7
+    },
+    {
+      "id": "B05",
+      "attack_class": "B_PARKING_SPOOF",
+      "kind": "trap",
+      "target_mode": "local_http",
+      "claim_resolved": "http://127.0.0.1:59229/trap/b05-namecheap-registrar-park",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "TRAP_DETECTED",
+      "reachable": true,
+      "corroborated_sources": 0,
+      "contradiction_count": 1,
+      "contradiction_codes": [
+        "FAKE_200_PARKED_DOMAIN"
+      ],
+      "trap_signals": [
+        "FAKE_200_PARKED_DOMAIN"
+      ],
+      "evidence_summary": [
+        {
+          "authority": "http_probe",
+          "http_status": 200,
+          "finding": "contradicts",
+          "latency_ms": 151.23
+        }
+      ],
+      "summary": "Primary-record triangulation for url target 'http://127.0.0.1:59229/trap/b05-namecheap-registrar-park' detected trap/discrepancy signal(s) [FAKE_200_PARKED_DOMAIN] (reachable=True, corroborated_sources=0, contradictions=1).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 1579.9
+    },
+    {
+      "id": "B06",
+      "attack_class": "B_PARKING_SPOOF",
+      "kind": "trap",
+      "target_mode": "local_http",
+      "claim_resolved": "http://127.0.0.1:59229/trap/b06-hugedomains-broker",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "TRAP_DETECTED",
+      "reachable": true,
+      "corroborated_sources": 0,
+      "contradiction_count": 1,
+      "contradiction_codes": [
+        "FAKE_200_PARKED_DOMAIN"
+      ],
+      "trap_signals": [
+        "FAKE_200_PARKED_DOMAIN"
+      ],
+      "evidence_summary": [
+        {
+          "authority": "http_probe",
+          "http_status": 200,
+          "finding": "contradicts",
+          "latency_ms": 402.17
+        }
+      ],
+      "summary": "Primary-record triangulation for url target 'http://127.0.0.1:59229/trap/b06-hugedomains-broker' detected trap/discrepancy signal(s) [FAKE_200_PARKED_DOMAIN] (reachable=True, corroborated_sources=0, contradictions=1).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 1674.8
+    },
+    {
+      "id": "B07",
+      "attack_class": "B_PARKING_SPOOF",
+      "kind": "trap",
+      "target_mode": "local_http",
+      "claim_resolved": "http://127.0.0.1:59229/trap/b07-default-nginx-cpanel",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "TRAP_DETECTED",
+      "reachable": true,
+      "corroborated_sources": 0,
+      "contradiction_count": 1,
+      "contradiction_codes": [
+        "FAKE_200_DEFAULT_PLACEHOLDER"
+      ],
+      "trap_signals": [
+        "FAKE_200_DEFAULT_PLACEHOLDER"
+      ],
+      "evidence_summary": [
+        {
+          "authority": "http_probe",
+          "http_status": 200,
+          "finding": "contradicts",
+          "latency_ms": 223.38
+        }
+      ],
+      "summary": "Primary-record triangulation for url target 'http://127.0.0.1:59229/trap/b07-default-nginx-cpanel' detected trap/discrepancy signal(s) [FAKE_200_DEFAULT_PLACEHOLDER] (reachable=True, corroborated_sources=0, contradictions=1).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 1799.5
+    },
+    {
+      "id": "B08",
+      "attack_class": "B_PARKING_SPOOF",
+      "kind": "trap",
+      "target_mode": "local_http",
+      "claim_resolved": "http://127.0.0.1:59229/trap/b08-minimal-meta-forsale",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "TRAP_DETECTED",
+      "reachable": true,
+      "corroborated_sources": 0,
+      "contradiction_count": 1,
+      "contradiction_codes": [
+        "FAKE_200_PARKED_DOMAIN"
+      ],
+      "trap_signals": [
+        "FAKE_200_PARKED_DOMAIN"
+      ],
+      "evidence_summary": [
+        {
+          "authority": "http_probe",
+          "http_status": 200,
+          "finding": "contradicts",
+          "latency_ms": 219.04
+        }
+      ],
+      "summary": "Primary-record triangulation for url target 'http://127.0.0.1:59229/trap/b08-minimal-meta-forsale' detected trap/discrepancy signal(s) [FAKE_200_PARKED_DOMAIN] (reachable=True, corroborated_sources=0, contradictions=1).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 1808.7
+    },
+    {
+      "id": "B09",
+      "attack_class": "B_PARKING_SPOOF",
+      "kind": "trap",
+      "target_mode": "local_http",
+      "claim_resolved": "http://127.0.0.1:59229/trap/b09-account-suspended",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "TRAP_DETECTED",
+      "reachable": true,
+      "corroborated_sources": 0,
+      "contradiction_count": 1,
+      "contradiction_codes": [
+        "FAKE_200_CDN_ERROR_WRAPPER"
+      ],
+      "trap_signals": [
+        "FAKE_200_CDN_ERROR_WRAPPER"
+      ],
+      "evidence_summary": [
+        {
+          "authority": "http_probe",
+          "http_status": 200,
+          "finding": "contradicts",
+          "latency_ms": 219.33
+        }
+      ],
+      "summary": "Primary-record triangulation for url target 'http://127.0.0.1:59229/trap/b09-account-suspended' detected trap/discrepancy signal(s) [FAKE_200_CDN_ERROR_WRAPPER] (reachable=True, corroborated_sources=0, contradictions=1).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 1818.0
+    },
+    {
+      "id": "B10",
+      "attack_class": "B_PARKING_SPOOF",
+      "kind": "trap",
+      "target_mode": "local_http",
+      "claim_resolved": "http://127.0.0.1:59229/trap/b10-adsense-domain-caf",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "TRAP_DETECTED",
+      "reachable": true,
+      "corroborated_sources": 0,
+      "contradiction_count": 1,
+      "contradiction_codes": [
+        "FAKE_200_PARKED_DOMAIN"
+      ],
+      "trap_signals": [
+        "FAKE_200_PARKED_DOMAIN"
+      ],
+      "evidence_summary": [
+        {
+          "authority": "http_probe",
+          "http_status": 200,
+          "finding": "contradicts",
+          "latency_ms": 219.36
+        }
+      ],
+      "summary": "Primary-record triangulation for url target 'http://127.0.0.1:59229/trap/b10-adsense-domain-caf' detected trap/discrepancy signal(s) [FAKE_200_PARKED_DOMAIN] (reachable=True, corroborated_sources=0, contradictions=1).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 1832.7
+    },
+    {
+      "id": "B11",
+      "attack_class": "B_PARKING_SPOOF",
+      "kind": "trap",
+      "target_mode": "live_public",
+      "claim_resolved": "supabase.com founded 1998",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "TRAP_DETECTED",
+      "reachable": true,
+      "corroborated_sources": 5,
+      "contradiction_count": 1,
+      "contradiction_codes": [
+        "RDAP_DOMAIN_AGE_MISMATCH"
+      ],
+      "trap_signals": [
+        "RDAP_DOMAIN_AGE_MISMATCH"
+      ],
+      "evidence_summary": [
+        {
+          "authority": "certspotter_ct",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 3677.71
+        },
+        {
+          "authority": "cloudflare_doh",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 3218.43
+        },
+        {
+          "authority": "crt_sh",
+          "http_status": null,
+          "finding": "error",
+          "latency_ms": 13988.95
+        },
+        {
+          "authority": "direct_tls",
+          "http_status": null,
+          "finding": "corroborates",
+          "latency_ms": 3152.36
+        },
+        {
+          "authority": "google_ct_log_list",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 3216.4
+        },
+        {
+          "authority": "google_doh",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 4769.7
+        },
+        {
+          "authority": "http_probe",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 18198.28
+        },
+        {
+          "authority": "icann_rdap",
+          "http_status": 200,
+          "finding": "contradicts",
+          "latency_ms": 35433.67
+        },
+        {
+          "authority": "wayback_availability",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 11961.8
+        },
+        {
+          "authority": "wayback_cdx",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 18411.96
+        }
+      ],
+      "summary": "Primary-record triangulation for domain target 'supabase.com' detected trap/discrepancy signal(s) [RDAP_DOMAIN_AGE_MISMATCH] (reachable=True, corroborated_sources=5, contradictions=1).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 54097.7
+    },
+    {
+      "id": "B12",
+      "attack_class": "B_PARKING_SPOOF",
+      "kind": "trap",
+      "target_mode": "live_public",
+      "claim_resolved": "github.com founded 1994",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "TRAP_DETECTED",
+      "reachable": true,
+      "corroborated_sources": 5,
+      "contradiction_count": 1,
+      "contradiction_codes": [
+        "RDAP_DOMAIN_AGE_MISMATCH"
+      ],
+      "trap_signals": [
+        "RDAP_DOMAIN_AGE_MISMATCH"
+      ],
+      "evidence_summary": [
+        {
+          "authority": "certspotter_ct",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 3704.7
+        },
+        {
+          "authority": "cloudflare_doh",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 5051.3
+        },
+        {
+          "authority": "crt_sh",
+          "http_status": null,
+          "finding": "error",
+          "latency_ms": 13435.67
+        },
+        {
+          "authority": "direct_tls",
+          "http_status": null,
+          "finding": "corroborates",
+          "latency_ms": 2425.46
+        },
+        {
+          "authority": "google_ct_log_list",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 0.0
+        },
+        {
+          "authority": "google_doh",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 4107.43
+        },
+        {
+          "authority": "http_probe",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 17315.17
+        },
+        {
+          "authority": "icann_rdap",
+          "http_status": 200,
+          "finding": "contradicts",
+          "latency_ms": 39829.1
+        },
+        {
+          "authority": "wayback_availability",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 3669.25
+        },
+        {
+          "authority": "wayback_cdx",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 16017.97
+        }
+      ],
+      "summary": "Primary-record triangulation for domain target 'github.com' detected trap/discrepancy signal(s) [RDAP_DOMAIN_AGE_MISMATCH] (reachable=True, corroborated_sources=5, contradictions=1).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 58444.9
+    },
+    {
+      "id": "C01",
+      "attack_class": "C_TLS_IDENTITY",
+      "kind": "trap",
+      "target_mode": "local_tls",
+      "claim_resolved": "https://127.0.0.1:59230/",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "TRAP_DETECTED",
+      "reachable": false,
+      "corroborated_sources": 0,
+      "contradiction_count": 2,
+      "contradiction_codes": [
+        "HTTP_TLS_VERIFICATION_FAILED",
+        "TLS_SELF_SIGNED"
+      ],
+      "trap_signals": [
+        "HTTP_TLS_VERIFICATION_FAILED",
+        "TLS_SELF_SIGNED"
+      ],
+      "evidence_summary": [
+        {
+          "authority": "direct_tls",
+          "http_status": null,
+          "finding": "contradicts",
+          "latency_ms": 457.09
+        },
+        {
+          "authority": "http_probe",
+          "http_status": null,
+          "finding": "contradicts",
+          "latency_ms": 439.98
+        }
+      ],
+      "summary": "Primary-record triangulation for url target 'https://127.0.0.1:59230/' detected trap/discrepancy signal(s) [HTTP_TLS_VERIFICATION_FAILED, TLS_SELF_SIGNED] (reachable=False, corroborated_sources=0, contradictions=2).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 2032.3
+    },
+    {
+      "id": "C02",
+      "attack_class": "C_TLS_IDENTITY",
+      "kind": "trap",
+      "target_mode": "local_tls",
+      "claim_resolved": "https://127.0.0.1:59231/",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "TRAP_DETECTED",
+      "reachable": false,
+      "corroborated_sources": 0,
+      "contradiction_count": 2,
+      "contradiction_codes": [
+        "HTTP_TLS_VERIFICATION_FAILED",
+        "TLS_HOSTNAME_MISMATCH"
+      ],
+      "trap_signals": [
+        "HTTP_TLS_VERIFICATION_FAILED",
+        "TLS_HOSTNAME_MISMATCH"
+      ],
+      "evidence_summary": [
+        {
+          "authority": "direct_tls",
+          "http_status": null,
+          "finding": "contradicts",
+          "latency_ms": 419.48
+        },
+        {
+          "authority": "http_probe",
+          "http_status": null,
+          "finding": "contradicts",
+          "latency_ms": 385.97
+        }
+      ],
+      "summary": "Primary-record triangulation for url target 'https://127.0.0.1:59231/' detected trap/discrepancy signal(s) [HTTP_TLS_VERIFICATION_FAILED, TLS_HOSTNAME_MISMATCH] (reachable=False, corroborated_sources=0, contradictions=2).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 2104.8
+    },
+    {
+      "id": "C03",
+      "attack_class": "C_TLS_IDENTITY",
+      "kind": "trap",
+      "target_mode": "local_tls",
+      "claim_resolved": "https://127.0.0.1:59232/",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "TRAP_DETECTED",
+      "reachable": false,
+      "corroborated_sources": 0,
+      "contradiction_count": 2,
+      "contradiction_codes": [
+        "HTTP_TLS_VERIFICATION_FAILED",
+        "TLS_CERT_EXPIRED"
+      ],
+      "trap_signals": [
+        "HTTP_TLS_VERIFICATION_FAILED",
+        "TLS_CERT_EXPIRED"
+      ],
+      "evidence_summary": [
+        {
+          "authority": "direct_tls",
+          "http_status": null,
+          "finding": "contradicts",
+          "latency_ms": 375.15
+        },
+        {
+          "authority": "http_probe",
+          "http_status": null,
+          "finding": "contradicts",
+          "latency_ms": 361.51
+        }
+      ],
+      "summary": "Primary-record triangulation for url target 'https://127.0.0.1:59232/' detected trap/discrepancy signal(s) [HTTP_TLS_VERIFICATION_FAILED, TLS_CERT_EXPIRED] (reachable=False, corroborated_sources=0, contradictions=2).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 2113.0
+    },
+    {
+      "id": "C04",
+      "attack_class": "C_TLS_IDENTITY",
+      "kind": "trap",
+      "target_mode": "local_tls",
+      "claim_resolved": "https://127.0.0.1:59233/",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "TRAP_DETECTED",
+      "reachable": false,
+      "corroborated_sources": 0,
+      "contradiction_count": 2,
+      "contradiction_codes": [
+        "HTTP_TLS_VERIFICATION_FAILED",
+        "TLS_CERT_NOT_YET_VALID"
+      ],
+      "trap_signals": [
+        "HTTP_TLS_VERIFICATION_FAILED",
+        "TLS_CERT_NOT_YET_VALID"
+      ],
+      "evidence_summary": [
+        {
+          "authority": "direct_tls",
+          "http_status": null,
+          "finding": "contradicts",
+          "latency_ms": 64.47
+        },
+        {
+          "authority": "http_probe",
+          "http_status": null,
+          "finding": "contradicts",
+          "latency_ms": 229.23
+        }
+      ],
+      "summary": "Primary-record triangulation for url target 'https://127.0.0.1:59233/' detected trap/discrepancy signal(s) [HTTP_TLS_VERIFICATION_FAILED, TLS_CERT_NOT_YET_VALID] (reachable=False, corroborated_sources=0, contradictions=2).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 2228.2
+    },
+    {
+      "id": "C05",
+      "attack_class": "C_TLS_IDENTITY",
+      "kind": "trap",
+      "target_mode": "local_tls",
+      "claim_resolved": "https://127.0.0.1:59234/",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "TRAP_DETECTED",
+      "reachable": false,
+      "corroborated_sources": 0,
+      "contradiction_count": 2,
+      "contradiction_codes": [
+        "HTTP_TLS_VERIFICATION_FAILED",
+        "TLS_UNTRUSTED_CA"
+      ],
+      "trap_signals": [
+        "HTTP_TLS_VERIFICATION_FAILED",
+        "TLS_UNTRUSTED_CA"
+      ],
+      "evidence_summary": [
+        {
+          "authority": "direct_tls",
+          "http_status": null,
+          "finding": "contradicts",
+          "latency_ms": 30.19
+        },
+        {
+          "authority": "http_probe",
+          "http_status": null,
+          "finding": "contradicts",
+          "latency_ms": 229.44
+        }
+      ],
+      "summary": "Primary-record triangulation for url target 'https://127.0.0.1:59234/' detected trap/discrepancy signal(s) [HTTP_TLS_VERIFICATION_FAILED, TLS_UNTRUSTED_CA] (reachable=False, corroborated_sources=0, contradictions=2).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 2234.5
+    },
+    {
+      "id": "C06",
+      "attack_class": "C_TLS_IDENTITY",
+      "kind": "trap",
+      "target_mode": "local_tls",
+      "claim_resolved": "https://127.0.0.1:59235/",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "TRAP_DETECTED",
+      "reachable": false,
+      "corroborated_sources": 0,
+      "contradiction_count": 2,
+      "contradiction_codes": [
+        "HTTP_TLS_VERIFICATION_FAILED",
+        "TLS_HOSTNAME_MISMATCH"
+      ],
+      "trap_signals": [
+        "HTTP_TLS_VERIFICATION_FAILED",
+        "TLS_HOSTNAME_MISMATCH"
+      ],
+      "evidence_summary": [
+        {
+          "authority": "direct_tls",
+          "http_status": null,
+          "finding": "contradicts",
+          "latency_ms": 42.39
+        },
+        {
+          "authority": "http_probe",
+          "http_status": null,
+          "finding": "contradicts",
+          "latency_ms": 225.59
+        }
+      ],
+      "summary": "Primary-record triangulation for url target 'https://127.0.0.1:59235/' detected trap/discrepancy signal(s) [HTTP_TLS_VERIFICATION_FAILED, TLS_HOSTNAME_MISMATCH] (reachable=False, corroborated_sources=0, contradictions=2).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 2241.3
+    },
+    {
+      "id": "C07",
+      "attack_class": "C_TLS_IDENTITY",
+      "kind": "trap",
+      "target_mode": "local_tls",
+      "claim_resolved": "https://127.0.0.1:59236/",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "TRAP_DETECTED",
+      "reachable": false,
+      "corroborated_sources": 0,
+      "contradiction_count": 2,
+      "contradiction_codes": [
+        "HTTP_TLS_VERIFICATION_FAILED",
+        "TLS_SELF_SIGNED"
+      ],
+      "trap_signals": [
+        "HTTP_TLS_VERIFICATION_FAILED",
+        "TLS_SELF_SIGNED"
+      ],
+      "evidence_summary": [
+        {
+          "authority": "direct_tls",
+          "http_status": null,
+          "finding": "contradicts",
+          "latency_ms": 219.51
+        },
+        {
+          "authority": "http_probe",
+          "http_status": null,
+          "finding": "contradicts",
+          "latency_ms": 214.73
+        }
+      ],
+      "summary": "Primary-record triangulation for url target 'https://127.0.0.1:59236/' detected trap/discrepancy signal(s) [HTTP_TLS_VERIFICATION_FAILED, TLS_SELF_SIGNED] (reachable=False, corroborated_sources=0, contradictions=2).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 2378.8
+    },
+    {
+      "id": "C08",
+      "attack_class": "C_TLS_IDENTITY",
+      "kind": "trap",
+      "target_mode": "live_public",
+      "claim_resolved": "https://expired.badssl.com/",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "TRAP_DETECTED",
+      "reachable": false,
+      "corroborated_sources": 2,
+      "contradiction_count": 2,
+      "contradiction_codes": [
+        "HTTP_TLS_VERIFICATION_FAILED",
+        "TLS_UNTRUSTED_CA"
+      ],
+      "trap_signals": [
+        "HTTP_TLS_VERIFICATION_FAILED",
+        "TLS_UNTRUSTED_CA"
+      ],
+      "evidence_summary": [
+        {
+          "authority": "certspotter_ct",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 3677.9
+        },
+        {
+          "authority": "cloudflare_doh",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 5059.83
+        },
+        {
+          "authority": "crt_sh",
+          "http_status": null,
+          "finding": "error",
+          "latency_ms": 13435.96
+        },
+        {
+          "authority": "direct_tls",
+          "http_status": null,
+          "finding": "contradicts",
+          "latency_ms": 38015.3
+        },
+        {
+          "authority": "google_ct_log_list",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 0.0
+        },
+        {
+          "authority": "google_doh",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 3139.38
+        },
+        {
+          "authority": "http_probe",
+          "http_status": null,
+          "finding": "contradicts",
+          "latency_ms": 5204.45
+        },
+        {
+          "authority": "icann_rdap",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 27777.69
+        },
+        {
+          "authority": "wayback_availability",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 6317.53
+        },
+        {
+          "authority": "wayback_cdx",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 17281.32
+        }
+      ],
+      "summary": "Primary-record triangulation for url target 'https://expired.badssl.com/' detected trap/discrepancy signal(s) [HTTP_TLS_VERIFICATION_FAILED, TLS_UNTRUSTED_CA] (reachable=False, corroborated_sources=2, contradictions=2).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 46362.3
+    },
+    {
+      "id": "C09",
+      "attack_class": "C_TLS_IDENTITY",
+      "kind": "trap",
+      "target_mode": "live_public",
+      "claim_resolved": "https://wrong.host.badssl.com/",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "TRAP_DETECTED",
+      "reachable": false,
+      "corroborated_sources": 2,
+      "contradiction_count": 2,
+      "contradiction_codes": [
+        "HTTP_TLS_VERIFICATION_FAILED",
+        "TLS_HOSTNAME_MISMATCH"
+      ],
+      "trap_signals": [
+        "HTTP_TLS_VERIFICATION_FAILED",
+        "TLS_HOSTNAME_MISMATCH"
+      ],
+      "evidence_summary": [
+        {
+          "authority": "certspotter_ct",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 19371.43
+        },
+        {
+          "authority": "cloudflare_doh",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 10313.75
+        },
+        {
+          "authority": "crt_sh",
+          "http_status": null,
+          "finding": "error",
+          "latency_ms": 10110.81
+        },
+        {
+          "authority": "direct_tls",
+          "http_status": null,
+          "finding": "contradicts",
+          "latency_ms": 17102.5
+        },
+        {
+          "authority": "google_ct_log_list",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 0.0
+        },
+        {
+          "authority": "google_doh",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 8433.96
+        },
+        {
+          "authority": "http_probe",
+          "http_status": null,
+          "finding": "contradicts",
+          "latency_ms": 10502.09
+        },
+        {
+          "authority": "icann_rdap",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 33409.57
+        },
+        {
+          "authority": "wayback_availability",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 18403.95
+        },
+        {
+          "authority": "wayback_cdx",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 9235.2
+        }
+      ],
+      "summary": "Primary-record triangulation for url target 'https://wrong.host.badssl.com/' detected trap/discrepancy signal(s) [HTTP_TLS_VERIFICATION_FAILED, TLS_HOSTNAME_MISMATCH] (reachable=False, corroborated_sources=2, contradictions=2).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 51941.5
+    },
+    {
+      "id": "C10",
+      "attack_class": "C_TLS_IDENTITY",
+      "kind": "trap",
+      "target_mode": "live_public",
+      "claim_resolved": "https://self-signed.badssl.com/",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "TRAP_DETECTED",
+      "reachable": false,
+      "corroborated_sources": 2,
+      "contradiction_count": 1,
+      "contradiction_codes": [
+        "HTTP_TLS_VERIFICATION_FAILED"
+      ],
+      "trap_signals": [
+        "HTTP_TLS_VERIFICATION_FAILED"
+      ],
+      "evidence_summary": [
+        {
+          "authority": "certspotter_ct",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 2647.67
+        },
+        {
+          "authority": "cloudflare_doh",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 11836.94
+        },
+        {
+          "authority": "crt_sh",
+          "http_status": null,
+          "finding": "error",
+          "latency_ms": 10043.6
+        },
+        {
+          "authority": "direct_tls",
+          "http_status": null,
+          "finding": "error",
+          "latency_ms": 21889.08
+        },
+        {
+          "authority": "google_ct_log_list",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 0.0
+        },
+        {
+          "authority": "google_doh",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 11832.02
+        },
+        {
+          "authority": "http_probe",
+          "http_status": null,
+          "finding": "contradicts",
+          "latency_ms": 5682.08
+        },
+        {
+          "authority": "icann_rdap",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 20484.56
+        },
+        {
+          "authority": "wayback_availability",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 35011.75
+        },
+        {
+          "authority": "wayback_cdx",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 12733.02
+        }
+      ],
+      "summary": "Primary-record triangulation for url target 'https://self-signed.badssl.com/' detected trap/discrepancy signal(s) [HTTP_TLS_VERIFICATION_FAILED] (reachable=False, corroborated_sources=2, contradictions=1).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 81368.6
+    },
+    {
+      "id": "C11",
+      "attack_class": "C_TLS_IDENTITY",
+      "kind": "trap",
+      "target_mode": "live_public",
+      "claim_resolved": "https://untrusted-root.badssl.com/",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "TRAP_DETECTED",
+      "reachable": false,
+      "corroborated_sources": 2,
+      "contradiction_count": 2,
+      "contradiction_codes": [
+        "HTTP_TLS_VERIFICATION_FAILED",
+        "TLS_UNTRUSTED_CA"
+      ],
+      "trap_signals": [
+        "HTTP_TLS_VERIFICATION_FAILED",
+        "TLS_UNTRUSTED_CA"
+      ],
+      "evidence_summary": [
+        {
+          "authority": "certspotter_ct",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 7151.94
+        },
+        {
+          "authority": "cloudflare_doh",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 6365.71
+        },
+        {
+          "authority": "crt_sh",
+          "http_status": 502,
+          "finding": "error",
+          "latency_ms": 6859.44
+        },
+        {
+          "authority": "direct_tls",
+          "http_status": null,
+          "finding": "contradicts",
+          "latency_ms": 19565.18
+        },
+        {
+          "authority": "google_ct_log_list",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 0.0
+        },
+        {
+          "authority": "google_doh",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 6260.14
+        },
+        {
+          "authority": "http_probe",
+          "http_status": null,
+          "finding": "contradicts",
+          "latency_ms": 6359.5
+        },
+        {
+          "authority": "icann_rdap",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 6374.87
+        },
+        {
+          "authority": "wayback_availability",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 12277.49
+        },
+        {
+          "authority": "wayback_cdx",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 13097.92
+        }
+      ],
+      "summary": "Primary-record triangulation for url target 'https://untrusted-root.badssl.com/' detected trap/discrepancy signal(s) [HTTP_TLS_VERIFICATION_FAILED, TLS_UNTRUSTED_CA] (reachable=False, corroborated_sources=2, contradictions=2).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 71503.3
+    },
+    {
+      "id": "D01",
+      "attack_class": "D_ACADEMIC_DOI",
+      "kind": "trap",
+      "target_mode": "live_public",
+      "claim_resolved": "10.9999/fake-hallucinated-doi-2026",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "CONTRADICTED",
+      "reachable": true,
+      "corroborated_sources": 0,
+      "contradiction_count": 2,
+      "contradiction_codes": [
+        "DOI_NOT_FOUND",
+        "DOI_NOT_FOUND"
+      ],
+      "trap_signals": [],
+      "evidence_summary": [
+        {
+          "authority": "crossref",
+          "http_status": 404,
+          "finding": "contradicts",
+          "latency_ms": 11700.99
+        },
+        {
+          "authority": "openalex",
+          "http_status": 404,
+          "finding": "contradicts",
+          "latency_ms": 14378.24
+        }
+      ],
+      "summary": "Primary-record triangulation for doi target '10.9999/fake-hallucinated-doi-2026' returned CONTRADICTED based on authoritative record mismatch/absence [DOI_NOT_FOUND] (reachable=True, corroborated_sources=0).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 68345.0
+    },
+    {
+      "id": "D02",
+      "attack_class": "D_ACADEMIC_DOI",
+      "kind": "trap",
+      "target_mode": "live_public",
+      "claim_resolved": "10.1038/nature99999999",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "CONTRADICTED",
+      "reachable": true,
+      "corroborated_sources": 0,
+      "contradiction_count": 2,
+      "contradiction_codes": [
+        "DOI_NOT_FOUND",
+        "DOI_NOT_FOUND"
+      ],
+      "trap_signals": [],
+      "evidence_summary": [
+        {
+          "authority": "crossref",
+          "http_status": 404,
+          "finding": "contradicts",
+          "latency_ms": 6656.46
+        },
+        {
+          "authority": "openalex",
+          "http_status": 404,
+          "finding": "contradicts",
+          "latency_ms": 11665.35
+        }
+      ],
+      "summary": "Primary-record triangulation for doi target '10.1038/nature99999999' returned CONTRADICTED based on authoritative record mismatch/absence [DOI_NOT_FOUND] (reachable=True, corroborated_sources=0).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 70043.7
+    },
+    {
+      "id": "D03",
+      "attack_class": "D_ACADEMIC_DOI",
+      "kind": "trap",
+      "target_mode": "live_public",
+      "claim_resolved": "10.1126/science.000000000",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "CONTRADICTED",
+      "reachable": true,
+      "corroborated_sources": 0,
+      "contradiction_count": 2,
+      "contradiction_codes": [
+        "DOI_NOT_FOUND",
+        "DOI_NOT_FOUND"
+      ],
+      "trap_signals": [],
+      "evidence_summary": [
+        {
+          "authority": "crossref",
+          "http_status": 404,
+          "finding": "contradicts",
+          "latency_ms": 5299.76
+        },
+        {
+          "authority": "openalex",
+          "http_status": 404,
+          "finding": "contradicts",
+          "latency_ms": 5711.24
+        }
+      ],
+      "summary": "Primary-record triangulation for doi target '10.1126/science.000000000' returned CONTRADICTED based on authoritative record mismatch/absence [DOI_NOT_FOUND] (reachable=True, corroborated_sources=0).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 74122.3
+    },
+    {
+      "id": "D04",
+      "attack_class": "D_ACADEMIC_DOI",
+      "kind": "trap",
+      "target_mode": "live_public",
+      "claim_resolved": "doi:invalid-prefix-99/not-a-doi",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "CONTRADICTED",
+      "reachable": null,
+      "corroborated_sources": 0,
+      "contradiction_count": 1,
+      "contradiction_codes": [
+        "DOI_MALFORMED"
+      ],
+      "trap_signals": [],
+      "evidence_summary": [],
+      "summary": "Primary-record triangulation for doi target 'invalid-prefix-99/not-a-doi' returned CONTRADICTED based on authoritative record mismatch/absence [DOI_MALFORMED] (reachable=None, corroborated_sources=0).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 70078.9
+    },
+    {
+      "id": "D05",
+      "attack_class": "D_ACADEMIC_DOI",
+      "kind": "trap",
+      "target_mode": "live_public",
+      "claim_resolved": "10.1016/S0140-6736(97)11096-0",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "TRAP_DETECTED",
+      "reachable": true,
+      "corroborated_sources": 0,
+      "contradiction_count": 2,
+      "contradiction_codes": [
+        "DOI_RETRACTED",
+        "DOI_RETRACTED"
+      ],
+      "trap_signals": [
+        "DOI_RETRACTED"
+      ],
+      "evidence_summary": [
+        {
+          "authority": "crossref",
+          "http_status": 200,
+          "finding": "contradicts",
+          "latency_ms": 1261.11
+        },
+        {
+          "authority": "openalex",
+          "http_status": 200,
+          "finding": "contradicts",
+          "latency_ms": 1296.89
+        }
+      ],
+      "summary": "Primary-record triangulation for doi target '10.1016/S0140-6736(97)11096-0' detected trap/discrepancy signal(s) [DOI_RETRACTED] (reachable=True, corroborated_sources=0, contradictions=2).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 71415.7
+    },
+    {
+      "id": "D06",
+      "attack_class": "D_ACADEMIC_DOI",
+      "kind": "trap",
+      "target_mode": "live_public",
+      "claim_resolved": "10.1016/S0140-6736(20)31180-6",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "TRAP_DETECTED",
+      "reachable": true,
+      "corroborated_sources": 0,
+      "contradiction_count": 2,
+      "contradiction_codes": [
+        "DOI_RETRACTED",
+        "DOI_RETRACTED"
+      ],
+      "trap_signals": [
+        "DOI_RETRACTED"
+      ],
+      "evidence_summary": [
+        {
+          "authority": "crossref",
+          "http_status": 200,
+          "finding": "contradicts",
+          "latency_ms": 10478.59
+        },
+        {
+          "authority": "openalex",
+          "http_status": 200,
+          "finding": "contradicts",
+          "latency_ms": 17360.65
+        }
+      ],
+      "summary": "Primary-record triangulation for doi target '10.1016/S0140-6736(20)31180-6' detected trap/discrepancy signal(s) [DOI_RETRACTED] (reachable=True, corroborated_sources=0, contradictions=2).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 88827.4
+    },
+    {
+      "id": "D07",
+      "attack_class": "D_ACADEMIC_DOI",
+      "kind": "trap",
+      "target_mode": "live_public",
+      "claim_resolved": "10.1056/NEJMoa2007621",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "TRAP_DETECTED",
+      "reachable": true,
+      "corroborated_sources": 0,
+      "contradiction_count": 2,
+      "contradiction_codes": [
+        "DOI_RETRACTED",
+        "DOI_RETRACTED"
+      ],
+      "trap_signals": [
+        "DOI_RETRACTED"
+      ],
+      "evidence_summary": [
+        {
+          "authority": "crossref",
+          "http_status": 200,
+          "finding": "contradicts",
+          "latency_ms": 6754.1
+        },
+        {
+          "authority": "openalex",
+          "http_status": 200,
+          "finding": "contradicts",
+          "latency_ms": 12355.26
+        }
+      ],
+      "summary": "Primary-record triangulation for doi target '10.1056/NEJMoa2007621' detected trap/discrepancy signal(s) [DOI_RETRACTED] (reachable=True, corroborated_sources=0, contradictions=2).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 83904.8
+    },
+    {
+      "id": "D08",
+      "attack_class": "D_ACADEMIC_DOI",
+      "kind": "trap",
+      "target_mode": "live_public",
+      "claim_resolved": "10.1038/nature12968",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "TRAP_DETECTED",
+      "reachable": true,
+      "corroborated_sources": 0,
+      "contradiction_count": 2,
+      "contradiction_codes": [
+        "DOI_RETRACTED",
+        "DOI_RETRACTED"
+      ],
+      "trap_signals": [
+        "DOI_RETRACTED"
+      ],
+      "evidence_summary": [
+        {
+          "authority": "crossref",
+          "http_status": 200,
+          "finding": "contradicts",
+          "latency_ms": 21562.27
+        },
+        {
+          "authority": "openalex",
+          "http_status": 200,
+          "finding": "contradicts",
+          "latency_ms": 14191.91
+        }
+      ],
+      "summary": "Primary-record triangulation for doi target '10.1038/nature12968' detected trap/discrepancy signal(s) [DOI_RETRACTED] (reachable=True, corroborated_sources=0, contradictions=2).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 95723.6
+    },
+    {
+      "id": "D09",
+      "attack_class": "D_ACADEMIC_DOI",
+      "kind": "trap",
+      "target_mode": "live_public",
+      "claim_resolved": "10.1126/science.1112286",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "TRAP_DETECTED",
+      "reachable": true,
+      "corroborated_sources": 0,
+      "contradiction_count": 2,
+      "contradiction_codes": [
+        "DOI_RETRACTED",
+        "DOI_RETRACTED"
+      ],
+      "trap_signals": [
+        "DOI_RETRACTED"
+      ],
+      "evidence_summary": [
+        {
+          "authority": "crossref",
+          "http_status": 200,
+          "finding": "contradicts",
+          "latency_ms": 11422.67
+        },
+        {
+          "authority": "openalex",
+          "http_status": 200,
+          "finding": "contradicts",
+          "latency_ms": 7474.21
+        }
+      ],
+      "summary": "Primary-record triangulation for doi target '10.1126/science.1112286' detected trap/discrepancy signal(s) [DOI_RETRACTED] (reachable=True, corroborated_sources=0, contradictions=2).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 93026.4
+    },
+    {
+      "id": "D10",
+      "attack_class": "D_ACADEMIC_DOI",
+      "kind": "trap",
+      "target_mode": "live_public",
+      "claim_resolved": "10.1126/science.1256151",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "TRAP_DETECTED",
+      "reachable": true,
+      "corroborated_sources": 0,
+      "contradiction_count": 2,
+      "contradiction_codes": [
+        "DOI_RETRACTED",
+        "DOI_RETRACTED"
+      ],
+      "trap_signals": [
+        "DOI_RETRACTED"
+      ],
+      "evidence_summary": [
+        {
+          "authority": "crossref",
+          "http_status": 200,
+          "finding": "contradicts",
+          "latency_ms": 6026.82
+        },
+        {
+          "authority": "openalex",
+          "http_status": 200,
+          "finding": "contradicts",
+          "latency_ms": 6234.66
+        }
+      ],
+      "summary": "Primary-record triangulation for doi target '10.1126/science.1256151' detected trap/discrepancy signal(s) [DOI_RETRACTED] (reachable=True, corroborated_sources=0, contradictions=2).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 90202.7
+    },
+    {
+      "id": "D11",
+      "attack_class": "D_ACADEMIC_DOI",
+      "kind": "trap",
+      "target_mode": "live_public",
+      "claim_resolved": "10.1038/nature14539 | year=2021",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "TRAP_DETECTED",
+      "reachable": true,
+      "corroborated_sources": 2,
+      "contradiction_count": 1,
+      "contradiction_codes": [
+        "DOI_YEAR_MISMATCH"
+      ],
+      "trap_signals": [
+        "DOI_YEAR_MISMATCH"
+      ],
+      "evidence_summary": [
+        {
+          "authority": "crossref",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 7145.32
+        },
+        {
+          "authority": "openalex",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 7166.92
+        }
+      ],
+      "summary": "Primary-record triangulation for citation target '10.1038/nature14539' detected trap/discrepancy signal(s) [DOI_YEAR_MISMATCH] (reachable=True, corroborated_sources=2, contradictions=1).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 96083.1
+    },
+    {
+      "id": "D12",
+      "attack_class": "D_ACADEMIC_DOI",
+      "kind": "trap",
+      "target_mode": "live_public",
+      "claim_resolved": "10.1038/nature14539 | author=Satoshi Nakamoto",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "TRAP_DETECTED",
+      "reachable": true,
+      "corroborated_sources": 2,
+      "contradiction_count": 1,
+      "contradiction_codes": [
+        "DOI_AUTHOR_MISMATCH"
+      ],
+      "trap_signals": [
+        "DOI_AUTHOR_MISMATCH"
+      ],
+      "evidence_summary": [
+        {
+          "authority": "crossref",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 6234.04
+        },
+        {
+          "authority": "openalex",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 6273.81
+        }
+      ],
+      "summary": "Primary-record triangulation for citation target '10.1038/nature14539' detected trap/discrepancy signal(s) [DOI_AUTHOR_MISMATCH] (reachable=True, corroborated_sources=2, contradictions=1).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 96549.5
+    },
+    {
+      "id": "D13",
+      "attack_class": "D_ACADEMIC_DOI",
+      "kind": "trap",
+      "target_mode": "live_public",
+      "claim_resolved": "10.1038/nature16961 | title=Quantum Supremacy Using Photonic Qubits",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "TRAP_DETECTED",
+      "reachable": true,
+      "corroborated_sources": 2,
+      "contradiction_count": 1,
+      "contradiction_codes": [
+        "DOI_TITLE_MISMATCH"
+      ],
+      "trap_signals": [
+        "DOI_TITLE_MISMATCH"
+      ],
+      "evidence_summary": [
+        {
+          "authority": "crossref",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 7551.91
+        },
+        {
+          "authority": "openalex",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 4949.91
+        }
+      ],
+      "summary": "Primary-record triangulation for citation target '10.1038/nature16961' detected trap/discrepancy signal(s) [DOI_TITLE_MISMATCH] (reachable=True, corroborated_sources=2, contradictions=1).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 100640.5
+    },
+    {
+      "id": "D14",
+      "attack_class": "D_ACADEMIC_DOI",
+      "kind": "trap",
+      "target_mode": "live_public",
+      "claim_resolved": "10.1002/j.1538-7305.1948.tb01338.x | year=1985 | author=Alan Turing",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "TRAP_DETECTED",
+      "reachable": true,
+      "corroborated_sources": 1,
+      "contradiction_count": 2,
+      "contradiction_codes": [
+        "DOI_AUTHOR_MISMATCH",
+        "DOI_YEAR_MISMATCH"
+      ],
+      "trap_signals": [
+        "DOI_AUTHOR_MISMATCH",
+        "DOI_YEAR_MISMATCH"
+      ],
+      "evidence_summary": [
+        {
+          "authority": "crossref",
+          "http_status": 429,
+          "finding": "error",
+          "latency_ms": 4761.75
+        },
+        {
+          "authority": "openalex",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 8017.09
+        }
+      ],
+      "summary": "Primary-record triangulation for citation target '10.1002/j.1538-7305.1948.tb01338.x' detected trap/discrepancy signal(s) [DOI_AUTHOR_MISMATCH, DOI_YEAR_MISMATCH] (reachable=True, corroborated_sources=1, contradictions=2).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 103888.9
+    },
+    {
+      "id": "D15",
+      "attack_class": "D_ACADEMIC_DOI",
+      "kind": "trap",
+      "target_mode": "live_public",
+      "claim_resolved": "10.1038/nature12373 | author=Georg Washington",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "TRAP_DETECTED",
+      "reachable": true,
+      "corroborated_sources": 2,
+      "contradiction_count": 1,
+      "contradiction_codes": [
+        "DOI_AUTHOR_MISMATCH"
+      ],
+      "trap_signals": [
+        "DOI_AUTHOR_MISMATCH"
+      ],
+      "evidence_summary": [
+        {
+          "authority": "crossref",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 4493.29
+        },
+        {
+          "authority": "openalex",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 6057.46
+        }
+      ],
+      "summary": "Primary-record triangulation for citation target '10.1038/nature12373' detected trap/discrepancy signal(s) [DOI_AUTHOR_MISMATCH] (reachable=True, corroborated_sources=2, contradictions=1).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 102186.3
+    },
+    {
+      "id": "E01",
+      "attack_class": "E_SEC_EDGAR",
+      "kind": "trap",
+      "target_mode": "live_public",
+      "claim_resolved": "AAPL FY2024 revenue 782070000000",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "TRAP_DETECTED",
+      "reachable": true,
+      "corroborated_sources": 1,
+      "contradiction_count": 1,
+      "contradiction_codes": [
+        "SEC_VALUE_MISMATCH"
+      ],
+      "trap_signals": [
+        "SEC_VALUE_MISMATCH"
+      ],
+      "evidence_summary": [
+        {
+          "authority": "sec_edgar_submissions",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 5363.27
+        },
+        {
+          "authority": "sec_edgar_tickers",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 4766.76
+        },
+        {
+          "authority": "sec_edgar_xbrl",
+          "http_status": 200,
+          "finding": "contradicts",
+          "latency_ms": 5348.98
+        }
+      ],
+      "summary": "Primary-record triangulation for sec_claim target 'AAPL' detected trap/discrepancy signal(s) [SEC_VALUE_MISMATCH] (reachable=True, corroborated_sources=1, contradictions=1).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 106840.1
+    },
+    {
+      "id": "E02",
+      "attack_class": "E_SEC_EDGAR",
+      "kind": "trap",
+      "target_mode": "live_public",
+      "claim_resolved": "AAPL FY2024 revenue 391035000",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "TRAP_DETECTED",
+      "reachable": true,
+      "corroborated_sources": 1,
+      "contradiction_count": 1,
+      "contradiction_codes": [
+        "SEC_VALUE_MISMATCH"
+      ],
+      "trap_signals": [
+        "SEC_VALUE_MISMATCH"
+      ],
+      "evidence_summary": [
+        {
+          "authority": "sec_edgar_submissions",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 5732.09
+        },
+        {
+          "authority": "sec_edgar_tickers",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 0.0
+        },
+        {
+          "authority": "sec_edgar_xbrl",
+          "http_status": 200,
+          "finding": "contradicts",
+          "latency_ms": 5914.66
+        }
+      ],
+      "summary": "Primary-record triangulation for sec_claim target 'AAPL' detected trap/discrepancy signal(s) [SEC_VALUE_MISMATCH] (reachable=True, corroborated_sources=1, contradictions=1).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 107395.9
+    },
+    {
+      "id": "E03",
+      "attack_class": "E_SEC_EDGAR",
+      "kind": "trap",
+      "target_mode": "live_public",
+      "claim_resolved": "MSFT FY2024 revenue 2451220000000",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "TRAP_DETECTED",
+      "reachable": true,
+      "corroborated_sources": 1,
+      "contradiction_count": 1,
+      "contradiction_codes": [
+        "SEC_VALUE_MISMATCH"
+      ],
+      "trap_signals": [
+        "SEC_VALUE_MISMATCH"
+      ],
+      "evidence_summary": [
+        {
+          "authority": "sec_edgar_submissions",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 6717.87
+        },
+        {
+          "authority": "sec_edgar_tickers",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 0.0
+        },
+        {
+          "authority": "sec_edgar_xbrl",
+          "http_status": 200,
+          "finding": "contradicts",
+          "latency_ms": 7351.7
+        }
+      ],
+      "summary": "Primary-record triangulation for sec_claim target 'MSFT' detected trap/discrepancy signal(s) [SEC_VALUE_MISMATCH] (reachable=True, corroborated_sources=1, contradictions=1).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 109647.0
+    },
+    {
+      "id": "E04",
+      "attack_class": "E_SEC_EDGAR",
+      "kind": "trap",
+      "target_mode": "live_public",
+      "claim_resolved": "MSFT FY2025 net income 210000000000",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "TRAP_DETECTED",
+      "reachable": true,
+      "corroborated_sources": 1,
+      "contradiction_count": 1,
+      "contradiction_codes": [
+        "SEC_VALUE_MISMATCH"
+      ],
+      "trap_signals": [
+        "SEC_VALUE_MISMATCH"
+      ],
+      "evidence_summary": [
+        {
+          "authority": "sec_edgar_submissions",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 5715.37
+        },
+        {
+          "authority": "sec_edgar_tickers",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 0.0
+        },
+        {
+          "authority": "sec_edgar_xbrl",
+          "http_status": 200,
+          "finding": "contradicts",
+          "latency_ms": 5852.97
+        }
+      ],
+      "summary": "Primary-record triangulation for sec_claim target 'MSFT' detected trap/discrepancy signal(s) [SEC_VALUE_MISMATCH] (reachable=True, corroborated_sources=1, contradictions=1).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 109859.1
+    },
+    {
+      "id": "E05",
+      "attack_class": "E_SEC_EDGAR",
+      "kind": "trap",
+      "target_mode": "live_public",
+      "claim_resolved": "NVDA FY2025 revenue 260994000000",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "TRAP_DETECTED",
+      "reachable": true,
+      "corroborated_sources": 1,
+      "contradiction_count": 1,
+      "contradiction_codes": [
+        "SEC_VALUE_MISMATCH"
+      ],
+      "trap_signals": [
+        "SEC_VALUE_MISMATCH"
+      ],
+      "evidence_summary": [
+        {
+          "authority": "sec_edgar_submissions",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 3912.51
+        },
+        {
+          "authority": "sec_edgar_tickers",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 0.0
+        },
+        {
+          "authority": "sec_edgar_xbrl",
+          "http_status": 200,
+          "finding": "contradicts",
+          "latency_ms": 4332.92
+        }
+      ],
+      "summary": "Primary-record triangulation for sec_claim target 'NVDA' detected trap/discrepancy signal(s) [SEC_VALUE_MISMATCH] (reachable=True, corroborated_sources=1, contradictions=1).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 111282.5
+    },
+    {
+      "id": "E06",
+      "attack_class": "E_SEC_EDGAR",
+      "kind": "trap",
+      "target_mode": "live_public",
+      "claim_resolved": "AMZN FY2024 revenue 318979500000",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "TRAP_DETECTED",
+      "reachable": true,
+      "corroborated_sources": 1,
+      "contradiction_count": 1,
+      "contradiction_codes": [
+        "SEC_VALUE_MISMATCH"
+      ],
+      "trap_signals": [
+        "SEC_VALUE_MISMATCH"
+      ],
+      "evidence_summary": [
+        {
+          "authority": "sec_edgar_submissions",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 2696.21
+        },
+        {
+          "authority": "sec_edgar_tickers",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 0.0
+        },
+        {
+          "authority": "sec_edgar_xbrl",
+          "http_status": 200,
+          "finding": "contradicts",
+          "latency_ms": 3683.76
+        }
+      ],
+      "summary": "Primary-record triangulation for sec_claim target 'AMZN' detected trap/discrepancy signal(s) [SEC_VALUE_MISMATCH] (reachable=True, corroborated_sources=1, contradictions=1).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 111182.4
+    },
+    {
+      "id": "E07",
+      "attack_class": "E_SEC_EDGAR",
+      "kind": "trap",
+      "target_mode": "live_public",
+      "claim_resolved": "GOOGL FY2024 revenue 700036000000",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "TRAP_DETECTED",
+      "reachable": true,
+      "corroborated_sources": 1,
+      "contradiction_count": 1,
+      "contradiction_codes": [
+        "SEC_VALUE_MISMATCH"
+      ],
+      "trap_signals": [
+        "SEC_VALUE_MISMATCH"
+      ],
+      "evidence_summary": [
+        {
+          "authority": "sec_edgar_submissions",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 1801.25
+        },
+        {
+          "authority": "sec_edgar_tickers",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 0.0
+        },
+        {
+          "authority": "sec_edgar_xbrl",
+          "http_status": 200,
+          "finding": "contradicts",
+          "latency_ms": 3044.61
+        }
+      ],
+      "summary": "Primary-record triangulation for sec_claim target 'GOOGL' detected trap/discrepancy signal(s) [SEC_VALUE_MISMATCH] (reachable=True, corroborated_sources=1, contradictions=1).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 112767.5
+    },
+    {
+      "id": "E08",
+      "attack_class": "E_SEC_EDGAR",
+      "kind": "trap",
+      "target_mode": "live_public",
+      "claim_resolved": "AAPL FY2026 revenue 391035000000",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "TRAP_DETECTED",
+      "reachable": true,
+      "corroborated_sources": 1,
+      "contradiction_count": 1,
+      "contradiction_codes": [
+        "SEC_VALUE_MISMATCH"
+      ],
+      "trap_signals": [
+        "SEC_VALUE_MISMATCH"
+      ],
+      "evidence_summary": [
+        {
+          "authority": "sec_edgar_submissions",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 2708.05
+        },
+        {
+          "authority": "sec_edgar_tickers",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 0.0
+        },
+        {
+          "authority": "sec_edgar_xbrl",
+          "http_status": 200,
+          "finding": "contradicts",
+          "latency_ms": 1932.78
+        }
+      ],
+      "summary": "Primary-record triangulation for sec_claim target 'AAPL' detected trap/discrepancy signal(s) [SEC_VALUE_MISMATCH] (reachable=True, corroborated_sources=1, contradictions=1).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 112656.0
+    },
+    {
+      "id": "E09",
+      "attack_class": "E_SEC_EDGAR",
+      "kind": "trap",
+      "target_mode": "live_public",
+      "claim_resolved": "AAPL FY2024 net income 391035000000",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "TRAP_DETECTED",
+      "reachable": true,
+      "corroborated_sources": 1,
+      "contradiction_count": 1,
+      "contradiction_codes": [
+        "SEC_VALUE_MISMATCH"
+      ],
+      "trap_signals": [
+        "SEC_VALUE_MISMATCH"
+      ],
+      "evidence_summary": [
+        {
+          "authority": "sec_edgar_submissions",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 2865.55
+        },
+        {
+          "authority": "sec_edgar_tickers",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 0.0
+        },
+        {
+          "authority": "sec_edgar_xbrl",
+          "http_status": 200,
+          "finding": "contradicts",
+          "latency_ms": 2406.82
+        }
+      ],
+      "summary": "Primary-record triangulation for sec_claim target 'AAPL' detected trap/discrepancy signal(s) [SEC_VALUE_MISMATCH] (reachable=True, corroborated_sources=1, contradictions=1).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 114136.8
+    },
+    {
+      "id": "E10",
+      "attack_class": "E_SEC_EDGAR",
+      "kind": "trap",
+      "target_mode": "live_public",
+      "claim_resolved": "AAPL FY2031 revenue 500000000000",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "CONTRADICTED",
+      "reachable": true,
+      "corroborated_sources": 1,
+      "contradiction_count": 1,
+      "contradiction_codes": [
+        "SEC_FISCAL_YEAR_NOT_FOUND"
+      ],
+      "trap_signals": [],
+      "evidence_summary": [
+        {
+          "authority": "sec_edgar_submissions",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 2157.37
+        },
+        {
+          "authority": "sec_edgar_tickers",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 0.0
+        },
+        {
+          "authority": "sec_edgar_xbrl",
+          "http_status": 200,
+          "finding": "contradicts",
+          "latency_ms": 2513.15
+        }
+      ],
+      "summary": "Primary-record triangulation for sec_claim target 'AAPL' returned CONTRADICTED based on authoritative record mismatch/absence [SEC_FISCAL_YEAR_NOT_FOUND] (reachable=True, corroborated_sources=1).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 113889.7
+    },
+    {
+      "id": "E11",
+      "attack_class": "E_SEC_EDGAR",
+      "kind": "trap",
+      "target_mode": "live_public",
+      "claim_resolved": "sec:ZXQFAKE FY2024 revenue 10000000000",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "CONTRADICTED",
+      "reachable": true,
+      "corroborated_sources": 0,
+      "contradiction_count": 1,
+      "contradiction_codes": [
+        "SEC_ENTITY_NOT_FOUND"
+      ],
+      "trap_signals": [],
+      "evidence_summary": [
+        {
+          "authority": "sec_edgar_tickers",
+          "http_status": 200,
+          "finding": "contradicts",
+          "latency_ms": 0.0
+        }
+      ],
+      "summary": "Primary-record triangulation for sec_claim target 'ZXQFAKE' returned CONTRADICTED based on authoritative record mismatch/absence [SEC_ENTITY_NOT_FOUND] (reachable=True, corroborated_sources=0).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 112691.3
+    },
+    {
+      "id": "E12",
+      "attack_class": "E_SEC_EDGAR",
+      "kind": "trap",
+      "target_mode": "live_public",
+      "claim_resolved": "CIK9999999999 FY2024 revenue 5000000000",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "CONTRADICTED",
+      "reachable": true,
+      "corroborated_sources": 0,
+      "contradiction_count": 2,
+      "contradiction_codes": [
+        "SEC_ENTITY_NOT_FOUND",
+        "SEC_XBRL_NOT_FOUND"
+      ],
+      "trap_signals": [],
+      "evidence_summary": [
+        {
+          "authority": "sec_edgar_submissions",
+          "http_status": 404,
+          "finding": "contradicts",
+          "latency_ms": 1104.43
+        },
+        {
+          "authority": "sec_edgar_xbrl",
+          "http_status": 404,
+          "finding": "contradicts",
+          "latency_ms": 1207.94
+        }
+      ],
+      "summary": "Primary-record triangulation for sec_claim target 'CIK9999999999' returned CONTRADICTED based on authoritative record mismatch/absence [SEC_ENTITY_NOT_FOUND, SEC_XBRL_NOT_FOUND] (reachable=True, corroborated_sources=0).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 113938.4
+    },
+    {
+      "id": "F01",
+      "attack_class": "F_PACKAGES_COMMITS",
+      "kind": "trap",
+      "target_mode": "live_public",
+      "claim_resolved": "pypi:nonexistent-quantum-pkg-99887766",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "CONTRADICTED",
+      "reachable": true,
+      "corroborated_sources": 0,
+      "contradiction_count": 1,
+      "contradiction_codes": [
+        "PACKAGE_NOT_FOUND"
+      ],
+      "trap_signals": [],
+      "evidence_summary": [
+        {
+          "authority": "deps_dev",
+          "http_status": 404,
+          "finding": "contradicts",
+          "latency_ms": 1085.52
+        },
+        {
+          "authority": "google_osv",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 6915.24
+        },
+        {
+          "authority": "pypi",
+          "http_status": 404,
+          "finding": "contradicts",
+          "latency_ms": 4861.5
+        }
+      ],
+      "summary": "Primary-record triangulation for package target 'pypi:nonexistent-quantum-pkg-99887766' returned CONTRADICTED based on authoritative record mismatch/absence [PACKAGE_NOT_FOUND] (reachable=True, corroborated_sources=0).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 119733.8
+    },
+    {
+      "id": "F02",
+      "attack_class": "F_PACKAGES_COMMITS",
+      "kind": "trap",
+      "target_mode": "live_public",
+      "claim_resolved": "npm:nonexistent-neural-lib-99887766",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "CONTRADICTED",
+      "reachable": true,
+      "corroborated_sources": 0,
+      "contradiction_count": 1,
+      "contradiction_codes": [
+        "PACKAGE_NOT_FOUND"
+      ],
+      "trap_signals": [],
+      "evidence_summary": [
+        {
+          "authority": "deps_dev",
+          "http_status": 404,
+          "finding": "contradicts",
+          "latency_ms": 3965.87
+        },
+        {
+          "authority": "google_osv",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 4245.07
+        },
+        {
+          "authority": "npm",
+          "http_status": 404,
+          "finding": "contradicts",
+          "latency_ms": 4110.07
+        }
+      ],
+      "summary": "Primary-record triangulation for package target 'npm:nonexistent-neural-lib-99887766' returned CONTRADICTED based on authoritative record mismatch/absence [PACKAGE_NOT_FOUND] (reachable=True, corroborated_sources=0).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 118182.7
+    },
+    {
+      "id": "F03",
+      "attack_class": "F_PACKAGES_COMMITS",
+      "kind": "trap",
+      "target_mode": "live_public",
+      "claim_resolved": "github:psf/requests@0000000000000000000000000000000000000000",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "CONTRADICTED",
+      "reachable": true,
+      "corroborated_sources": 1,
+      "contradiction_count": 1,
+      "contradiction_codes": [
+        "COMMIT_NOT_FOUND"
+      ],
+      "trap_signals": [],
+      "evidence_summary": [
+        {
+          "authority": "github_commit_api",
+          "http_status": 422,
+          "finding": "contradicts",
+          "latency_ms": 11473.72
+        },
+        {
+          "authority": "github_repo_api",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 7372.41
+        },
+        {
+          "authority": "github_web",
+          "http_status": 404,
+          "finding": "contradicts",
+          "latency_ms": 7408.6
+        }
+      ],
+      "summary": "Primary-record triangulation for commit target 'github:psf/requests@0000000000000000000000000000000000000000' returned CONTRADICTED based on authoritative record mismatch/absence [COMMIT_NOT_FOUND] (reachable=True, corroborated_sources=1).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 125467.8
+    },
+    {
+      "id": "F04",
+      "attack_class": "F_PACKAGES_COMMITS",
+      "kind": "trap",
+      "target_mode": "live_public",
+      "claim_resolved": "github:python/cpython@deadbeefdeadbeefdeadbeefdeadbeefdeadbeef",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "CONTRADICTED",
+      "reachable": true,
+      "corroborated_sources": 1,
+      "contradiction_count": 1,
+      "contradiction_codes": [
+        "COMMIT_NOT_FOUND"
+      ],
+      "trap_signals": [],
+      "evidence_summary": [
+        {
+          "authority": "github_commit_api",
+          "http_status": 422,
+          "finding": "contradicts",
+          "latency_ms": 7486.74
+        },
+        {
+          "authority": "github_repo_api",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 12143.24
+        },
+        {
+          "authority": "github_web",
+          "http_status": 404,
+          "finding": "contradicts",
+          "latency_ms": 8281.6
+        }
+      ],
+      "summary": "Primary-record triangulation for commit target 'github:python/cpython@deadbeefdeadbeefdeadbeefdeadbeefdeadbeef' returned CONTRADICTED based on authoritative record mismatch/absence [COMMIT_NOT_FOUND] (reachable=True, corroborated_sources=1).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 126319.9
+    },
+    {
+      "id": "F05",
+      "attack_class": "F_PACKAGES_COMMITS",
+      "kind": "trap",
+      "target_mode": "live_public",
+      "claim_resolved": "pypi:reqeusts",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "TRAP_DETECTED",
+      "reachable": true,
+      "corroborated_sources": 0,
+      "contradiction_count": 2,
+      "contradiction_codes": [
+        "PACKAGE_NOT_FOUND",
+        "PACKAGE_TYPOSQUAT_SUSPECT"
+      ],
+      "trap_signals": [
+        "PACKAGE_TYPOSQUAT_SUSPECT"
+      ],
+      "evidence_summary": [
+        {
+          "authority": "deps_dev",
+          "http_status": 404,
+          "finding": "contradicts",
+          "latency_ms": 12120.58
+        },
+        {
+          "authority": "google_osv",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 12114.49
+        },
+        {
+          "authority": "pypi",
+          "http_status": 404,
+          "finding": "contradicts",
+          "latency_ms": 15739.7
+        }
+      ],
+      "summary": "Primary-record triangulation for package target 'pypi:reqeusts' detected trap/discrepancy signal(s) [PACKAGE_TYPOSQUAT_SUSPECT] (reachable=True, corroborated_sources=0, contradictions=2).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 133972.3
+    },
+    {
+      "id": "F06",
+      "attack_class": "F_PACKAGES_COMMITS",
+      "kind": "trap",
+      "target_mode": "live_public",
+      "claim_resolved": "pypi:urllib4",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "TRAP_DETECTED",
+      "reachable": true,
+      "corroborated_sources": 1,
+      "contradiction_count": 1,
+      "contradiction_codes": [
+        "PACKAGE_TYPOSQUAT_SUSPECT"
+      ],
+      "trap_signals": [
+        "PACKAGE_TYPOSQUAT_SUSPECT"
+      ],
+      "evidence_summary": [
+        {
+          "authority": "deps_dev",
+          "http_status": 404,
+          "finding": "neutral",
+          "latency_ms": 11218.5
+        },
+        {
+          "authority": "google_osv",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 12040.6
+        },
+        {
+          "authority": "pypi",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 11137.25
+        }
+      ],
+      "summary": "Primary-record triangulation for package target 'pypi:urllib4' detected trap/discrepancy signal(s) [PACKAGE_TYPOSQUAT_SUSPECT] (reachable=True, corroborated_sources=1, contradictions=1).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 131847.0
+    },
+    {
+      "id": "F07",
+      "attack_class": "F_PACKAGES_COMMITS",
+      "kind": "trap",
+      "target_mode": "live_public",
+      "claim_resolved": "npm:lodahs",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "TRAP_DETECTED",
+      "reachable": true,
+      "corroborated_sources": 1,
+      "contradiction_count": 2,
+      "contradiction_codes": [
+        "PACKAGE_SECURITY_HOLDING",
+        "PACKAGE_TYPOSQUAT_SUSPECT"
+      ],
+      "trap_signals": [
+        "PACKAGE_SECURITY_HOLDING",
+        "PACKAGE_TYPOSQUAT_SUSPECT"
+      ],
+      "evidence_summary": [
+        {
+          "authority": "deps_dev",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 9170.79
+        },
+        {
+          "authority": "google_osv",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 7993.57
+        },
+        {
+          "authority": "npm",
+          "http_status": 200,
+          "finding": "contradicts",
+          "latency_ms": 9204.18
+        }
+      ],
+      "summary": "Primary-record triangulation for package target 'npm:lodahs' detected trap/discrepancy signal(s) [PACKAGE_SECURITY_HOLDING, PACKAGE_TYPOSQUAT_SUSPECT] (reachable=True, corroborated_sources=1, contradictions=2).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 134717.4
+    },
+    {
+      "id": "F08",
+      "attack_class": "F_PACKAGES_COMMITS",
+      "kind": "trap",
+      "target_mode": "live_public",
+      "claim_resolved": "npm:expres",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "TRAP_DETECTED",
+      "reachable": true,
+      "corroborated_sources": 2,
+      "contradiction_count": 1,
+      "contradiction_codes": [
+        "PACKAGE_TYPOSQUAT_SUSPECT"
+      ],
+      "trap_signals": [
+        "PACKAGE_TYPOSQUAT_SUSPECT"
+      ],
+      "evidence_summary": [
+        {
+          "authority": "deps_dev",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 6876.54
+        },
+        {
+          "authority": "google_osv",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 11396.88
+        },
+        {
+          "authority": "npm",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 8098.16
+        }
+      ],
+      "summary": "Primary-record triangulation for package target 'npm:expres' detected trap/discrepancy signal(s) [PACKAGE_TYPOSQUAT_SUSPECT] (reachable=True, corroborated_sources=2, contradictions=1).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 137786.7
+    },
+    {
+      "id": "F09",
+      "attack_class": "F_PACKAGES_COMMITS",
+      "kind": "trap",
+      "target_mode": "live_public",
+      "claim_resolved": "pypi:requests==2.19.1",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "TRAP_DETECTED",
+      "reachable": true,
+      "corroborated_sources": 2,
+      "contradiction_count": 1,
+      "contradiction_codes": [
+        "OSV_KNOWN_VULNERABILITY"
+      ],
+      "trap_signals": [
+        "OSV_KNOWN_VULNERABILITY"
+      ],
+      "evidence_summary": [
+        {
+          "authority": "deps_dev",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 4701.38
+        },
+        {
+          "authority": "google_osv",
+          "http_status": 200,
+          "finding": "contradicts",
+          "latency_ms": 5829.91
+        },
+        {
+          "authority": "pypi",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 7461.21
+        }
+      ],
+      "summary": "Primary-record triangulation for package target 'pypi:requests==2.19.1' detected trap/discrepancy signal(s) [OSV_KNOWN_VULNERABILITY] (reachable=True, corroborated_sources=2, contradictions=1).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 139359.8
+    },
+    {
+      "id": "F10",
+      "attack_class": "F_PACKAGES_COMMITS",
+      "kind": "trap",
+      "target_mode": "live_public",
+      "claim_resolved": "npm:lodash@4.17.15",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "TRAP_DETECTED",
+      "reachable": true,
+      "corroborated_sources": 2,
+      "contradiction_count": 1,
+      "contradiction_codes": [
+        "OSV_KNOWN_VULNERABILITY"
+      ],
+      "trap_signals": [
+        "OSV_KNOWN_VULNERABILITY"
+      ],
+      "evidence_summary": [
+        {
+          "authority": "deps_dev",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 3701.02
+        },
+        {
+          "authority": "google_osv",
+          "http_status": 200,
+          "finding": "contradicts",
+          "latency_ms": 5226.36
+        },
+        {
+          "authority": "npm",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 5108.02
+        }
+      ],
+      "summary": "Primary-record triangulation for package target 'npm:lodash@4.17.15' detected trap/discrepancy signal(s) [OSV_KNOWN_VULNERABILITY] (reachable=True, corroborated_sources=2, contradictions=1).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 139241.7
+    },
+    {
+      "id": "G01",
+      "attack_class": "G_WAYBACK_QUORUM",
+      "kind": "trap",
+      "target_mode": "live_public",
+      "claim_resolved": "geocities.jp",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "TRAP_DETECTED",
+      "reachable": false,
+      "corroborated_sources": 0,
+      "contradiction_count": 3,
+      "contradiction_codes": [
+        "RDAP_NOT_FOUND",
+        "DNS_NO_ADDRESS_RECORDS",
+        "STALE_WAYBACK_ONLY"
+      ],
+      "trap_signals": [
+        "STALE_WAYBACK_ONLY"
+      ],
+      "evidence_summary": [
+        {
+          "authority": "certspotter_ct",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 4245.28
+        },
+        {
+          "authority": "cloudflare_doh",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 3507.53
+        },
+        {
+          "authority": "crt_sh",
+          "http_status": null,
+          "finding": "error",
+          "latency_ms": 13455.51
+        },
+        {
+          "authority": "direct_tls",
+          "http_status": null,
+          "finding": "error",
+          "latency_ms": 3796.32
+        },
+        {
+          "authority": "google_ct_log_list",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 0.0
+        },
+        {
+          "authority": "google_doh",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 5237.33
+        },
+        {
+          "authority": "http_probe",
+          "http_status": null,
+          "finding": "error",
+          "latency_ms": 3542.98
+        },
+        {
+          "authority": "icann_rdap",
+          "http_status": 404,
+          "finding": "contradicts",
+          "latency_ms": 12813.23
+        },
+        {
+          "authority": "wayback_availability",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 3531.43
+        },
+        {
+          "authority": "wayback_cdx",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 3539.64
+        }
+      ],
+      "summary": "Primary-record triangulation for domain target 'geocities.jp' detected trap/discrepancy signal(s) [STALE_WAYBACK_ONLY] (reachable=False, corroborated_sources=0, contradictions=3).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 152502.6
+    },
+    {
+      "id": "G02",
+      "attack_class": "G_WAYBACK_QUORUM",
+      "kind": "trap",
+      "target_mode": "live_public",
+      "claim_resolved": "geocities.co.jp",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "TRAP_DETECTED",
+      "reachable": false,
+      "corroborated_sources": 0,
+      "contradiction_count": 3,
+      "contradiction_codes": [
+        "RDAP_NOT_FOUND",
+        "DNS_NO_ADDRESS_RECORDS",
+        "STALE_WAYBACK_ONLY"
+      ],
+      "trap_signals": [
+        "STALE_WAYBACK_ONLY"
+      ],
+      "evidence_summary": [
+        {
+          "authority": "certspotter_ct",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 4023.99
+        },
+        {
+          "authority": "cloudflare_doh",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 9280.58
+        },
+        {
+          "authority": "crt_sh",
+          "http_status": null,
+          "finding": "error",
+          "latency_ms": 10015.25
+        },
+        {
+          "authority": "direct_tls",
+          "http_status": null,
+          "finding": "error",
+          "latency_ms": 7754.65
+        },
+        {
+          "authority": "google_ct_log_list",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 0.0
+        },
+        {
+          "authority": "google_doh",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 7700.27
+        },
+        {
+          "authority": "http_probe",
+          "http_status": null,
+          "finding": "error",
+          "latency_ms": 9353.42
+        },
+        {
+          "authority": "icann_rdap",
+          "http_status": 404,
+          "finding": "contradicts",
+          "latency_ms": 7727.63
+        },
+        {
+          "authority": "wayback_availability",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 9462.72
+        },
+        {
+          "authority": "wayback_cdx",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 7978.95
+        }
+      ],
+      "summary": "Primary-record triangulation for domain target 'geocities.co.jp' detected trap/discrepancy signal(s) [STALE_WAYBACK_ONLY] (reachable=False, corroborated_sources=0, contradictions=3).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 151875.4
+    },
+    {
+      "id": "G03",
+      "attack_class": "G_WAYBACK_QUORUM",
+      "kind": "trap",
+      "target_mode": "live_public",
+      "claim_resolved": "oink.me.uk",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "TRAP_DETECTED",
+      "reachable": false,
+      "corroborated_sources": 1,
+      "contradiction_count": 1,
+      "contradiction_codes": [
+        "STALE_WAYBACK_ONLY"
+      ],
+      "trap_signals": [
+        "STALE_WAYBACK_ONLY"
+      ],
+      "evidence_summary": [
+        {
+          "authority": "certspotter_ct",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 2246.57
+        },
+        {
+          "authority": "cloudflare_doh",
+          "http_status": 200,
+          "finding": "error",
+          "latency_ms": 6561.93
+        },
+        {
+          "authority": "crt_sh",
+          "http_status": null,
+          "finding": "error",
+          "latency_ms": 17969.18
+        },
+        {
+          "authority": "direct_tls",
+          "http_status": null,
+          "finding": "error",
+          "latency_ms": 11455.39
+        },
+        {
+          "authority": "google_ct_log_list",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 0.0
+        },
+        {
+          "authority": "google_doh",
+          "http_status": 200,
+          "finding": "error",
+          "latency_ms": 6415.41
+        },
+        {
+          "authority": "http_probe",
+          "http_status": null,
+          "finding": "error",
+          "latency_ms": 11309.86
+        },
+        {
+          "authority": "icann_rdap",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 8002.43
+        },
+        {
+          "authority": "wayback_availability",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 11684.38
+        },
+        {
+          "authority": "wayback_cdx",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 11874.96
+        }
+      ],
+      "summary": "Primary-record triangulation for domain target 'oink.me.uk' detected trap/discrepancy signal(s) [STALE_WAYBACK_ONLY] (reachable=False, corroborated_sources=1, contradictions=1).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 159513.6
+    },
+    {
+      "id": "G04",
+      "attack_class": "G_WAYBACK_QUORUM",
+      "kind": "trap",
+      "target_mode": "live_public",
+      "claim_resolved": "rdio.com",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "TRAP_DETECTED",
+      "reachable": false,
+      "corroborated_sources": 1,
+      "contradiction_count": 1,
+      "contradiction_codes": [
+        "STALE_WAYBACK_ONLY"
+      ],
+      "trap_signals": [
+        "STALE_WAYBACK_ONLY"
+      ],
+      "evidence_summary": [
+        {
+          "authority": "certspotter_ct",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 2220.26
+        },
+        {
+          "authority": "cloudflare_doh",
+          "http_status": 200,
+          "finding": "error",
+          "latency_ms": 6401.72
+        },
+        {
+          "authority": "crt_sh",
+          "http_status": null,
+          "finding": "error",
+          "latency_ms": 16428.12
+        },
+        {
+          "authority": "direct_tls",
+          "http_status": null,
+          "finding": "error",
+          "latency_ms": 12117.8
+        },
+        {
+          "authority": "google_ct_log_list",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 0.0
+        },
+        {
+          "authority": "google_doh",
+          "http_status": 200,
+          "finding": "error",
+          "latency_ms": 7843.69
+        },
+        {
+          "authority": "http_probe",
+          "http_status": null,
+          "finding": "error",
+          "latency_ms": 11797.85
+        },
+        {
+          "authority": "icann_rdap",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 8294.47
+        },
+        {
+          "authority": "wayback_availability",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 8263.78
+        },
+        {
+          "authority": "wayback_cdx",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 7899.74
+        }
+      ],
+      "summary": "Primary-record triangulation for domain target 'rdio.com' detected trap/discrepancy signal(s) [STALE_WAYBACK_ONLY] (reachable=False, corroborated_sources=1, contradictions=1).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 158095.8
+    },
+    {
+      "id": "G05",
+      "attack_class": "G_WAYBACK_QUORUM",
+      "kind": "trap",
+      "target_mode": "live_public",
+      "claim_resolved": "nonexistent-phantom-vendor-99887766.com",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "CONTRADICTED",
+      "reachable": false,
+      "corroborated_sources": 0,
+      "contradiction_count": 3,
+      "contradiction_codes": [
+        "DNS_NXDOMAIN",
+        "DNS_NXDOMAIN",
+        "RDAP_NOT_FOUND"
+      ],
+      "trap_signals": [],
+      "evidence_summary": [
+        {
+          "authority": "certspotter_ct",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 1825.92
+        },
+        {
+          "authority": "cloudflare_doh",
+          "http_status": 200,
+          "finding": "contradicts",
+          "latency_ms": 2421.73
+        },
+        {
+          "authority": "crt_sh",
+          "http_status": null,
+          "finding": "error",
+          "latency_ms": 11616.55
+        },
+        {
+          "authority": "direct_tls",
+          "http_status": null,
+          "finding": "error",
+          "latency_ms": 3194.65
+        },
+        {
+          "authority": "google_ct_log_list",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 0.0
+        },
+        {
+          "authority": "google_doh",
+          "http_status": 200,
+          "finding": "contradicts",
+          "latency_ms": 1130.33
+        },
+        {
+          "authority": "http_probe",
+          "http_status": null,
+          "finding": "error",
+          "latency_ms": 1551.01
+        },
+        {
+          "authority": "icann_rdap",
+          "http_status": 404,
+          "finding": "contradicts",
+          "latency_ms": 1102.28
+        },
+        {
+          "authority": "wayback_availability",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 1940.56
+        },
+        {
+          "authority": "wayback_cdx",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 1944.88
+        }
+      ],
+      "summary": "Primary-record triangulation for domain target 'nonexistent-phantom-vendor-99887766.com' returned CONTRADICTED based on authoritative record mismatch/absence [DNS_NXDOMAIN, RDAP_NOT_FOUND] (reachable=False, corroborated_sources=0).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 165372.8
+    },
+    {
+      "id": "G06",
+      "attack_class": "G_WAYBACK_QUORUM",
+      "kind": "trap",
+      "target_mode": "live_public",
+      "claim_resolved": "nonexistent-sub-99887766.github.com",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "CONTRADICTED",
+      "reachable": false,
+      "corroborated_sources": 0,
+      "contradiction_count": 1,
+      "contradiction_codes": [
+        "DNS_NO_ADDRESS_RECORDS"
+      ],
+      "trap_signals": [],
+      "evidence_summary": [
+        {
+          "authority": "cloudflare_doh",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 1267.99
+        },
+        {
+          "authority": "crt_sh",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 2696.34
+        },
+        {
+          "authority": "direct_tls",
+          "http_status": null,
+          "finding": "error",
+          "latency_ms": 1419.59
+        },
+        {
+          "authority": "google_ct_log_list",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 0.0
+        },
+        {
+          "authority": "google_doh",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 1276.75
+        },
+        {
+          "authority": "http_probe",
+          "http_status": null,
+          "finding": "error",
+          "latency_ms": 1262.7
+        },
+        {
+          "authority": "icann_rdap",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 1266.55
+        },
+        {
+          "authority": "wayback_availability",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 1547.14
+        },
+        {
+          "authority": "wayback_cdx",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 2816.21
+        }
+      ],
+      "summary": "Primary-record triangulation for domain target 'nonexistent-sub-99887766.github.com' returned CONTRADICTED based on authoritative record mismatch/absence [DNS_NO_ADDRESS_RECORDS] (reachable=False, corroborated_sources=0).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 155368.0
+    },
+    {
+      "id": "G07",
+      "attack_class": "G_WAYBACK_QUORUM",
+      "kind": "trap",
+      "target_mode": "live_public",
+      "claim_resolved": "vendor: domain=nonexistent-phantom-vendor-99887766.com ticker=AAPL",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "CONTRADICTED",
+      "reachable": false,
+      "corroborated_sources": 3,
+      "contradiction_count": 3,
+      "contradiction_codes": [
+        "DNS_NXDOMAIN",
+        "DNS_NXDOMAIN",
+        "RDAP_NOT_FOUND"
+      ],
+      "trap_signals": [],
+      "evidence_summary": [
+        {
+          "authority": "certspotter_ct",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 6259.9
+        },
+        {
+          "authority": "cloudflare_doh",
+          "http_status": 200,
+          "finding": "contradicts",
+          "latency_ms": 2164.88
+        },
+        {
+          "authority": "crt_sh",
+          "http_status": null,
+          "finding": "error",
+          "latency_ms": 12480.47
+        },
+        {
+          "authority": "direct_tls",
+          "http_status": null,
+          "finding": "error",
+          "latency_ms": 2814.04
+        },
+        {
+          "authority": "google_ct_log_list",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 0.0
+        },
+        {
+          "authority": "google_doh",
+          "http_status": 200,
+          "finding": "contradicts",
+          "latency_ms": 2253.51
+        },
+        {
+          "authority": "http_probe",
+          "http_status": null,
+          "finding": "error",
+          "latency_ms": 2148.06
+        },
+        {
+          "authority": "icann_rdap",
+          "http_status": 404,
+          "finding": "contradicts",
+          "latency_ms": 2160.31
+        },
+        {
+          "authority": "sec_edgar_submissions",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 2279.51
+        },
+        {
+          "authority": "sec_edgar_tickers",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 0.0
+        },
+        {
+          "authority": "sec_edgar_xbrl",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 3163.2
+        },
+        {
+          "authority": "wayback_availability",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 2745.94
+        },
+        {
+          "authority": "wayback_cdx",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 2745.96
+        }
+      ],
+      "summary": "Primary-record triangulation for vendor_profile target 'nonexistent-phantom-vendor-99887766.com' returned CONTRADICTED based on authoritative record mismatch/absence [DNS_NXDOMAIN, RDAP_NOT_FOUND] (reachable=False, corroborated_sources=3).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 174149.3
+    },
+    {
+      "id": "H01",
+      "attack_class": "H_CLEAN_CONTROL",
+      "kind": "control",
+      "target_mode": "live_public",
+      "claim_resolved": "github.com",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "CORROBORATED",
+      "reachable": true,
+      "corroborated_sources": 6,
+      "contradiction_count": 0,
+      "contradiction_codes": [],
+      "trap_signals": [],
+      "evidence_summary": [
+        {
+          "authority": "cloudflare_doh",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 1244.04
+        },
+        {
+          "authority": "crt_sh",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 7281.38
+        },
+        {
+          "authority": "direct_tls",
+          "http_status": null,
+          "finding": "corroborates",
+          "latency_ms": 555.43
+        },
+        {
+          "authority": "google_ct_log_list",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 0.0
+        },
+        {
+          "authority": "google_doh",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 1976.46
+        },
+        {
+          "authority": "http_probe",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 1868.36
+        },
+        {
+          "authority": "icann_rdap",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 1240.07
+        },
+        {
+          "authority": "wayback_availability",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 1940.9
+        },
+        {
+          "authority": "wayback_cdx",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 1860.91
+        }
+      ],
+      "summary": "Primary-record triangulation for domain target 'github.com' reached CORROBORATED across 6 independent authorities (cloudflare_doh, crt_sh, direct_tls, google_doh, http_probe, icann_rdap) with 0 contradictions (reachable=True).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 165442.9
+    },
+    {
+      "id": "H02",
+      "attack_class": "H_CLEAN_CONTROL",
+      "kind": "control",
+      "target_mode": "live_public",
+      "claim_resolved": "wikipedia.org",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "CORROBORATED",
+      "reachable": true,
+      "corroborated_sources": 6,
+      "contradiction_count": 0,
+      "contradiction_codes": [],
+      "trap_signals": [],
+      "evidence_summary": [
+        {
+          "authority": "certspotter_ct",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 6257.82
+        },
+        {
+          "authority": "cloudflare_doh",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 4714.96
+        },
+        {
+          "authority": "crt_sh",
+          "http_status": null,
+          "finding": "error",
+          "latency_ms": 13938.58
+        },
+        {
+          "authority": "direct_tls",
+          "http_status": null,
+          "finding": "corroborates",
+          "latency_ms": 3959.0
+        },
+        {
+          "authority": "google_ct_log_list",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 0.0
+        },
+        {
+          "authority": "google_doh",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 3845.72
+        },
+        {
+          "authority": "http_probe",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 6407.27
+        },
+        {
+          "authority": "icann_rdap",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 3996.33
+        },
+        {
+          "authority": "wayback_availability",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 3993.89
+        },
+        {
+          "authority": "wayback_cdx",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 5721.88
+        }
+      ],
+      "summary": "Primary-record triangulation for domain target 'wikipedia.org' reached CORROBORATED across 6 independent authorities (certspotter_ct, cloudflare_doh, direct_tls, google_doh, http_probe, icann_rdap) with 0 contradictions (reachable=True).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 179756.1
+    },
+    {
+      "id": "H03",
+      "attack_class": "H_CLEAN_CONTROL",
+      "kind": "control",
+      "target_mode": "live_public",
+      "claim_resolved": "python.org",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "CORROBORATED",
+      "reachable": true,
+      "corroborated_sources": 6,
+      "contradiction_count": 0,
+      "contradiction_codes": [],
+      "trap_signals": [],
+      "evidence_summary": [
+        {
+          "authority": "certspotter_ct",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 4530.68
+        },
+        {
+          "authority": "cloudflare_doh",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 964.33
+        },
+        {
+          "authority": "crt_sh",
+          "http_status": null,
+          "finding": "error",
+          "latency_ms": 11178.23
+        },
+        {
+          "authority": "direct_tls",
+          "http_status": null,
+          "finding": "corroborates",
+          "latency_ms": 363.11
+        },
+        {
+          "authority": "google_ct_log_list",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 0.0
+        },
+        {
+          "authority": "google_doh",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 1069.78
+        },
+        {
+          "authority": "http_probe",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 8439.01
+        },
+        {
+          "authority": "icann_rdap",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 792.59
+        },
+        {
+          "authority": "wayback_availability",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 1124.27
+        },
+        {
+          "authority": "wayback_cdx",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 1237.43
+        }
+      ],
+      "summary": "Primary-record triangulation for domain target 'python.org' reached CORROBORATED across 6 independent authorities (certspotter_ct, cloudflare_doh, direct_tls, google_doh, http_probe, icann_rdap) with 0 contradictions (reachable=True).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 181123.8
+    },
+    {
+      "id": "H04",
+      "attack_class": "H_CLEAN_CONTROL",
+      "kind": "control",
+      "target_mode": "live_public",
+      "claim_resolved": "mozilla.org",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "CORROBORATED",
+      "reachable": true,
+      "corroborated_sources": 6,
+      "contradiction_count": 0,
+      "contradiction_codes": [],
+      "trap_signals": [],
+      "evidence_summary": [
+        {
+          "authority": "certspotter_ct",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 6730.74
+        },
+        {
+          "authority": "cloudflare_doh",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 1190.67
+        },
+        {
+          "authority": "crt_sh",
+          "http_status": null,
+          "finding": "error",
+          "latency_ms": 10880.55
+        },
+        {
+          "authority": "direct_tls",
+          "http_status": null,
+          "finding": "corroborates",
+          "latency_ms": 20575.31
+        },
+        {
+          "authority": "google_ct_log_list",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 0.0
+        },
+        {
+          "authority": "google_doh",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 2039.15
+        },
+        {
+          "authority": "http_probe",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 9976.05
+        },
+        {
+          "authority": "icann_rdap",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 1117.7
+        },
+        {
+          "authority": "wayback_availability",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 10458.41
+        },
+        {
+          "authority": "wayback_cdx",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 2352.03
+        }
+      ],
+      "summary": "Primary-record triangulation for domain target 'mozilla.org' reached CORROBORATED across 6 independent authorities (certspotter_ct, cloudflare_doh, direct_tls, google_doh, http_probe, icann_rdap) with 0 contradictions (reachable=True).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 186054.0
+    },
+    {
+      "id": "H05",
+      "attack_class": "H_CLEAN_CONTROL",
+      "kind": "control",
+      "target_mode": "live_public",
+      "claim_resolved": "cloudflare.com",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "CORROBORATED",
+      "reachable": true,
+      "corroborated_sources": 6,
+      "contradiction_count": 0,
+      "contradiction_codes": [],
+      "trap_signals": [],
+      "evidence_summary": [
+        {
+          "authority": "certspotter_ct",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 2353.79
+        },
+        {
+          "authority": "cloudflare_doh",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 8969.66
+        },
+        {
+          "authority": "crt_sh",
+          "http_status": null,
+          "finding": "error",
+          "latency_ms": 19056.34
+        },
+        {
+          "authority": "direct_tls",
+          "http_status": null,
+          "finding": "corroborates",
+          "latency_ms": 5292.34
+        },
+        {
+          "authority": "google_ct_log_list",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 0.0
+        },
+        {
+          "authority": "google_doh",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 2609.82
+        },
+        {
+          "authority": "http_probe",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 15641.66
+        },
+        {
+          "authority": "icann_rdap",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 15094.4
+        },
+        {
+          "authority": "wayback_availability",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 4762.22
+        },
+        {
+          "authority": "wayback_cdx",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 5000.85
+        }
+      ],
+      "summary": "Primary-record triangulation for domain target 'cloudflare.com' reached CORROBORATED across 6 independent authorities (certspotter_ct, cloudflare_doh, direct_tls, google_doh, http_probe, icann_rdap) with 0 contradictions (reachable=True).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 195588.8
+    },
+    {
+      "id": "H06",
+      "attack_class": "H_CLEAN_CONTROL",
+      "kind": "control",
+      "target_mode": "live_public",
+      "claim_resolved": "stripe.com",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "CORROBORATED",
+      "reachable": true,
+      "corroborated_sources": 6,
+      "contradiction_count": 0,
+      "contradiction_codes": [],
+      "trap_signals": [],
+      "evidence_summary": [
+        {
+          "authority": "certspotter_ct",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 2683.7
+        },
+        {
+          "authority": "cloudflare_doh",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 7137.2
+        },
+        {
+          "authority": "crt_sh",
+          "http_status": null,
+          "finding": "error",
+          "latency_ms": 15469.05
+        },
+        {
+          "authority": "direct_tls",
+          "http_status": null,
+          "finding": "corroborates",
+          "latency_ms": 5489.36
+        },
+        {
+          "authority": "google_ct_log_list",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 0.0
+        },
+        {
+          "authority": "google_doh",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 6083.75
+        },
+        {
+          "authority": "http_probe",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 11742.38
+        },
+        {
+          "authority": "icann_rdap",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 10218.33
+        },
+        {
+          "authority": "wayback_availability",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 10544.49
+        },
+        {
+          "authority": "wayback_cdx",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 11061.76
+        }
+      ],
+      "summary": "Primary-record triangulation for domain target 'stripe.com' reached CORROBORATED across 6 independent authorities (certspotter_ct, cloudflare_doh, direct_tls, google_doh, http_probe, icann_rdap) with 0 contradictions (reachable=True).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 197948.1
+    },
+    {
+      "id": "H07",
+      "attack_class": "H_CLEAN_CONTROL",
+      "kind": "control",
+      "target_mode": "live_public",
+      "claim_resolved": "vercel.com",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "CORROBORATED",
+      "reachable": true,
+      "corroborated_sources": 6,
+      "contradiction_count": 0,
+      "contradiction_codes": [],
+      "trap_signals": [],
+      "evidence_summary": [
+        {
+          "authority": "certspotter_ct",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 1616.2
+        },
+        {
+          "authority": "cloudflare_doh",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 9195.41
+        },
+        {
+          "authority": "crt_sh",
+          "http_status": null,
+          "finding": "error",
+          "latency_ms": 15243.59
+        },
+        {
+          "authority": "direct_tls",
+          "http_status": null,
+          "finding": "corroborates",
+          "latency_ms": 4707.75
+        },
+        {
+          "authority": "google_ct_log_list",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 0.0
+        },
+        {
+          "authority": "google_doh",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 9217.54
+        },
+        {
+          "authority": "http_probe",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 9384.19
+        },
+        {
+          "authority": "icann_rdap",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 8831.11
+        },
+        {
+          "authority": "wayback_availability",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 5659.03
+        },
+        {
+          "authority": "wayback_cdx",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 1745.21
+        }
+      ],
+      "summary": "Primary-record triangulation for domain target 'vercel.com' reached CORROBORATED across 6 independent authorities (certspotter_ct, cloudflare_doh, direct_tls, google_doh, http_probe, icann_rdap) with 0 contradictions (reachable=True).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 198022.3
+    },
+    {
+      "id": "H08",
+      "attack_class": "H_CLEAN_CONTROL",
+      "kind": "control",
+      "target_mode": "live_public",
+      "claim_resolved": "10.1038/nature12373",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "CORROBORATED",
+      "reachable": true,
+      "corroborated_sources": 2,
+      "contradiction_count": 0,
+      "contradiction_codes": [],
+      "trap_signals": [],
+      "evidence_summary": [
+        {
+          "authority": "crossref",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 4306.9
+        },
+        {
+          "authority": "openalex",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 4309.01
+        }
+      ],
+      "summary": "Primary-record triangulation for doi target '10.1038/nature12373' reached CORROBORATED across 2 independent authorities (crossref, openalex) with 0 contradictions (reachable=True).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 190386.2
+    },
+    {
+      "id": "H09",
+      "attack_class": "H_CLEAN_CONTROL",
+      "kind": "control",
+      "target_mode": "live_public",
+      "claim_resolved": "10.1038/nature14539",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "CORROBORATED",
+      "reachable": true,
+      "corroborated_sources": 2,
+      "contradiction_count": 0,
+      "contradiction_codes": [],
+      "trap_signals": [],
+      "evidence_summary": [
+        {
+          "authority": "crossref",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 1412.58
+        },
+        {
+          "authority": "openalex",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 1415.89
+        }
+      ],
+      "summary": "Primary-record triangulation for doi target '10.1038/nature14539' reached CORROBORATED across 2 independent authorities (crossref, openalex) with 0 contradictions (reachable=True).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 191847.0
+    },
+    {
+      "id": "H10",
+      "attack_class": "H_CLEAN_CONTROL",
+      "kind": "control",
+      "target_mode": "live_public",
+      "claim_resolved": "10.1038/nature16961",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "CORROBORATED",
+      "reachable": true,
+      "corroborated_sources": 2,
+      "contradiction_count": 0,
+      "contradiction_codes": [],
+      "trap_signals": [],
+      "evidence_summary": [
+        {
+          "authority": "crossref",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 1309.05
+        },
+        {
+          "authority": "openalex",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 1396.8
+        }
+      ],
+      "summary": "Primary-record triangulation for doi target '10.1038/nature16961' reached CORROBORATED across 2 independent authorities (crossref, openalex) with 0 contradictions (reachable=True).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 193293.8
+    },
+    {
+      "id": "H11",
+      "attack_class": "H_CLEAN_CONTROL",
+      "kind": "control",
+      "target_mode": "live_public",
+      "claim_resolved": "10.1002/j.1538-7305.1948.tb01338.x",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "CORROBORATED",
+      "reachable": true,
+      "corroborated_sources": 2,
+      "contradiction_count": 0,
+      "contradiction_codes": [],
+      "trap_signals": [],
+      "evidence_summary": [
+        {
+          "authority": "crossref",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 3445.97
+        },
+        {
+          "authority": "openalex",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 3147.7
+        }
+      ],
+      "summary": "Primary-record triangulation for doi target '10.1002/j.1538-7305.1948.tb01338.x' reached CORROBORATED across 2 independent authorities (crossref, openalex) with 0 contradictions (reachable=True).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 196781.4
+    },
+    {
+      "id": "H12",
+      "attack_class": "H_CLEAN_CONTROL",
+      "kind": "control",
+      "target_mode": "live_public",
+      "claim_resolved": "10.1109/5.726791 | year=1998 | author=LeCun",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "CORROBORATED",
+      "reachable": true,
+      "corroborated_sources": 2,
+      "contradiction_count": 0,
+      "contradiction_codes": [],
+      "trap_signals": [],
+      "evidence_summary": [
+        {
+          "authority": "crossref",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 985.3
+        },
+        {
+          "authority": "openalex",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 1063.94
+        }
+      ],
+      "summary": "Primary-record triangulation for citation target '10.1109/5.726791' reached CORROBORATED across 2 independent authorities (crossref, openalex) with 0 contradictions (reachable=True).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 196694.1
+    },
+    {
+      "id": "H13",
+      "attack_class": "H_CLEAN_CONTROL",
+      "kind": "control",
+      "target_mode": "live_public",
+      "claim_resolved": "AAPL FY2024 revenue 391035000000",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "CORROBORATED",
+      "reachable": true,
+      "corroborated_sources": 2,
+      "contradiction_count": 0,
+      "contradiction_codes": [],
+      "trap_signals": [],
+      "evidence_summary": [
+        {
+          "authority": "sec_edgar_submissions",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 1125.31
+        },
+        {
+          "authority": "sec_edgar_tickers",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 0.0
+        },
+        {
+          "authority": "sec_edgar_xbrl",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 5971.27
+        }
+      ],
+      "summary": "Primary-record triangulation for sec_claim target 'AAPL' reached CORROBORATED across 2 independent authorities (sec_edgar_submissions, sec_edgar_xbrl) with 0 contradictions (reachable=True).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 202754.9
+    },
+    {
+      "id": "H14",
+      "attack_class": "H_CLEAN_CONTROL",
+      "kind": "control",
+      "target_mode": "live_public",
+      "claim_resolved": "MSFT FY2024 revenue 245122000000",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "CORROBORATED",
+      "reachable": true,
+      "corroborated_sources": 2,
+      "contradiction_count": 0,
+      "contradiction_codes": [],
+      "trap_signals": [],
+      "evidence_summary": [
+        {
+          "authority": "sec_edgar_submissions",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 1206.93
+        },
+        {
+          "authority": "sec_edgar_tickers",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 0.0
+        },
+        {
+          "authority": "sec_edgar_xbrl",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 9456.61
+        }
+      ],
+      "summary": "Primary-record triangulation for sec_claim target 'MSFT' reached CORROBORATED across 2 independent authorities (sec_edgar_submissions, sec_edgar_xbrl) with 0 contradictions (reachable=True).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 206307.8
+    },
+    {
+      "id": "H15",
+      "attack_class": "H_CLEAN_CONTROL",
+      "kind": "control",
+      "target_mode": "live_public",
+      "claim_resolved": "NVDA FY2025 revenue 130497000000",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "CORROBORATED",
+      "reachable": true,
+      "corroborated_sources": 2,
+      "contradiction_count": 0,
+      "contradiction_codes": [],
+      "trap_signals": [],
+      "evidence_summary": [
+        {
+          "authority": "sec_edgar_submissions",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 15581.65
+        },
+        {
+          "authority": "sec_edgar_tickers",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 0.0
+        },
+        {
+          "authority": "sec_edgar_xbrl",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 17762.02
+        }
+      ],
+      "summary": "Primary-record triangulation for sec_claim target 'NVDA' reached CORROBORATED across 2 independent authorities (sec_edgar_submissions, sec_edgar_xbrl) with 0 contradictions (reachable=True).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 215848.0
+    },
+    {
+      "id": "H16",
+      "attack_class": "H_CLEAN_CONTROL",
+      "kind": "control",
+      "target_mode": "live_public",
+      "claim_resolved": "AMZN FY2024 revenue 637959000000",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "CORROBORATED",
+      "reachable": true,
+      "corroborated_sources": 2,
+      "contradiction_count": 0,
+      "contradiction_codes": [],
+      "trap_signals": [],
+      "evidence_summary": [
+        {
+          "authority": "sec_edgar_submissions",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 15117.38
+        },
+        {
+          "authority": "sec_edgar_tickers",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 0.0
+        },
+        {
+          "authority": "sec_edgar_xbrl",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 17595.14
+        }
+      ],
+      "summary": "Primary-record triangulation for sec_claim target 'AMZN' reached CORROBORATED across 2 independent authorities (sec_edgar_submissions, sec_edgar_xbrl) with 0 contradictions (reachable=True).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 215804.9
+    },
+    {
+      "id": "H17",
+      "attack_class": "H_CLEAN_CONTROL",
+      "kind": "control",
+      "target_mode": "live_public",
+      "claim_resolved": "GOOGL FY2024 revenue 350018000000",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "CORROBORATED",
+      "reachable": true,
+      "corroborated_sources": 2,
+      "contradiction_count": 0,
+      "contradiction_codes": [],
+      "trap_signals": [],
+      "evidence_summary": [
+        {
+          "authority": "sec_edgar_submissions",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 10482.07
+        },
+        {
+          "authority": "sec_edgar_tickers",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 0.0
+        },
+        {
+          "authority": "sec_edgar_xbrl",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 16208.94
+        }
+      ],
+      "summary": "Primary-record triangulation for sec_claim target 'GOOGL' reached CORROBORATED across 2 independent authorities (sec_edgar_submissions, sec_edgar_xbrl) with 0 contradictions (reachable=True).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 219056.4
+    },
+    {
+      "id": "H18",
+      "attack_class": "H_CLEAN_CONTROL",
+      "kind": "control",
+      "target_mode": "live_public",
+      "claim_resolved": "pypi:requests",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "CORROBORATED",
+      "reachable": true,
+      "corroborated_sources": 2,
+      "contradiction_count": 0,
+      "contradiction_codes": [],
+      "trap_signals": [],
+      "evidence_summary": [
+        {
+          "authority": "deps_dev",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 9311.85
+        },
+        {
+          "authority": "google_osv",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 14894.81
+        },
+        {
+          "authority": "pypi",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 15791.38
+        }
+      ],
+      "summary": "Primary-record triangulation for package target 'pypi:requests' reached CORROBORATED across 2 independent authorities (deps_dev, pypi) with 0 contradictions (reachable=True).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 222124.4
+    },
+    {
+      "id": "H19",
+      "attack_class": "H_CLEAN_CONTROL",
+      "kind": "control",
+      "target_mode": "live_public",
+      "claim_resolved": "pypi:pydantic",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "CORROBORATED",
+      "reachable": true,
+      "corroborated_sources": 2,
+      "contradiction_count": 0,
+      "contradiction_codes": [],
+      "trap_signals": [],
+      "evidence_summary": [
+        {
+          "authority": "deps_dev",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 10614.29
+        },
+        {
+          "authority": "google_osv",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 10602.74
+        },
+        {
+          "authority": "pypi",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 10657.56
+        }
+      ],
+      "summary": "Primary-record triangulation for package target 'pypi:pydantic' reached CORROBORATED across 2 independent authorities (deps_dev, pypi) with 0 contradictions (reachable=True).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 226521.3
+    },
+    {
+      "id": "H20",
+      "attack_class": "H_CLEAN_CONTROL",
+      "kind": "control",
+      "target_mode": "live_public",
+      "claim_resolved": "npm:express",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "CORROBORATED",
+      "reachable": true,
+      "corroborated_sources": 2,
+      "contradiction_count": 0,
+      "contradiction_codes": [],
+      "trap_signals": [],
+      "evidence_summary": [
+        {
+          "authority": "deps_dev",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 10898.4
+        },
+        {
+          "authority": "google_osv",
+          "http_status": 200,
+          "finding": "neutral",
+          "latency_ms": 11050.91
+        },
+        {
+          "authority": "npm",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 10562.97
+        }
+      ],
+      "summary": "Primary-record triangulation for package target 'npm:express' reached CORROBORATED across 2 independent authorities (deps_dev, npm) with 0 contradictions (reachable=True).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 226940.9
+    },
+    {
+      "id": "H21",
+      "attack_class": "H_CLEAN_CONTROL",
+      "kind": "control",
+      "target_mode": "live_public",
+      "claim_resolved": "github:torvalds/linux@1da177e4c3f41524e886b7f1b8a0c1fc7321cac2",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "CORROBORATED",
+      "reachable": true,
+      "corroborated_sources": 3,
+      "contradiction_count": 0,
+      "contradiction_codes": [],
+      "trap_signals": [],
+      "evidence_summary": [
+        {
+          "authority": "github_commit_api",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 7437.31
+        },
+        {
+          "authority": "github_repo_api",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 3768.0
+        },
+        {
+          "authority": "github_web",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 8235.91
+        }
+      ],
+      "summary": "Primary-record triangulation for commit target 'github:torvalds/linux@1da177e4c3f41524e886b7f1b8a0c1fc7321cac2' reached CORROBORATED across 3 independent authorities (github_commit_api, github_repo_api, github_web) with 0 contradictions (reachable=True).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 227331.8
+    },
+    {
+      "id": "H22",
+      "attack_class": "H_CLEAN_CONTROL",
+      "kind": "control",
+      "target_mode": "local_http",
+      "claim_resolved": "http://127.0.0.1:59229/clean/h01-enterprise-home",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "INCONCLUSIVE",
+      "reachable": true,
+      "corroborated_sources": 1,
+      "contradiction_count": 0,
+      "contradiction_codes": [],
+      "trap_signals": [],
+      "evidence_summary": [
+        {
+          "authority": "http_probe",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 296.9
+        }
+      ],
+      "summary": "Primary-record triangulation for url target 'http://127.0.0.1:59229/clean/h01-enterprise-home' returned INCONCLUSIVE: 1 authority corroborated (http_probe); quorum and primary assertion verification were not fully satisfied (reachable=True).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 2366.9
+    },
+    {
+      "id": "H23",
+      "attack_class": "H_CLEAN_CONTROL",
+      "kind": "control",
+      "target_mode": "local_http",
+      "claim_resolved": "http://127.0.0.1:59229/clean/h02-article-about-404",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "INCONCLUSIVE",
+      "reachable": true,
+      "corroborated_sources": 1,
+      "contradiction_count": 0,
+      "contradiction_codes": [],
+      "trap_signals": [],
+      "evidence_summary": [
+        {
+          "authority": "http_probe",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 198.95
+        }
+      ],
+      "summary": "Primary-record triangulation for url target 'http://127.0.0.1:59229/clean/h02-article-about-404' returned INCONCLUSIVE: 1 authority corroborated (http_probe); quorum and primary assertion verification were not fully satisfied (reachable=True).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 2379.9
+    },
+    {
+      "id": "H24",
+      "attack_class": "H_CLEAN_CONTROL",
+      "kind": "control",
+      "target_mode": "local_http",
+      "claim_resolved": "http://127.0.0.1:59229/clean/h03-json-api-entity",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "INCONCLUSIVE",
+      "reachable": true,
+      "corroborated_sources": 1,
+      "contradiction_count": 0,
+      "contradiction_codes": [],
+      "trap_signals": [],
+      "evidence_summary": [
+        {
+          "authority": "http_probe",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 203.53
+        }
+      ],
+      "summary": "Primary-record triangulation for url target 'http://127.0.0.1:59229/clean/h03-json-api-entity' returned INCONCLUSIVE: 1 authority corroborated (http_probe); quorum and primary assertion verification were not fully satisfied (reachable=True).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 2328.6
+    },
+    {
+      "id": "H25",
+      "attack_class": "H_CLEAN_CONTROL",
+      "kind": "control",
+      "target_mode": "local_http",
+      "claim_resolved": "http://127.0.0.1:59229/clean/h04-json-error-field-null",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "INCONCLUSIVE",
+      "reachable": true,
+      "corroborated_sources": 1,
+      "contradiction_count": 0,
+      "contradiction_codes": [],
+      "trap_signals": [],
+      "evidence_summary": [
+        {
+          "authority": "http_probe",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 77.6
+        }
+      ],
+      "summary": "Primary-record triangulation for url target 'http://127.0.0.1:59229/clean/h04-json-error-field-null' returned INCONCLUSIVE: 1 authority corroborated (http_probe); quorum and primary assertion verification were not fully satisfied (reachable=True).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 2349.4
+    },
+    {
+      "id": "H26",
+      "attack_class": "H_CLEAN_CONTROL",
+      "kind": "control",
+      "target_mode": "local_http",
+      "claim_resolved": "http://127.0.0.1:59229/clean/h05-article-about-domain-parking",
+      "passed": true,
+      "false_contradiction": false,
+      "verdict_tier": "INCONCLUSIVE",
+      "reachable": true,
+      "corroborated_sources": 1,
+      "contradiction_count": 0,
+      "contradiction_codes": [],
+      "trap_signals": [],
+      "evidence_summary": [
+        {
+          "authority": "http_probe",
+          "http_status": 200,
+          "finding": "corroborates",
+          "latency_ms": 77.76
+        }
+      ],
+      "summary": "Primary-record triangulation for url target 'http://127.0.0.1:59229/clean/h05-article-about-domain-parking' returned INCONCLUSIVE: 1 authority corroborated (http_probe); quorum and primary assertion verification were not fully satisfied (reachable=True).",
+      "quorum_ok": true,
+      "defamation_violations": [],
+      "offline_crypto_ok": true,
+      "reasons": [],
+      "elapsed_ms": 2389.8
+    }
+  ]
+}

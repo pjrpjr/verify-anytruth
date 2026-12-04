@@ -1,0 +1,345 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-BE14C3902B454EB1",
+    "issued_at": "2026-12-04T01:15:07Z",
+    "input_claim": "coingecko.com",
+    "claim_type": "domain",
+    "predicates": [
+      {
+        "kind": "domain_dns",
+        "domain": "coingecko.com"
+      },
+      {
+        "kind": "domain_rdap",
+        "domain": "coingecko.com"
+      },
+      {
+        "kind": "domain_ct",
+        "domain": "coingecko.com"
+      },
+      {
+        "kind": "wayback",
+        "url": "https://coingecko.com/",
+        "domain": "coingecko.com"
+      },
+      {
+        "kind": "direct_tls",
+        "host": "coingecko.com",
+        "port": 443
+      },
+      {
+        "kind": "http_probe",
+        "url": "https://coingecko.com/",
+        "host": "coingecko.com",
+        "scheme": "https"
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 5,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 5,
+      "independent_authorities_queried": 10,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for domain target 'coingecko.com' reached CORROBORATED across 5 independent authorities (certspotter_ct, cloudflare_doh, direct_tls, google_doh, icann_rdap) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "certspotter_ct",
+        "url": "https://api.certspotter.com/v1/issuances?domain=coingecko.com&include_subdomains=false&expand=dns_names&expand=issuer",
+        "fetched_at": "2026-12-04T01:15:07Z",
+        "http_status": 200,
+        "raw_sha256": "90ba28c3bd7319ef0f26c953a21fa7b561de2106ccc68b0173d8236143087d6e",
+        "tls_leaf_sha256": "8fae1268226b46d088115798c1b976a5304dc6d2ee2cc8c7a063b7c585a534fa",
+        "verbatim_excerpt": "Certspotter CT issuances=19 for coingecko.com exact_match=True issuers=['Amazon Trust Services', 'Google Trust Services', \"Let's Encrypt\"]",
+        "finding": "corroborates",
+        "latency_ms": 11324.75,
+        "structured": {
+          "domain": "coingecko.com",
+          "is_subdomain": false,
+          "exact_fqdn_in_ct": true,
+          "certificate_count": 19,
+          "sample_issuers": [
+            "Amazon Trust Services",
+            "Google Trust Services",
+            "Let's Encrypt"
+          ],
+          "dns_names": [
+            "*.coingecko.com",
+            "coingecko.com",
+            "mta-sts.coingecko.com"
+          ]
+        }
+      },
+      {
+        "authority": "cloudflare_doh",
+        "url": "https://cloudflare-dns.com/dns-query?name=coingecko.com&type=A",
+        "fetched_at": "2026-12-04T01:14:45Z",
+        "http_status": 200,
+        "raw_sha256": "76fc1bede6f94cc9ae0853ec546e648c8652727c13c7a479d6b90d1f4baba9dc",
+        "tls_leaf_sha256": "e3b02826789d653d224d3edacbe4e877cb7286fc4c922672f6226741ca57ad65",
+        "verbatim_excerpt": "Status=0 (NOERROR) AD=True A answers=['104.18.4.118', '104.18.5.118']",
+        "finding": "corroborates",
+        "latency_ms": 608.81,
+        "structured": {
+          "domain": "coingecko.com",
+          "record_type": "A",
+          "dns_status": 0,
+          "dnssec_ad": true,
+          "answers": [
+            "104.18.4.118",
+            "104.18.5.118"
+          ],
+          "answer_count": 2
+        }
+      },
+      {
+        "authority": "crt_sh",
+        "url": "https://crt.sh/?q=coingecko.com&output=json",
+        "fetched_at": "2026-12-04T01:14:56Z",
+        "http_status": null,
+        "raw_sha256": "a00dc56303576df9ab3bcd4dc3ce3a4110eea3d92d3423c62e0c10923e61cd36",
+        "tls_leaf_sha256": null,
+        "verbatim_excerpt": "ReadTimeout:",
+        "finding": "error",
+        "latency_ms": 10840.56,
+        "structured": {
+          "error": "ReadTimeout: "
+        }
+      },
+      {
+        "authority": "direct_tls",
+        "url": "tls://coingecko.com:443",
+        "fetched_at": "2026-12-04T01:14:45Z",
+        "http_status": null,
+        "raw_sha256": "81f8f8d8468af15141aa9dbece6a1470587755b5b93d8c04d170b835352b3e00",
+        "tls_leaf_sha256": "81f8f8d8468af15141aa9dbece6a1470587755b5b93d8c04d170b835352b3e00",
+        "verbatim_excerpt": "TLS TLSv1.3 verified CN=coingecko.com issuer=WE1 SANs=['coingecko.com', 'mta-sts.coingecko.com'] notAfter=2027-02-16T08:49:58Z",
+        "finding": "corroborates",
+        "latency_ms": 612.61,
+        "structured": {
+          "leaf_sha256": "81f8f8d8468af15141aa9dbece6a1470587755b5b93d8c04d170b835352b3e00",
+          "subject": "CN=coingecko.com",
+          "subject_cn": "coingecko.com",
+          "issuer": "CN=WE1,O=Google Trust Services,C=US",
+          "issuer_cn": "WE1",
+          "sans": [
+            "coingecko.com",
+            "mta-sts.coingecko.com"
+          ],
+          "not_before": "2026-11-18T10:39:30Z",
+          "not_after": "2027-02-16T08:49:58Z",
+          "is_expired": false,
+          "not_yet_valid": false,
+          "is_self_signed": false,
+          "hostname_matches": true,
+          "serial_number": "e60d51893a9738f13ca40853a034bd5",
+          "verified": true,
+          "tls_version": "TLSv1.3",
+          "cipher": "TLS_AES_256_GCM_SHA384",
+          "latency_ms": 612.61
+        }
+      },
+      {
+        "authority": "google_ct_log_list",
+        "url": "https://www.gstatic.com/ct/log_list/v3/log_list.json",
+        "fetched_at": "2026-12-04T01:14:15Z",
+        "http_status": 200,
+        "raw_sha256": "07fd9eeebad20f0d94b8449b926007f978db2b2313e94811de1cfc6300eb0f14",
+        "tls_leaf_sha256": "385c9429b4c8150381d8b92459b422973ccf68d2d4c58f4e9ecd7c4af5ccd351",
+        "verbatim_excerpt": "Google CT Log List v3 version=99.0 operators=11 logs=26",
+        "finding": "neutral",
+        "latency_ms": 0.0,
+        "structured": {
+          "version": "99.0",
+          "operator_count": 11,
+          "log_count": 26
+        }
+      },
+      {
+        "authority": "google_doh",
+        "url": "https://dns.google/resolve?name=coingecko.com&type=A",
+        "fetched_at": "2026-12-04T01:14:46Z",
+        "http_status": 200,
+        "raw_sha256": "dd4c73a9e733d548d7c40639beee5140493fa07978806746ca64176caca85e66",
+        "tls_leaf_sha256": "fd67aa456d26a858a672a42b526a52b43110c9e8ba187a8d7ecac3bbb18ccfe1",
+        "verbatim_excerpt": "Status=0 (NOERROR) AD=True A answers=['104.18.4.118', '104.18.5.118']",
+        "finding": "corroborates",
+        "latency_ms": 903.1,
+        "structured": {
+          "domain": "coingecko.com",
+          "record_type": "A",
+          "dns_status": 0,
+          "dnssec_ad": true,
+          "answers": [
+            "104.18.4.118",
+            "104.18.5.118"
+          ],
+          "answer_count": 2
+        }
+      },
+      {
+        "authority": "http_probe",
+        "url": "https://www.coingecko.com/",
+        "fetched_at": "2026-12-04T01:14:49Z",
+        "http_status": 403,
+        "raw_sha256": "267e24e692a44d9c2d468b30ab350fc3dadbd3b95a024113ef95533415feb933",
+        "tls_leaf_sha256": "fe145d37482fc99355b7dcca7a7988d5d4a086a390ae237564f9389ba5dfcf8e",
+        "verbatim_excerpt": "HTTP 403 access-control/rate-limit gate at https://www.coingecko.com/",
+        "finding": "neutral",
+        "latency_ms": 4030.25,
+        "structured": {
+          "requested_url": "https://coingecko.com/",
+          "final_url": "https://www.coingecko.com/",
+          "http_status": 403,
+          "redirect_count": 1,
+          "redirect_chain": [
+            "https://coingecko.com/",
+            "https://www.coingecko.com/"
+          ],
+          "content_type": "text/html; charset=UTF-8",
+          "content_kind": "non_2xx",
+          "body_bytes": 1451788,
+          "visible_text_len": 0,
+          "title": "",
+          "is_editorial": false,
+          "is_fake_200": false,
+          "trap_signals": [],
+          "reachable": true,
+          "access_gated_or_ratelimited": true
+        }
+      },
+      {
+        "authority": "icann_rdap",
+        "url": "https://rdap.verisign.com/com/v1/domain/coingecko.com",
+        "fetched_at": "2026-12-04T01:14:45Z",
+        "http_status": 200,
+        "raw_sha256": "0bbd08915ac3e46a9739d0c0cfa25a41a59329f8bc1052aa8ce5f30dd0c6da75",
+        "tls_leaf_sha256": "838234f672849da03c1ebdf529f480ae1933422dfea68888fff1b26ac887d2a4",
+        "verbatim_excerpt": "RDAP domain=coingecko.com registered=2014-03-26T13:49:24Z expires=2029-03-26T13:49:24Z registrar=MarkMonitor Inc. status=['client delete prohibited', 'client transfer prohibited', 'client update prohibited']",
+        "finding": "corroborates",
+        "latency_ms": 599.15,
+        "structured": {
+          "domain": "coingecko.com",
+          "queried_host": "coingecko.com",
+          "is_parent_apex_lookup": false,
+          "registered": true,
+          "registration_date": "2014-03-26T13:49:24Z",
+          "registration_year": 2014,
+          "expiration_date": "2029-03-26T13:49:24Z",
+          "domain_age_days": 4635,
+          "registrar": "MarkMonitor Inc.",
+          "status": [
+            "client delete prohibited",
+            "client transfer prohibited",
+            "client update prohibited",
+            "server delete prohibited",
+            "server transfer prohibited",
+            "server update prohibited"
+          ],
+          "nameservers": [
+            "dora.ns.cloudflare.com",
+            "rick.ns.cloudflare.com"
+          ]
+        }
+      },
+      {
+        "authority": "wayback_availability",
+        "url": "https://archive.org/wayback/available?url=https%3A%2F%2Fcoingecko.com%2F",
+        "fetched_at": "2026-12-04T01:14:46Z",
+        "http_status": 200,
+        "raw_sha256": "da2c685efcfc4ceee4b7580dde8e29e205857a0a1535978015b6f5dd4517f835",
+        "tls_leaf_sha256": "5186c5ec3d3e7b93a7466222166194428b7cf889350284a6d0c840e796cb1a4d",
+        "verbatim_excerpt": "Wayback closest snapshot available=True timestamp=20261203045759 status=200",
+        "finding": "neutral",
+        "latency_ms": 761.45,
+        "structured": {
+          "target": "https://coingecko.com/",
+          "has_snapshot": true,
+          "closest_timestamp": "20261203045759",
+          "closest_status": "200",
+          "closest_url": "http://web.archive.org/web/20261203045759/https://www.coingecko.com/"
+        }
+      },
+      {
+        "authority": "wayback_cdx",
+        "url": "https://web.archive.org/cdx/search/cdx?url=https%3A%2F%2Fcoingecko.com%2F&output=json&limit=-3&fastLatest=true&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest",
+        "fetched_at": "2026-12-04T01:14:46Z",
+        "http_status": 200,
+        "raw_sha256": "296e9e1e7f19aadd83dc1f708d95ec8994e09071b238a698ed0fc6f183f746ff",
+        "tls_leaf_sha256": "5186c5ec3d3e7b93a7466222166194428b7cf889350284a6d0c840e796cb1a4d",
+        "verbatim_excerpt": "Wayback CDX snapshots=3 timestamps=['20261130183453', '20261201051311', '20261203045759']",
+        "finding": "neutral",
+        "latency_ms": 1242.81,
+        "structured": {
+          "target": "https://coingecko.com/",
+          "snapshot_count": 3,
+          "timestamps": [
+            "20261130183453",
+            "20261201051311",
+            "20261203045759"
+          ],
+          "statuses": [
+            "200",
+            "200",
+            "200"
+          ]
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "ff860615e7791b38fe9ee0eb1b9c88c084e27973fd0f906ac526261791a4ba5e",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEUCICR2NTLsnmTBDCmU5tOHygld2Pp5nCBRjLKxQBxFDo22AiEAg1D7kr/BTyo7xcbl3fR9zXnn7JAFmgi/cat/Tq7Kjjo=",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677af470230a116a373d2d46b34958c15135ce50f1b3a7be88ea188f901a31c10d39",
+    "log_index": 4240402659,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796346910,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240402659",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiJmZjg2MDYxNWU3NzkxYjM4ZmU5ZWUwZWIxYjljODhjMDg0ZTI3OTczZmQwZjkwNmFjNTI2MjYxNzkxYTRiYTVlIn19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FVUNJQ1IyTlRMc25tVEJEQ21VNXRPSHlnbGQyUHA1bkNCUmpMS3hRQnhGRG8yMkFpRUFnMUQ3a3IvQlR5bzd4Y2JsM2ZSOXpYbm43SkFGbWdpL2NhdC9UcTdLampvPSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118498408\nModHCfW0CerrH8x5Vu7KRL3/PBAj08OWMEc98GDcZS8=\n\n— rekor.sigstore.dev wNI9ajBFAiBglOkAN2F+keKMl7szlWf0tGRV1FQCY1WjIswnJaST1QIhAIK7gpO2rw4emJsTH2qki5HPYnlmpQeMD0IP8vgaOL4h\n",
+      "hashes": [
+        "55a1b106eb001c8d371518ead3c9ff4eecbbece527646b22cd989ed67da22db4",
+        "6ce244ee3e94cc429bb6a4136b3a1483644f74993ba20f9b2c93e933fbe8fbc1",
+        "8e2445c8b04ed1adbafae7062f64372eccf8dc5a621be6d874843a960c8742d1",
+        "a114f767ced2c868409b04f2a995070c1cc0da2e17ca2d42d8acf8210988359d",
+        "9a16922a9288e4d502d3aa9982f65bd802e0e1c9f11b2b11bb552e873d6f850c",
+        "3ce43bb0ff2077299a172d3d04e7dca044536480f7837cb2dc93b8017913cd8c",
+        "49c5feaaf320a7e76c865c01c340413c62ac40dd0e70ba248ab8765d61dc3fe8",
+        "1106f83de1419dfca98902a19585293eecfec667c6bafc51032aeace822c7bf8",
+        "aecfa24116a8a67acb1aee3d70a0558cbcfe7d5968920386f926c6341ae3a889",
+        "9585c3a77e562a84b530dc03eb166bb882171bb6480af9b4ff75dabdb5b4a906",
+        "e29cab2a3cdca5e07bbe84edff40fdd8ec6cbd8e2d25f56efed5a58009a75e04",
+        "b32d1779d6124d06a5457876b1697249b0b9fd809cdb7274e6fac6f7785e9fa7",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118498397,
+      "rootHash": "32874709f5b409eaeb1fcc7956eeca44bdff3c1023d3c39630473df060dc652f",
+      "treeSize": 4118498408
+    },
+    "signed_entry_timestamp": "MEYCIQDkA+DLukLosNL2lJ+3WUwlrgbplFKQkdt6YXI8mAIUcwIhANmJIeGdwcvU2ad/aNadyegVrk8A6avCg06pCmVY9lfn"
+  }
+}

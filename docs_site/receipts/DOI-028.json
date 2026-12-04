@@ -1,0 +1,126 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-BB3810AD01F246D0",
+    "issued_at": "2026-12-04T00:56:02Z",
+    "input_claim": "doi:10.1145/359340.359342",
+    "claim_type": "doi",
+    "predicates": [
+      {
+        "kind": "academic_doi",
+        "doi": "10.1145/359340.359342"
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 2,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 2,
+      "independent_authorities_queried": 2,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for doi target '10.1145/359340.359342' reached CORROBORATED across 2 independent authorities (crossref, openalex) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "crossref",
+        "url": "https://api.crossref.org/works/10.1145%2F359340.359342",
+        "fetched_at": "2026-12-04T00:56:02Z",
+        "http_status": 200,
+        "raw_sha256": "5f26d922c191971557e1c7e972cdd27906b8a221e8ee799c991849b7474d758b",
+        "tls_leaf_sha256": "246af379fee8eb945c8260a2a15942eb79891feee11973c6761e618a42b76931",
+        "verbatim_excerpt": "Crossref title='A method for obtaining digital signatures and public-key cryptosystems' years=[1978, 2002] type=journal-article retracted=False authors=['R. L. Rivest', 'A. Shamir', 'L. Adleman']",
+        "finding": "corroborates",
+        "latency_ms": 959.04,
+        "structured": {
+          "doi": "10.1145/359340.359342",
+          "title": "A method for obtaining digital signatures and public-key cryptosystems",
+          "years": [
+            1978,
+            2002
+          ],
+          "type": "journal-article",
+          "publisher": "Association for Computing Machinery (ACM)",
+          "is_retracted": false,
+          "retraction_detail": null,
+          "authors": [
+            "R. L. Rivest",
+            "A. Shamir",
+            "L. Adleman"
+          ]
+        }
+      },
+      {
+        "authority": "openalex",
+        "url": "https://api.openalex.org/works/https://doi.org/10.1145/359340.359342",
+        "fetched_at": "2026-12-04T00:56:02Z",
+        "http_status": 200,
+        "raw_sha256": "c9679e8063e1bbad12bfbb69234a6b31e7a42b48222ca00f8135efd1d59da32c",
+        "tls_leaf_sha256": "dd28cc0e8e47028cc574b450286a5064016b431831391293ac673f8464ec8b1a",
+        "verbatim_excerpt": "OpenAlex title='A method for obtaining digital signatures and public-key cryptosystems' year=1978 is_retracted=False authors=['Ronald L. Rivest', 'Adi Shamir', 'Leonard M. Adleman']",
+        "finding": "corroborates",
+        "latency_ms": 1005.03,
+        "structured": {
+          "doi": "10.1145/359340.359342",
+          "openalex_id": "https://openalex.org/W4232836212",
+          "title": "A method for obtaining digital signatures and public-key cryptosystems",
+          "publication_year": 1978,
+          "is_retracted": false,
+          "cited_by_count": 18375,
+          "authors": [
+            "Ronald L. Rivest",
+            "Adi Shamir",
+            "Leonard M. Adleman"
+          ]
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "7a5dca5b2622744d7d5eb3e1934cd13dae5d7c4c70db3fe1181321d764ff80a7",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEUCIGJj1f/zkpRdEe//ejqibkrlHDS6m+/XsHX13oG6Ko1yAiEAiC5BN9C7PPxOnK4h9b7T+AuC0Pd4jN+FH92B/B8VmhE=",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677afde2314cef9d66fbcb91abc94bd88c34229584f1fc7880c98dbcf8075913df1e",
+    "log_index": 4240141831,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796345775,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240141831",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiI3YTVkY2E1YjI2MjI3NDRkN2Q1ZWIzZTE5MzRjZDEzZGFlNWQ3YzRjNzBkYjNmZTExODEzMjFkNzY0ZmY4MGE3In19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FVUNJR0pqMWYvemtwUmRFZS8vZWpxaWJrcmxIRFM2bSsvWHNIWDEzb0c2S28xeUFpRUFpQzVCTjlDN1BQeE9uSzRoOWI3VCtBdUMwUGQ0ak4rRkg5MkIvQjhWbWhFPSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118237570\nPukBC+wk5NjTNmfbbyggSAr724+pUUsY5GGhIqg6T/A=\n\n— rekor.sigstore.dev wNI9ajBFAiBgK6ZaskUNUI73bauV+2OVEgSTjjsrkwcsO9FCOgoxTAIhAJKail1NMxyoxx1dEl89G0PSyM8AThsebQMG/kAmMRWa\n",
+      "hashes": [
+        "a2e499bfaaf59a66c6e8dab4c407fc996647f3a0b8f235158799967b8e08dd76",
+        "cb8f8d0e9129548fc1fc1e5207fc12fb426fd5c5bb2b91a8225f058e5fee1858",
+        "a803a050b688d6570a7b7db1a044731bafa5012da66684b441e0de66b8fd02b6",
+        "521d7ea59e4d9179543e2af135ec4647170307e01101ddb138b344650da5e96f",
+        "63288cadd4cf4d51dea800d9bdc9106a48837e48b6c2e35714567229120a885e",
+        "71cd591a53284f887d20741cfa37fb6fe0df8ffaf9abbb10d418e37fa2cba62c",
+        "0a41a3326df4bab5adef4032962e86bf6a51412804eb44102f1a5d8b1901fbf3",
+        "1b31841a4dea7846e43b4a14919532d18fe07a42d2b34347b8b30f98ea8bac33",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118237569,
+      "rootHash": "3ee9010bec24e4d8d33667db6f2820480afbdb8fa9514b18e461a122a83a4ff0",
+      "treeSize": 4118237570
+    },
+    "signed_entry_timestamp": "MEUCIE1Y3jJbTA8adb7fhE7QQO8ar/J3NaYCwSFIGGCQyuKaAiEApDV7Ert/96VLJCaBBKhT2CCqGhze5cH/yEVO8pQtduo="
+  }
+}

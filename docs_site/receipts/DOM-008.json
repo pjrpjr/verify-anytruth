@@ -1,0 +1,344 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-AF8192705FF24B0A",
+    "issued_at": "2026-12-04T01:07:17Z",
+    "input_claim": "mozilla.org",
+    "claim_type": "domain",
+    "predicates": [
+      {
+        "kind": "domain_dns",
+        "domain": "mozilla.org"
+      },
+      {
+        "kind": "domain_rdap",
+        "domain": "mozilla.org"
+      },
+      {
+        "kind": "domain_ct",
+        "domain": "mozilla.org"
+      },
+      {
+        "kind": "wayback",
+        "url": "https://mozilla.org/",
+        "domain": "mozilla.org"
+      },
+      {
+        "kind": "direct_tls",
+        "host": "mozilla.org",
+        "port": 443
+      },
+      {
+        "kind": "http_probe",
+        "url": "https://mozilla.org/",
+        "host": "mozilla.org",
+        "scheme": "https"
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 6,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 6,
+      "independent_authorities_queried": 10,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for domain target 'mozilla.org' reached CORROBORATED across 6 independent authorities (certspotter_ct, cloudflare_doh, direct_tls, google_doh, http_probe, icann_rdap) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "certspotter_ct",
+        "url": "https://api.certspotter.com/v1/issuances?domain=mozilla.org&include_subdomains=false&expand=dns_names&expand=issuer",
+        "fetched_at": "2026-12-04T01:07:17Z",
+        "http_status": 200,
+        "raw_sha256": "f1f17a68228943c23c942fa09916954218dc744de6324ab063ba039937849955",
+        "tls_leaf_sha256": "8fae1268226b46d088115798c1b976a5304dc6d2ee2cc8c7a063b7c585a534fa",
+        "verbatim_excerpt": "Certspotter CT issuances=4 for mozilla.org exact_match=True issuers=['Amazon Trust Services', 'Google Trust Services']",
+        "finding": "corroborates",
+        "latency_ms": 4569.05,
+        "structured": {
+          "domain": "mozilla.org",
+          "is_subdomain": false,
+          "exact_fqdn_in_ct": true,
+          "certificate_count": 4,
+          "sample_issuers": [
+            "Amazon Trust Services",
+            "Google Trust Services"
+          ],
+          "dns_names": [
+            "mozilla.org",
+            "www.mozilla.org",
+            "www.mozorg.moz.works"
+          ]
+        }
+      },
+      {
+        "authority": "cloudflare_doh",
+        "url": "https://cloudflare-dns.com/dns-query?name=mozilla.org&type=A",
+        "fetched_at": "2026-12-04T01:07:01Z",
+        "http_status": 200,
+        "raw_sha256": "6b27fd675b6031b3178213dea1a9896eb5e4c2058f943387aef0cda5a32d85ff",
+        "tls_leaf_sha256": "e3b02826789d653d224d3edacbe4e877cb7286fc4c922672f6226741ca57ad65",
+        "verbatim_excerpt": "Status=0 (NOERROR) AD=False A answers=['35.190.14.201']",
+        "finding": "corroborates",
+        "latency_ms": 4542.07,
+        "structured": {
+          "domain": "mozilla.org",
+          "record_type": "A",
+          "dns_status": 0,
+          "dnssec_ad": false,
+          "answers": [
+            "35.190.14.201"
+          ],
+          "answer_count": 1
+        }
+      },
+      {
+        "authority": "crt_sh",
+        "url": "https://crt.sh/?q=mozilla.org&output=json",
+        "fetched_at": "2026-12-04T01:07:12Z",
+        "http_status": null,
+        "raw_sha256": "a00dc56303576df9ab3bcd4dc3ce3a4110eea3d92d3423c62e0c10923e61cd36",
+        "tls_leaf_sha256": null,
+        "verbatim_excerpt": "ReadTimeout:",
+        "finding": "error",
+        "latency_ms": 16123.75,
+        "structured": {
+          "error": "ReadTimeout: "
+        }
+      },
+      {
+        "authority": "direct_tls",
+        "url": "tls://mozilla.org:443",
+        "fetched_at": "2026-12-04T01:07:02Z",
+        "http_status": null,
+        "raw_sha256": "6f7b4c15641c99f1db9e619eb41ab7e1c27ccdbeca800cc75c1b9b5c935b2c66",
+        "tls_leaf_sha256": "6f7b4c15641c99f1db9e619eb41ab7e1c27ccdbeca800cc75c1b9b5c935b2c66",
+        "verbatim_excerpt": "TLS TLSv1.3 verified CN=mozilla.org issuer=WR3 SANs=['mozilla.org'] notAfter=2027-02-03T11:25:18Z",
+        "finding": "corroborates",
+        "latency_ms": 5713.62,
+        "structured": {
+          "leaf_sha256": "6f7b4c15641c99f1db9e619eb41ab7e1c27ccdbeca800cc75c1b9b5c935b2c66",
+          "subject": "CN=mozilla.org",
+          "subject_cn": "mozilla.org",
+          "issuer": "CN=WR3,O=Google Trust Services,C=US",
+          "issuer_cn": "WR3",
+          "sans": [
+            "mozilla.org"
+          ],
+          "not_before": "2026-11-05T10:30:45Z",
+          "not_after": "2027-02-03T11:25:18Z",
+          "is_expired": false,
+          "not_yet_valid": false,
+          "is_self_signed": false,
+          "hostname_matches": true,
+          "serial_number": "cf720525ac385bf810ec7d86f8143f7b",
+          "verified": true,
+          "tls_version": "TLSv1.3",
+          "cipher": "TLS_AES_256_GCM_SHA384",
+          "latency_ms": 5713.62
+        }
+      },
+      {
+        "authority": "google_ct_log_list",
+        "url": "https://www.gstatic.com/ct/log_list/v3/log_list.json",
+        "fetched_at": "2026-12-04T01:06:00Z",
+        "http_status": 200,
+        "raw_sha256": "07fd9eeebad20f0d94b8449b926007f978db2b2313e94811de1cfc6300eb0f14",
+        "tls_leaf_sha256": "385c9429b4c8150381d8b92459b422973ccf68d2d4c58f4e9ecd7c4af5ccd351",
+        "verbatim_excerpt": "Google CT Log List v3 version=99.0 operators=11 logs=26",
+        "finding": "neutral",
+        "latency_ms": 0.0,
+        "structured": {
+          "version": "99.0",
+          "operator_count": 11,
+          "log_count": 26
+        }
+      },
+      {
+        "authority": "google_doh",
+        "url": "https://dns.google/resolve?name=mozilla.org&type=A",
+        "fetched_at": "2026-12-04T01:07:01Z",
+        "http_status": 200,
+        "raw_sha256": "a98ab5ffe6207c9ac5ce3aac085e15e860c696f26c052c4330079dedb77f9ce6",
+        "tls_leaf_sha256": "fd67aa456d26a858a672a42b526a52b43110c9e8ba187a8d7ecac3bbb18ccfe1",
+        "verbatim_excerpt": "Status=0 (NOERROR) AD=False A answers=['35.190.14.201']",
+        "finding": "corroborates",
+        "latency_ms": 4849.05,
+        "structured": {
+          "domain": "mozilla.org",
+          "record_type": "A",
+          "dns_status": 0,
+          "dnssec_ad": false,
+          "answers": [
+            "35.190.14.201"
+          ],
+          "answer_count": 1
+        }
+      },
+      {
+        "authority": "http_probe",
+        "url": "https://www.mozilla.org/",
+        "fetched_at": "2026-12-04T01:07:02Z",
+        "http_status": 200,
+        "raw_sha256": "2ad00012880d43410697d24f8d28c226f99830bee9b36dcff2d04716822ef8c5",
+        "tls_leaf_sha256": "40be2aa7a5d985d9160112076df14fbfd42fffd1eca7c9920b6c2be06550dacd",
+        "verbatim_excerpt": "HTTP 200 (html, 48533B, visible=2301c) title='Internet for people, not profit — Mozilla Global'",
+        "finding": "corroborates",
+        "latency_ms": 6090.86,
+        "structured": {
+          "requested_url": "https://mozilla.org/",
+          "final_url": "https://www.mozilla.org/",
+          "http_status": 200,
+          "redirect_count": 1,
+          "redirect_chain": [
+            "https://mozilla.org/",
+            "https://www.mozilla.org/"
+          ],
+          "content_type": "text/html; charset=utf-8",
+          "content_kind": "html",
+          "body_bytes": 48533,
+          "visible_text_len": 2301,
+          "title": "Internet for people, not profit — Mozilla Global",
+          "is_editorial": true,
+          "is_fake_200": false,
+          "trap_signals": [],
+          "reachable": true
+        }
+      },
+      {
+        "authority": "icann_rdap",
+        "url": "https://rdap.publicinterestregistry.org/rdap/domain/mozilla.org",
+        "fetched_at": "2026-12-04T01:07:02Z",
+        "http_status": 200,
+        "raw_sha256": "3bdba0f7d947716254e0dd23f9ac441cf6fe7d06fffd1de20b633fc51232cd93",
+        "tls_leaf_sha256": "e0855b519d1f0cb1b70a16f811a8d75e9cf33e128cb9d0340600a8758a7a6c6d",
+        "verbatim_excerpt": "RDAP domain=mozilla.org registered=1998-01-24T05:00:00.291Z expires=2027-01-23T05:00:00Z registrar=MarkMonitor Inc. status=['client delete prohibited', 'server delete prohibited', 'client transfer prohibited']",
+        "finding": "corroborates",
+        "latency_ms": 6227.87,
+        "structured": {
+          "domain": "mozilla.org",
+          "queried_host": "mozilla.org",
+          "is_parent_apex_lookup": false,
+          "registered": true,
+          "registration_date": "1998-01-24T05:00:00.291Z",
+          "registration_year": 1998,
+          "expiration_date": "2027-01-23T05:00:00Z",
+          "domain_age_days": 10540,
+          "registrar": "MarkMonitor Inc.",
+          "status": [
+            "client delete prohibited",
+            "server delete prohibited",
+            "client transfer prohibited",
+            "server transfer prohibited",
+            "client update prohibited",
+            "server update prohibited"
+          ],
+          "nameservers": [
+            "ns1-240.akam.net",
+            "ns4-64.akam.net",
+            "ns5-65.akam.net",
+            "ns7-66.akam.net"
+          ]
+        }
+      },
+      {
+        "authority": "wayback_availability",
+        "url": "https://archive.org/wayback/available?url=https%3A%2F%2Fmozilla.org%2F",
+        "fetched_at": "2026-12-04T01:07:04Z",
+        "http_status": 200,
+        "raw_sha256": "d98de4c2d3d8489a9de044c111fad8c58113b35a25b4b944b13611624f3a60e2",
+        "tls_leaf_sha256": "5186c5ec3d3e7b93a7466222166194428b7cf889350284a6d0c840e796cb1a4d",
+        "verbatim_excerpt": "Wayback closest snapshot available=True timestamp=20261203121257 status=200",
+        "finding": "neutral",
+        "latency_ms": 8237.38,
+        "structured": {
+          "target": "https://mozilla.org/",
+          "has_snapshot": true,
+          "closest_timestamp": "20261203121257",
+          "closest_status": "200",
+          "closest_url": "http://web.archive.org/web/20261203121257/https://www.mozilla.org/"
+        }
+      },
+      {
+        "authority": "wayback_cdx",
+        "url": "https://web.archive.org/cdx/search/cdx?url=https%3A%2F%2Fmozilla.org%2F&output=json&limit=-3&fastLatest=true&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest",
+        "fetched_at": "2026-12-04T01:07:04Z",
+        "http_status": 200,
+        "raw_sha256": "de3df1e186c44551eec5238dbe5ec243bdc8c2975ad43c7261d3a1cf805a188b",
+        "tls_leaf_sha256": "5186c5ec3d3e7b93a7466222166194428b7cf889350284a6d0c840e796cb1a4d",
+        "verbatim_excerpt": "Wayback CDX snapshots=3 timestamps=['20261203121257', '20261203124652', '20261203125752']",
+        "finding": "neutral",
+        "latency_ms": 6415.03,
+        "structured": {
+          "target": "https://mozilla.org/",
+          "snapshot_count": 3,
+          "timestamps": [
+            "20261203121257",
+            "20261203124652",
+            "20261203125752"
+          ],
+          "statuses": [
+            "200",
+            "301",
+            "301"
+          ]
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "e7e6be1aefeeefb9315a2fde82805a0cd2140b73a4b841db5d7cdfafaf174372",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEYCIQDPJJ4f5/+ew/VsM+NCLSoFgdL+xb2FWI0MtTw5BZZWIwIhAO+X80i8OLSl9EAV9Oqk4Yrk9dgbw4svfuAwDoSH9dHM",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677a5694b37d94cf23bd57869a54369978b5e3f9ac01a931f00b7f619270019f235c",
+    "log_index": 4240308579,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796346454,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240308579",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiJlN2U2YmUxYWVmZWVlZmI5MzE1YTJmZGU4MjgwNWEwY2QyMTQwYjczYTRiODQxZGI1ZDdjZGZhZmFmMTc0MzcyIn19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FWUNJUURQSko0ZjUvK2V3L1ZzTStOQ0xTb0ZnZEwreGIyRldJME10VHc1QlpaV0l3SWhBTytYODBpOE9MU2w5RUFWOU9xazRZcms5ZGdidzRzdmZ1QXdEb1NIOWRITSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118404324\nU3GYccxRyGaayB6av8pRP4hmX8cCS6KpRZbKpby1YuA=\n\n— rekor.sigstore.dev wNI9ajBFAiEAmFOozuxHud8zEovsZOlg+fnovyvOe6yi5YH6nY6/gCACIEwCO+CFi4xFGPVdAQ4MkSATBIojrqiEh3MGmawo22bX\n",
+      "hashes": [
+        "68f702c521c4305c5ac000dda6ee6d1b86a39a201f6507f45281aa21b55271be",
+        "789a008e43823cf2978806a6ce5e14e33698f93df2787550d690ecd584b28c44",
+        "37fc83059355f48394f70a90cb565194dca3c44282e4bff8d93d304e3aaf2123",
+        "22db5312c316d9bcf723e65316eb7f41647c64b3b4338fd0585b3d74569efa47",
+        "b64e2d4d9522255c6e4afbbfa2b7702c663789a6d972a0ca7bd090af9e64b584",
+        "67a57eafdf38d69665bb349926474677076d951df6dfef313699cf5e79dd729f",
+        "b55276b16b70d057a4eae5624dc50dd0dbd7c3500a69196c2bbc770493295490",
+        "d8bcfe72e564c7e4fae5415346f406ddc0f21edfd5fd623d601d2e87273ce1b8",
+        "10f336797dc1e3727d2dcb9969d4d66c9f695ea8a0e974a7d17ef99a74a212a2",
+        "2667d2f146fe7f3ea9f666d068377383320008716a645be80846a6946e754d90",
+        "c8043dcc01aec6bed666f72160255d769d9d2d239054e0a93fe79d831ccfd2d2",
+        "57333595fd8053209f64b170b265f9cb5de19c20242412508b86b0ef0dce0e45",
+        "e2bd18a0c00e354acad9f0e8941e3b13465b0b3b5c4b70212634d783ab541b69",
+        "6a8015732f0b478f4b3b566d061dc7672a826d437a6f02441a7d3091e04d9702",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118404317,
+      "rootHash": "53719871cc51c8669ac81e9abfca513f88665fc7024ba2a94596caa5bcb562e0",
+      "treeSize": 4118404324
+    },
+    "signed_entry_timestamp": "MEUCIFQllEUK0HkfwOr1Jxo5TclHI0BQomljoJGGcLZ3NJP5AiEAqPsI593dJnCYaGJNznQktEF9SXzF1TpH4cWJfwM/xdw="
+  }
+}

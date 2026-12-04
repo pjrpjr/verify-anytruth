@@ -1,0 +1,130 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-630E0034A8754911",
+    "issued_at": "2026-12-04T00:55:37Z",
+    "input_claim": "doi:10.1371/journal.pcbi.1009802",
+    "claim_type": "doi",
+    "predicates": [
+      {
+        "kind": "academic_doi",
+        "doi": "10.1371/journal.pcbi.1009802"
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 2,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 2,
+      "independent_authorities_queried": 2,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for doi target '10.1371/journal.pcbi.1009802' reached CORROBORATED across 2 independent authorities (crossref, openalex) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "crossref",
+        "url": "https://api.crossref.org/works/10.1371%2Fjournal.pcbi.1009802",
+        "fetched_at": "2026-12-04T00:55:37Z",
+        "http_status": 200,
+        "raw_sha256": "9d9cb7e3e2be6a12375c577f8e66f8948873ab319a73bdd1df5212817950df03",
+        "tls_leaf_sha256": "246af379fee8eb945c8260a2a15942eb79891feee11973c6761e618a42b76931",
+        "verbatim_excerpt": "Crossref title='Polypolish: Short-read polishing of long-read bacterial genome assemblies' years=[2022] type=journal-article retracted=False authors=['Ryan R. Wick', 'Kathryn E. Holt']",
+        "finding": "corroborates",
+        "latency_ms": 633.62,
+        "structured": {
+          "doi": "10.1371/journal.pcbi.1009802",
+          "title": "Polypolish: Short-read polishing of long-read bacterial genome assemblies",
+          "years": [
+            2022
+          ],
+          "type": "journal-article",
+          "publisher": "Public Library of Science (PLoS)",
+          "is_retracted": false,
+          "retraction_detail": null,
+          "authors": [
+            "Ryan R. Wick",
+            "Kathryn E. Holt"
+          ]
+        }
+      },
+      {
+        "authority": "openalex",
+        "url": "https://api.openalex.org/works/https://doi.org/10.1371/journal.pcbi.1009802",
+        "fetched_at": "2026-12-04T00:55:37Z",
+        "http_status": 200,
+        "raw_sha256": "fe35ff3e0347ea4124054bef88e46e850a5a7a7734c1844c1f180d62e7df4455",
+        "tls_leaf_sha256": "dd28cc0e8e47028cc574b450286a5064016b431831391293ac673f8464ec8b1a",
+        "verbatim_excerpt": "OpenAlex title='Polypolish: Short-read polishing of long-read bacterial genome assemblies' year=2022 is_retracted=False authors=['Ryan R. Wick', 'Kathryn E. Holt']",
+        "finding": "corroborates",
+        "latency_ms": 1823.08,
+        "structured": {
+          "doi": "10.1371/journal.pcbi.1009802",
+          "openalex_id": "https://openalex.org/W4226092504",
+          "title": "Polypolish: Short-read polishing of long-read bacterial genome assemblies",
+          "publication_year": 2022,
+          "is_retracted": false,
+          "cited_by_count": 803,
+          "authors": [
+            "Ryan R. Wick",
+            "Kathryn E. Holt"
+          ]
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "c319d7880b00b0f3958bb3c47e3f8f837b6b3e264a1d26192d3f387eef32f3fd",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEYCIQD6WI0NUPuzTF9tKdMGyof5+SuBBo8Eqhqdtg+vzvDSawIhAIq3p38xDOWI4g82TaJJ38GBEDz6rRLscUXP1HSZ3MEz",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677aa13aaa500050768e062bd40812f7346bca1e18ef84d6bbfdd8402a7f4925cb92",
+    "log_index": 4240135772,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796345742,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240135772",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiJjMzE5ZDc4ODBiMDBiMGYzOTU4YmIzYzQ3ZTNmOGY4MzdiNmIzZTI2NGExZDI2MTkyZDNmMzg3ZWVmMzJmM2ZkIn19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FWUNJUUQ2V0kwTlVQdXpURjl0S2RNR3lvZjUrU3VCQm84RXFocWR0Zyt2enZEU2F3SWhBSXEzcDM4eERPV0k0ZzgyVGFKSjM4R0JFRHo2clJMc2NVWFAxSFNaM01FeiIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118231521\nP6ceDdufg37UjR1T7I9AKJEiurVDXZ3eRsrHwBF21TU=\n\n— rekor.sigstore.dev wNI9ajBGAiEA7iEMsbmZTouRvpDEaRbjA+hEh7K547q0a4lCEeTWN3oCIQCT3alHJwOvRbf+xyHyuHxhBgoke49P6kiD70Yyv7DOrw==\n",
+      "hashes": [
+        "0c0662bdf25ab64850a4a0e19cb2df95e490802626409f119d9353a43718e587",
+        "b0ac2c0a308600823f09c50a05b40886e1d69cfc5c535df7a8839e7b59e07943",
+        "73b4ad9db11a1730e0330fd8c73eae0991a7d8eb7491c4319cbc13fc31087a61",
+        "b24b7293789b19d7285d33dda834b072acc7dd54230cdfb4de7f4fa1b4faec91",
+        "2f80c32b93e4ca3e104d34399febccd0048b2d04a9a1e4bf3039ad8830293169",
+        "47e2521e7867b9c8cac62d4047eb1e2fc99e5d2b1f6c75389ddc3a62816a238b",
+        "bbd8cea50dea88034b8a1cf2546c063839137f8b1b4c70fb1843e4cfb137d301",
+        "aa4b65447e8444c4a8d001367eb850c65aaa131793a970f9606c0d9f40c6136a",
+        "5536e98baf01bf3ae195da01d46e3fce24920ec0b2e49bf7b100c23550bccfd0",
+        "a06ce4a017d5800922aa287ae9f1ef230ab3cccaf3e592f7d75ebbd5e8dac544",
+        "d45edc903a67c99dd4ec39a8d908bfc4cb4f8722f93234e1dc5790fba663e98e",
+        "cf9ad7d477dc7a193238faa0a28f338724b404692d9de33fab484a57f6a8224c",
+        "71cd591a53284f887d20741cfa37fb6fe0df8ffaf9abbb10d418e37fa2cba62c",
+        "0a41a3326df4bab5adef4032962e86bf6a51412804eb44102f1a5d8b1901fbf3",
+        "1b31841a4dea7846e43b4a14919532d18fe07a42d2b34347b8b30f98ea8bac33",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118231510,
+      "rootHash": "3fa71e0ddb9f837ed48d1d53ec8f40289122bab5435d9dde46cac7c01176d535",
+      "treeSize": 4118231521
+    },
+    "signed_entry_timestamp": "MEYCIQCNhUXhcy1Ndc2dIRWzxLbM+PWY58h5ZJTM0aGusGityQIhAMpkQBMBB1GfydT8fPb5/zio7AFDO+y3TFV8unEEH2Qd"
+  }
+}

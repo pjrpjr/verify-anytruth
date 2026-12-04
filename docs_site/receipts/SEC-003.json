@@ -1,0 +1,154 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-64820B82AF474D23",
+    "issued_at": "2026-12-04T00:56:51Z",
+    "input_claim": "sec:NVDA FY2026 revenue 215938000000",
+    "claim_type": "sec_claim",
+    "predicates": [
+      {
+        "kind": "sec_filing",
+        "ticker": "NVDA",
+        "cik": null,
+        "fiscal_year": 2026,
+        "metric": "revenue",
+        "claimed_value": 215938000000.0
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 2,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 2,
+      "independent_authorities_queried": 3,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for sec_claim target 'NVDA' reached CORROBORATED across 2 independent authorities (sec_edgar_submissions, sec_edgar_xbrl) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "sec_edgar_submissions",
+        "url": "https://data.sec.gov/submissions/CIK0001045810.json",
+        "fetched_at": "2026-12-04T00:56:51Z",
+        "http_status": 200,
+        "raw_sha256": "b214151362562a0ed075716f4c242632e4ad5db51a867dc14bdf422231236ab9",
+        "tls_leaf_sha256": "3608e7061392ac1b3a13b9f4f782f0412c8b047411791def96cd8b6213dd871f",
+        "verbatim_excerpt": "SEC EDGAR entity=NVIDIA CORP CIK0001045810 tickers=['NVDA'] latest_10K=['2026-02-25']",
+        "finding": "corroborates",
+        "latency_ms": 3583.79,
+        "structured": {
+          "cik10": "0001045810",
+          "name": "NVIDIA CORP",
+          "tickers": [
+            "NVDA"
+          ],
+          "sic": "3674",
+          "sic_description": "Semiconductors & Related Devices",
+          "recent_annual_filings": [
+            "2026-02-25",
+            "2025-02-26",
+            "2024-02-21",
+            "2023-02-24",
+            "2022-03-18"
+          ]
+        }
+      },
+      {
+        "authority": "sec_edgar_tickers",
+        "url": "https://www.sec.gov/files/company_tickers.json",
+        "fetched_at": "2026-12-04T00:56:42Z",
+        "http_status": 200,
+        "raw_sha256": "fe885ef5c35775914e6f363d0f5008971608a07572d48d4c0eeee6d474e6f87a",
+        "tls_leaf_sha256": "2ffc96e50db9080c3250ff7d16d0a275f8f1c3ab870c828862f0e48e2f42defe",
+        "verbatim_excerpt": "SEC ticker NVDA -> CIK0001045810 (NVIDIA CORP)",
+        "finding": "neutral",
+        "latency_ms": 0.0,
+        "structured": {
+          "ticker": "NVDA",
+          "cik10": "0001045810",
+          "title": "NVIDIA CORP",
+          "found": true
+        }
+      },
+      {
+        "authority": "sec_edgar_xbrl",
+        "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001045810.json",
+        "fetched_at": "2026-12-04T00:56:51Z",
+        "http_status": 200,
+        "raw_sha256": "19ef503a5770f5660964b3c3aea6937579d9b359da344afe6a9adf59c63d26ff",
+        "tls_leaf_sha256": "3608e7061392ac1b3a13b9f4f782f0412c8b047411791def96cd8b6213dd871f",
+        "verbatim_excerpt": "SEC XBRL corroborated NVIDIA CORP Revenues=215,938,000,000 USD (end=2026-01-25, form=10-K, filed=2026-02-25)",
+        "finding": "corroborates",
+        "latency_ms": 5384.63,
+        "structured": {
+          "cik10": "0001045810",
+          "entity_name": "NVIDIA CORP",
+          "metric": "revenue",
+          "fiscal_year": 2026,
+          "xbrl_tag": "Revenues",
+          "observed_value_usd": 215938000000.0,
+          "period_start": "2025-01-27",
+          "period_end": "2026-01-25",
+          "form": "10-K",
+          "filed": "2026-02-25",
+          "accession": "0001045810-26-000021",
+          "claimed_value_usd": 215938000000.0,
+          "relative_diff": 0.0
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "1c5b9c5e824ed4698b8a8e8aa7e0e4e3c86e8491d961fbdec11fa3d385d687b3",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEUCIQCdiVe6hbv3Vg9ZnuhpkcEjR+oY7RM41KKLglEYoVRbVAIgInRpwkjT0NJHPLBKAsU7n97gOhO6e+c4gn4nU5KO2kM=",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677af88e792305fea71cb4ddf2c32ada9a8b6b3e66a37cdb52da168f41ec0814deb8",
+    "log_index": 4240160326,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796345822,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240160326",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiIxYzViOWM1ZTgyNGVkNDY5OGI4YThlOGFhN2UwZTRlM2M4NmU4NDkxZDk2MWZiZGVjMTFmYTNkMzg1ZDY4N2IzIn19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FVUNJUUNkaVZlNmhidjNWZzlabnVocGtjRWpSK29ZN1JNNDFLS0xnbEVZb1ZSYlZBSWdJblJwd2tqVDBOSkhQTEJLQXNVN245N2dPaE82ZStjNGduNG5VNUtPMmtNPSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118256087\nXMSLwTq9urzpize+pK20TvWpzn5ApZvJe/vZPrLHurs=\n\n— rekor.sigstore.dev wNI9ajBGAiEA8yQIeauKrruOugIt8qpOsVNGrK2pdiIAW2LOygem4d4CIQDPBBPJeuaiIK2rApOCRrUwGbUGWc+mg8dpDDEaKzj55A==\n",
+      "hashes": [
+        "04c8ed6a6bc9eea2ddf0d79f1a97ac7f85beb574aa87bdc8bb3b101f1fe6c0b5",
+        "804e5d2218678d1b5aff42e08c8bcda8593a56c2f151c93a642e101ba904ffb9",
+        "8b5e72e70ea2c7aadebaea506b4c2151f113e0c51283c4a227950f8e77c3a78d",
+        "a8bec812afb96b89b349005aa5e8c9f2971c1bd4b1e288c77250cab06bb0420a",
+        "a71689f3738b3eae0637a8df57007a42f09d4e4162f4e86b836e5454cdb1250a",
+        "b1ef27b2e4e4e5d5fd33d9f33d446d0fdfdc4d0f7fc13f6520b95eb3f48b586f",
+        "89b4f90ca25cc5b33d6f1a4f2bb982bf250d2458d654f1c034f14d7fbe19aef5",
+        "d44f199f313a2fa18a62de54abe1a0dfae264e94f66197d40d550b4719a34431",
+        "274eebbc9bb38bdcb797bd19e9d592725591b0bde9856bf531ecd831bc8a268f",
+        "4b16d3afb78a335fa5010bd479849527d84539a65c52f8685e0c84f2d7aa2c50",
+        "8d15f952ba6c2cb6d51a71e878aa3e41992a09b1115612c84ca426ce4f59b83a",
+        "71cd591a53284f887d20741cfa37fb6fe0df8ffaf9abbb10d418e37fa2cba62c",
+        "0a41a3326df4bab5adef4032962e86bf6a51412804eb44102f1a5d8b1901fbf3",
+        "1b31841a4dea7846e43b4a14919532d18fe07a42d2b34347b8b30f98ea8bac33",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118256064,
+      "rootHash": "5cc48bc13abdbabce98b37bea4adb44ef5a9ce7e40a59bc97bfbd93eb2c7babb",
+      "treeSize": 4118256087
+    },
+    "signed_entry_timestamp": "MEQCIDBhbT1sfdvqTqYP2B6iGCFKAF0D51e5VO92c/iW6f75AiAb9sHvSn0osR2JVs+r5RoaOBJE3uhWSBZUqgzYR1D7Og=="
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-E79496F645504CCC",
+    "issued_at": "2026-12-04T00:54:29Z",
+    "input_claim": "doi:10.1038/s41467-023-43458-x",
+    "claim_type": "doi",
+    "predicates": [
+      {
+        "kind": "academic_doi",
+        "doi": "10.1038/s41467-023-43458-x"
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 2,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 2,
+      "independent_authorities_queried": 2,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for doi target '10.1038/s41467-023-43458-x' reached CORROBORATED across 2 independent authorities (crossref, openalex) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "crossref",
+        "url": "https://api.crossref.org/works/10.1038%2Fs41467-023-43458-x",
+        "fetched_at": "2026-12-04T00:54:29Z",
+        "http_status": 200,
+        "raw_sha256": "527cae97fac36c072bec8ef7328c5ed71b4fdd4e819b5193e5879dcf76e945e8",
+        "tls_leaf_sha256": "246af379fee8eb945c8260a2a15942eb79891feee11973c6761e618a42b76931",
+        "verbatim_excerpt": "Crossref title='High resolution mapping of the tumor microenvironment using integrated single-cell, spatial and in situ analysis' years=[2023] type=journal-article retracted=False authors=['Amanda Janesick', 'Robert Shelansky', 'Andrew D. Gottscho']",
+        "finding": "corroborates",
+        "latency_ms": 6297.72,
+        "structured": {
+          "doi": "10.1038/s41467-023-43458-x",
+          "title": "High resolution mapping of the tumor microenvironment using integrated single-cell, spatial and in situ analysis",
+          "years": [
+            2023
+          ],
+          "type": "journal-article",
+          "publisher": "Springer Science and Business Media LLC",
+          "is_retracted": false,
+          "retraction_detail": null,
+          "authors": [
+            "Amanda Janesick",
+            "Robert Shelansky",
+            "Andrew D. Gottscho",
+            "Florian Wagner",
+            "Stephen R. Williams",
+            "Morgane Rouault",
+            "Ghezal Beliakoff",
+            "Carolyn A. Morrison",
+            "Michelli F. Oliveira",
+            "Jordan T. Sicherman"
+          ]
+        }
+      },
+      {
+        "authority": "openalex",
+        "url": "https://api.openalex.org/works/https://doi.org/10.1038/s41467-023-43458-x",
+        "fetched_at": "2026-12-04T00:54:29Z",
+        "http_status": 200,
+        "raw_sha256": "4e967d15f064a21d0566870eb81048945e7373359e3d95484639294ac15a6188",
+        "tls_leaf_sha256": "dd28cc0e8e47028cc574b450286a5064016b431831391293ac673f8464ec8b1a",
+        "verbatim_excerpt": "OpenAlex title='High resolution mapping of the tumor microenvironment using integrated single-cell, spatial and in situ analysis' year=2023 is_retracted=False authors=['Amanda Janesick', 'Robert I. Shelansky', 'Andrew D. Gottscho']",
+        "finding": "corroborates",
+        "latency_ms": 6265.66,
+        "structured": {
+          "doi": "10.1038/s41467-023-43458-x",
+          "openalex_id": "https://openalex.org/W4389938094",
+          "title": "High resolution mapping of the tumor microenvironment using integrated single-cell, spatial and in situ analysis",
+          "publication_year": 2023,
+          "is_retracted": false,
+          "cited_by_count": 1161,
+          "authors": [
+            "Amanda Janesick",
+            "Robert I. Shelansky",
+            "Andrew D. Gottscho",
+            "Florian Wagner",
+            "Stephen R. Williams",
+            "M. Rouault",
+            "Ghezal Beliakoff",
+            "Carolyn A. Morrison",
+            "Michelli F. Oliveira",
+            "Jordan Sicherman"
+          ]
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "de3d23a9bcde1b62c97c24c2310f3692656584d49ab64a502f36776ae799e723",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEQCIENr88Pudwbx/sQlWnEkJEgJOEkxOsRxO+JV6UPvi0UDAiArM4H0Me9VZi1Jmx8Uqh+NN4hJRZrUaRpxDquDuyug1Q==",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677a1c016ff41606d7c02d894bb2c30f3ef3085c1172fec4b8f1ecd33a00ac7bfa27",
+    "log_index": 4240121906,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796345701,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240121906",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiJkZTNkMjNhOWJjZGUxYjYyYzk3YzI0YzIzMTBmMzY5MjY1NjU4NGQ0OWFiNjRhNTAyZjM2Nzc2YWU3OTllNzIzIn19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FUUNJRU5yODhQdWR3Yngvc1FsV25Fa0pFZ0pPRWt4T3NSeE8rSlY2VVB2aTBVREFpQXJNNEgwTWU5VlppMUpteDhVcWgrTk40aEpSWnJVYVJweERxdUR1eXVnMVE9PSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118217645\nnesoMM4uchuQDxbe4zVrWUSi5Rl+OMrgr86/jdyl5Us=\n\n— rekor.sigstore.dev wNI9ajBFAiEAghvgs6EVmwfqfsIVWeUZrL/YcR0j3xoau+SsDOkueQ0CICURImXiinxX9mYHs9vcCeDV7GRCHpeh/sHw78HtbpY0\n",
+      "hashes": [
+        "d980731eda799dfcc906eb08d7a5cc30a3db113cac6385b35c4de29f56f3de06",
+        "9ad8747ffc69871d38bfa9be6e428a2875fc66f0fb194a9d6181fd6b8561fa67",
+        "e301d0004f3ef68c4b99e67b080af447078cdbf960b1921301275916fe12519a",
+        "a0c51b1f8f80e14ed7d45379a0eba849a01d3848648dda59a7e83975010140c2",
+        "f291ac5dd2685b9c3ddccc7ee9ee5125868f4d4da0db6db62006ec2f5c2e8333",
+        "998178c358e130f9263d057613b2ea0ff0b1ca8f16462536ac10b21b83d0b3cc",
+        "71cd591a53284f887d20741cfa37fb6fe0df8ffaf9abbb10d418e37fa2cba62c",
+        "0a41a3326df4bab5adef4032962e86bf6a51412804eb44102f1a5d8b1901fbf3",
+        "1b31841a4dea7846e43b4a14919532d18fe07a42d2b34347b8b30f98ea8bac33",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118217644,
+      "rootHash": "9deb2830ce2e721b900f16dee3356b5944a2e5197e38cae0afcebf8ddca5e54b",
+      "treeSize": 4118217645
+    },
+    "signed_entry_timestamp": "MEUCIFTfbqmQAdV96cPdFm6bdxUCpcOdzlVLFooR8Yf2YcDjAiEA5W0z/S9tlVNle9JPJpfFccIsOIcONDQtavFpal6b8QI="
+  }
+}

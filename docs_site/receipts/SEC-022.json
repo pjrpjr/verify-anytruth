@@ -1,0 +1,151 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-654E25CB7D194614",
+    "issued_at": "2026-12-04T00:59:46Z",
+    "input_claim": "sec:WMT FY2026 revenue 706413000000",
+    "claim_type": "sec_claim",
+    "predicates": [
+      {
+        "kind": "sec_filing",
+        "ticker": "WMT",
+        "cik": null,
+        "fiscal_year": 2026,
+        "metric": "revenue",
+        "claimed_value": 706413000000.0
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 2,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 2,
+      "independent_authorities_queried": 3,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for sec_claim target 'WMT' reached CORROBORATED across 2 independent authorities (sec_edgar_submissions, sec_edgar_xbrl) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "sec_edgar_submissions",
+        "url": "https://data.sec.gov/submissions/CIK0000104169.json",
+        "fetched_at": "2026-12-04T00:59:46Z",
+        "http_status": 200,
+        "raw_sha256": "16ac3ae793db3c3f69e9313cd306046c5de46ce6d489e918a835edd082b678fc",
+        "tls_leaf_sha256": "3608e7061392ac1b3a13b9f4f782f0412c8b047411791def96cd8b6213dd871f",
+        "verbatim_excerpt": "SEC EDGAR entity=Walmart Inc. CIK0000104169 tickers=['WMT'] latest_10K=['2026-03-13']",
+        "finding": "corroborates",
+        "latency_ms": 4989.44,
+        "structured": {
+          "cik10": "0000104169",
+          "name": "Walmart Inc.",
+          "tickers": [
+            "WMT"
+          ],
+          "sic": "5331",
+          "sic_description": "Retail-Variety Stores",
+          "recent_annual_filings": [
+            "2026-03-13",
+            "2025-03-14",
+            "2024-03-15"
+          ]
+        }
+      },
+      {
+        "authority": "sec_edgar_tickers",
+        "url": "https://www.sec.gov/files/company_tickers.json",
+        "fetched_at": "2026-12-04T00:56:42Z",
+        "http_status": 200,
+        "raw_sha256": "fe885ef5c35775914e6f363d0f5008971608a07572d48d4c0eeee6d474e6f87a",
+        "tls_leaf_sha256": "2ffc96e50db9080c3250ff7d16d0a275f8f1c3ab870c828862f0e48e2f42defe",
+        "verbatim_excerpt": "SEC ticker WMT -> CIK0000104169 (Walmart Inc.)",
+        "finding": "neutral",
+        "latency_ms": 0.0,
+        "structured": {
+          "ticker": "WMT",
+          "cik10": "0000104169",
+          "title": "Walmart Inc.",
+          "found": true
+        }
+      },
+      {
+        "authority": "sec_edgar_xbrl",
+        "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000104169.json",
+        "fetched_at": "2026-12-04T00:59:46Z",
+        "http_status": 200,
+        "raw_sha256": "05aff527f9a1343daa31292b3747885b9dc4dade59223c65e2e142698f9fe93b",
+        "tls_leaf_sha256": "3608e7061392ac1b3a13b9f4f782f0412c8b047411791def96cd8b6213dd871f",
+        "verbatim_excerpt": "SEC XBRL corroborated Walmart Inc. RevenueFromContractWithCustomerExcludingAssessedTax=706,413,000,000 USD (end=2026-01-31, form=10-K, filed=2026-03-13)",
+        "finding": "corroborates",
+        "latency_ms": 5007.75,
+        "structured": {
+          "cik10": "0000104169",
+          "entity_name": "Walmart Inc.",
+          "metric": "revenue",
+          "fiscal_year": 2026,
+          "xbrl_tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+          "observed_value_usd": 706413000000.0,
+          "period_start": "2025-02-01",
+          "period_end": "2026-01-31",
+          "form": "10-K",
+          "filed": "2026-03-13",
+          "accession": "0000104169-26-000055",
+          "claimed_value_usd": 706413000000.0,
+          "relative_diff": 0.0
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "b10dda4039029bd7133710552b6ee0ef02262ce5a776162b7215d36a5c529b88",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEUCIQDo6qETFWl9MK/qbQq/JpECADbQ/2/wWmsDjmVane3xKAIgIWgdhJtOjd5cc31fP25oWJ53JZ7UQfRB9thg+qVpZqs=",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677ab7e4e9058a589f41fac160969375a0651e4f812e9a2aad9e3f3d29a657ef6598",
+    "log_index": 4240204780,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796346002,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240204780",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiJiMTBkZGE0MDM5MDI5YmQ3MTMzNzEwNTUyYjZlZTBlZjAyMjYyY2U1YTc3NjE2MmI3MjE1ZDM2YTVjNTI5Yjg4In19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FVUNJUURvNnFFVEZXbDlNSy9xYlFxL0pwRUNBRGJRLzIvd1dtc0RqbVZhbmUzeEtBSWdJV2dkaEp0T2pkNWNjMzFmUDI1b1dKNTNKWjdVUWZSQjl0aGcrcVZwWnFzPSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118300556\nOJ7qpF1Rdb2BevAAJ6DlHawK4xTYzefRfi2olynxFcI=\n\n— rekor.sigstore.dev wNI9ajBFAiEAthUc+c5MX4Jf6IVXlVH/JM5HM6uMOLIGgTHENFYghDcCICpxXlp25yeP0BAxGhWOIlhIT3JHqWFIN/0mv/zz2CHH\n",
+      "hashes": [
+        "0b2351b8ed923ab88e19eaedfbe91473a5ca0b11cf0111df508f18bf13279930",
+        "b97c81541154f9901945aad3501963a5c9278ee94377c4fd500c108f2419debf",
+        "e30f37f1492692ebdbf6ec41ec7d2109c6f89db8b6a90c53a992fc7322e31c10",
+        "29019994a1af34cd64ba4f451ed6c6aa0b75df227bb04921a883df22e51de028",
+        "c59028008413c29f6a7b7d76d98c273974134885b98197ee4e75c08b17bfe5d8",
+        "78b5d6ede64f6238596d98c4a6331997598b2babeb8d16b8aaa8f6320136975a",
+        "116d28e444f7f89a72799b2ede830dcd2890c965c24a1f2eaa1383ebcb78afd2",
+        "36c3a9aac1a1bff42804ab5b48ff0bdc8b37fe48d0ef7696281bb55ec4aa4194",
+        "a4c469682c026d733169e47265c083898d514e0cc89d4f75eee6ef3b4177af56",
+        "d5c31e21047e5ce98507f0b57c635dc1977f55f6d5ecfa4eb98f0cf1e7326349",
+        "12364140f0231a8d4d58097be139c610ee55c34d03919990c7a44b1678905202",
+        "e9bbb6da9a9957d00759d11fe6679de51f28d7de2a17b1028b5e39a1ceefe05a",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118300518,
+      "rootHash": "389eeaa45d5175bd817af00027a0e51dac0ae314d8cde7d17e2da89729f115c2",
+      "treeSize": 4118300556
+    },
+    "signed_entry_timestamp": "MEUCIAPtllJceUjuaom7CDeRcZSIHJEGmiG6w5OesIWRBLp/AiEAjx99/b6rbFB9lY/dIT9bw61xGbeFv73/SaCeIsg9BZU="
+  }
+}

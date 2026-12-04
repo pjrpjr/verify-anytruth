@@ -1,0 +1,342 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-E2063F89883A490A",
+    "issued_at": "2026-12-04T01:10:10Z",
+    "input_claim": "polymarket.com",
+    "claim_type": "domain",
+    "predicates": [
+      {
+        "kind": "domain_dns",
+        "domain": "polymarket.com"
+      },
+      {
+        "kind": "domain_rdap",
+        "domain": "polymarket.com"
+      },
+      {
+        "kind": "domain_ct",
+        "domain": "polymarket.com"
+      },
+      {
+        "kind": "wayback",
+        "url": "https://polymarket.com/",
+        "domain": "polymarket.com"
+      },
+      {
+        "kind": "direct_tls",
+        "host": "polymarket.com",
+        "port": 443
+      },
+      {
+        "kind": "http_probe",
+        "url": "https://polymarket.com/",
+        "host": "polymarket.com",
+        "scheme": "https"
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 6,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 6,
+      "independent_authorities_queried": 10,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for domain target 'polymarket.com' reached CORROBORATED across 6 independent authorities (certspotter_ct, cloudflare_doh, direct_tls, google_doh, http_probe, icann_rdap) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "certspotter_ct",
+        "url": "https://api.certspotter.com/v1/issuances?domain=polymarket.com&include_subdomains=false&expand=dns_names&expand=issuer",
+        "fetched_at": "2026-12-04T01:10:10Z",
+        "http_status": 200,
+        "raw_sha256": "8ce5957ff3af6c405d8f271cec31fe22096235062637325ab480dd708d11a31d",
+        "tls_leaf_sha256": "8fae1268226b46d088115798c1b976a5304dc6d2ee2cc8c7a063b7c585a534fa",
+        "verbatim_excerpt": "Certspotter CT issuances=24 for polymarket.com exact_match=True issuers=['Google Trust Services', \"Let's Encrypt\", 'Sectigo']",
+        "finding": "corroborates",
+        "latency_ms": 15408.15,
+        "structured": {
+          "domain": "polymarket.com",
+          "is_subdomain": false,
+          "exact_fqdn_in_ct": true,
+          "certificate_count": 24,
+          "sample_issuers": [
+            "Google Trust Services",
+            "Let's Encrypt",
+            "Sectigo"
+          ],
+          "dns_names": [
+            "*.perpetuals.polymarket.com",
+            "*.polymarket.com",
+            "*.testnet.polymarket.com",
+            "clicks.newsletter.polymarket.com",
+            "mta-sts.polymarket.com",
+            "polymarket.com"
+          ]
+        }
+      },
+      {
+        "authority": "cloudflare_doh",
+        "url": "https://cloudflare-dns.com/dns-query?name=polymarket.com&type=A",
+        "fetched_at": "2026-12-04T01:09:52Z",
+        "http_status": 200,
+        "raw_sha256": "d9c3b37cd7b1b6e62db3e439be3a0e444a0797a42f30440f9050df91a3769214",
+        "tls_leaf_sha256": "e3b02826789d653d224d3edacbe4e877cb7286fc4c922672f6226741ca57ad65",
+        "verbatim_excerpt": "Status=0 (NOERROR) AD=True A answers=['104.18.34.205', '172.64.153.51']",
+        "finding": "corroborates",
+        "latency_ms": 7645.31,
+        "structured": {
+          "domain": "polymarket.com",
+          "record_type": "A",
+          "dns_status": 0,
+          "dnssec_ad": true,
+          "answers": [
+            "104.18.34.205",
+            "172.64.153.51"
+          ],
+          "answer_count": 2
+        }
+      },
+      {
+        "authority": "crt_sh",
+        "url": "https://crt.sh/?q=polymarket.com&output=json",
+        "fetched_at": "2026-12-04T01:09:55Z",
+        "http_status": null,
+        "raw_sha256": "ea300f38970a44558575bd849aef738d33fdc608fd54a2ec57c54606e4ba74dc",
+        "tls_leaf_sha256": null,
+        "verbatim_excerpt": "ConnectTimeout:",
+        "finding": "error",
+        "latency_ms": 10024.47,
+        "structured": {
+          "error": "ConnectTimeout: "
+        }
+      },
+      {
+        "authority": "direct_tls",
+        "url": "tls://polymarket.com:443",
+        "fetched_at": "2026-12-04T01:09:51Z",
+        "http_status": null,
+        "raw_sha256": "568e0fe83d059a70c26a17e5a3c81f1057e7a1f757dbc740c8663c1396d53565",
+        "tls_leaf_sha256": "568e0fe83d059a70c26a17e5a3c81f1057e7a1f757dbc740c8663c1396d53565",
+        "verbatim_excerpt": "TLS TLSv1.3 verified CN=polymarket.com issuer=YE1 SANs=['mta-sts.polymarket.com', 'polymarket.com'] notAfter=2027-02-06T11:31:22Z",
+        "finding": "corroborates",
+        "latency_ms": 6067.34,
+        "structured": {
+          "leaf_sha256": "568e0fe83d059a70c26a17e5a3c81f1057e7a1f757dbc740c8663c1396d53565",
+          "subject": "CN=polymarket.com",
+          "subject_cn": "polymarket.com",
+          "issuer": "CN=YE1,O=Let's Encrypt,C=US",
+          "issuer_cn": "YE1",
+          "sans": [
+            "mta-sts.polymarket.com",
+            "polymarket.com"
+          ],
+          "not_before": "2026-11-08T11:31:23Z",
+          "not_after": "2027-02-06T11:31:22Z",
+          "is_expired": false,
+          "not_yet_valid": false,
+          "is_self_signed": false,
+          "hostname_matches": true,
+          "serial_number": "5abc8001c383491b2a9849c727aa4a2802f",
+          "verified": true,
+          "tls_version": "TLSv1.3",
+          "cipher": "TLS_AES_256_GCM_SHA384",
+          "latency_ms": 6067.34
+        }
+      },
+      {
+        "authority": "google_ct_log_list",
+        "url": "https://www.gstatic.com/ct/log_list/v3/log_list.json",
+        "fetched_at": "2026-12-04T01:06:00Z",
+        "http_status": 200,
+        "raw_sha256": "07fd9eeebad20f0d94b8449b926007f978db2b2313e94811de1cfc6300eb0f14",
+        "tls_leaf_sha256": "385c9429b4c8150381d8b92459b422973ccf68d2d4c58f4e9ecd7c4af5ccd351",
+        "verbatim_excerpt": "Google CT Log List v3 version=99.0 operators=11 logs=26",
+        "finding": "neutral",
+        "latency_ms": 0.0,
+        "structured": {
+          "version": "99.0",
+          "operator_count": 11,
+          "log_count": 26
+        }
+      },
+      {
+        "authority": "google_doh",
+        "url": "https://dns.google/resolve?name=polymarket.com&type=A",
+        "fetched_at": "2026-12-04T01:09:54Z",
+        "http_status": 200,
+        "raw_sha256": "958aebe7c57de8424457a80c054f0da2da419d9e95aae8003433a51edfd1f267",
+        "tls_leaf_sha256": "fd67aa456d26a858a672a42b526a52b43110c9e8ba187a8d7ecac3bbb18ccfe1",
+        "verbatim_excerpt": "Status=0 (NOERROR) AD=True A answers=['104.18.34.205', '172.64.153.51']",
+        "finding": "corroborates",
+        "latency_ms": 9668.11,
+        "structured": {
+          "domain": "polymarket.com",
+          "record_type": "A",
+          "dns_status": 0,
+          "dnssec_ad": true,
+          "answers": [
+            "104.18.34.205",
+            "172.64.153.51"
+          ],
+          "answer_count": 2
+        }
+      },
+      {
+        "authority": "http_probe",
+        "url": "https://polymarket.com/",
+        "fetched_at": "2026-12-04T01:10:05Z",
+        "http_status": 200,
+        "raw_sha256": "618088264dd0898a843a0e9d56601ba8f4fdf9f17c1e7f89bea80bc2b51fb403",
+        "tls_leaf_sha256": "568e0fe83d059a70c26a17e5a3c81f1057e7a1f757dbc740c8663c1396d53565",
+        "verbatim_excerpt": "HTTP 200 (html, 1737822B, visible=11098c) title='Polymarket | The World’s Largest Prediction Market™PolymarketPolymarketslidersslidersslidersPolymarket'",
+        "finding": "corroborates",
+        "latency_ms": 20024.98,
+        "structured": {
+          "requested_url": "https://polymarket.com/",
+          "final_url": "https://polymarket.com/",
+          "http_status": 200,
+          "redirect_count": 0,
+          "redirect_chain": [
+            "https://polymarket.com/"
+          ],
+          "content_type": "text/html; charset=utf-8",
+          "content_kind": "html",
+          "body_bytes": 1737822,
+          "visible_text_len": 11098,
+          "title": "Polymarket | The World’s Largest Prediction Market™PolymarketPolymarketslidersslidersslidersPolymarket",
+          "is_editorial": true,
+          "is_fake_200": false,
+          "trap_signals": [],
+          "reachable": true
+        }
+      },
+      {
+        "authority": "icann_rdap",
+        "url": "https://rdap.verisign.com/com/v1/domain/polymarket.com",
+        "fetched_at": "2026-12-04T01:10:03Z",
+        "http_status": 200,
+        "raw_sha256": "37bc54ec2597c7477f88a9894c674d395c69136e4f336165cec7089662912c0b",
+        "tls_leaf_sha256": "838234f672849da03c1ebdf529f480ae1933422dfea68888fff1b26ac887d2a4",
+        "verbatim_excerpt": "RDAP domain=polymarket.com registered=2003-02-04T16:40:33Z expires=2029-02-04T16:40:33Z registrar=Squarespace Domains II LLC status=['client delete prohibited', 'client transfer prohibited']",
+        "finding": "corroborates",
+        "latency_ms": 18835.2,
+        "structured": {
+          "domain": "polymarket.com",
+          "queried_host": "polymarket.com",
+          "is_parent_apex_lookup": false,
+          "registered": true,
+          "registration_date": "2003-02-04T16:40:33Z",
+          "registration_year": 2003,
+          "expiration_date": "2029-02-04T16:40:33Z",
+          "domain_age_days": 8703,
+          "registrar": "Squarespace Domains II LLC",
+          "status": [
+            "client delete prohibited",
+            "client transfer prohibited"
+          ],
+          "nameservers": [
+            "fatima.ns.cloudflare.com",
+            "logan.ns.cloudflare.com"
+          ]
+        }
+      },
+      {
+        "authority": "wayback_availability",
+        "url": "https://archive.org/wayback/available?url=https%3A%2F%2Fpolymarket.com%2F",
+        "fetched_at": "2026-12-04T01:09:57Z",
+        "http_status": 200,
+        "raw_sha256": "1ea3bcf16431298442f082398c214605e76cbd0bf7969474bad09c444623f173",
+        "tls_leaf_sha256": "5186c5ec3d3e7b93a7466222166194428b7cf889350284a6d0c840e796cb1a4d",
+        "verbatim_excerpt": "Wayback closest snapshot available=True timestamp=20261203025429 status=200",
+        "finding": "neutral",
+        "latency_ms": 12900.93,
+        "structured": {
+          "target": "https://polymarket.com/",
+          "has_snapshot": true,
+          "closest_timestamp": "20261203025429",
+          "closest_status": "200",
+          "closest_url": "http://web.archive.org/web/20261203025429/https://polymarket.com/"
+        }
+      },
+      {
+        "authority": "wayback_cdx",
+        "url": "https://web.archive.org/cdx/search/cdx?url=https%3A%2F%2Fpolymarket.com%2F&output=json&limit=-3&fastLatest=true&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest",
+        "fetched_at": "2026-12-04T01:09:57Z",
+        "http_status": 200,
+        "raw_sha256": "2808deb8cd540f98e458b2493568d29e142c3358050580a0262d5e3d90e4ba3e",
+        "tls_leaf_sha256": "5186c5ec3d3e7b93a7466222166194428b7cf889350284a6d0c840e796cb1a4d",
+        "verbatim_excerpt": "Wayback CDX snapshots=3 timestamps=['20261202192230', '20261202210150', '20261203025429']",
+        "finding": "neutral",
+        "latency_ms": 7102.28,
+        "structured": {
+          "target": "https://polymarket.com/",
+          "snapshot_count": 3,
+          "timestamps": [
+            "20261202192230",
+            "20261202210150",
+            "20261203025429"
+          ],
+          "statuses": [
+            "200",
+            "301",
+            "200"
+          ]
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "70f38c6f7857486fec6b152c807cb36bec96e584f5ecb59cba187ac8666aa8ab",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEQCIA3lgTrAUJ9218o2gdqqMHp3qV1KYt6QAEgE2A66XGy2AiAIM9SukqDPMMdhdJ1dpcWtsnkaSnqGvpBkwwbJBmTJ9A==",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677a42eb6973394f2ef7726e514f819ce6df7be63b0a961bcebe7a5726662b026f51",
+    "log_index": 4240337809,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796346611,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240337809",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiI3MGYzOGM2Zjc4NTc0ODZmZWM2YjE1MmM4MDdjYjM2YmVjOTZlNTg0ZjVlY2I1OWNiYTE4N2FjODY2NmFhOGFiIn19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FUUNJQTNsZ1RyQVVKOTIxOG8yZ2RxcU1IcDNxVjFLWXQ2UUFFZ0UyQTY2WEd5MkFpQUlNOVN1a3FEUE1NZGhkSjFkcGNXdHNua2FTbnFHdnBCa3d3YkpCbVRKOUE9PSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118433586\nQJFmnnWTOGvYHVHwxBmcGLQbdZQVd832l3z5vnKl4nQ=\n\n— rekor.sigstore.dev wNI9ajBEAiBTNgcXHim+ClmwrTsKP93VvTiWDgkLkzUSK/0yaNQ3egIgd2kS9dCgP1y1nXrYtCkLIXuY7en+OQLrfcPHNVrXhSE=\n",
+      "hashes": [
+        "ea95f37f287e4a1126c4564d7f60e2a3ee0bb0b7d5a7e224f9cfdd73d64a8128",
+        "d0cbdbe43ea6f1f288048425e53ff396299c45e4127ee3a13dd0c186852a517a",
+        "5aab7010eb45aea0e2365cf4c40cb0a625be04ca56325d522d07ae0bd8ae2e69",
+        "07b561eee35a6a2bc9bb66a3dcb4c3cdfe9078393651a235bcfdce0ed35645e8",
+        "d9ab4e55f080ab618cece15040610afe0c36700f4606d1e90065705f507c42d0",
+        "3ed3a422250bc5d77c67f7712bfce22b9dce4af4bd36b2467e391aecbc9072f0",
+        "b25bbe02f5e91773fafbca66e33f16cce4179b28d30a62f13796b4b774332c9c",
+        "bae6f5f8ffa8de315f6955e78e1ba5037260441f347c6c9e4025b46f5532e858",
+        "3df9340b53bd6a828f1bb8cb793ba1037714cc086f2e0bff603e8ebe8f69a18c",
+        "80cf7c542805ca74c26428b6553d7825b1dc2db7b5d0ffd0a2cfc888863fec5c",
+        "48b7748c31c10695d39495dbf4db6832abaaac2df23dd70f0c362601f0fcb840",
+        "b32d1779d6124d06a5457876b1697249b0b9fd809cdb7274e6fac6f7785e9fa7",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118433547,
+      "rootHash": "4091669e7593386bd81d51f0c4199c18b41b75941577cdf6977cf9be72a5e274",
+      "treeSize": 4118433586
+    },
+    "signed_entry_timestamp": "MEQCIB7LtzlhAkrfDHgqUHyGTECfs+VIlmvkgJrPvu6nmZ3nAiALipTR8wsAARsWF4K/ClE47pyKA9YHQVoqFR2mcIcDDg=="
+  }
+}

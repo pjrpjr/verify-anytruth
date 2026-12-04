@@ -1,0 +1,131 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-14BD2D21C60341BE",
+    "issued_at": "2026-12-04T00:55:07Z",
+    "input_claim": "doi:10.1021/jacsau.5c00447",
+    "claim_type": "doi",
+    "predicates": [
+      {
+        "kind": "academic_doi",
+        "doi": "10.1021/jacsau.5c00447"
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 2,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 2,
+      "independent_authorities_queried": 2,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for doi target '10.1021/jacsau.5c00447' reached CORROBORATED across 2 independent authorities (crossref, openalex) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "crossref",
+        "url": "https://api.crossref.org/works/10.1021%2Fjacsau.5c00447",
+        "fetched_at": "2026-12-04T00:55:07Z",
+        "http_status": 200,
+        "raw_sha256": "fc4876d9617a30534dec0302a19b3e363927f925760b2c837a412fa6adf57fd5",
+        "tls_leaf_sha256": "246af379fee8eb945c8260a2a15942eb79891feee11973c6761e618a42b76931",
+        "verbatim_excerpt": "Crossref title='WatCon: A Python Tool for Analysis of Conserved Water Networks Across Protein Families' years=[2025] type=journal-article retracted=False authors=['Alfie-Louise R. Brownless', 'Travis Harrison-Rawn', 'Shina C. L. Kamerlin']",
+        "finding": "corroborates",
+        "latency_ms": 3217.81,
+        "structured": {
+          "doi": "10.1021/jacsau.5c00447",
+          "title": "WatCon: A Python Tool for Analysis of Conserved Water Networks Across Protein Families",
+          "years": [
+            2025
+          ],
+          "type": "journal-article",
+          "publisher": "American Chemical Society (ACS)",
+          "is_retracted": false,
+          "retraction_detail": null,
+          "authors": [
+            "Alfie-Louise R. Brownless",
+            "Travis Harrison-Rawn",
+            "Shina C. L. Kamerlin"
+          ]
+        }
+      },
+      {
+        "authority": "openalex",
+        "url": "https://api.openalex.org/works/https://doi.org/10.1021/jacsau.5c00447",
+        "fetched_at": "2026-12-04T00:55:07Z",
+        "http_status": 200,
+        "raw_sha256": "55f9d42332fdae3ab7a8c9cc0056d4c89b63dfb21e6be10db094b4aad10f49e1",
+        "tls_leaf_sha256": "dd28cc0e8e47028cc574b450286a5064016b431831391293ac673f8464ec8b1a",
+        "verbatim_excerpt": "OpenAlex title='WatCon: A Python Tool for Analysis of Conserved Water Networks Across Protein Families' year=2025 is_retracted=False authors=['Alfie-Louise R. Brownless', 'Travis Harrison-Rawn', 'Shina Caroline Lynn Kamerlin']",
+        "finding": "corroborates",
+        "latency_ms": 3287.93,
+        "structured": {
+          "doi": "10.1021/jacsau.5c00447",
+          "openalex_id": "https://openalex.org/W4416394720",
+          "title": "WatCon: A Python Tool for Analysis of Conserved Water Networks Across Protein Families",
+          "publication_year": 2025,
+          "is_retracted": false,
+          "cited_by_count": 3,
+          "authors": [
+            "Alfie-Louise R. Brownless",
+            "Travis Harrison-Rawn",
+            "Shina Caroline Lynn Kamerlin"
+          ]
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "3b30cd354748a2d5d6664e2e2529005b5f4a8eb6dd1c3d9d3651ec6b7919d799",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEQCIAFmyQtZryhiAsilgeIZPWr5dSVv7Tbkdf19rZZ2bkQ4AiAL0Tw3txPGfRkyFMDT7DRwKwGKku5wacH7JPVJBjxaAQ==",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677ad7f37d64ceea10dda695071b8081c61ccbadf30727d7b499ee11e2ddd449f1de",
+    "log_index": 4240125957,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796345715,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240125957",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiIzYjMwY2QzNTQ3NDhhMmQ1ZDY2NjRlMmUyNTI5MDA1YjVmNGE4ZWI2ZGQxYzNkOWQzNjUxZWM2Yjc5MTlkNzk5In19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FUUNJQUZteVF0WnJ5aGlBc2lsZ2VJWlBXcjVkU1Z2N1Ria2RmMTlyWloyYmtRNEFpQUwwVHczdHhQR2ZSa3lGTURUN0RSd0t3R0trdTV3YWNIN0pQVkpCanhhQVE9PSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118221710\nESHUkImFdERFldAy8ohp1FqzSxcI22gYIM7zog8hbXw=\n\n— rekor.sigstore.dev wNI9ajBFAiBH6gC37o6lYHSTfbEFjNhVlPNM6K15yXdrnpMa+ua4ygIhANHJXa/l+8Z1z+UuU+R6X1sMEHe38sHNYdU5Flbqdh16\n",
+      "hashes": [
+        "90718f6e18210a13cd63fa5b665dbd7de10335cb03ef43ac2839d659e25aec73",
+        "7e470d1576d99fa4c433f12714d7d00f0082ecf9464917c69c2731840be193cb",
+        "c6e8dd5bbf9eaec6d642bdad1a986e445127dcd406b683baa0c1dd246665f818",
+        "1faad3f91f80d9f0e6186cd2e177e82bed961921cacc0fd1376ad0bd7e2d3305",
+        "99910307c643707a1dcd0f64c3cd7166c5197501ee700f615973c6505eafb29a",
+        "53ed99b9256a78b782b94eec1a942901eaf328d828a50defd9236b35db5141d1",
+        "0d50f4b71e26ba720837c83b3c7e6d5f4636f2f866002d107318ca3c879778cd",
+        "719fe3a23fa1eea48baa74d5aab435b1b196f6507a6a098a120f1e37ac817985",
+        "4cba198969c4045b112655e816c4b10995028f0afc3893bf816b774038385ea6",
+        "836926921622928d2e3fbbc583f883ba2f10a053ce775694564f3bad2f9ce312",
+        "f7ba4d5324e2b9c0cbec9b37a39e6a34d34ff2927bf5a2be4b17d8c0d4104c16",
+        "71cd591a53284f887d20741cfa37fb6fe0df8ffaf9abbb10d418e37fa2cba62c",
+        "0a41a3326df4bab5adef4032962e86bf6a51412804eb44102f1a5d8b1901fbf3",
+        "1b31841a4dea7846e43b4a14919532d18fe07a42d2b34347b8b30f98ea8bac33",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118221695,
+      "rootHash": "1121d490898574444595d032f28869d45ab34b1708db681820cef3a20f216d7c",
+      "treeSize": 4118221710
+    },
+    "signed_entry_timestamp": "MEUCIQC85EKDdVYUjgbOKR8AOgO362QirxrpiU7qvdu+XLdJ/AIgBzC51uECVQ9SULLNs51dmC42GepZhmh98EuOqsFUKjs="
+  }
+}

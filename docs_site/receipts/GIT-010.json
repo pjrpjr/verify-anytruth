@@ -1,0 +1,129 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-B6C8C9202E864C9F",
+    "issued_at": "2026-12-04T01:04:35Z",
+    "input_claim": "github:ethereum/go-ethereum@2348149a68f5ea60e5f6527f6c9e85e0d399a455",
+    "claim_type": "commit",
+    "predicates": [
+      {
+        "kind": "github_commit",
+        "owner": "ethereum",
+        "repo": "go-ethereum",
+        "ref": "2348149a68f5ea60e5f6527f6c9e85e0d399a455"
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 3,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 3,
+      "independent_authorities_queried": 3,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for commit target 'github:ethereum/go-ethereum@2348149a68f5ea60e5f6527f6c9e85e0d399a455' reached CORROBORATED across 3 independent authorities (github_commit_api, github_repo_api, github_web) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "github_commit_api",
+        "url": "https://api.github.com/repos/ethereum/go-ethereum/commits/2348149a68f5ea60e5f6527f6c9e85e0d399a455",
+        "fetched_at": "2026-12-04T01:04:35Z",
+        "http_status": 200,
+        "raw_sha256": "c8689b5ad1d14226fb2f7a5b4dd8af324d2f36cd4f220354825568a9ba569586",
+        "tls_leaf_sha256": "30988ded7e78994b5c3fc151977c0205cb15ee1eb247639751c5334f2b630e32",
+        "verbatim_excerpt": "GitHub commit 2348149a68f5 date=2026-12-03T13:15:24Z msg='internal/traceapi: add Parity trace RPC namespace (#35791)'",
+        "finding": "corroborates",
+        "latency_ms": 21129.4,
+        "structured": {
+          "sha": "2348149a68f5ea60e5f6527f6c9e85e0d399a455",
+          "date": "2026-12-03T13:15:24Z",
+          "message": "internal/traceapi: add Parity trace RPC namespace (#35791)"
+        }
+      },
+      {
+        "authority": "github_repo_api",
+        "url": "https://api.github.com/repos/ethereum/go-ethereum",
+        "fetched_at": "2026-12-04T01:04:35Z",
+        "http_status": 200,
+        "raw_sha256": "bcaa5e6a2bd76e07d18614d35cec84ce35ce7cda615a68ba11c74107bc684d64",
+        "tls_leaf_sha256": "30988ded7e78994b5c3fc151977c0205cb15ee1eb247639751c5334f2b630e32",
+        "verbatim_excerpt": "GitHub repo ethereum/go-ethereum default_branch=master stars=51494",
+        "finding": "corroborates",
+        "latency_ms": 29818.24,
+        "structured": {
+          "full_name": "ethereum/go-ethereum",
+          "default_branch": "master",
+          "stars": 51494,
+          "archived": false
+        }
+      },
+      {
+        "authority": "github_web",
+        "url": "https://github.com/ethereum/go-ethereum/commit/2348149a68f5ea60e5f6527f6c9e85e0d399a455",
+        "fetched_at": "2026-12-04T01:04:35Z",
+        "http_status": 200,
+        "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tls_leaf_sha256": "7dc4d85cf1e310971225bc9a9257679043a243d70a3cc2a91cc5d389892c2776",
+        "verbatim_excerpt": "GitHub web HTTP 200 verified https://github.com/ethereum/go-ethereum/commit/2348149a68f5ea60e5f6527f6c9e85e0d399a455",
+        "finding": "corroborates",
+        "latency_ms": 18241.88,
+        "structured": {
+          "url": "https://github.com/ethereum/go-ethereum/commit/2348149a68f5ea60e5f6527f6c9e85e0d399a455",
+          "http_status": 200
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "b85f16bec1373b8721613f682b9f59ffc74a18f8cdebdc6346d2334464ebc510",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEUCIQD/90BLrXL8d0nGjHQnfi2SnZw//AcDEoD5WBPVUU7sbwIgehnPmMAJik2CWPFd75hWb1BRAodOA+4yxY9A0BTmjvc=",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677a606ce1cabcf94b5c7d46e5c1dbde3b51d444493a76591cd1735e4db9a99231d5",
+    "log_index": 4240269630,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796346306,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240269630",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiJiODVmMTZiZWMxMzczYjg3MjE2MTNmNjgyYjlmNTlmZmM3NGExOGY4Y2RlYmRjNjM0NmQyMzM0NDY0ZWJjNTEwIn19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FVUNJUUQvOTBCTHJYTDhkMG5HakhRbmZpMlNuWncvL0FjREVvRDVXQlBWVVU3c2J3SWdlaG5QbU1BSmlrMkNXUEZkNzVoV2IxQlJBb2RPQSs0eXhZOUEwQlRtanZjPSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118365469\nw0mKPhbCaOYM9ZqVOm/E5P035vC6z3DO2n+8TjZ99bY=\n\n— rekor.sigstore.dev wNI9ajBFAiEAlAgDO09aj92YnkFaxZZrP/4BBQ9b71vQ1SovGI7kL/gCIFFtjSQZlsWWwY+ZV7gw+xTrkpx+dOqgtYPJodn4wPl8\n",
+      "hashes": [
+        "b9368e33fcf610014b4e560db7b86a2ab24293ef5af850c90a8226e877cad57e",
+        "95eb59c4940627483f4b784f358dee4c9d021b6221c2c51f44234a191b89d14f",
+        "188130a7a1fc0d0156df7ac304ba68b80c7a5b469bb2ff39214f1b6993010ce2",
+        "8949ea76ae787fbd6cba4ad02dac66b1f5a196b01c63098bb29ced06494e9250",
+        "690a92088ae7e6aee268ac562cabda2a773b43997f9cc811026d0a6567a63674",
+        "409be5ee29bde3d1f7b931f4e7a312d5c6a9a271aa7c068fa232d99600ed6130",
+        "1b4e9b7183c1acba4069270fc387f64754b2c3b049e97509553f13d3a4c2d3e5",
+        "1d13831db06700cc40c7ec9be34144d74412ab6ff30aaf929222d5d9bf5c8386",
+        "b05a0336c31a664c1ae588c98ea00ffb338fc5190c8accd5827d151232ad6e1c",
+        "7d612545397f6d9d7eb847a3923505fa3e3dd61253c03383b705bfdcae847029",
+        "c75f62ced985fde2597d42d9a371ece7655af920fa34cb3a7b794cdd88e02af9",
+        "6a8015732f0b478f4b3b566d061dc7672a826d437a6f02441a7d3091e04d9702",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118365368,
+      "rootHash": "c3498a3e16c268e60cf59a953a6fc4e4fd37e6f0bacf70ceda7fbc4e367df5b6",
+      "treeSize": 4118365469
+    },
+    "signed_entry_timestamp": "MEUCIQDeNoZNYg96qNUgMqy9UlKAqyLTFBgkHqpXcYGHYPqDMgIgOqp+0k/q87B+ktOvgDjC5BsPdhh7WDTJVjtrKtM0168="
+  }
+}

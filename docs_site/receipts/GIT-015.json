@@ -1,0 +1,128 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-A85A27F9927D4852",
+    "issued_at": "2026-12-04T01:05:19Z",
+    "input_claim": "github:modelcontextprotocol/typescript-sdk@5ee54ee30ddc00a914a3d981880f87fdce0e6246",
+    "claim_type": "commit",
+    "predicates": [
+      {
+        "kind": "github_commit",
+        "owner": "modelcontextprotocol",
+        "repo": "typescript-sdk",
+        "ref": "5ee54ee30ddc00a914a3d981880f87fdce0e6246"
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 3,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 3,
+      "independent_authorities_queried": 3,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for commit target 'github:modelcontextprotocol/typescript-sdk@5ee54ee30ddc00a914a3d981880f87fdce0e6246' reached CORROBORATED across 3 independent authorities (github_commit_api, github_repo_api, github_web) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "github_commit_api",
+        "url": "https://api.github.com/repos/modelcontextprotocol/typescript-sdk/commits/5ee54ee30ddc00a914a3d981880f87fdce0e6246",
+        "fetched_at": "2026-12-04T01:05:19Z",
+        "http_status": 200,
+        "raw_sha256": "98fddd5fd40df41a7dc67176d5b666b1d464a6dd73497811a106def8a9841bc4",
+        "tls_leaf_sha256": "30988ded7e78994b5c3fc151977c0205cb15ee1eb247639751c5334f2b630e32",
+        "verbatim_excerpt": "GitHub commit 5ee54ee30ddc date=2026-11-18T17:31:43Z msg='feat(server): send structuredContent as JSON text when a tool omits content (#3153)'",
+        "finding": "corroborates",
+        "latency_ms": 8763.58,
+        "structured": {
+          "sha": "5ee54ee30ddc00a914a3d981880f87fdce0e6246",
+          "date": "2026-11-18T17:31:43Z",
+          "message": "feat(server): send structuredContent as JSON text when a tool omits content (#3153)"
+        }
+      },
+      {
+        "authority": "github_repo_api",
+        "url": "https://api.github.com/repos/modelcontextprotocol/typescript-sdk",
+        "fetched_at": "2026-12-04T01:05:19Z",
+        "http_status": 200,
+        "raw_sha256": "e6a6a42b3f716dc81007a7e2b8537ccc45fdfa1d70113202c9d4a8bebbea7858",
+        "tls_leaf_sha256": "30988ded7e78994b5c3fc151977c0205cb15ee1eb247639751c5334f2b630e32",
+        "verbatim_excerpt": "GitHub repo modelcontextprotocol/typescript-sdk default_branch=main stars=13862",
+        "finding": "corroborates",
+        "latency_ms": 8641.79,
+        "structured": {
+          "full_name": "modelcontextprotocol/typescript-sdk",
+          "default_branch": "main",
+          "stars": 13862,
+          "archived": false
+        }
+      },
+      {
+        "authority": "github_web",
+        "url": "https://github.com/modelcontextprotocol/typescript-sdk/commit/5ee54ee30ddc00a914a3d981880f87fdce0e6246",
+        "fetched_at": "2026-12-04T01:05:19Z",
+        "http_status": 200,
+        "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tls_leaf_sha256": "7dc4d85cf1e310971225bc9a9257679043a243d70a3cc2a91cc5d389892c2776",
+        "verbatim_excerpt": "GitHub web HTTP 200 verified https://github.com/modelcontextprotocol/typescript-sdk/commit/5ee54ee30ddc00a914a3d981880f87fdce0e6246",
+        "finding": "corroborates",
+        "latency_ms": 12946.83,
+        "structured": {
+          "url": "https://github.com/modelcontextprotocol/typescript-sdk/commit/5ee54ee30ddc00a914a3d981880f87fdce0e6246",
+          "http_status": 200
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "5a8c9789c33979d80f006f71a8f5fdda121e8a8cf54abe215927ffd4baf45efb",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEQCIFFPEGzjoYqkxULEjMpT4bWEbJX5qs8xIJN+84cftuOYAiBlQvsQCnNajjToVj7UYhlkoKF0CBDDHNWTOvZJiKt/rw==",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677a97d7f856847bad1a778b9fb6cb7fc9066d8c0c10c16df6a7d50145234c36bba4",
+    "log_index": 4240281422,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796346338,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240281422",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiI1YThjOTc4OWMzMzk3OWQ4MGYwMDZmNzFhOGY1ZmRkYTEyMWU4YThjZjU0YWJlMjE1OTI3ZmZkNGJhZjQ1ZWZiIn19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FUUNJRkZQRUd6am9ZcWt4VUxFak1wVDRiV0ViSlg1cXM4eElKTis4NGNmdHVPWUFpQmxRdnNRQ25OYWpqVG9WajdVWWhsa29LRjBDQkRESE5XVE92WkppS3Qvcnc9PSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118377165\nmc4VTWEahaHvxr3w+adoKEH0Y38k/snhmxDiIyWxrBM=\n\n— rekor.sigstore.dev wNI9ajBFAiBm/i9LC08iRGEaUhso9wtNoZo1hHLmnEnGraQGEXwmmQIhALPpy6wRwc7lLXge8kIlCXvDsIoov/FUT3Mef+vkrQc4\n",
+      "hashes": [
+        "74e0402928bb7b4791902bdd21fd1b11ec1c2f0c47e2d28076b42ddbc16bfe43",
+        "2b0e4229b2f10d22d0aca8c4cb96c5383779c9640a03c96cbb00565b06268f8e",
+        "9be0c612a9ab73d78257a21ecfbbf0b40f43684d1a4eef7fb96fb94bd4f77312",
+        "14c75ccab5163deb7e0df86babd271d888a88d4cdd81490148d8237f0e64542e",
+        "6ce3a4728013b4cbf3936a69c6d7ac73b805a12dbad23419d4ae1d0bb505ef72",
+        "8a0c75c3fa8de7e1d90cd2febc792f3d73890bc847b1699c39aa2911e40e93a4",
+        "6fed2d1f62f8f6972b78ae805a66b14bf1309a1d63bbb7723ac10749962d6ed1",
+        "cab26980abc3956b0e0218c12e325dfe3406c49d0387d681b592996faf942abb",
+        "d5942aae5b1753e875f96d84cb44d16878b329e742de0187cddaeacd9f481efa",
+        "c75f62ced985fde2597d42d9a371ece7655af920fa34cb3a7b794cdd88e02af9",
+        "6a8015732f0b478f4b3b566d061dc7672a826d437a6f02441a7d3091e04d9702",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118377160,
+      "rootHash": "99ce154d611a85a1efc6bdf0f9a7682841f4637f24fec9e19b10e22325b1ac13",
+      "treeSize": 4118377165
+    },
+    "signed_entry_timestamp": "MEQCIE2WyhZk3MQ6HoWNdndbVoNq2yMoiyVU6BEs5MGBcY6oAiBho8rHIQD9lrcHXQtPbpKBz8ooPw+c9R6ViZvQ67Aa/A=="
+  }
+}

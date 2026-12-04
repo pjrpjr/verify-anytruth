@@ -1,0 +1,128 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-8529CAED49094053",
+    "issued_at": "2026-12-04T01:03:58Z",
+    "input_claim": "github:DaveGamble/cJSON@6d9f2443ab071f86e5d9b43025a40929ec41c46c",
+    "claim_type": "commit",
+    "predicates": [
+      {
+        "kind": "github_commit",
+        "owner": "DaveGamble",
+        "repo": "cJSON",
+        "ref": "6d9f2443ab071f86e5d9b43025a40929ec41c46c"
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 3,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 3,
+      "independent_authorities_queried": 3,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for commit target 'github:DaveGamble/cJSON@6d9f2443ab071f86e5d9b43025a40929ec41c46c' reached CORROBORATED across 3 independent authorities (github_commit_api, github_repo_api, github_web) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "github_commit_api",
+        "url": "https://api.github.com/repos/DaveGamble/cJSON/commits/6d9f2443ab071f86e5d9b43025a40929ec41c46c",
+        "fetched_at": "2026-12-04T01:03:58Z",
+        "http_status": 200,
+        "raw_sha256": "ce141303ab8d2e987976cb40f5ce89411999e2cc408b6179aa8dffa5e8527bb2",
+        "tls_leaf_sha256": "30988ded7e78994b5c3fc151977c0205cb15ee1eb247639751c5334f2b630e32",
+        "verbatim_excerpt": "GitHub commit 6d9f2443ab07 date=2026-09-16T01:55:35Z msg='Fix: heap-use-after-free in merge_patch when patch is subtree of target (#1065)'",
+        "finding": "corroborates",
+        "latency_ms": 12054.99,
+        "structured": {
+          "sha": "6d9f2443ab071f86e5d9b43025a40929ec41c46c",
+          "date": "2026-09-16T01:55:35Z",
+          "message": "Fix: heap-use-after-free in merge_patch when patch is subtree of target (#1065)"
+        }
+      },
+      {
+        "authority": "github_repo_api",
+        "url": "https://api.github.com/repos/DaveGamble/cJSON",
+        "fetched_at": "2026-12-04T01:03:58Z",
+        "http_status": 200,
+        "raw_sha256": "1af578cc5b3f62ccc8e5d92c1e5389b518e35b80a1f8b688a496fa53641c6e95",
+        "tls_leaf_sha256": "30988ded7e78994b5c3fc151977c0205cb15ee1eb247639751c5334f2b630e32",
+        "verbatim_excerpt": "GitHub repo DaveGamble/cJSON default_branch=master stars=13119",
+        "finding": "corroborates",
+        "latency_ms": 5948.4,
+        "structured": {
+          "full_name": "DaveGamble/cJSON",
+          "default_branch": "master",
+          "stars": 13119,
+          "archived": false
+        }
+      },
+      {
+        "authority": "github_web",
+        "url": "https://github.com/DaveGamble/cJSON/commit/6d9f2443ab071f86e5d9b43025a40929ec41c46c",
+        "fetched_at": "2026-12-04T01:03:58Z",
+        "http_status": 200,
+        "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tls_leaf_sha256": "7dc4d85cf1e310971225bc9a9257679043a243d70a3cc2a91cc5d389892c2776",
+        "verbatim_excerpt": "GitHub web HTTP 200 verified https://github.com/DaveGamble/cJSON/commit/6d9f2443ab071f86e5d9b43025a40929ec41c46c",
+        "finding": "corroborates",
+        "latency_ms": 9951.2,
+        "structured": {
+          "url": "https://github.com/DaveGamble/cJSON/commit/6d9f2443ab071f86e5d9b43025a40929ec41c46c",
+          "http_status": 200
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "c1470e5522695ac1428f2be26a07d5459c7b64d2197bbb3457f0af0e81016755",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEUCIQDjyUVuF0n+/pjB4KefDxebRKdReNhQ0gj7RR5SBZ/6ewIgIHMpFG73ZXRTMGYwawK6XUqAzLNayBl04YWLS62rzAs=",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677a2da9e93d14315c06c937d9bb1734439c0ce22e9cbef1ed6cd1367f86fa97a6b9",
+    "log_index": 4240261103,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796346267,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240261103",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiJjMTQ3MGU1NTIyNjk1YWMxNDI4ZjJiZTI2YTA3ZDU0NTljN2I2NGQyMTk3YmJiMzQ1N2YwYWYwZTgxMDE2NzU1In19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FVUNJUURqeVVWdUYwbisvcGpCNEtlZkR4ZWJSS2RSZU5oUTBnajdSUjVTQlovNmV3SWdJSE1wRkc3M1pYUlRNR1l3YXdLNlhVcUF6TE5heUJsMDRZV0xTNjJyekFzPSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118356855\nhzQS3+1oCiNG63//VKPN9voXsUJ0iGQSLHesnL1xDX8=\n\n— rekor.sigstore.dev wNI9ajBEAiBzvXh0wC7pmClDChTLmWeEHX1zSZPRcvIvcJ4tv20a5wIge83PzsJ5vXe4VXcc2P6OxQyl4dAVMK0jKoONuYYIR3U=\n",
+      "hashes": [
+        "507c6eeefda4e03c1d1480d7b7fff3a385b0ec8ec234e382db1148038f8fd2dd",
+        "f70d78e35f7d54db334b664cbe18fcf4ec143a95a75e224a2adda7c30f698883",
+        "238fd0b9159a1374906291ed81acae2981754dbf8d002ad56f9160003180c090",
+        "1b8fe52064063e214666b547ce7bc8648f56318697e48bbb05d4bdb434b929ca",
+        "f3a9a051b6ea29a89c960d5fa28e2f7a80a5884c0cb2c622cfb62a9a53eb2e95",
+        "6afcd025dbcbefea07a7ddf102a9722e8a12ec3bb04a6d0f3ab832b113bea426",
+        "a69ad872eb5146d569ec27c6abd85372ec021b6982dc5bf395aae1a859369d80",
+        "f0bcbc05f68b749dbf8b9891c15c97ec8c32694e9a2b41e3e8884f04e67ddc54",
+        "3ce36f5db688b776e8bc23419c35506a6aeb8a11eabf758fd503a61fb6ee11a6",
+        "5926d2a27289922bf8e30008bf4da58a590da231606c45b16f91cc29fd82e556",
+        "6a8015732f0b478f4b3b566d061dc7672a826d437a6f02441a7d3091e04d9702",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118356841,
+      "rootHash": "873412dfed680a2346eb7fff54a3cdf6fa17b142748864122c77ac9cbd710d7f",
+      "treeSize": 4118356855
+    },
+    "signed_entry_timestamp": "MEYCIQCBDKmxHhaQcj3CHXrf+cJXqDik8ieWXyZB9qgwokO89AIhANK/eUnCT4DNjRhDhtNukERZZbbS75/fIv3rC+9UtI38"
+  }
+}

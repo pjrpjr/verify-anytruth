@@ -1,0 +1,341 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-EE2DCAFDF97944A6",
+    "issued_at": "2026-12-04T01:14:37Z",
+    "input_claim": "crates.io",
+    "claim_type": "domain",
+    "predicates": [
+      {
+        "kind": "domain_dns",
+        "domain": "crates.io"
+      },
+      {
+        "kind": "domain_rdap",
+        "domain": "crates.io"
+      },
+      {
+        "kind": "domain_ct",
+        "domain": "crates.io"
+      },
+      {
+        "kind": "wayback",
+        "url": "https://crates.io/",
+        "domain": "crates.io"
+      },
+      {
+        "kind": "direct_tls",
+        "host": "crates.io",
+        "port": 443
+      },
+      {
+        "kind": "http_probe",
+        "url": "https://crates.io/",
+        "host": "crates.io",
+        "scheme": "https"
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 4,
+    "contradictions": [
+      {
+        "code": "HTTP_STATUS_404",
+        "authority": "http_probe",
+        "field": "http.status",
+        "claimed": "HTTP 2xx resource at https://crates.io/",
+        "observed": "HTTP 404",
+        "detail": "Live HTTP probe to https://crates.io/ returned status code HTTP 404.",
+        "is_trap": false
+      }
+    ],
+    "verdict_tier": "CONTRADICTED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 4,
+      "independent_authorities_queried": 10,
+      "contradiction_count": 1,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for domain target 'crates.io' returned CONTRADICTED based on authoritative record mismatch/absence [HTTP_STATUS_404] (reachable=True, corroborated_sources=4).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "certspotter_ct",
+        "url": "https://api.certspotter.com/v1/issuances?domain=crates.io&include_subdomains=false&expand=dns_names&expand=issuer",
+        "fetched_at": "2026-12-04T01:14:37Z",
+        "http_status": 200,
+        "raw_sha256": "01456cb3ec091f70b86c489dba447133f4b3b22d12d823ee70124eb6282a678f",
+        "tls_leaf_sha256": "8fae1268226b46d088115798c1b976a5304dc6d2ee2cc8c7a063b7c585a534fa",
+        "verbatim_excerpt": "Certspotter CT issuances=3 for crates.io exact_match=True issuers=['Amazon Trust Services', 'GlobalSign']",
+        "finding": "corroborates",
+        "latency_ms": 7249.19,
+        "structured": {
+          "domain": "crates.io",
+          "is_subdomain": false,
+          "exact_fqdn_in_ct": true,
+          "certificate_count": 3,
+          "sample_issuers": [
+            "Amazon Trust Services",
+            "GlobalSign"
+          ],
+          "dns_names": [
+            "cloudfront-app.crates.io",
+            "cloudfront-index.crates.io",
+            "cloudfront-static.crates.io",
+            "crates.io",
+            "fastly-app.crates.io",
+            "index.crates.io",
+            "static.crates.io"
+          ]
+        }
+      },
+      {
+        "authority": "cloudflare_doh",
+        "url": "https://cloudflare-dns.com/dns-query?name=crates.io&type=A",
+        "fetched_at": "2026-12-04T01:14:29Z",
+        "http_status": 200,
+        "raw_sha256": "4b0eb5d6cb851cd743ff4e009fb23e990f54c4f69fc77ceb99af7b95d9931db6",
+        "tls_leaf_sha256": "e3b02826789d653d224d3edacbe4e877cb7286fc4c922672f6226741ca57ad65",
+        "verbatim_excerpt": "Status=0 (NOERROR) AD=False A answers=['151.101.194.137', '151.101.130.137', '151.101.66.137', '151.101.2.137']",
+        "finding": "corroborates",
+        "latency_ms": 8428.99,
+        "structured": {
+          "domain": "crates.io",
+          "record_type": "A",
+          "dns_status": 0,
+          "dnssec_ad": false,
+          "answers": [
+            "151.101.194.137",
+            "151.101.130.137",
+            "151.101.66.137",
+            "151.101.2.137"
+          ],
+          "answer_count": 4
+        }
+      },
+      {
+        "authority": "crt_sh",
+        "url": "https://crt.sh/?q=crates.io&output=json",
+        "fetched_at": "2026-12-04T01:14:30Z",
+        "http_status": null,
+        "raw_sha256": "ea300f38970a44558575bd849aef738d33fdc608fd54a2ec57c54606e4ba74dc",
+        "tls_leaf_sha256": null,
+        "verbatim_excerpt": "ConnectTimeout:",
+        "finding": "error",
+        "latency_ms": 10007.2,
+        "structured": {
+          "error": "ConnectTimeout: "
+        }
+      },
+      {
+        "authority": "direct_tls",
+        "url": "tls://crates.io:443",
+        "fetched_at": "2026-12-04T01:14:29Z",
+        "http_status": null,
+        "raw_sha256": "cc59f1a65dcc59d3cbfd5603f3571bcda705e15b58805f9ba110a911bda796d1",
+        "tls_leaf_sha256": "cc59f1a65dcc59d3cbfd5603f3571bcda705e15b58805f9ba110a911bda796d1",
+        "verbatim_excerpt": "TLS TLSv1.3 verified CN=crates.io issuer=GlobalSign Atlas R3 DV TLS CA 2025 Q4 SANs=['crates.io', 'fastly-app.crates.io'] notAfter=2027-02-16T15:26:58Z",
+        "finding": "corroborates",
+        "latency_ms": 8446.12,
+        "structured": {
+          "leaf_sha256": "cc59f1a65dcc59d3cbfd5603f3571bcda705e15b58805f9ba110a911bda796d1",
+          "subject": "CN=crates.io",
+          "subject_cn": "crates.io",
+          "issuer": "CN=GlobalSign Atlas R3 DV TLS CA 2025 Q4,O=GlobalSign nv-sa,C=BE",
+          "issuer_cn": "GlobalSign Atlas R3 DV TLS CA 2025 Q4",
+          "sans": [
+            "crates.io",
+            "fastly-app.crates.io"
+          ],
+          "not_before": "2026-01-15T15:26:59Z",
+          "not_after": "2027-02-16T15:26:58Z",
+          "is_expired": false,
+          "not_yet_valid": false,
+          "is_self_signed": false,
+          "hostname_matches": true,
+          "serial_number": "1d788cf3b37283afc27ea8cd307f92e",
+          "verified": true,
+          "tls_version": "TLSv1.3",
+          "cipher": "TLS_AES_128_GCM_SHA256",
+          "latency_ms": 8446.12
+        }
+      },
+      {
+        "authority": "google_ct_log_list",
+        "url": "https://www.gstatic.com/ct/log_list/v3/log_list.json",
+        "fetched_at": "2026-12-04T01:14:15Z",
+        "http_status": 200,
+        "raw_sha256": "07fd9eeebad20f0d94b8449b926007f978db2b2313e94811de1cfc6300eb0f14",
+        "tls_leaf_sha256": "385c9429b4c8150381d8b92459b422973ccf68d2d4c58f4e9ecd7c4af5ccd351",
+        "verbatim_excerpt": "Google CT Log List v3 version=99.0 operators=11 logs=26",
+        "finding": "neutral",
+        "latency_ms": 0.0,
+        "structured": {
+          "version": "99.0",
+          "operator_count": 11,
+          "log_count": 26
+        }
+      },
+      {
+        "authority": "google_doh",
+        "url": "https://dns.google/resolve?name=crates.io&type=A",
+        "fetched_at": "2026-12-04T01:14:22Z",
+        "http_status": 200,
+        "raw_sha256": "97ac56da93f06e36466f5361856b137842318acda52904cc381965ea2f9fd4e6",
+        "tls_leaf_sha256": "fd67aa456d26a858a672a42b526a52b43110c9e8ba187a8d7ecac3bbb18ccfe1",
+        "verbatim_excerpt": "Status=0 (NOERROR) AD=False A answers=['151.101.130.137', '151.101.2.137', '151.101.66.137', '151.101.194.137']",
+        "finding": "corroborates",
+        "latency_ms": 1970.91,
+        "structured": {
+          "domain": "crates.io",
+          "record_type": "A",
+          "dns_status": 0,
+          "dnssec_ad": false,
+          "answers": [
+            "151.101.130.137",
+            "151.101.2.137",
+            "151.101.66.137",
+            "151.101.194.137"
+          ],
+          "answer_count": 4
+        }
+      },
+      {
+        "authority": "http_probe",
+        "url": "https://crates.io/",
+        "fetched_at": "2026-12-04T01:14:22Z",
+        "http_status": 404,
+        "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tls_leaf_sha256": "cc59f1a65dcc59d3cbfd5603f3571bcda705e15b58805f9ba110a911bda796d1",
+        "verbatim_excerpt": "HTTP 404 final_url=https://crates.io/",
+        "finding": "contradicts",
+        "latency_ms": 1774.98,
+        "structured": {
+          "requested_url": "https://crates.io/",
+          "final_url": "https://crates.io/",
+          "http_status": 404,
+          "redirect_count": 0,
+          "redirect_chain": [
+            "https://crates.io/"
+          ],
+          "content_type": null,
+          "content_kind": "non_2xx",
+          "body_bytes": 0,
+          "visible_text_len": 0,
+          "title": "",
+          "is_editorial": false,
+          "is_fake_200": false,
+          "trap_signals": [],
+          "reachable": true
+        }
+      },
+      {
+        "authority": "icann_rdap",
+        "url": "https://rdap.org/domain/crates.io",
+        "fetched_at": "2026-12-04T01:14:24Z",
+        "http_status": 404,
+        "raw_sha256": "d0c3b1e47dc26d893e10380845ab877cfd11d34bb98fa44c8798c5c79abac0d9",
+        "tls_leaf_sha256": "6a021c1dc33499a262d9f2774f7ea575c7bc822746eea9734ce79e6fffae863d",
+        "verbatim_excerpt": "No IANA-bootstrapped authoritative RDAP server for .io (fallback https://rdap.org/ returned HTTP 404)",
+        "finding": "neutral",
+        "latency_ms": 3329.61,
+        "structured": {
+          "domain": "crates.io",
+          "tld": "io",
+          "iana_rdap_supported": false,
+          "rdap_base": "https://rdap.org/"
+        }
+      },
+      {
+        "authority": "wayback_availability",
+        "url": "https://archive.org/wayback/available?url=https%3A%2F%2Fcrates.io%2F",
+        "fetched_at": "2026-12-04T01:14:31Z",
+        "http_status": 200,
+        "raw_sha256": "341fc2fc3210aff1dbb19f7956589b925746311dcb17a08a084180ab95c6b014",
+        "tls_leaf_sha256": "5186c5ec3d3e7b93a7466222166194428b7cf889350284a6d0c840e796cb1a4d",
+        "verbatim_excerpt": "Wayback closest snapshot available=True timestamp=20261203113809 status=200",
+        "finding": "neutral",
+        "latency_ms": 10808.46,
+        "structured": {
+          "target": "https://crates.io/",
+          "has_snapshot": true,
+          "closest_timestamp": "20261203113809",
+          "closest_status": "200",
+          "closest_url": "http://web.archive.org/web/20261203113809/https://crates.io/"
+        }
+      },
+      {
+        "authority": "wayback_cdx",
+        "url": "https://web.archive.org/cdx/search/cdx?url=https%3A%2F%2Fcrates.io%2F&output=json&limit=-3&fastLatest=true&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest",
+        "fetched_at": "2026-12-04T01:14:31Z",
+        "http_status": 200,
+        "raw_sha256": "c57b1a720dc578c48d50bfe1b855b2575066e3f3a5779ce85e7607be8f5352d8",
+        "tls_leaf_sha256": "5186c5ec3d3e7b93a7466222166194428b7cf889350284a6d0c840e796cb1a4d",
+        "verbatim_excerpt": "Wayback CDX snapshots=3 timestamps=['20261202110332', '20261202154634', '20261203113809']",
+        "finding": "neutral",
+        "latency_ms": 8015.73,
+        "structured": {
+          "target": "https://crates.io/",
+          "snapshot_count": 3,
+          "timestamps": [
+            "20261202110332",
+            "20261202154634",
+            "20261203113809"
+          ],
+          "statuses": [
+            "200",
+            "404",
+            "200"
+          ]
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "df9b7112d6a38bce42989869cc808c18bc1a91fed8fc729ff657e89ee4a81a8a",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEUCIHxRspYZ+ybQ7do8vx+zc1P/Xxe1vxY6v6P1e8CptE7KAiEAzzedzKIZE+HgZ0u5tXpIGveIKES9BsEdj+SegXhJWkI=",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677abe93aa9e5d2ece33ff3a74b11ad604251374b7fb0ec7b63a0d00e5c0469ca204",
+    "log_index": 4240399896,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796346884,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240399896",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiJkZjliNzExMmQ2YTM4YmNlNDI5ODk4NjljYzgwOGMxOGJjMWE5MWZlZDhmYzcyOWZmNjU3ZTg5ZWU0YTgxYThhIn19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FVUNJSHhSc3BZWit5YlE3ZG84dngremMxUC9YeGUxdnhZNnY2UDFlOENwdEU3S0FpRUF6emVkektJWkUrSGdaMHU1dFhwSUd2ZUlLRVM5QnNFZGorU2VnWGhKV2tJPSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118495644\nxA3rF8MaFLCagF9uQcHFqeoDsoZ4OgvabkAr5DsW8hg=\n\n— rekor.sigstore.dev wNI9ajBGAiEAm7BNghMiuCF4jqfnzYWd8J3ax9sarTTS3lv3eyWunqECIQC/fhTGdqjwYB7g/2EOntU0TGhXMAV1PRuAOu3PMa/Dbg==\n",
+      "hashes": [
+        "b4d4fb0abb880b23675e57580af5ae711ef5dfdc2de7f217761aee43801dbd9d",
+        "d22b73675283fd1b864be3ff918edcbee43977c3bf139b2b550bffefe77ead63",
+        "6aa61a1219156812a7ecf4055d59f71c9c2bedc066eda2c888cecbe86b50879a",
+        "4f6323c75319c54afdb75312ddd6e26b36bb3d9a375471f2156a05bf5572cf1d",
+        "f22377bc80e4cdc16f7a2728b46b7eff9d81174de9e45d14f7aaf3dd18be6583",
+        "8325d1457db4ad98b6fb8f3e76824ce665197fccadfedb123dffffa859fd9dcf",
+        "f68a15d4e728a8091b1e43838aae05dda5fbad26c65df946f8c4d5e87ac433cf",
+        "9585c3a77e562a84b530dc03eb166bb882171bb6480af9b4ff75dabdb5b4a906",
+        "e29cab2a3cdca5e07bbe84edff40fdd8ec6cbd8e2d25f56efed5a58009a75e04",
+        "b32d1779d6124d06a5457876b1697249b0b9fd809cdb7274e6fac6f7785e9fa7",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118495634,
+      "rootHash": "c40deb17c31a14b09a805f6e41c1c5a9ea03b286783a0bda6e402be43b16f218",
+      "treeSize": 4118495644
+    },
+    "signed_entry_timestamp": "MEYCIQC+hSOByJyFIBbbFVnpqOoHhEmK18LJ8DsY74j32aIHZQIhALuOxQNqx3XPczwDS6YTLNZZEynbw5Z1MFq22IeBixQg"
+  }
+}

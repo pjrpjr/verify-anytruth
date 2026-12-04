@@ -1,0 +1,152 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-2A9B3046C4974375",
+    "issued_at": "2026-12-04T00:57:02Z",
+    "input_claim": "sec:META FY2025 revenue 200966000000",
+    "claim_type": "sec_claim",
+    "predicates": [
+      {
+        "kind": "sec_filing",
+        "ticker": "META",
+        "cik": null,
+        "fiscal_year": 2025,
+        "metric": "revenue",
+        "claimed_value": 200966000000.0
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 2,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 2,
+      "independent_authorities_queried": 3,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for sec_claim target 'META' reached CORROBORATED across 2 independent authorities (sec_edgar_submissions, sec_edgar_xbrl) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "sec_edgar_submissions",
+        "url": "https://data.sec.gov/submissions/CIK0001326801.json",
+        "fetched_at": "2026-12-04T00:57:02Z",
+        "http_status": 200,
+        "raw_sha256": "2591c3bdedd544c7075b44231fa4fb5bc3401b47c4a995c97e176967fc073d62",
+        "tls_leaf_sha256": "3608e7061392ac1b3a13b9f4f782f0412c8b047411791def96cd8b6213dd871f",
+        "verbatim_excerpt": "SEC EDGAR entity=Meta Platforms, Inc. CIK0001326801 tickers=['META', 'METAM'] latest_10K=['2026-01-29']",
+        "finding": "corroborates",
+        "latency_ms": 765.66,
+        "structured": {
+          "cik10": "0001326801",
+          "name": "Meta Platforms, Inc.",
+          "tickers": [
+            "META",
+            "METAM"
+          ],
+          "sic": "7370",
+          "sic_description": "Services-Computer Programming, Data Processing, Etc.",
+          "recent_annual_filings": [
+            "2026-01-29",
+            "2025-01-30"
+          ]
+        }
+      },
+      {
+        "authority": "sec_edgar_tickers",
+        "url": "https://www.sec.gov/files/company_tickers.json",
+        "fetched_at": "2026-12-04T00:56:42Z",
+        "http_status": 200,
+        "raw_sha256": "fe885ef5c35775914e6f363d0f5008971608a07572d48d4c0eeee6d474e6f87a",
+        "tls_leaf_sha256": "2ffc96e50db9080c3250ff7d16d0a275f8f1c3ab870c828862f0e48e2f42defe",
+        "verbatim_excerpt": "SEC ticker META -> CIK0001326801 (Meta Platforms, Inc.)",
+        "finding": "neutral",
+        "latency_ms": 0.0,
+        "structured": {
+          "ticker": "META",
+          "cik10": "0001326801",
+          "title": "Meta Platforms, Inc.",
+          "found": true
+        }
+      },
+      {
+        "authority": "sec_edgar_xbrl",
+        "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001326801.json",
+        "fetched_at": "2026-12-04T00:57:02Z",
+        "http_status": 200,
+        "raw_sha256": "f8e539cea9d363752df2f9bb33078c19ae897ff7f34d49fe4d9a732d032b94f7",
+        "tls_leaf_sha256": "3608e7061392ac1b3a13b9f4f782f0412c8b047411791def96cd8b6213dd871f",
+        "verbatim_excerpt": "SEC XBRL corroborated Meta Platforms, Inc. RevenueFromContractWithCustomerExcludingAssessedTax=200,966,000,000 USD (end=2025-12-31, form=10-K, filed=2026-01-29)",
+        "finding": "corroborates",
+        "latency_ms": 816.65,
+        "structured": {
+          "cik10": "0001326801",
+          "entity_name": "Meta Platforms, Inc.",
+          "metric": "revenue",
+          "fiscal_year": 2025,
+          "xbrl_tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+          "observed_value_usd": 200966000000.0,
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "form": "10-K",
+          "filed": "2026-01-29",
+          "accession": "0001628280-26-003942",
+          "claimed_value_usd": 200966000000.0,
+          "relative_diff": 0.0
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "cddb7b9163cee02b6aadca9d41379f8365c0b9d019f049f6e750414f79edbe59",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEYCIQDvxUtS3dujcILdRiNksbQZVp1Icl0amsQlxq+6zHNEnAIhALidO8D9dEO5eUN17HhpUly/BgfYsXc7VJbR4jrlRAnH",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677a7aeb527ac8b389c2a79933347b441a9a58a75ffcb8ee6eb0354c8be5d29a032f",
+    "log_index": 4240178420,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796345874,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240178420",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiJjZGRiN2I5MTYzY2VlMDJiNmFhZGNhOWQ0MTM3OWY4MzY1YzBiOWQwMTlmMDQ5ZjZlNzUwNDE0Zjc5ZWRiZTU5In19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FWUNJUUR2eFV0UzNkdWpjSUxkUmlOa3NiUVpWcDFJY2wwYW1zUWx4cSs2ekhORW5BSWhBTGlkTzhEOWRFTzVlVU4xN0hocFVseS9CZ2ZZc1hjN1ZKYlI0anJsUkFuSCIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118274186\nEF62SIqCkkWfM+ENlyfGlspvxYRYydw850pSL6rse+Q=\n\n— rekor.sigstore.dev wNI9ajBFAiB/N+OY90sNLIxxqlaqRfPNk5dGwGKpPM9W1qvc2ojOswIhAO6DpF2YBocrcUDxqApxO+jr7O1x3VYjj6zi3R8/Kqc4\n",
+      "hashes": [
+        "42c2aec5f48ea7fbd5a7fcae3130e292e521b3319d8f9aa70f5ee6ecd87b5a9c",
+        "78612bd2ce99820f025e51c14af54d009d51a98ad0ed78e3bb78c72d6a8b732e",
+        "e1dacda44f50174e65c48556694417969043d80bfe9f795a2eb760d042b2e0ae",
+        "6c1cbab6c6fe62bdd411d21970433bde7df068421475259226b19240a71739d6",
+        "dfdc5fb9fe7eb14b8b8f3139f9a40f72aa703c5b43073994738b14a553fb56fa",
+        "4de1abb7135337a4ef476eb03db3aeeb9aadaf3277ef9ea671164249ae051979",
+        "cfb1cab403bd64bc6591d446f20cb93962bd668cc79bd78887294e2c1b57db7f",
+        "a812513ae8c9d8d25c8497b7c9d8429c406a610a713d994b0a8ea34749ee8745",
+        "7baf93a762a6cef78384fec5be5400548bcf6ede8bc34db017282250e6e42821",
+        "0d81adeff71c58d72db25145a2c4126dde988ca81bab0109bdfe4c88c16571f5",
+        "8d15f952ba6c2cb6d51a71e878aa3e41992a09b1115612c84ca426ce4f59b83a",
+        "71cd591a53284f887d20741cfa37fb6fe0df8ffaf9abbb10d418e37fa2cba62c",
+        "0a41a3326df4bab5adef4032962e86bf6a51412804eb44102f1a5d8b1901fbf3",
+        "1b31841a4dea7846e43b4a14919532d18fe07a42d2b34347b8b30f98ea8bac33",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118274158,
+      "rootHash": "105eb6488a8292459f33e10d9727c696ca6fc58458c9dc3ce74a522faaec7be4",
+      "treeSize": 4118274186
+    },
+    "signed_entry_timestamp": "MEUCIQCZqCCiebfi2edhNWXFibw1PnyCTyrZ19Yl1JzyVoshlAIgVcIGym51HhgUh4+w8FG6OMr4VFF7wWkoJ1P7Al53/Zg="
+  }
+}

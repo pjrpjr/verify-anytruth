@@ -1,0 +1,337 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-7C758F85EF354728",
+    "issued_at": "2026-12-04T01:07:42Z",
+    "input_claim": "crossref.org",
+    "claim_type": "domain",
+    "predicates": [
+      {
+        "kind": "domain_dns",
+        "domain": "crossref.org"
+      },
+      {
+        "kind": "domain_rdap",
+        "domain": "crossref.org"
+      },
+      {
+        "kind": "domain_ct",
+        "domain": "crossref.org"
+      },
+      {
+        "kind": "wayback",
+        "url": "https://crossref.org/",
+        "domain": "crossref.org"
+      },
+      {
+        "kind": "direct_tls",
+        "host": "crossref.org",
+        "port": 443
+      },
+      {
+        "kind": "http_probe",
+        "url": "https://crossref.org/",
+        "host": "crossref.org",
+        "scheme": "https"
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 6,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 6,
+      "independent_authorities_queried": 10,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for domain target 'crossref.org' reached CORROBORATED across 6 independent authorities (certspotter_ct, cloudflare_doh, direct_tls, google_doh, http_probe, icann_rdap) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "certspotter_ct",
+        "url": "https://api.certspotter.com/v1/issuances?domain=crossref.org&include_subdomains=false&expand=dns_names&expand=issuer",
+        "fetched_at": "2026-12-04T01:07:42Z",
+        "http_status": 200,
+        "raw_sha256": "140940bdf5a03f3a9b760d1a70cdda07333536397da1b2498cd24fa605696f81",
+        "tls_leaf_sha256": "8fae1268226b46d088115798c1b976a5304dc6d2ee2cc8c7a063b7c585a534fa",
+        "verbatim_excerpt": "Certspotter CT issuances=3 for crossref.org exact_match=True issuers=['Amazon Trust Services']",
+        "finding": "corroborates",
+        "latency_ms": 2935.77,
+        "structured": {
+          "domain": "crossref.org",
+          "is_subdomain": false,
+          "exact_fqdn_in_ct": true,
+          "certificate_count": 3,
+          "sample_issuers": [
+            "Amazon Trust Services"
+          ],
+          "dns_names": [
+            "crossref.org"
+          ]
+        }
+      },
+      {
+        "authority": "cloudflare_doh",
+        "url": "https://cloudflare-dns.com/dns-query?name=crossref.org&type=A",
+        "fetched_at": "2026-12-04T01:07:32Z",
+        "http_status": 200,
+        "raw_sha256": "d0f52c2f9f7a92f204f190e779e79a9b9d6e14aff32a35596270146fd60e68d1",
+        "tls_leaf_sha256": "e3b02826789d653d224d3edacbe4e877cb7286fc4c922672f6226741ca57ad65",
+        "verbatim_excerpt": "Status=0 (NOERROR) AD=False A answers=['32.194.15.143', '34.227.135.200', '52.70.105.77', '184.195.77.194']",
+        "finding": "corroborates",
+        "latency_ms": 8532.18,
+        "structured": {
+          "domain": "crossref.org",
+          "record_type": "A",
+          "dns_status": 0,
+          "dnssec_ad": false,
+          "answers": [
+            "32.194.15.143",
+            "34.227.135.200",
+            "52.70.105.77",
+            "184.195.77.194"
+          ],
+          "answer_count": 4
+        }
+      },
+      {
+        "authority": "crt_sh",
+        "url": "https://crt.sh/?q=crossref.org&output=json",
+        "fetched_at": "2026-12-04T01:07:40Z",
+        "http_status": 502,
+        "raw_sha256": "61b30d408583991fd69f3dec694e154cb652471e663328ad9c8482c9021ab5db",
+        "tls_leaf_sha256": "2df480068fd09669247a39a59584e6132a87cff1699407009e5c1ff675965a87",
+        "verbatim_excerpt": "crt.sh returned HTTP 502 for crossref.org",
+        "finding": "error",
+        "latency_ms": 15723.9,
+        "structured": {
+          "domain": "crossref.org",
+          "http_status": 502
+        }
+      },
+      {
+        "authority": "direct_tls",
+        "url": "tls://crossref.org:443",
+        "fetched_at": "2026-12-04T01:07:32Z",
+        "http_status": null,
+        "raw_sha256": "cddd472a9ca5d53e86c7912c833564e2f66d874e11b0b064842bdd9291ad8a9a",
+        "tls_leaf_sha256": "cddd472a9ca5d53e86c7912c833564e2f66d874e11b0b064842bdd9291ad8a9a",
+        "verbatim_excerpt": "TLS TLSv1.3 verified CN=crossref.org issuer=Amazon RSA 2048 S21 SANs=['crossref.org'] notAfter=2027-05-27T13:21:58Z",
+        "finding": "corroborates",
+        "latency_ms": 8635.14,
+        "structured": {
+          "leaf_sha256": "cddd472a9ca5d53e86c7912c833564e2f66d874e11b0b064842bdd9291ad8a9a",
+          "subject": "CN=crossref.org",
+          "subject_cn": "crossref.org",
+          "issuer": "CN=Amazon RSA 2048 S21,O=Amazon,C=US",
+          "issuer_cn": "Amazon RSA 2048 S21",
+          "sans": [
+            "crossref.org"
+          ],
+          "not_before": "2026-11-10T12:21:58Z",
+          "not_after": "2027-05-27T13:21:58Z",
+          "is_expired": false,
+          "not_yet_valid": false,
+          "is_self_signed": false,
+          "hostname_matches": true,
+          "serial_number": "41f77b89c6d2ede8a1e16a3d3fb1e1ec",
+          "verified": true,
+          "tls_version": "TLSv1.3",
+          "cipher": "TLS_AES_128_GCM_SHA256",
+          "latency_ms": 8635.14
+        }
+      },
+      {
+        "authority": "google_ct_log_list",
+        "url": "https://www.gstatic.com/ct/log_list/v3/log_list.json",
+        "fetched_at": "2026-12-04T01:06:00Z",
+        "http_status": 200,
+        "raw_sha256": "07fd9eeebad20f0d94b8449b926007f978db2b2313e94811de1cfc6300eb0f14",
+        "tls_leaf_sha256": "385c9429b4c8150381d8b92459b422973ccf68d2d4c58f4e9ecd7c4af5ccd351",
+        "verbatim_excerpt": "Google CT Log List v3 version=99.0 operators=11 logs=26",
+        "finding": "neutral",
+        "latency_ms": 0.0,
+        "structured": {
+          "version": "99.0",
+          "operator_count": 11,
+          "log_count": 26
+        }
+      },
+      {
+        "authority": "google_doh",
+        "url": "https://dns.google/resolve?name=crossref.org&type=A",
+        "fetched_at": "2026-12-04T01:07:41Z",
+        "http_status": 200,
+        "raw_sha256": "d12c0459af0f10b0d097c7a937aa8239273b87dcca14e46affbad01e1f3bd1a3",
+        "tls_leaf_sha256": "fd67aa456d26a858a672a42b526a52b43110c9e8ba187a8d7ecac3bbb18ccfe1",
+        "verbatim_excerpt": "Status=0 (NOERROR) AD=False A answers=['52.70.105.77', '184.195.77.194', '32.194.15.143', '34.227.135.200']",
+        "finding": "corroborates",
+        "latency_ms": 17090.65,
+        "structured": {
+          "domain": "crossref.org",
+          "record_type": "A",
+          "dns_status": 0,
+          "dnssec_ad": false,
+          "answers": [
+            "52.70.105.77",
+            "184.195.77.194",
+            "32.194.15.143",
+            "34.227.135.200"
+          ],
+          "answer_count": 4
+        }
+      },
+      {
+        "authority": "http_probe",
+        "url": "https://www.crossref.org/",
+        "fetched_at": "2026-12-04T01:07:42Z",
+        "http_status": 200,
+        "raw_sha256": "d029681ae994e6e0452ef61f224c20d5632a49a9bb8ffa10d80a3e35520a0938",
+        "tls_leaf_sha256": "246af379fee8eb945c8260a2a15942eb79891feee11973c6761e618a42b76931",
+        "verbatim_excerpt": "HTTP 200 (html, 34662B, visible=3780c) title='Crossref'",
+        "finding": "corroborates",
+        "latency_ms": 18607.41,
+        "structured": {
+          "requested_url": "https://crossref.org/",
+          "final_url": "https://www.crossref.org/",
+          "http_status": 200,
+          "redirect_count": 1,
+          "redirect_chain": [
+            "https://crossref.org/",
+            "https://www.crossref.org:443/"
+          ],
+          "content_type": "text/html",
+          "content_kind": "html",
+          "body_bytes": 34662,
+          "visible_text_len": 3780,
+          "title": "Crossref",
+          "is_editorial": true,
+          "is_fake_200": false,
+          "trap_signals": [],
+          "reachable": true
+        }
+      },
+      {
+        "authority": "icann_rdap",
+        "url": "https://rdap.publicinterestregistry.org/rdap/domain/crossref.org",
+        "fetched_at": "2026-12-04T01:07:40Z",
+        "http_status": 200,
+        "raw_sha256": "e3c12d6cefa5ef7c1910f1e7844ee9f5924a06ca1f436a853086815bdfd3d25c",
+        "tls_leaf_sha256": "e0855b519d1f0cb1b70a16f811a8d75e9cf33e128cb9d0340600a8758a7a6c6d",
+        "verbatim_excerpt": "RDAP domain=crossref.org registered=1999-12-01T21:10:37.78Z expires=2028-12-01T21:10:37Z registrar=Register.com - Network Solutions, LLC status=['client transfer prohibited']",
+        "finding": "corroborates",
+        "latency_ms": 15752.62,
+        "structured": {
+          "domain": "crossref.org",
+          "queried_host": "crossref.org",
+          "is_parent_apex_lookup": false,
+          "registered": true,
+          "registration_date": "1999-12-01T21:10:37.78Z",
+          "registration_year": 1999,
+          "expiration_date": "2028-12-01T21:10:37Z",
+          "domain_age_days": 9864,
+          "registrar": "Register.com - Network Solutions, LLC",
+          "status": [
+            "client transfer prohibited"
+          ],
+          "nameservers": [
+            "ns-1052.awsdns-03.org",
+            "ns-1629.awsdns-11.co.uk",
+            "ns-473.awsdns-59.com",
+            "ns-659.awsdns-18.net"
+          ]
+        }
+      },
+      {
+        "authority": "wayback_availability",
+        "url": "https://archive.org/wayback/available?url=https%3A%2F%2Fcrossref.org%2F",
+        "fetched_at": "2026-12-04T01:07:42Z",
+        "http_status": 200,
+        "raw_sha256": "8b03c1cc83d362a77aa82bf57a0ee001f7c05bdf055e0ac520497f9cab19fcad",
+        "tls_leaf_sha256": "5186c5ec3d3e7b93a7466222166194428b7cf889350284a6d0c840e796cb1a4d",
+        "verbatim_excerpt": "Wayback closest snapshot available=True timestamp=20261202195451 status=200",
+        "finding": "neutral",
+        "latency_ms": 17895.58,
+        "structured": {
+          "target": "https://crossref.org/",
+          "has_snapshot": true,
+          "closest_timestamp": "20261202195451",
+          "closest_status": "200",
+          "closest_url": "http://web.archive.org/web/20261202195451/https://www.crossref.org/"
+        }
+      },
+      {
+        "authority": "wayback_cdx",
+        "url": "https://web.archive.org/cdx/search/cdx?url=https%3A%2F%2Fcrossref.org%2F&output=json&limit=-3&fastLatest=true&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest",
+        "fetched_at": "2026-12-04T01:07:42Z",
+        "http_status": 200,
+        "raw_sha256": "c1c175938aa047b8e94d155f1c5b4019e9a4f8681da8897d53c9b995a3df4c8f",
+        "tls_leaf_sha256": "5186c5ec3d3e7b93a7466222166194428b7cf889350284a6d0c840e796cb1a4d",
+        "verbatim_excerpt": "Wayback CDX snapshots=3 timestamps=['20261202174506', '20261202174621', '20261202195451']",
+        "finding": "neutral",
+        "latency_ms": 9592.33,
+        "structured": {
+          "target": "https://crossref.org/",
+          "snapshot_count": 3,
+          "timestamps": [
+            "20261202174506",
+            "20261202174621",
+            "20261202195451"
+          ],
+          "statuses": [
+            "200",
+            "301",
+            "200"
+          ]
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "e85d87d1a13863d75d44fee9b9bd06475771176357a02ad8e9c3c22780efe1b3",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEUCIQD7hDMXoSWKIoHG+UxlAX81DLyMYBY6doTReTuuIj+jyQIgDQE8/tTuV4m7pamvrjNI6BZHqb6WS7Z68ANEK3/GqRE=",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677a2d8be2ebe42455e519e8d3557fe2b0b2473bf8e1061dfdba056867b557f6f0d9",
+    "log_index": 4240318966,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796346494,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240318966",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiJlODVkODdkMWExMzg2M2Q3NWQ0NGZlZTliOWJkMDY0NzU3NzExNzYzNTdhMDJhZDhlOWMzYzIyNzgwZWZlMWIzIn19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FVUNJUUQ3aERNWG9TV0tJb0hHK1V4bEFYODFETHlNWUJZNmRvVFJlVHV1SWoranlRSWdEUUU4L3RUdVY0bTdwYW12cmpOSTZCWkhxYjZXUzdaNjhBTkVLMy9HcVJFPSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118414708\nVtNd9Xb0v8RZNjP4Xxwp6jx0BdajSYN0GfOzv4NqJ0g=\n\n— rekor.sigstore.dev wNI9ajBFAiEAgsPD4tG/NsKWrA9fvu1FkF/WdJpIKP6cbcSEAgEsJwkCIBvgM3hQ3wBjmWuBDYQgrqyYa3E36hTk/dDXyTSQNg/h\n",
+      "hashes": [
+        "2a5bde7779018b06e38716096e92bfc4846f6a5b784921a0a03b13116560ecc8",
+        "a743c69b3e94817843d0dec4e78309a03d1bf8c8cdea59a0b3aebc21182626d6",
+        "10cd9da44612e1951754dc2312e6933d63cb6d3538d6262393d2db1cb57dd363",
+        "9b7efe38f7feedb10769ee0cc1a10455d3eb31eb4416be12e87edbedf37ef203",
+        "48326fe38b03de85cca959e8e4b74b21f2f0957ceec77c8e4589644c019422ac",
+        "9717f919c71e93552a4f51f04ab9272c01872638bd6a92b1c5f505087b62409f",
+        "2d23c5f46d2bb05d78c021ed7ee7d48da5816984aa207a2a56bb3ba149ea1af8",
+        "b32d1779d6124d06a5457876b1697249b0b9fd809cdb7274e6fac6f7785e9fa7",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118414704,
+      "rootHash": "56d35df576f4bfc4593633f85f1c29ea3c7405d6a349837419f3b3bf836a2748",
+      "treeSize": 4118414708
+    },
+    "signed_entry_timestamp": "MEUCIAugafjvrVVv0HGE2v4Gfkw91parX+Ak2GvV6OorjsOuAiEA40YnYCS9kXDrjYYoRUVtiLxjV0sVYuIC25HAF5DS7u4="
+  }
+}

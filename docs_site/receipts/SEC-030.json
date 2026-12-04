@@ -1,0 +1,131 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-E116DECB1DA349C8",
+    "issued_at": "2026-12-04T01:00:14Z",
+    "input_claim": "sec:CIK0001411579",
+    "claim_type": "sec_claim",
+    "predicates": [
+      {
+        "kind": "sec_filing",
+        "cik": "0001411579",
+        "ticker": null
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 2,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 2,
+      "independent_authorities_queried": 2,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for sec_claim target 'CIK0001411579' reached CORROBORATED across 2 independent authorities (sec_edgar_submissions, sec_edgar_xbrl) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "sec_edgar_submissions",
+        "url": "https://data.sec.gov/submissions/CIK0001411579.json",
+        "fetched_at": "2026-12-04T01:00:14Z",
+        "http_status": 200,
+        "raw_sha256": "2d912d59f0f7d9ca45a464a5a5773d80c7052fd3f4bf81d78751df3568da8d28",
+        "tls_leaf_sha256": "3608e7061392ac1b3a13b9f4f782f0412c8b047411791def96cd8b6213dd871f",
+        "verbatim_excerpt": "SEC EDGAR entity=AMC ENTERTAINMENT HOLDINGS, INC. CIK0001411579 tickers=['AMC'] latest_10K=['2026-04-30']",
+        "finding": "corroborates",
+        "latency_ms": 759.52,
+        "structured": {
+          "cik10": "0001411579",
+          "name": "AMC ENTERTAINMENT HOLDINGS, INC.",
+          "tickers": [
+            "AMC"
+          ],
+          "sic": "7830",
+          "sic_description": "Services-Motion Picture Theaters",
+          "recent_annual_filings": [
+            "2026-04-30",
+            "2026-02-23",
+            "2025-04-30",
+            "2025-02-26",
+            "2024-02-28"
+          ]
+        }
+      },
+      {
+        "authority": "sec_edgar_xbrl",
+        "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001411579.json",
+        "fetched_at": "2026-12-04T01:00:14Z",
+        "http_status": 200,
+        "raw_sha256": "27be2ebfbc0a6de4154d1b194706a76ca6fb3a36804e7d33d15a45f7cf165953",
+        "tls_leaf_sha256": "3608e7061392ac1b3a13b9f4f782f0412c8b047411791def96cd8b6213dd871f",
+        "verbatim_excerpt": "SEC XBRL verified AMC ENTERTAINMENT HOLDINGS, INC. CIK0001411579 latest_revenue=4,848,900,000 USD (end=2025-12-31, form=10-K)",
+        "finding": "corroborates",
+        "latency_ms": 1068.75,
+        "structured": {
+          "cik10": "0001411579",
+          "entity_name": "AMC ENTERTAINMENT HOLDINGS, INC.",
+          "latest_revenue": {
+            "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+            "val": 4848900000.0,
+            "fy": 2025,
+            "fp": "FY",
+            "form": "10-K",
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "filed": "2026-02-23",
+            "accn": "0001411579-26-000016",
+            "frame": "CY2025"
+          }
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "d8379c3b3a5006930b544e609aa2f2de93c228f20824fe690807432688e4c39a",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEQCIHGIetFdyRAXjsJKZ6oOUrxLYMgKaRAwn6CIvDW/D8cEAiBwgSp69bHwkucPhGWurvqEFlvoszl5v8+reLv9T4Oz7A==",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677a02362129bb3ee89bff5552a58a460add043ad0c9ef62a858d4230ad364699ab2",
+    "log_index": 4240207789,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796346022,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240207789",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiJkODM3OWMzYjNhNTAwNjkzMGI1NDRlNjA5YWEyZjJkZTkzYzIyOGYyMDgyNGZlNjkwODA3NDMyNjg4ZTRjMzlhIn19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FUUNJSEdJZXRGZHlSQVhqc0pLWjZvT1VyeExZTWdLYVJBd242Q0l2RFcvRDhjRUFpQndnU3A2OWJId2t1Y1BoR1d1cnZxRUZsdm9zemw1djgrcmVMdjlUNE96N0E9PSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118303530\nIztuURDh5fSI6t+glOanLXtzLARI0+uNd5fSrLfCKIw=\n\n— rekor.sigstore.dev wNI9ajBGAiEApTMEDtHvdaKNrY0Xx7D+0ti8jfdO73XucNZO7+BDYTkCIQCNcydGNrFs+9AxJl7wYJ4ULFAKkW3HgxPrPHaZw7VhAg==\n",
+      "hashes": [
+        "2770c2874f271dbad2a6420d63d9124638c15c4e7bf9fce6adffbe61c6879d15",
+        "92cfc82b3aa13f5b2b63d1e5d09e19210e9cc5ddce50ad3f2b8d368d35701738",
+        "7d20898537a7b158c00504018712e39f9495cab18d2af73b28651f529036ba5d",
+        "c4fbdc58d5fb4abe263aae237cf0f8a15c1ad0cd750e184a7e0bd5817533aa6b",
+        "78ea1492f9201a3c916738b89b8422a578274956fd3bb85243511aa98e8f0c02",
+        "82ae2c0efdb8c82415d15f2e46cc97b6b5b02520688c8c20c847728cd10a5e7d",
+        "e459bc9bd56925f7b3b4009a89f06fe3e5eba35ad678e424779189a748b974ad",
+        "fca22b7579f28e16659110c78f4a2f1a6451a3d0ac545d4f8002a23653f43b7b",
+        "e9bbb6da9a9957d00759d11fe6679de51f28d7de2a17b1028b5e39a1ceefe05a",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118303527,
+      "rootHash": "233b6e5110e1e5f488eadfa094e6a72d7b732c0448d3eb8d7797d2acb7c2288c",
+      "treeSize": 4118303530
+    },
+    "signed_entry_timestamp": "MEUCIQDtDc3+1oea1XVLdu4cW5C9nNK1eeb9ry47HO41RMpZOAIgCjWApg2l0vBtnnPQDmq0Sjdcule+HyKyWdrerP+P680="
+  }
+}

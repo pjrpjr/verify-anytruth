@@ -1,0 +1,157 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-047D718620564B16",
+    "issued_at": "2026-12-04T00:57:50Z",
+    "input_claim": "sec:CRM FY2026 revenue 41525000000",
+    "claim_type": "sec_claim",
+    "predicates": [
+      {
+        "kind": "sec_filing",
+        "ticker": "CRM",
+        "cik": null,
+        "fiscal_year": 2026,
+        "metric": "revenue",
+        "claimed_value": 41525000000.0
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 2,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 2,
+      "independent_authorities_queried": 3,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for sec_claim target 'CRM' reached CORROBORATED across 2 independent authorities (sec_edgar_submissions, sec_edgar_xbrl) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "sec_edgar_submissions",
+        "url": "https://data.sec.gov/submissions/CIK0001108524.json",
+        "fetched_at": "2026-12-04T00:57:50Z",
+        "http_status": 200,
+        "raw_sha256": "fe376aba7349fbe17f3ccdf8be86ca1a5f699e72af88734b36e34d5d33a4f6fb",
+        "tls_leaf_sha256": "3608e7061392ac1b3a13b9f4f782f0412c8b047411791def96cd8b6213dd871f",
+        "verbatim_excerpt": "SEC EDGAR entity=Salesforce, Inc. CIK0001108524 tickers=['CRM'] latest_10K=['2026-03-02']",
+        "finding": "corroborates",
+        "latency_ms": 40053.24,
+        "structured": {
+          "cik10": "0001108524",
+          "name": "Salesforce, Inc.",
+          "tickers": [
+            "CRM"
+          ],
+          "sic": "7372",
+          "sic_description": "Services-Prepackaged Software",
+          "recent_annual_filings": [
+            "2026-03-02",
+            "2025-03-05",
+            "2024-03-06"
+          ]
+        }
+      },
+      {
+        "authority": "sec_edgar_tickers",
+        "url": "https://www.sec.gov/files/company_tickers.json",
+        "fetched_at": "2026-12-04T00:56:42Z",
+        "http_status": 200,
+        "raw_sha256": "fe885ef5c35775914e6f363d0f5008971608a07572d48d4c0eeee6d474e6f87a",
+        "tls_leaf_sha256": "2ffc96e50db9080c3250ff7d16d0a275f8f1c3ab870c828862f0e48e2f42defe",
+        "verbatim_excerpt": "SEC ticker CRM -> CIK0001108524 (Salesforce, Inc.)",
+        "finding": "neutral",
+        "latency_ms": 0.0,
+        "structured": {
+          "ticker": "CRM",
+          "cik10": "0001108524",
+          "title": "Salesforce, Inc.",
+          "found": true
+        }
+      },
+      {
+        "authority": "sec_edgar_xbrl",
+        "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001108524.json",
+        "fetched_at": "2026-12-04T00:57:50Z",
+        "http_status": 200,
+        "raw_sha256": "b3dcfe9190ea38765fe8752e5cf2a9727b1ee31e9586595521f09dde5fcc29e4",
+        "tls_leaf_sha256": "3608e7061392ac1b3a13b9f4f782f0412c8b047411791def96cd8b6213dd871f",
+        "verbatim_excerpt": "SEC XBRL corroborated Salesforce, Inc. RevenueFromContractWithCustomerExcludingAssessedTax=41,525,000,000 USD (end=2026-01-31, form=10-K, filed=2026-03-02)",
+        "finding": "corroborates",
+        "latency_ms": 43980.08,
+        "structured": {
+          "cik10": "0001108524",
+          "entity_name": "Salesforce, Inc.",
+          "metric": "revenue",
+          "fiscal_year": 2026,
+          "xbrl_tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+          "observed_value_usd": 41525000000.0,
+          "period_start": "2025-02-01",
+          "period_end": "2026-01-31",
+          "form": "10-K",
+          "filed": "2026-03-02",
+          "accession": "0001108524-26-000060",
+          "claimed_value_usd": 41525000000.0,
+          "relative_diff": 0.0
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "cd3285e00615a5d5f44b21ccebbcfb0cad07d8afb07ccaa398aa6eedd58ad6ba",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEYCIQDj7Iz/kOj9AeNaJdqOITjL0fJqq9JkkaDu5ebKUNTzuwIhAOTGQPTL3mZ8Fq91r3H43oZCmZSjUTFOS0+cHnh8ry7m",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677ad118f0347ece2566274477942989d719d975d25440a9c01f51f9a1a483f98586",
+    "log_index": 4240185964,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796345898,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240185964",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiJjZDMyODVlMDA2MTVhNWQ1ZjQ0YjIxY2NlYmJjZmIwY2FkMDdkOGFmYjA3Y2NhYTM5OGFhNmVlZGQ1OGFkNmJhIn19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FWUNJUURqN0l6L2tPajlBZU5hSmRxT0lUakwwZkpxcTlKa2thRHU1ZWJLVU5UenV3SWhBT1RHUVBUTDNtWjhGcTkxcjNINDNvWkNtWlNqVVRGT1MwK2NIbmg4cnk3bSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118281757\nNPOGmF3kJEwUSqzWkxTRpV6POgHBSrw3BKTWn4zppfU=\n\n— rekor.sigstore.dev wNI9ajBFAiAzkSSnb9mGGquSFVYbLKKI2uigVmLJvbBhoMX5X4MsUQIhAMbE87qltVrAJHkIKtbF1VRBI6LiTADpi7PHPuXxaTxR\n",
+      "hashes": [
+        "22af39c68de3ceb0734b95ff5a7c02e5f82d6ecd0f8aded63fbe182a39005001",
+        "31559dd47cc1dc6c3497b7da8f24c8d88fb1c6fcfe9f542d83e35f195ced2b98",
+        "260ca617c8d69fe41ddbc39d0269d217e4803bfdec4a6297a9a94d64faaaa9b0",
+        "95c6b9b88da06b564885da8c5b06127ff8416b2e6609fc6a855a1c93b8d91c72",
+        "b4ae3e34741c5c3d24a5d40c596a10da5c9a2d74bbed54367d5fe356a07a886a",
+        "a970d0418ff54dad1a25556a43b4a8f33ad45e36798419da4ed71447b50bf340",
+        "d0a7e8fd1708f2bc3e79521720d5987c2f6cfd3106ff7bfccfd1d6034110ac79",
+        "50e5afb61af0558be0f54585d296a64b096e4373a159c3b70f51fcaaf12f7d69",
+        "a3141ad9ed82b32d55ffcc5f439c478273c67c9d7a47768a4d40723496fe8454",
+        "9e335a2efbfbb5d6a933c8c5ea27dd4b7a114276dc1f26dd5c51db83f58940c8",
+        "cff87d61cb46e36dfdb417653527941078dc453f9c491423a553c759a138db8d",
+        "2cc29c95ed2437960b4c466a08a5dc706b1e82cdfe945e145ad163ba7b3313b8",
+        "e6ba4092795ed10a97d3468a371fcf21d32dec537c49414f0d14823370ed8497",
+        "7baf93a762a6cef78384fec5be5400548bcf6ede8bc34db017282250e6e42821",
+        "0d81adeff71c58d72db25145a2c4126dde988ca81bab0109bdfe4c88c16571f5",
+        "8d15f952ba6c2cb6d51a71e878aa3e41992a09b1115612c84ca426ce4f59b83a",
+        "71cd591a53284f887d20741cfa37fb6fe0df8ffaf9abbb10d418e37fa2cba62c",
+        "0a41a3326df4bab5adef4032962e86bf6a51412804eb44102f1a5d8b1901fbf3",
+        "1b31841a4dea7846e43b4a14919532d18fe07a42d2b34347b8b30f98ea8bac33",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118281702,
+      "rootHash": "34f386985de4244c144aacd69314d1a55e8f3a01c14abc3704a4d69f8ce9a5f5",
+      "treeSize": 4118281757
+    },
+    "signed_entry_timestamp": "MEYCIQDDuO60If3Sjty3/OwllTdVzFu/wzqM7h/z5XZqy1Q6bAIhAOUEPSsUsY+R5pJwmOcz/FLJzA1WylV3Vo3yAJDz/Hbx"
+  }
+}

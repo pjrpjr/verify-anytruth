@@ -1,0 +1,128 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-E9C7221170904098",
+    "issued_at": "2026-12-04T01:14:12Z",
+    "input_claim": "github:Vectorized/solady@ca783f241435e5c4662b0175a1fae58f8cf7e3c5",
+    "claim_type": "commit",
+    "predicates": [
+      {
+        "kind": "github_commit",
+        "owner": "Vectorized",
+        "repo": "solady",
+        "ref": "ca783f241435e5c4662b0175a1fae58f8cf7e3c5"
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 3,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 3,
+      "independent_authorities_queried": 3,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for commit target 'github:Vectorized/solady@ca783f241435e5c4662b0175a1fae58f8cf7e3c5' reached CORROBORATED across 3 independent authorities (github_commit_api, github_repo_api, github_web) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "github_commit_api",
+        "url": "https://api.github.com/repos/Vectorized/solady/commits/ca783f241435e5c4662b0175a1fae58f8cf7e3c5",
+        "fetched_at": "2026-12-04T01:14:12Z",
+        "http_status": 200,
+        "raw_sha256": "685f1e11bc9746979643a75707c0fdad24ba02831717266c9f75339deb5e1744",
+        "tls_leaf_sha256": "30988ded7e78994b5c3fc151977c0205cb15ee1eb247639751c5334f2b630e32",
+        "verbatim_excerpt": "GitHub commit ca783f241435 date=2026-11-26T14:29:10Z msg='Bump version to 0.1.27'",
+        "finding": "corroborates",
+        "latency_ms": 1495.58,
+        "structured": {
+          "sha": "ca783f241435e5c4662b0175a1fae58f8cf7e3c5",
+          "date": "2026-11-26T14:29:10Z",
+          "message": "Bump version to 0.1.27"
+        }
+      },
+      {
+        "authority": "github_repo_api",
+        "url": "https://api.github.com/repos/Vectorized/solady",
+        "fetched_at": "2026-12-04T01:14:12Z",
+        "http_status": 200,
+        "raw_sha256": "d77c0afaa3af022b87985895b7664f77c9e14110b258e932b0f728a27fc6ca3c",
+        "tls_leaf_sha256": "30988ded7e78994b5c3fc151977c0205cb15ee1eb247639751c5334f2b630e32",
+        "verbatim_excerpt": "GitHub repo Vectorized/solady default_branch=main stars=3400",
+        "finding": "corroborates",
+        "latency_ms": 1624.08,
+        "structured": {
+          "full_name": "Vectorized/solady",
+          "default_branch": "main",
+          "stars": 3400,
+          "archived": false
+        }
+      },
+      {
+        "authority": "github_web",
+        "url": "https://github.com/Vectorized/solady/commit/ca783f241435e5c4662b0175a1fae58f8cf7e3c5",
+        "fetched_at": "2026-12-04T01:14:12Z",
+        "http_status": 200,
+        "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tls_leaf_sha256": "7dc4d85cf1e310971225bc9a9257679043a243d70a3cc2a91cc5d389892c2776",
+        "verbatim_excerpt": "GitHub web HTTP 200 verified https://github.com/Vectorized/solady/commit/ca783f241435e5c4662b0175a1fae58f8cf7e3c5",
+        "finding": "corroborates",
+        "latency_ms": 1542.05,
+        "structured": {
+          "url": "https://github.com/Vectorized/solady/commit/ca783f241435e5c4662b0175a1fae58f8cf7e3c5",
+          "http_status": 200
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "06df51e6b74e3834920dc9e555d6d8297a944ba936b3a2e33d4f2ce1ecc54585",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEUCIEvVVHvmeVSD7HN5Is+jEvvdm7n4a3DAsBsMJIuuT2mfAiEAptdAuPTrjdhgmZF2hbUHRMcN5qQ3rY2npdtsJeJcp5Q=",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677aba68c88f06cdfa766f8c7ce666555bf8bc3d54c159974d03999b20ef1e2829d3",
+    "log_index": 4240396294,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796346855,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240396294",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiIwNmRmNTFlNmI3NGUzODM0OTIwZGM5ZTU1NWQ2ZDgyOTdhOTQ0YmE5MzZiM2EyZTMzZDRmMmNlMWVjYzU0NTg1In19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FVUNJRXZWVkh2bWVWU0Q3SE41SXMrakV2dmRtN240YTNEQXNCc01KSXV1VDJtZkFpRUFwdGRBdVBUcmpkaGdtWkYyaGJVSFJNY041cVEzclkybnBkdHNKZUpjcDVRPSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118492043\nbvjOUZgoVL8BGtOvHSBoveMbkF29QFoX5+dqfqM1I+o=\n\n— rekor.sigstore.dev wNI9ajBGAiEAoTs1UZuSrJCrekCxt2k8tS2aYYBI5x6NAkAXP9CYASMCIQDOaQYMNQUbrGp0B2RBxP5+IbQA30DToBJNJC+nCfsw+Q==\n",
+      "hashes": [
+        "e1efc1e0aad2ca6544a0c203131c1744eea65f5db36fbf53e94a5caffbb4f7a1",
+        "c72ff5b78b1de814df3e564353b10903ef6505d93236e4f11c18c404fab27701",
+        "21b05762cda45655f03fbfe59fcb5da0d36f1dfc07f06c0c7603695f9e4f0167",
+        "7ee7b43ae60fac00fe7e9bdbe7c27ddc033a2301c964dd85044597b0b6497f45",
+        "56f1e7c14129b6779aa946df472e345ca992dc084371675cbe422ec2b88c5f45",
+        "cd01458306b129532eea2337b7d86ed69e59ebec16de130f44e7ccd887059570",
+        "ff76d264e7c4bad87691be5c8a4f094dafdda7b19843d4be64fed053bbd3c4c5",
+        "92c5ea499223735cdc6cb823ce0dca4963805c82047f90c74400789479636e55",
+        "01cdabdf577b9942ca5641e5d47b0dbebbfca741537850270b7d3c08bb902e87",
+        "e29cab2a3cdca5e07bbe84edff40fdd8ec6cbd8e2d25f56efed5a58009a75e04",
+        "b32d1779d6124d06a5457876b1697249b0b9fd809cdb7274e6fac6f7785e9fa7",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118492032,
+      "rootHash": "6ef8ce51982854bf011ad3af1d2068bde31b905dbd405a17e7e76a7ea33523ea",
+      "treeSize": 4118492043
+    },
+    "signed_entry_timestamp": "MEUCIB+tAbIVzi1j7l4IeZEl6FRpVFrVlpHgB/8xbJK6Sd+vAiEAs80WYytbLEV24Jpcg2jWfit7urfn6ABDwi/g4m6rtfk="
+  }
+}

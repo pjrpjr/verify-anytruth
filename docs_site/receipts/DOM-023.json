@@ -1,0 +1,341 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-F13C5FC3998A4F9F",
+    "issued_at": "2026-12-04T01:14:56Z",
+    "input_claim": "kalshi.com",
+    "claim_type": "domain",
+    "predicates": [
+      {
+        "kind": "domain_dns",
+        "domain": "kalshi.com"
+      },
+      {
+        "kind": "domain_rdap",
+        "domain": "kalshi.com"
+      },
+      {
+        "kind": "domain_ct",
+        "domain": "kalshi.com"
+      },
+      {
+        "kind": "wayback",
+        "url": "https://kalshi.com/",
+        "domain": "kalshi.com"
+      },
+      {
+        "kind": "direct_tls",
+        "host": "kalshi.com",
+        "port": 443
+      },
+      {
+        "kind": "http_probe",
+        "url": "https://kalshi.com/",
+        "host": "kalshi.com",
+        "scheme": "https"
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 5,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 5,
+      "independent_authorities_queried": 10,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for domain target 'kalshi.com' reached CORROBORATED across 5 independent authorities (certspotter_ct, cloudflare_doh, direct_tls, google_doh, icann_rdap) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "certspotter_ct",
+        "url": "https://api.certspotter.com/v1/issuances?domain=kalshi.com&include_subdomains=false&expand=dns_names&expand=issuer",
+        "fetched_at": "2026-12-04T01:14:56Z",
+        "http_status": 200,
+        "raw_sha256": "2d390ba2ad2bf618395301e7903c222eb4dd701464372f4bfaf6a88a58b817a4",
+        "tls_leaf_sha256": "8fae1268226b46d088115798c1b976a5304dc6d2ee2cc8c7a063b7c585a534fa",
+        "verbatim_excerpt": "Certspotter CT issuances=12 for kalshi.com exact_match=True issuers=['Amazon Trust Services', 'DigiCert', 'Google Trust Services']",
+        "finding": "corroborates",
+        "latency_ms": 7244.59,
+        "structured": {
+          "domain": "kalshi.com",
+          "is_subdomain": false,
+          "exact_fqdn_in_ct": true,
+          "certificate_count": 12,
+          "sample_issuers": [
+            "Amazon Trust Services",
+            "DigiCert",
+            "Google Trust Services",
+            "Let's Encrypt",
+            "Sectigo"
+          ],
+          "dns_names": [
+            "*.kalshi.com",
+            "kalshi.com"
+          ]
+        }
+      },
+      {
+        "authority": "cloudflare_doh",
+        "url": "https://cloudflare-dns.com/dns-query?name=kalshi.com&type=A",
+        "fetched_at": "2026-12-04T01:14:39Z",
+        "http_status": 200,
+        "raw_sha256": "dc88972961e69a814913bf578aa448d657c51e3b7d1e445546bea37bdee37c37",
+        "tls_leaf_sha256": "e3b02826789d653d224d3edacbe4e877cb7286fc4c922672f6226741ca57ad65",
+        "verbatim_excerpt": "Status=0 (NOERROR) AD=False A answers=['64.239.109.1']",
+        "finding": "corroborates",
+        "latency_ms": 915.22,
+        "structured": {
+          "domain": "kalshi.com",
+          "record_type": "A",
+          "dns_status": 0,
+          "dnssec_ad": false,
+          "answers": [
+            "64.239.109.1"
+          ],
+          "answer_count": 1
+        }
+      },
+      {
+        "authority": "crt_sh",
+        "url": "https://crt.sh/?q=kalshi.com&output=json",
+        "fetched_at": "2026-12-04T01:14:49Z",
+        "http_status": null,
+        "raw_sha256": "a00dc56303576df9ab3bcd4dc3ce3a4110eea3d92d3423c62e0c10923e61cd36",
+        "tls_leaf_sha256": null,
+        "verbatim_excerpt": "ReadTimeout:",
+        "finding": "error",
+        "latency_ms": 11101.58,
+        "structured": {
+          "error": "ReadTimeout: "
+        }
+      },
+      {
+        "authority": "direct_tls",
+        "url": "tls://kalshi.com:443",
+        "fetched_at": "2026-12-04T01:14:39Z",
+        "http_status": null,
+        "raw_sha256": "6f09338cbef2fdd222cbc214287f37e1773ac0af989197a78a3a5ec92be61345",
+        "tls_leaf_sha256": "6f09338cbef2fdd222cbc214287f37e1773ac0af989197a78a3a5ec92be61345",
+        "verbatim_excerpt": "TLS TLSv1.3 verified CN=kalshi.com issuer=YR1 SANs=['kalshi.com'] notAfter=2027-02-26T11:37:03Z",
+        "finding": "corroborates",
+        "latency_ms": 1235.31,
+        "structured": {
+          "leaf_sha256": "6f09338cbef2fdd222cbc214287f37e1773ac0af989197a78a3a5ec92be61345",
+          "subject": "CN=kalshi.com",
+          "subject_cn": "kalshi.com",
+          "issuer": "CN=YR1,O=Let's Encrypt,C=US",
+          "issuer_cn": "YR1",
+          "sans": [
+            "kalshi.com"
+          ],
+          "not_before": "2026-11-28T11:37:04Z",
+          "not_after": "2027-02-26T11:37:03Z",
+          "is_expired": false,
+          "not_yet_valid": false,
+          "is_self_signed": false,
+          "hostname_matches": true,
+          "serial_number": "5723191f8d542edcbd2d27823cea51ff5fe",
+          "verified": true,
+          "tls_version": "TLSv1.3",
+          "cipher": "TLS_AES_128_GCM_SHA256",
+          "latency_ms": 1235.31
+        }
+      },
+      {
+        "authority": "google_ct_log_list",
+        "url": "https://www.gstatic.com/ct/log_list/v3/log_list.json",
+        "fetched_at": "2026-12-04T01:14:15Z",
+        "http_status": 200,
+        "raw_sha256": "07fd9eeebad20f0d94b8449b926007f978db2b2313e94811de1cfc6300eb0f14",
+        "tls_leaf_sha256": "385c9429b4c8150381d8b92459b422973ccf68d2d4c58f4e9ecd7c4af5ccd351",
+        "verbatim_excerpt": "Google CT Log List v3 version=99.0 operators=11 logs=26",
+        "finding": "neutral",
+        "latency_ms": 0.0,
+        "structured": {
+          "version": "99.0",
+          "operator_count": 11,
+          "log_count": 26
+        }
+      },
+      {
+        "authority": "google_doh",
+        "url": "https://dns.google/resolve?name=kalshi.com&type=A",
+        "fetched_at": "2026-12-04T01:14:39Z",
+        "http_status": 200,
+        "raw_sha256": "8c858828be09b72acfe59e9572431497fb2ea4d6d3dfa69f3bdeae5e9b1b393c",
+        "tls_leaf_sha256": "fd67aa456d26a858a672a42b526a52b43110c9e8ba187a8d7ecac3bbb18ccfe1",
+        "verbatim_excerpt": "Status=0 (NOERROR) AD=False A answers=['64.239.109.1']",
+        "finding": "corroborates",
+        "latency_ms": 1581.79,
+        "structured": {
+          "domain": "kalshi.com",
+          "record_type": "A",
+          "dns_status": 0,
+          "dnssec_ad": false,
+          "answers": [
+            "64.239.109.1"
+          ],
+          "answer_count": 1
+        }
+      },
+      {
+        "authority": "http_probe",
+        "url": "https://kalshi.com/",
+        "fetched_at": "2026-12-04T01:14:39Z",
+        "http_status": 429,
+        "raw_sha256": "f83d277205cf7d090a13bd50cf12e9b2400ca18267e14f2ebeda940067a7080c",
+        "tls_leaf_sha256": "6f09338cbef2fdd222cbc214287f37e1773ac0af989197a78a3a5ec92be61345",
+        "verbatim_excerpt": "HTTP 429 access-control/rate-limit gate at https://kalshi.com/",
+        "finding": "neutral",
+        "latency_ms": 1614.32,
+        "structured": {
+          "requested_url": "https://kalshi.com/",
+          "final_url": "https://kalshi.com/",
+          "http_status": 429,
+          "redirect_count": 0,
+          "redirect_chain": [
+            "https://kalshi.com/"
+          ],
+          "content_type": "text/html; charset=utf-8",
+          "content_kind": "non_2xx",
+          "body_bytes": 25117,
+          "visible_text_len": 0,
+          "title": "",
+          "is_editorial": false,
+          "is_fake_200": false,
+          "trap_signals": [],
+          "reachable": true,
+          "access_gated_or_ratelimited": true
+        }
+      },
+      {
+        "authority": "icann_rdap",
+        "url": "https://rdap.verisign.com/com/v1/domain/kalshi.com",
+        "fetched_at": "2026-12-04T01:14:39Z",
+        "http_status": 200,
+        "raw_sha256": "03d277fe55ab55bd3919306b06ea7098b88be594ff961e3e653c229f73d19a52",
+        "tls_leaf_sha256": "838234f672849da03c1ebdf529f480ae1933422dfea68888fff1b26ac887d2a4",
+        "verbatim_excerpt": "RDAP domain=kalshi.com registered=2015-09-12T18:08:43Z expires=2034-09-12T18:08:43Z registrar=GoDaddy.com, LLC status=['client delete prohibited', 'client renew prohibited', 'client transfer prohibited']",
+        "finding": "corroborates",
+        "latency_ms": 987.63,
+        "structured": {
+          "domain": "kalshi.com",
+          "queried_host": "kalshi.com",
+          "is_parent_apex_lookup": false,
+          "registered": true,
+          "registration_date": "2015-09-12T18:08:43Z",
+          "registration_year": 2015,
+          "expiration_date": "2034-09-12T18:08:43Z",
+          "domain_age_days": 4100,
+          "registrar": "GoDaddy.com, LLC",
+          "status": [
+            "client delete prohibited",
+            "client renew prohibited",
+            "client transfer prohibited",
+            "client update prohibited",
+            "server delete prohibited",
+            "server transfer prohibited",
+            "server update prohibited"
+          ],
+          "nameservers": [
+            "dale.ns.cloudflare.com",
+            "violet.ns.cloudflare.com"
+          ]
+        }
+      },
+      {
+        "authority": "wayback_availability",
+        "url": "https://archive.org/wayback/available?url=https%3A%2F%2Fkalshi.com%2F",
+        "fetched_at": "2026-12-04T01:14:39Z",
+        "http_status": 200,
+        "raw_sha256": "48ad709fe0055666983e1d112d0a25e84f3e922f21037221f55d2200b3e1e851",
+        "tls_leaf_sha256": "5186c5ec3d3e7b93a7466222166194428b7cf889350284a6d0c840e796cb1a4d",
+        "verbatim_excerpt": "Wayback closest snapshot available=True timestamp=20261002200852 status=200",
+        "finding": "neutral",
+        "latency_ms": 945.53,
+        "structured": {
+          "target": "https://kalshi.com/",
+          "has_snapshot": true,
+          "closest_timestamp": "20261002200852",
+          "closest_status": "200",
+          "closest_url": "http://web.archive.org/web/20261002200852/https://kalshi.com/"
+        }
+      },
+      {
+        "authority": "wayback_cdx",
+        "url": "https://web.archive.org/cdx/search/cdx?url=https%3A%2F%2Fkalshi.com%2F&output=json&limit=-3&fastLatest=true&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest",
+        "fetched_at": "2026-12-04T01:14:39Z",
+        "http_status": 200,
+        "raw_sha256": "3ae49175cab8c84b9c86c8b07b0f92d8cc6d437d3f784e74c33ff9b9451e31ae",
+        "tls_leaf_sha256": "5186c5ec3d3e7b93a7466222166194428b7cf889350284a6d0c840e796cb1a4d",
+        "verbatim_excerpt": "Wayback CDX snapshots=3 timestamps=['20261129002620', '20261129092537', '20261129092538']",
+        "finding": "neutral",
+        "latency_ms": 1360.74,
+        "structured": {
+          "target": "https://kalshi.com/",
+          "snapshot_count": 3,
+          "timestamps": [
+            "20261129002620",
+            "20261129092537",
+            "20261129092538"
+          ],
+          "statuses": [
+            "429",
+            "429",
+            "429"
+          ]
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "35c78f83e537f359c86c09728d60712f812deaad55dbc740cf1b16b78e063b4f",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEUCIQD5eoJxVElHXPuhrlDn/GDYiwwS2eyWkL+8xrYM/I3EZAIgKz5Mg3O0PnOkTdRMtj0yxmTB0+DX4mK1g2fIQYQiAUI=",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677a7b4c21eb59fd205db06ce0826fe12c43e8f1e9029bb3f718cafbecf9115dfa9a",
+    "log_index": 4240401867,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796346904,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240401867",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiIzNWM3OGY4M2U1MzdmMzU5Yzg2YzA5NzI4ZDYwNzEyZjgxMmRlYWFkNTVkYmM3NDBjZjFiMTZiNzhlMDYzYjRmIn19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FVUNJUUQ1ZW9KeFZFbEhYUHVocmxEbi9HRFlpd3dTMmV5V2tMKzh4cllNL0kzRVpBSWdLejVNZzNPMFBuT2tUZFJNdGoweXhtVEIwK0RYNG1LMWcyZklRWVFpQVVJPSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118497616\n7xhDZiajFKdF5bPvmIROYlLsifnkJOzLswqZWqhXdHA=\n\n— rekor.sigstore.dev wNI9ajBFAiAA81VbXGVNSOQYoNmChQMRV9RSD4+vsCsU3soqH1sMwgIhAM92XSGJRP1zEDRJY2hPqKEWjaiC86XH3OuROm2fZjEU\n",
+      "hashes": [
+        "b70a39cba920993958cf436fab5e16c45207572edb73145f7ba536db917f91c1",
+        "de135f47d1c6eb5236456537ebd2ea6e7ef996bea47d5e90361dab2f8845429f",
+        "d87d968f7341133533da8143cc69e9d78c025415618d7f307922cc1931febe31",
+        "418bbd62a990c00ddd53f43a54556c866c44e320522f42f1e55ccf0866ce0832",
+        "153971b3bab4fc95eeff9a172519aedbde0bf51d5be0949c7528f3a6e0d0f12c",
+        "146305a30946a34ce3ba751fb487cea96ed717b6d2031a89f8845fb403fd3603",
+        "aecfa24116a8a67acb1aee3d70a0558cbcfe7d5968920386f926c6341ae3a889",
+        "9585c3a77e562a84b530dc03eb166bb882171bb6480af9b4ff75dabdb5b4a906",
+        "e29cab2a3cdca5e07bbe84edff40fdd8ec6cbd8e2d25f56efed5a58009a75e04",
+        "b32d1779d6124d06a5457876b1697249b0b9fd809cdb7274e6fac6f7785e9fa7",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118497605,
+      "rootHash": "ef18436626a314a745e5b3ef98844e6252ec89f9e424eccbb30a995aa8577470",
+      "treeSize": 4118497616
+    },
+    "signed_entry_timestamp": "MEQCIGW5bJVHojnAHYfsN3eUViTIzlXribYoNaIyWRT2eEwZAiBkf8Fm1ECAcc7QmGZF/kM9bBuEYFOlcPtugf16dEC15w=="
+  }
+}

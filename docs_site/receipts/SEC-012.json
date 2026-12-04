@@ -1,0 +1,153 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-B2022269A1314367",
+    "issued_at": "2026-12-04T00:58:39Z",
+    "input_claim": "sec:CRWD FY2026 revenue 4812005000",
+    "claim_type": "sec_claim",
+    "predicates": [
+      {
+        "kind": "sec_filing",
+        "ticker": "CRWD",
+        "cik": null,
+        "fiscal_year": 2026,
+        "metric": "revenue",
+        "claimed_value": 4812005000.0
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 2,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 2,
+      "independent_authorities_queried": 3,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for sec_claim target 'CRWD' reached CORROBORATED across 2 independent authorities (sec_edgar_submissions, sec_edgar_xbrl) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "sec_edgar_submissions",
+        "url": "https://data.sec.gov/submissions/CIK0001535527.json",
+        "fetched_at": "2026-12-04T00:58:39Z",
+        "http_status": 200,
+        "raw_sha256": "fbb84892299904c81eae8d7771c52703c218cfe0c69f0b0ff8a19f93c7cc8484",
+        "tls_leaf_sha256": "3608e7061392ac1b3a13b9f4f782f0412c8b047411791def96cd8b6213dd871f",
+        "verbatim_excerpt": "SEC EDGAR entity=CrowdStrike Holdings, Inc. CIK0001535527 tickers=['CRWD'] latest_10K=['2026-03-05']",
+        "finding": "corroborates",
+        "latency_ms": 3527.92,
+        "structured": {
+          "cik10": "0001535527",
+          "name": "CrowdStrike Holdings, Inc.",
+          "tickers": [
+            "CRWD"
+          ],
+          "sic": "7372",
+          "sic_description": "Services-Prepackaged Software",
+          "recent_annual_filings": [
+            "2026-03-05",
+            "2025-03-10",
+            "2024-03-07",
+            "2023-03-09",
+            "2022-03-16"
+          ]
+        }
+      },
+      {
+        "authority": "sec_edgar_tickers",
+        "url": "https://www.sec.gov/files/company_tickers.json",
+        "fetched_at": "2026-12-04T00:56:42Z",
+        "http_status": 200,
+        "raw_sha256": "fe885ef5c35775914e6f363d0f5008971608a07572d48d4c0eeee6d474e6f87a",
+        "tls_leaf_sha256": "2ffc96e50db9080c3250ff7d16d0a275f8f1c3ab870c828862f0e48e2f42defe",
+        "verbatim_excerpt": "SEC ticker CRWD -> CIK0001535527 (CrowdStrike Holdings, Inc.)",
+        "finding": "neutral",
+        "latency_ms": 0.0,
+        "structured": {
+          "ticker": "CRWD",
+          "cik10": "0001535527",
+          "title": "CrowdStrike Holdings, Inc.",
+          "found": true
+        }
+      },
+      {
+        "authority": "sec_edgar_xbrl",
+        "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001535527.json",
+        "fetched_at": "2026-12-04T00:58:39Z",
+        "http_status": 200,
+        "raw_sha256": "548a35b1b41837c602b93c13d7d3b7ede62aef1ed15a943f543aa00aafd82ed8",
+        "tls_leaf_sha256": "3608e7061392ac1b3a13b9f4f782f0412c8b047411791def96cd8b6213dd871f",
+        "verbatim_excerpt": "SEC XBRL corroborated CROWDSTRIKE HOLDINGS, INC. RevenueFromContractWithCustomerIncludingAssessedTax=4,812,005,000 USD (end=2026-01-31, form=10-K, filed=2026-03-05)",
+        "finding": "corroborates",
+        "latency_ms": 5918.98,
+        "structured": {
+          "cik10": "0001535527",
+          "entity_name": "CROWDSTRIKE HOLDINGS, INC.",
+          "metric": "revenue",
+          "fiscal_year": 2026,
+          "xbrl_tag": "RevenueFromContractWithCustomerIncludingAssessedTax",
+          "observed_value_usd": 4812005000.0,
+          "period_start": "2025-02-01",
+          "period_end": "2026-01-31",
+          "form": "10-K",
+          "filed": "2026-03-05",
+          "accession": "0001535527-26-000010",
+          "claimed_value_usd": 4812005000.0,
+          "relative_diff": 0.0
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "7c6367bd3a94f6ee4c5a1bd99d4ceeade7e9de8f1d3b3c11a43d85c753a99e45",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEQCIHLnK71EFdSMXvtICerSJxW/Xb8JSDVJFQ8IrH5b4nDKAiA0z8+JNh+Mvi/m7EUpKpYgW8wlSfcoAm8W2URUawkE7Q==",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677a46f6d84877039b7b0a9a68385cac22a16c53764c4ed64c29bed71004d65efa44",
+    "log_index": 4240194641,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796345939,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240194641",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiI3YzYzNjdiZDNhOTRmNmVlNGM1YTFiZDk5ZDRjZWVhZGU3ZTlkZThmMWQzYjNjMTFhNDNkODVjNzUzYTk5ZTQ1In19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FUUNJSExuSzcxRUZkU01YdnRJQ2VyU0p4Vy9YYjhKU0RWSkZROElySDViNG5ES0FpQTB6OCtKTmgrTXZpL203RVVwS3BZZ1c4d2xTZmNvQW04VzJVUlVhd2tFN1E9PSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118290394\nSBMas/HbJcdoGxcsrryPua/a33ZOGRL4QSVCm6U+N7A=\n\n— rekor.sigstore.dev wNI9ajBGAiEA9fk80Nei6unbm0S6kyBXADqwvvYm4SJcWPBFyeVMtB8CIQCmwv7ln/qVTFBvlMvAjva40A+W+4pbpcK87KqY59JGWA==\n",
+      "hashes": [
+        "e60106e9fa6961ac61300a8834d716d37ad4291882c8369789174e03b022760f",
+        "841718ab781f5c7a3a123821e8a383390068ded3664e12a4ac86911b35055ced",
+        "3b16da1318db72e36cee8c789d771f3d057bc0f2157b1559dd8862b129c80d9d",
+        "a3a8cf15fb8f264aae75726b5cdbf7dcd416dece25189650db1c5c5c09453b70",
+        "8ffe3d08fa023e18a2bd69fd592b767890e0fdd12b16d8d18ab058c29b92a7bb",
+        "82466a2471c8094393003da01fa799a5a4f177106aaa6933fcb916238dcb11c3",
+        "83c3545b64a599f1d54047dbb38c1c94affd60662c11b6e10f76a52927fc334d",
+        "7c532cc3f512a4d0f1c272db5171b24e7e7a4824cdabba48aca007d10f71771e",
+        "8b91aa1a9cd9121b1c899e148e1606281ae0da328485fb2c47482879234e20dd",
+        "51deea26c1c54c5e4ce27551732c7169de7780cbd54d159ae09274a43f54fdb2",
+        "11b36a83d8008fd341e615bde90e4dd14f0b06b776282389fcda9b77e3a15917",
+        "d25fadc4733b12ad5c14e22b249376beeeb39410a2200c9a4c8b6039ca4b529c",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118290379,
+      "rootHash": "48131ab3f1db25c7681b172caebc8fb9afdadf764e1912f84125429ba53e37b0",
+      "treeSize": 4118290394
+    },
+    "signed_entry_timestamp": "MEUCICV+OsOI46yDLJRLYWNqNBvHW1YXPE+8OT1txSCiJW66AiEA0JaXtzJ004Q/ZNQ6A8LClRSrC6wck0Q9MrQcKuy3lcw="
+  }
+}

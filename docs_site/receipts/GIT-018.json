@@ -1,0 +1,125 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-E1A4AC32D1BF4211",
+    "issued_at": "2026-12-04T01:05:45Z",
+    "input_claim": "github:python/cpython@6ed9dc2ead6848620055d80408ec7bdc1a5d2b10",
+    "claim_type": "commit",
+    "predicates": [
+      {
+        "kind": "github_commit",
+        "owner": "python",
+        "repo": "cpython",
+        "ref": "6ed9dc2ead6848620055d80408ec7bdc1a5d2b10"
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 3,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 3,
+      "independent_authorities_queried": 3,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for commit target 'github:python/cpython@6ed9dc2ead6848620055d80408ec7bdc1a5d2b10' reached CORROBORATED across 3 independent authorities (github_commit_api, github_repo_api, github_web) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "github_commit_api",
+        "url": "https://api.github.com/repos/python/cpython/commits/6ed9dc2ead6848620055d80408ec7bdc1a5d2b10",
+        "fetched_at": "2026-12-04T01:05:45Z",
+        "http_status": 200,
+        "raw_sha256": "5d1b55d10b527d88405a90dc2e742410a9737721023cefb24ca8d3441343a99e",
+        "tls_leaf_sha256": "30988ded7e78994b5c3fc151977c0205cb15ee1eb247639751c5334f2b630e32",
+        "verbatim_excerpt": "GitHub commit 6ed9dc2ead68 date=2026-12-03T21:28:30Z msg='gh-162350: Add AC vectorcall for collections.defaultdict (#162820)'",
+        "finding": "corroborates",
+        "latency_ms": 948.57,
+        "structured": {
+          "sha": "6ed9dc2ead6848620055d80408ec7bdc1a5d2b10",
+          "date": "2026-12-03T21:28:30Z",
+          "message": "gh-162350: Add AC vectorcall for collections.defaultdict (#162820)"
+        }
+      },
+      {
+        "authority": "github_repo_api",
+        "url": "https://api.github.com/repos/python/cpython",
+        "fetched_at": "2026-12-04T01:05:45Z",
+        "http_status": 200,
+        "raw_sha256": "099f1de53f21a9d63459ebc4cd38bad7ae5904294a51392a3a19de4458ae1354",
+        "tls_leaf_sha256": "30988ded7e78994b5c3fc151977c0205cb15ee1eb247639751c5334f2b630e32",
+        "verbatim_excerpt": "GitHub repo python/cpython default_branch=main stars=78236",
+        "finding": "corroborates",
+        "latency_ms": 1124.39,
+        "structured": {
+          "full_name": "python/cpython",
+          "default_branch": "main",
+          "stars": 78236,
+          "archived": false
+        }
+      },
+      {
+        "authority": "github_web",
+        "url": "https://github.com/python/cpython/commit/6ed9dc2ead6848620055d80408ec7bdc1a5d2b10",
+        "fetched_at": "2026-12-04T01:05:45Z",
+        "http_status": 200,
+        "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tls_leaf_sha256": "7dc4d85cf1e310971225bc9a9257679043a243d70a3cc2a91cc5d389892c2776",
+        "verbatim_excerpt": "GitHub web HTTP 200 verified https://github.com/python/cpython/commit/6ed9dc2ead6848620055d80408ec7bdc1a5d2b10",
+        "finding": "corroborates",
+        "latency_ms": 7020.22,
+        "structured": {
+          "url": "https://github.com/python/cpython/commit/6ed9dc2ead6848620055d80408ec7bdc1a5d2b10",
+          "http_status": 200
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "c8cd72cc379cb275cd9bcfa36d46cdca0969c1c57d6faa576b23ad04b7ff4197",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEUCIQChs9nKl/lVs6l9aXce4HSgLwgAoCqGqFREcUw0LpZFDwIgSciSTLGJNO8lpOfxhcOajVsTmtkTXW7+KOSSu2V7Q0w=",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677a6f267bf327ba93d1b2c041d15ed999638e601e08deee917b7a74c4616c3230c7",
+    "log_index": 4240287184,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796346361,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240287184",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiJjOGNkNzJjYzM3OWNiMjc1Y2Q5YmNmYTM2ZDQ2Y2RjYTA5NjljMWM1N2Q2ZmFhNTc2YjIzYWQwNGI3ZmY0MTk3In19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FVUNJUUNoczluS2wvbFZzNmw5YVhjZTRIU2dMd2dBb0NxR3FGUkVjVXcwTHBaRkR3SWdTY2lTVExHSk5POGxwT2Z4aGNPYWpWc1RtdGtUWFc3K0tPU1N1MlY3UTB3PSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118382924\nbrUc6GmGxGzP7gaAxdXBDiiuwaEwkODNYXbaMpkzWBY=\n\n— rekor.sigstore.dev wNI9ajBGAiEA9PdFoRxGklQVwww0fXld2tnp7xvwUP/GEmYOX2iBLBwCIQC0luEnzLLOfNRqUFD9u0D984nxnf/gEke445ETNpqeWQ==\n",
+      "hashes": [
+        "ae745af685d264f9dc54819dfb8e23b7f66e62770d54da220715581222092dbb",
+        "278c51c89ef72e9a23867c9587e2e7422a3594b222e361aebe0d81775de4af5e",
+        "66cc6a06c7fcf02cdcc4aec0de18897cdffc8516ef27e9acd7c23ee3e7faaed2",
+        "c54566abc384882b6c5fc6d7b17c15d90bdf77f0b48a3d74b30f2d3f6e8d186c",
+        "f1bc8d2d514979e6d56e09f327b8b4efd238fd7d175960037584eb44363ccf5c",
+        "f1729a9e7cd1785ad6ef2bbf9dcc4de19f9c51f5d876a55c7273bb08566cbb86",
+        "e2bd18a0c00e354acad9f0e8941e3b13465b0b3b5c4b70212634d783ab541b69",
+        "6a8015732f0b478f4b3b566d061dc7672a826d437a6f02441a7d3091e04d9702",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118382922,
+      "rootHash": "6eb51ce86986c46ccfee0680c5d5c10e28aec1a13090e0cd6176da3299335816",
+      "treeSize": 4118382924
+    },
+    "signed_entry_timestamp": "MEUCIQCijRmDwuyDlrU8eBLx1Bx7EyLG/CwScmVtoNJ916+BCgIgR7XiaJd7hnBwchrrj9pnm+cJ3s82pTQZKhrdIEcfHQc="
+  }
+}

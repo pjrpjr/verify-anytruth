@@ -1,0 +1,129 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-4808F7BB7B46433C",
+    "issued_at": "2026-12-04T01:04:26Z",
+    "input_claim": "github:paradigmxyz/reth@0f88b6850a8ac4a0ab5516303b4ff5da4003db02",
+    "claim_type": "commit",
+    "predicates": [
+      {
+        "kind": "github_commit",
+        "owner": "paradigmxyz",
+        "repo": "reth",
+        "ref": "0f88b6850a8ac4a0ab5516303b4ff5da4003db02"
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 3,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 3,
+      "independent_authorities_queried": 3,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for commit target 'github:paradigmxyz/reth@0f88b6850a8ac4a0ab5516303b4ff5da4003db02' reached CORROBORATED across 3 independent authorities (github_commit_api, github_repo_api, github_web) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "github_commit_api",
+        "url": "https://api.github.com/repos/paradigmxyz/reth/commits/0f88b6850a8ac4a0ab5516303b4ff5da4003db02",
+        "fetched_at": "2026-12-04T01:04:26Z",
+        "http_status": 200,
+        "raw_sha256": "657d3010a57b85793b466354994048e7cf695eaca8d81fe7a21d1834895d8ade",
+        "tls_leaf_sha256": "30988ded7e78994b5c3fc151977c0205cb15ee1eb247639751c5334f2b630e32",
+        "verbatim_excerpt": "GitHub commit 0f88b6850a8a date=2026-12-03T21:38:36Z msg='fix(engine): skip getBlobsV2 metrics while syncing (#28977)'",
+        "finding": "corroborates",
+        "latency_ms": 16719.19,
+        "structured": {
+          "sha": "0f88b6850a8ac4a0ab5516303b4ff5da4003db02",
+          "date": "2026-12-03T21:38:36Z",
+          "message": "fix(engine): skip getBlobsV2 metrics while syncing (#28977)"
+        }
+      },
+      {
+        "authority": "github_repo_api",
+        "url": "https://api.github.com/repos/paradigmxyz/reth",
+        "fetched_at": "2026-12-04T01:04:26Z",
+        "http_status": 200,
+        "raw_sha256": "febdac1105ca5d0c3b104b70e7d0644e78f29b18b0706f5473f4997459aff845",
+        "tls_leaf_sha256": "30988ded7e78994b5c3fc151977c0205cb15ee1eb247639751c5334f2b630e32",
+        "verbatim_excerpt": "GitHub repo paradigmxyz/reth default_branch=main stars=5871",
+        "finding": "corroborates",
+        "latency_ms": 13820.5,
+        "structured": {
+          "full_name": "paradigmxyz/reth",
+          "default_branch": "main",
+          "stars": 5871,
+          "archived": false
+        }
+      },
+      {
+        "authority": "github_web",
+        "url": "https://github.com/paradigmxyz/reth/commit/0f88b6850a8ac4a0ab5516303b4ff5da4003db02",
+        "fetched_at": "2026-12-04T01:04:26Z",
+        "http_status": 200,
+        "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tls_leaf_sha256": "7dc4d85cf1e310971225bc9a9257679043a243d70a3cc2a91cc5d389892c2776",
+        "verbatim_excerpt": "GitHub web HTTP 200 verified https://github.com/paradigmxyz/reth/commit/0f88b6850a8ac4a0ab5516303b4ff5da4003db02",
+        "finding": "corroborates",
+        "latency_ms": 16699.23,
+        "structured": {
+          "url": "https://github.com/paradigmxyz/reth/commit/0f88b6850a8ac4a0ab5516303b4ff5da4003db02",
+          "http_status": 200
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "f1a53b93e82bc7e675909823a04e86af7da19bf28b59032777dd82eecc963489",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEUCIQCGELbh+E4bQ5KAphzynwvJphEj7IPSF8GNtbYEFH/DNAIganjnEp2YJh2emD1bhCAIbkLxoMQ4+3IvJgPzJOTioq8=",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677abb1c6d34106a2ad6f9265826c7daa61bc055197f44aeaa6b68c514f57027fc29",
+    "log_index": 4240264767,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796346291,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240264767",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiJmMWE1M2I5M2U4MmJjN2U2NzU5MDk4MjNhMDRlODZhZjdkYTE5YmYyOGI1OTAzMjc3N2RkODJlZWNjOTYzNDg5In19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FVUNJUUNHRUxiaCtFNGJRNUtBcGh6eW53dkpwaEVqN0lQU0Y4R050YllFRkgvRE5BSWdhbmpuRXAyWUpoMmVtRDFiaENBSWJrTHhvTVE0KzNJdkpnUHpKT1Rpb3E4PSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118360523\nu8f/10MKwVB9LpXOzNbOViQvL+q/ZKRs7oeelW6op6M=\n\n— rekor.sigstore.dev wNI9ajBGAiEA5Eyshkeh2hZxRU4B9SSQ1U2StH+/L5OO0sGHabtGLAcCIQDT0/bVoOGR4juYOST6pbFBoxZmRsBCPdZs/L8KHjrAyA==\n",
+      "hashes": [
+        "8536e650138c19d75e05cbf23c3d19c471b9350cc8a07bb6d713a7ae413b3da7",
+        "7219269ea8b09b610f5f686af2e3bdb1dca0a033bb3228570f703eb51173ddb5",
+        "438953131a44ff1c635d108d370208cc75e5eda0b992e8c8dca59c7ba19de5a3",
+        "a9e63070c9390153579226ec13efbab37dca645f9e6760b1b149f4e7bb7a4e6e",
+        "fd378eebe4f4118494d381f772c6a053f704d7e568d09352df6bc50783698073",
+        "12f3c06fd87fa00f33c86b9fd08026853ef5c68621b7796916b95618157f3853",
+        "41b185ae14e5e927aaf755975c4e5c595bd6905e4f7a50c579b1db9c3898d6a0",
+        "1ca66a3b31396bae1537995bf78716800facf4527e263051cf27d10c29ead5fb",
+        "76d029376ad6fc00f2876e276995272240b3b931587e84c7745c5f60571c7273",
+        "aff755b30c1a5b565ed2df8e9441d6f9019b3bdcc061297242fa2fb00979ee12",
+        "5926d2a27289922bf8e30008bf4da58a590da231606c45b16f91cc29fd82e556",
+        "6a8015732f0b478f4b3b566d061dc7672a826d437a6f02441a7d3091e04d9702",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118360505,
+      "rootHash": "bbc7ffd7430ac1507d2e95ceccd6ce56242f2feabf64a46cee879e956ea8a7a3",
+      "treeSize": 4118360523
+    },
+    "signed_entry_timestamp": "MEQCIAevgo+iqPlEdbAJoYqurbcESime1t0mSLl50Xd5EkVsAiAqBk4TzLwxavb//zuM2DEsVXtgicU8CJkDWs7A8GNtqw=="
+  }
+}

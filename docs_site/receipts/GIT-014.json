@@ -1,0 +1,130 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-979577F51E24443F",
+    "issued_at": "2026-12-04T01:05:09Z",
+    "input_claim": "github:modelcontextprotocol/python-sdk@77001c96f9507be0f4d009b83210a384a5e08bda",
+    "claim_type": "commit",
+    "predicates": [
+      {
+        "kind": "github_commit",
+        "owner": "modelcontextprotocol",
+        "repo": "python-sdk",
+        "ref": "77001c96f9507be0f4d009b83210a384a5e08bda"
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 3,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 3,
+      "independent_authorities_queried": 3,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for commit target 'github:modelcontextprotocol/python-sdk@77001c96f9507be0f4d009b83210a384a5e08bda' reached CORROBORATED across 3 independent authorities (github_commit_api, github_repo_api, github_web) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "github_commit_api",
+        "url": "https://api.github.com/repos/modelcontextprotocol/python-sdk/commits/77001c96f9507be0f4d009b83210a384a5e08bda",
+        "fetched_at": "2026-12-04T01:05:09Z",
+        "http_status": 200,
+        "raw_sha256": "d2465223bcd19ba5dccb3efc348796030b8ec8436455ecb1027e2aab220d4852",
+        "tls_leaf_sha256": "30988ded7e78994b5c3fc151977c0205cb15ee1eb247639751c5334f2b630e32",
+        "verbatim_excerpt": "GitHub commit 77001c96f950 date=2026-11-05T10:45:39Z msg='Generate single-line `model_config` in surface types (#3820)'",
+        "finding": "corroborates",
+        "latency_ms": 7658.14,
+        "structured": {
+          "sha": "77001c96f9507be0f4d009b83210a384a5e08bda",
+          "date": "2026-11-05T10:45:39Z",
+          "message": "Generate single-line `model_config` in surface types (#3820)"
+        }
+      },
+      {
+        "authority": "github_repo_api",
+        "url": "https://api.github.com/repos/modelcontextprotocol/python-sdk",
+        "fetched_at": "2026-12-04T01:05:09Z",
+        "http_status": 200,
+        "raw_sha256": "3df4ae4af3ad395dec984636796115c463f5b263442f41f74645ca2ba608424a",
+        "tls_leaf_sha256": "30988ded7e78994b5c3fc151977c0205cb15ee1eb247639751c5334f2b630e32",
+        "verbatim_excerpt": "GitHub repo modelcontextprotocol/python-sdk default_branch=main stars=25050",
+        "finding": "corroborates",
+        "latency_ms": 8284.42,
+        "structured": {
+          "full_name": "modelcontextprotocol/python-sdk",
+          "default_branch": "main",
+          "stars": 25050,
+          "archived": false
+        }
+      },
+      {
+        "authority": "github_web",
+        "url": "https://github.com/modelcontextprotocol/python-sdk/commit/77001c96f9507be0f4d009b83210a384a5e08bda",
+        "fetched_at": "2026-12-04T01:05:09Z",
+        "http_status": 200,
+        "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tls_leaf_sha256": "7dc4d85cf1e310971225bc9a9257679043a243d70a3cc2a91cc5d389892c2776",
+        "verbatim_excerpt": "GitHub web HTTP 200 verified https://github.com/modelcontextprotocol/python-sdk/commit/77001c96f9507be0f4d009b83210a384a5e08bda",
+        "finding": "corroborates",
+        "latency_ms": 11023.93,
+        "structured": {
+          "url": "https://github.com/modelcontextprotocol/python-sdk/commit/77001c96f9507be0f4d009b83210a384a5e08bda",
+          "http_status": 200
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "6c4c253f7824eca4793296be997b15064138af2e13579191d11f854becbea21b",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEYCIQDKoKcaqTmHzCCouMLJow06uUFmqxj2aQzxHCgrBwr8iwIhAPbpee1zfSbaKRt+E4eGWvIqTMULkar1txi5eQGRJtCc",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677a91b8a8e6e3adb12deb41a6b85d73c523f3f2d85cbb81e4fd9437cb9ab8b1ed78",
+    "log_index": 4240281148,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796346337,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240281148",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiI2YzRjMjUzZjc4MjRlY2E0NzkzMjk2YmU5OTdiMTUwNjQxMzhhZjJlMTM1NzkxOTFkMTFmODU0YmVjYmVhMjFiIn19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FWUNJUURLb0tjYXFUbUh6Q0NvdU1MSm93MDZ1VUZtcXhqMmFRenhIQ2dyQndyOGl3SWhBUGJwZWUxemZTYmFLUnQrRTRlR1d2SXFUTVVMa2FyMXR4aTVlUUdSSnRDYyIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118376903\npZsjWlAFTqKradZnWLmW2AT1FUPmbnVy2TJGeaPpTc0=\n\n— rekor.sigstore.dev wNI9ajBFAiA9KgY5J70+rRnedSj1Y5p9HzoM/SgB/+r6KELoAuOyVgIhAJ0AlLYh2F7drWnqzC2/qPY3Rj2f+j6uID5gZTNmMdxv\n",
+      "hashes": [
+        "8d6d9ad44ab80234246992d89dfe9515bd8cd6f03407d2e9d60c59a35114258c",
+        "c7660421191c927a0b7802f9b5ef013e93efbcb773e99124ebbad3a727e0b0d0",
+        "50f60abfecf2ebed7af7cccf6bf11bd9955a5a7f9f91b9d76d3935fe03d8033e",
+        "4546172102e693b9cc79da2bd07af075530f4a6354e8bfa6d055cc4872de6098",
+        "38129f0e5cd9ad5f5f196289636c1f109fd6aaa076551b2ec71067cfb51275fd",
+        "785d1134317f73fcd122508ee1a22435722d2fd74370a20a05c8b0fef58d2e2c",
+        "4226a0df1515dd02eaca788a9617a30727149c1355dbe73c7c4a8311af66bc9d",
+        "6705253e61a78a743bfd687365f43ab6f8a491a4f0fdea66533d3d2fe9148f5d",
+        "fcd71fa5374e26cb194b9fcb867029da4e069c50d719bd36d2cda401f74ff819",
+        "cab26980abc3956b0e0218c12e325dfe3406c49d0387d681b592996faf942abb",
+        "d5942aae5b1753e875f96d84cb44d16878b329e742de0187cddaeacd9f481efa",
+        "c75f62ced985fde2597d42d9a371ece7655af920fa34cb3a7b794cdd88e02af9",
+        "6a8015732f0b478f4b3b566d061dc7672a826d437a6f02441a7d3091e04d9702",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118376886,
+      "rootHash": "a59b235a50054ea2ab69d66758b996d804f51543e66e7572d9324679a3e94dcd",
+      "treeSize": 4118376903
+    },
+    "signed_entry_timestamp": "MEYCIQDScJzTCtI4c0ntrDIEbiMskd7cnCDWZIF00xjCurCnoQIhANQfGWOP23ysxJXNwyuZugaFER6Ga3d2fUYYOvCpUHHb"
+  }
+}

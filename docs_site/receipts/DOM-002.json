@@ -1,0 +1,367 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-AB8A634C39744135",
+    "issued_at": "2026-12-04T01:06:11Z",
+    "input_claim": "wikipedia.org",
+    "claim_type": "domain",
+    "predicates": [
+      {
+        "kind": "domain_dns",
+        "domain": "wikipedia.org"
+      },
+      {
+        "kind": "domain_rdap",
+        "domain": "wikipedia.org"
+      },
+      {
+        "kind": "domain_ct",
+        "domain": "wikipedia.org"
+      },
+      {
+        "kind": "wayback",
+        "url": "https://wikipedia.org/",
+        "domain": "wikipedia.org"
+      },
+      {
+        "kind": "direct_tls",
+        "host": "wikipedia.org",
+        "port": 443
+      },
+      {
+        "kind": "http_probe",
+        "url": "https://wikipedia.org/",
+        "host": "wikipedia.org",
+        "scheme": "https"
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 6,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 6,
+      "independent_authorities_queried": 10,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for domain target 'wikipedia.org' reached CORROBORATED across 6 independent authorities (certspotter_ct, cloudflare_doh, direct_tls, google_doh, http_probe, icann_rdap) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "certspotter_ct",
+        "url": "https://api.certspotter.com/v1/issuances?domain=wikipedia.org&include_subdomains=false&expand=dns_names&expand=issuer",
+        "fetched_at": "2026-12-04T01:06:06Z",
+        "http_status": 200,
+        "raw_sha256": "fa3deee3e371c66af38897a4be5f1fb9c94821fe02ef0517af77b5fbe8a584d2",
+        "tls_leaf_sha256": "8fae1268226b46d088115798c1b976a5304dc6d2ee2cc8c7a063b7c585a534fa",
+        "verbatim_excerpt": "Certspotter CT issuances=4 for wikipedia.org exact_match=True issuers=['Google Trust Services', \"Let's Encrypt\"]",
+        "finding": "corroborates",
+        "latency_ms": 5043.52,
+        "structured": {
+          "domain": "wikipedia.org",
+          "is_subdomain": false,
+          "exact_fqdn_in_ct": true,
+          "certificate_count": 4,
+          "sample_issuers": [
+            "Google Trust Services",
+            "Let's Encrypt"
+          ],
+          "dns_names": [
+            "*.m.mediawiki.org",
+            "*.m.wikibooks.org",
+            "*.m.wikidata.org",
+            "*.m.wikimedia.org",
+            "*.m.wikinews.org",
+            "*.m.wikipedia.org",
+            "*.m.wikiquote.org",
+            "*.m.wikisource.org",
+            "*.m.wikiversity.org",
+            "*.m.wikivoyage.org"
+          ]
+        }
+      },
+      {
+        "authority": "cloudflare_doh",
+        "url": "https://cloudflare-dns.com/dns-query?name=wikipedia.org&type=A",
+        "fetched_at": "2026-12-04T01:06:02Z",
+        "http_status": 200,
+        "raw_sha256": "cec50503b7d36ed97ceba69a43cf89f07c7a6fef7c16134004fd9d13082397ab",
+        "tls_leaf_sha256": "e3b02826789d653d224d3edacbe4e877cb7286fc4c922672f6226741ca57ad65",
+        "verbatim_excerpt": "Status=0 (NOERROR) AD=False A answers=['208.80.154.224']",
+        "finding": "corroborates",
+        "latency_ms": 6133.69,
+        "structured": {
+          "domain": "wikipedia.org",
+          "record_type": "A",
+          "dns_status": 0,
+          "dnssec_ad": false,
+          "answers": [
+            "208.80.154.224"
+          ],
+          "answer_count": 1
+        }
+      },
+      {
+        "authority": "crt_sh",
+        "url": "https://crt.sh/?q=wikipedia.org&output=json",
+        "fetched_at": "2026-12-04T01:06:01Z",
+        "http_status": 502,
+        "raw_sha256": "61b30d408583991fd69f3dec694e154cb652471e663328ad9c8482c9021ab5db",
+        "tls_leaf_sha256": "2df480068fd09669247a39a59584e6132a87cff1699407009e5c1ff675965a87",
+        "verbatim_excerpt": "crt.sh returned HTTP 502 for wikipedia.org",
+        "finding": "error",
+        "latency_ms": 5427.01,
+        "structured": {
+          "domain": "wikipedia.org",
+          "http_status": 502
+        }
+      },
+      {
+        "authority": "direct_tls",
+        "url": "tls://wikipedia.org:443",
+        "fetched_at": "2026-12-04T01:06:00Z",
+        "http_status": null,
+        "raw_sha256": "14a7accb60f49ba0bedc0986c99750b37d25f0151312eb9d8f1a8a3f8748426f",
+        "tls_leaf_sha256": "14a7accb60f49ba0bedc0986c99750b37d25f0151312eb9d8f1a8a3f8748426f",
+        "verbatim_excerpt": "TLS TLSv1.3 verified CN=*.wikipedia.org issuer=YE2 SANs=['*.m.mediawiki.org', '*.m.wikibooks.org', '*.m.wikidata.org', '*.m.wikimedia.org'] notAfter=2027-01-02T18:34:50Z",
+        "finding": "corroborates",
+        "latency_ms": 4664.1,
+        "structured": {
+          "leaf_sha256": "14a7accb60f49ba0bedc0986c99750b37d25f0151312eb9d8f1a8a3f8748426f",
+          "subject": "CN=*.wikipedia.org",
+          "subject_cn": "*.wikipedia.org",
+          "issuer": "CN=YE2,O=Let's Encrypt,C=US",
+          "issuer_cn": "YE2",
+          "sans": [
+            "*.m.mediawiki.org",
+            "*.m.wikibooks.org",
+            "*.m.wikidata.org",
+            "*.m.wikimedia.org",
+            "*.m.wikinews.org",
+            "*.m.wikipedia.org",
+            "*.m.wikiquote.org",
+            "*.m.wikisource.org",
+            "*.m.wikiversity.org",
+            "*.m.wikivoyage.org",
+            "*.m.wiktionary.org",
+            "*.mediawiki.org",
+            "*.planet.wikimedia.org",
+            "*.wikibooks.org",
+            "*.wikidata.org",
+            "*.wikifunctions.org",
+            "*.wikimedia.org",
+            "*.wikimediafoundation.org",
+            "*.wikinews.org",
+            "*.wikipedia.org"
+          ],
+          "not_before": "2026-10-04T18:34:51Z",
+          "not_after": "2027-01-02T18:34:50Z",
+          "is_expired": false,
+          "not_yet_valid": false,
+          "is_self_signed": false,
+          "hostname_matches": true,
+          "serial_number": "6db158652f329309a86e7d0e9ddfed9a4b2",
+          "verified": true,
+          "tls_version": "TLSv1.3",
+          "cipher": "TLS_AES_128_GCM_SHA256",
+          "latency_ms": 4664.1
+        }
+      },
+      {
+        "authority": "google_ct_log_list",
+        "url": "https://www.gstatic.com/ct/log_list/v3/log_list.json",
+        "fetched_at": "2026-12-04T01:06:00Z",
+        "http_status": 200,
+        "raw_sha256": "07fd9eeebad20f0d94b8449b926007f978db2b2313e94811de1cfc6300eb0f14",
+        "tls_leaf_sha256": "385c9429b4c8150381d8b92459b422973ccf68d2d4c58f4e9ecd7c4af5ccd351",
+        "verbatim_excerpt": "Google CT Log List v3 version=99.0 operators=11 logs=26",
+        "finding": "neutral",
+        "latency_ms": 0.0,
+        "structured": {
+          "version": "99.0",
+          "operator_count": 11,
+          "log_count": 26
+        }
+      },
+      {
+        "authority": "google_doh",
+        "url": "https://dns.google/resolve?name=wikipedia.org&type=A",
+        "fetched_at": "2026-12-04T01:06:02Z",
+        "http_status": 200,
+        "raw_sha256": "72a5b12f44bd0823e888c19c7cde5df01c0a636e60702732ee32c02272d6506e",
+        "tls_leaf_sha256": "fd67aa456d26a858a672a42b526a52b43110c9e8ba187a8d7ecac3bbb18ccfe1",
+        "verbatim_excerpt": "Status=0 (NOERROR) AD=False A answers=['208.80.154.224']",
+        "finding": "corroborates",
+        "latency_ms": 6051.57,
+        "structured": {
+          "domain": "wikipedia.org",
+          "record_type": "A",
+          "dns_status": 0,
+          "dnssec_ad": false,
+          "answers": [
+            "208.80.154.224"
+          ],
+          "answer_count": 1
+        }
+      },
+      {
+        "authority": "http_probe",
+        "url": "https://www.wikipedia.org/",
+        "fetched_at": "2026-12-04T01:06:10Z",
+        "http_status": 200,
+        "raw_sha256": "7f57ca4053d6c2f3980d49bbc46695bcdf1512f2c88f1eb5212f21bfe3a8560e",
+        "tls_leaf_sha256": "14a7accb60f49ba0bedc0986c99750b37d25f0151312eb9d8f1a8a3f8748426f",
+        "verbatim_excerpt": "HTTP 200 (html, 122259B, visible=7636c) title='WikipediaWikimedia Foundation'",
+        "finding": "corroborates",
+        "latency_ms": 14165.2,
+        "structured": {
+          "requested_url": "https://wikipedia.org/",
+          "final_url": "https://www.wikipedia.org/",
+          "http_status": 200,
+          "redirect_count": 1,
+          "redirect_chain": [
+            "https://wikipedia.org/",
+            "https://www.wikipedia.org/"
+          ],
+          "content_type": "text/html",
+          "content_kind": "html",
+          "body_bytes": 122259,
+          "visible_text_len": 7636,
+          "title": "WikipediaWikimedia Foundation",
+          "is_editorial": true,
+          "is_fake_200": false,
+          "trap_signals": [],
+          "reachable": true
+        }
+      },
+      {
+        "authority": "icann_rdap",
+        "url": "https://rdap.publicinterestregistry.org/rdap/domain/wikipedia.org",
+        "fetched_at": "2026-12-04T01:06:11Z",
+        "http_status": 200,
+        "raw_sha256": "069b19190662122a513d6c8c71ff7605ca3bbc3097fcb0e7ea26e286792e615d",
+        "tls_leaf_sha256": "e0855b519d1f0cb1b70a16f811a8d75e9cf33e128cb9d0340600a8758a7a6c6d",
+        "verbatim_excerpt": "RDAP domain=wikipedia.org registered=2001-01-13T00:12:14.754Z expires=2027-01-13T00:12:14Z registrar=MarkMonitor Inc. status=['client delete prohibited', 'client transfer prohibited', 'client update prohibited']",
+        "finding": "corroborates",
+        "latency_ms": 10803.82,
+        "structured": {
+          "domain": "wikipedia.org",
+          "queried_host": "wikipedia.org",
+          "is_parent_apex_lookup": false,
+          "registered": true,
+          "registration_date": "2001-01-13T00:12:14.754Z",
+          "registration_year": 2001,
+          "expiration_date": "2027-01-13T00:12:14Z",
+          "domain_age_days": 9456,
+          "registrar": "MarkMonitor Inc.",
+          "status": [
+            "client delete prohibited",
+            "client transfer prohibited",
+            "client update prohibited"
+          ],
+          "nameservers": [
+            "ns0.wikimedia.org",
+            "ns1.wikimedia.org",
+            "ns2.wikimedia.org"
+          ]
+        }
+      },
+      {
+        "authority": "wayback_availability",
+        "url": "https://archive.org/wayback/available?url=https%3A%2F%2Fwikipedia.org%2F",
+        "fetched_at": "2026-12-04T01:06:08Z",
+        "http_status": 200,
+        "raw_sha256": "e8c760982e8164624eeceacac11d423640a11246c617cff0f1d682414907fdd1",
+        "tls_leaf_sha256": "5186c5ec3d3e7b93a7466222166194428b7cf889350284a6d0c840e796cb1a4d",
+        "verbatim_excerpt": "Wayback closest snapshot available=True timestamp=20261203051031 status=200",
+        "finding": "neutral",
+        "latency_ms": 11716.94,
+        "structured": {
+          "target": "https://wikipedia.org/",
+          "has_snapshot": true,
+          "closest_timestamp": "20261203051031",
+          "closest_status": "200",
+          "closest_url": "http://web.archive.org/web/20261203051031/https://www.wikipedia.org/"
+        }
+      },
+      {
+        "authority": "wayback_cdx",
+        "url": "https://web.archive.org/cdx/search/cdx?url=https%3A%2F%2Fwikipedia.org%2F&output=json&limit=-3&fastLatest=true&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest",
+        "fetched_at": "2026-12-04T01:06:08Z",
+        "http_status": 200,
+        "raw_sha256": "9396f04013d011b19f2d4a074c2b5910db839ca867c0b27645e44f3afeadf08c",
+        "tls_leaf_sha256": "5186c5ec3d3e7b93a7466222166194428b7cf889350284a6d0c840e796cb1a4d",
+        "verbatim_excerpt": "Wayback CDX snapshots=3 timestamps=['20261203064342', '20261203103441', '20261203103444']",
+        "finding": "neutral",
+        "latency_ms": 11592.87,
+        "structured": {
+          "target": "https://wikipedia.org/",
+          "snapshot_count": 3,
+          "timestamps": [
+            "20261203064342",
+            "20261203103441",
+            "20261203103444"
+          ],
+          "statuses": [
+            "-",
+            "301",
+            "-"
+          ]
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "a8749cbcdfa282678f0ffa81781554c70553776f8cfead3adc1002e9e3a7678f",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEUCIQC3/9j1snf13YEF9YfAPHDUCf4Z6GFQx2Hns5dskOhFKwIgWjqbngwxbJVpu44Gt3qOsQ0iBMT0eqMZZObM7xTdQYA=",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677a0f3f5e0c5bd81942d9ad72bef6457cdf540bfc5264cf39cc1e0dd3e845f28f10",
+    "log_index": 4240290932,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796346391,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240290932",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiJhODc0OWNiY2RmYTI4MjY3OGYwZmZhODE3ODE1NTRjNzA1NTM3NzZmOGNmZWFkM2FkYzEwMDJlOWUzYTc2NzhmIn19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FVUNJUUMzLzlqMXNuZjEzWUVGOVlmQVBIRFVDZjRaNkdGUXgySG5zNWRza09oRkt3SWdXanFibmd3eGJKVnB1NDRHdDNxT3NRMGlCTVQwZXFNWlpPYk03eFRkUVlBPSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118386675\nF+zufUDJcMte3cKcdCitTbrfdMDHYmRTTo+DEsvF0cg=\n\n— rekor.sigstore.dev wNI9ajBGAiEA0D7N0roB/DrHFp6JbOLhOEGao8tU3lbSVpGCLVpE89YCIQCxBzrujLnEO/GGxW+ElInXAtkusi1IxS/Ddhf2a1nt2A==\n",
+      "hashes": [
+        "1243268d485f081c7b1b4ccc02bba1bf8b87126eb94da2c951c427c5ca1256c7",
+        "3dd29a4067ae4e883712b73c5e5886cd7bd6f84f08b0afd685c6f4fd7b34baaa",
+        "eb8d7b9356e322a5710f9ef4e3612bd69092e91b0ddfd0199a7c258f09de7a95",
+        "991bc20a986b0374692c36a7695633965ad309759241f281fe134f3668e8a899",
+        "06bb13684c63dc80d34703c3ade4c322aa2b2a1bc845e7bb2c3fb60f0ef5ddb0",
+        "7bd40f6f4341b61ddd0050cf272bbc0d0e54149da79b78c033ceca7b69083fa2",
+        "7acac70f453f1bb4f315743d483f20d92a2a7fc27bdd066135b9a498079a78b4",
+        "ed67b9c8750a0ebc9eb5b744a0f42d9eef3adcbe2e31527b1508d7b5fe1b5835",
+        "560d3ca6b6f47ac37ce06c5ef1b7876c2057cfa607c05c0ba5b1b028fe32bd19",
+        "f50fd78c2fb668dca29c83ecf0405a5edde7b1349a1ca0d419c316a89ddec4b6",
+        "3afd75f82a8728351a60a887bf44ec4231cddb07774dcafe5a24e6fad3816717",
+        "d1f5f4f101591832cb20052d0d27507c26b88c8c76b8684eb8e7df19b601bc28",
+        "e2bd18a0c00e354acad9f0e8941e3b13465b0b3b5c4b70212634d783ab541b69",
+        "6a8015732f0b478f4b3b566d061dc7672a826d437a6f02441a7d3091e04d9702",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118386670,
+      "rootHash": "17ecee7d40c970cb5eddc29c7428ad4dbadf74c0c76264534e8f8312cbc5d1c8",
+      "treeSize": 4118386675
+    },
+    "signed_entry_timestamp": "MEUCIQDFfCaUvRqGc/gOiOtTgx8C95bg7qEZEMcENIDE2P3tbgIgWVSa8oP5jwlcN+oHkPnIvzpKY/VmzBOZI8Tm+/FYQVM="
+  }
+}

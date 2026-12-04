@@ -1,0 +1,156 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-116833D786B145A4",
+    "issued_at": "2026-12-04T00:56:59Z",
+    "input_claim": "sec:GOOGL FY2024 revenue 350018000000",
+    "claim_type": "sec_claim",
+    "predicates": [
+      {
+        "kind": "sec_filing",
+        "ticker": "GOOGL",
+        "cik": null,
+        "fiscal_year": 2024,
+        "metric": "revenue",
+        "claimed_value": 350018000000.0
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 2,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 2,
+      "independent_authorities_queried": 3,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for sec_claim target 'GOOGL' reached CORROBORATED across 2 independent authorities (sec_edgar_submissions, sec_edgar_xbrl) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "sec_edgar_submissions",
+        "url": "https://data.sec.gov/submissions/CIK0001652044.json",
+        "fetched_at": "2026-12-04T00:56:59Z",
+        "http_status": 200,
+        "raw_sha256": "a94971a8d7ac78460f39a1cbd217408fbf7b07bd1ce2950796677f23ae592414",
+        "tls_leaf_sha256": "3608e7061392ac1b3a13b9f4f782f0412c8b047411791def96cd8b6213dd871f",
+        "verbatim_excerpt": "SEC EDGAR entity=Alphabet Inc. CIK0001652044 tickers=['GOOGL', 'GOOG', 'GOOGM', 'GOOGN'] latest_10K=['2026-02-05']",
+        "finding": "corroborates",
+        "latency_ms": 5283.62,
+        "structured": {
+          "cik10": "0001652044",
+          "name": "Alphabet Inc.",
+          "tickers": [
+            "GOOGL",
+            "GOOG",
+            "GOOGM",
+            "GOOGN"
+          ],
+          "sic": "7370",
+          "sic_description": "Services-Computer Programming, Data Processing, Etc.",
+          "recent_annual_filings": [
+            "2026-02-05",
+            "2025-02-05",
+            "2024-01-31"
+          ]
+        }
+      },
+      {
+        "authority": "sec_edgar_tickers",
+        "url": "https://www.sec.gov/files/company_tickers.json",
+        "fetched_at": "2026-12-04T00:56:42Z",
+        "http_status": 200,
+        "raw_sha256": "fe885ef5c35775914e6f363d0f5008971608a07572d48d4c0eeee6d474e6f87a",
+        "tls_leaf_sha256": "2ffc96e50db9080c3250ff7d16d0a275f8f1c3ab870c828862f0e48e2f42defe",
+        "verbatim_excerpt": "SEC ticker GOOGL -> CIK0001652044 (Alphabet Inc.)",
+        "finding": "neutral",
+        "latency_ms": 0.0,
+        "structured": {
+          "ticker": "GOOGL",
+          "cik10": "0001652044",
+          "title": "Alphabet Inc.",
+          "found": true
+        }
+      },
+      {
+        "authority": "sec_edgar_xbrl",
+        "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
+        "fetched_at": "2026-12-04T00:56:59Z",
+        "http_status": 200,
+        "raw_sha256": "e4b7685f57b8d6fc9be74c23dc891dfd81de5716d0551338914385fa11bf43a6",
+        "tls_leaf_sha256": "3608e7061392ac1b3a13b9f4f782f0412c8b047411791def96cd8b6213dd871f",
+        "verbatim_excerpt": "SEC XBRL corroborated Alphabet Inc. Revenues=350,018,000,000 USD (end=2024-12-31, form=10-K, filed=2026-02-05)",
+        "finding": "corroborates",
+        "latency_ms": 6091.29,
+        "structured": {
+          "cik10": "0001652044",
+          "entity_name": "Alphabet Inc.",
+          "metric": "revenue",
+          "fiscal_year": 2024,
+          "xbrl_tag": "Revenues",
+          "observed_value_usd": 350018000000.0,
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "form": "10-K",
+          "filed": "2026-02-05",
+          "accession": "0001652044-26-000018",
+          "claimed_value_usd": 350018000000.0,
+          "relative_diff": 0.0
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "0a59a5d261d4c4df5ab9398c6dbd1b979b367931361cbae132934c86dc19eda5",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEQCIHVezohelQC5uDlBOhsbUQB0B1mE0dR07HK5C5nCmITpAiBtwjsDQnZNWnjjJzFrVVgdwBD1JJclJusc4Ye7/SDfqQ==",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677a3ec4f637d86c5154ebf73c39005ef51f860fa95d772fcc1aa3795f4ee2897d6f",
+    "log_index": 4240172560,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796345857,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240172560",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiIwYTU5YTVkMjYxZDRjNGRmNWFiOTM5OGM2ZGJkMWI5NzliMzY3OTMxMzYxY2JhZTEzMjkzNGM4NmRjMTllZGE1In19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FUUNJSFZlem9oZWxRQzV1RGxCT2hzYlVRQjBCMW1FMGRSMDdISzVDNW5DbUlUcEFpQnR3anNEUW5aTlduampKekZyVlZnZHdCRDFKSmNsSnVzYzRZZTcvU0RmcVE9PSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118268358\nQwyCk1ahCSAiJJvZjoNhrvtk5sEkIdoUgDjKtSkPtCE=\n\n— rekor.sigstore.dev wNI9ajBEAiAyO7Y3XKT01Rh1hCli/BVaWkhSROinY28mK0xph6u2YgIgJtgMVnUDmMlaFyXKhSlxmbvtm3BYfcTTqoZOQCdvXdA=\n",
+      "hashes": [
+        "122a5aef7bf658518dddef64130a3e8af1fcac6c365cca223f486aca371a4749",
+        "b2829aa21e207ef3563e8171d6c4665181d7ba258f26f12e8424610b7f8090e6",
+        "7c438f0928669ef644c6caeeef541414be553039e3cbb4f4775d1384e5f628b0",
+        "da3c3f11d0d951f0f07872f3696355c9cc1b1dc833f75c8314415e6768c48dcf",
+        "c859db3af6e2ff27b550bdd24438db64e60238ca8ba03792a3d4be4765dea4b9",
+        "acd1cacb87de009de19226f8e3d6b67d7cd066310d59be0049765e69c3d2e58e",
+        "ee136a6fc889b2effe44a7277ab560b57156db59e6e56cbf9d4411adb588f034",
+        "58075ede0aa869c17c2fb25e4288e43bc6bee7072c803a964bb99b7fb99a73f4",
+        "206fb488a72bcc7fc21b3a3c63ecf210991a1e869487ab3133db5724238124fa",
+        "e6bc8e3b596ccdeced737cae0637b9410bb76e5a4668c59ac2c13bdb18adcfc2",
+        "0d81adeff71c58d72db25145a2c4126dde988ca81bab0109bdfe4c88c16571f5",
+        "8d15f952ba6c2cb6d51a71e878aa3e41992a09b1115612c84ca426ce4f59b83a",
+        "71cd591a53284f887d20741cfa37fb6fe0df8ffaf9abbb10d418e37fa2cba62c",
+        "0a41a3326df4bab5adef4032962e86bf6a51412804eb44102f1a5d8b1901fbf3",
+        "1b31841a4dea7846e43b4a14919532d18fe07a42d2b34347b8b30f98ea8bac33",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118268298,
+      "rootHash": "430c829356a1092022249bd98e8361aefb64e6c12421da148038cab5290fb421",
+      "treeSize": 4118268358
+    },
+    "signed_entry_timestamp": "MEYCIQCvKXncjwjH/N5NtZc6kyxEIpAACz9GwCaoPy0J5BZN3wIhAMhf2kfSUmTv5wE0CBiBKyeK9Hj4HdPiUMJK5MJ4wd/T"
+  }
+}

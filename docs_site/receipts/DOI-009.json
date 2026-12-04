@@ -1,0 +1,135 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-3920B073D70E46BA",
+    "issued_at": "2026-12-04T00:55:09Z",
+    "input_claim": "doi:10.1093/bioinformatics/btaf338",
+    "claim_type": "doi",
+    "predicates": [
+      {
+        "kind": "academic_doi",
+        "doi": "10.1093/bioinformatics/btaf338"
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 2,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 2,
+      "independent_authorities_queried": 2,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for doi target '10.1093/bioinformatics/btaf338' reached CORROBORATED across 2 independent authorities (crossref, openalex) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "crossref",
+        "url": "https://api.crossref.org/works/10.1093%2Fbioinformatics%2Fbtaf338",
+        "fetched_at": "2026-12-04T00:55:09Z",
+        "http_status": 200,
+        "raw_sha256": "c1f473df8b484319deb9cac37a35c8f64e3444d918c913bfe3a5a7b1840a30f9",
+        "tls_leaf_sha256": "246af379fee8eb945c8260a2a15942eb79891feee11973c6761e618a42b76931",
+        "verbatim_excerpt": "Crossref title='NetMedPy: a Python package for large-scale network medicine screening' years=[2025] type=journal-article retracted=False authors=['Andres Aldana', 'Michael Sebek', 'Gordana Ispirova']",
+        "finding": "corroborates",
+        "latency_ms": 1612.53,
+        "structured": {
+          "doi": "10.1093/bioinformatics/btaf338",
+          "title": "NetMedPy: a Python package for large-scale network medicine screening",
+          "years": [
+            2025
+          ],
+          "type": "journal-article",
+          "publisher": "Oxford University Press (OUP)",
+          "is_retracted": false,
+          "retraction_detail": null,
+          "authors": [
+            "Andres Aldana",
+            "Michael Sebek",
+            "Gordana Ispirova",
+            "Rodrigo Dorantes-Gilardi",
+            "Joseph Loscalzo",
+            "Albert-László Barabási",
+            "Giulia Menichetti"
+          ]
+        }
+      },
+      {
+        "authority": "openalex",
+        "url": "https://api.openalex.org/works/https://doi.org/10.1093/bioinformatics/btaf338",
+        "fetched_at": "2026-12-04T00:55:09Z",
+        "http_status": 200,
+        "raw_sha256": "c652475e33897b0dd797e4ad35044cb0b1138a5a6d84fa240dc421ba51f1d97a",
+        "tls_leaf_sha256": "dd28cc0e8e47028cc574b450286a5064016b431831391293ac673f8464ec8b1a",
+        "verbatim_excerpt": "OpenAlex title='NetMedPy: a Python package for large-scale network medicine screening' year=2025 is_retracted=False authors=['Andrés Aldana', 'Michael Sebek', 'Gordana Ispirova']",
+        "finding": "corroborates",
+        "latency_ms": 1636.98,
+        "structured": {
+          "doi": "10.1093/bioinformatics/btaf338",
+          "openalex_id": "https://openalex.org/W4411715186",
+          "title": "NetMedPy: a Python package for large-scale network medicine screening",
+          "publication_year": 2025,
+          "is_retracted": false,
+          "cited_by_count": 7,
+          "authors": [
+            "Andrés Aldana",
+            "Michael Sebek",
+            "Gordana Ispirova",
+            "Rodrigo Dorantes-Gilardi",
+            "Joseph Loscalzo",
+            "Albert-Ĺaszló Barabási",
+            "Giulia Menichetti"
+          ]
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "bd4cd838a3366e06ba37b6f4966f895841c0bcfd624713fc737a3d9d75b24bb7",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEQCIEmNy1kTw1AJjDI5qJ7xW5NUMbG1cBRJXJ7kJPyRRkppAiB7snWhS4Sh8eznCZ8RkjZpMbVIA54XrEAmIc4nsOtkHg==",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677ad3db2c5b67eff1d28daa5e6a8b003b583553228ca65585445a4ef29840fa9dbe",
+    "log_index": 4240126742,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796345716,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240126742",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiJiZDRjZDgzOGEzMzY2ZTA2YmEzN2I2ZjQ5NjZmODk1ODQxYzBiY2ZkNjI0NzEzZmM3MzdhM2Q5ZDc1YjI0YmI3In19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FUUNJRW1OeTFrVHcxQUpqREk1cUo3eFc1TlVNYkcxY0JSSlhKN2tKUHlSUmtwcEFpQjdzbldoUzRTaDhlem5DWjhSa2pacE1iVklBNTRYckVBbUljNG5zT3RrSGc9PSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118222483\n8hGzIpJgG8lb39eTulmhUOVfc8CDtwtpbpIXl8Brf70=\n\n— rekor.sigstore.dev wNI9ajBEAiBOmXwJlF+1GJvijJ/veJqdkoWcldO/DDWmRJeJvsDOTgIgY10Es0DX/vPMMKywNgaUA74SpUVfrkA2NsfSzNK8i1A=\n",
+      "hashes": [
+        "7a3a1f14ff4c7ba439da5ab141cf194b29764f38e898a2bb76f1ee1c0bcc6a24",
+        "89db92f5c64ab34d6be0169035708d41c16a2d19262d6d951b4f5ac1e7a2e77b",
+        "57466521c48c2ace0c0b01e8803cff91ac550f65747f7233d11c15cdf16f830a",
+        "20ef400ec4482a5f8ed394f9d53b7d9853c1ca8e6ced9a6e35afe9a70912ac06",
+        "21b8b485725299b03dac10bb8735089aa6fe586c7332f9f8c8901e07bbea6375",
+        "c4ac45c4915da567f0ad1b3eabb3c5df9adb7d81ffdaf96962319b5fc81002dc",
+        "f7ba4d5324e2b9c0cbec9b37a39e6a34d34ff2927bf5a2be4b17d8c0d4104c16",
+        "71cd591a53284f887d20741cfa37fb6fe0df8ffaf9abbb10d418e37fa2cba62c",
+        "0a41a3326df4bab5adef4032962e86bf6a51412804eb44102f1a5d8b1901fbf3",
+        "1b31841a4dea7846e43b4a14919532d18fe07a42d2b34347b8b30f98ea8bac33",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118222480,
+      "rootHash": "f211b32292601bc95bdfd793ba59a150e55f73c083b70b696e921797c06b7fbd",
+      "treeSize": 4118222483
+    },
+    "signed_entry_timestamp": "MEUCIQD5+oMykCdFfYT6yHjINklV9pIaStACTHcK6lvYFkwiNwIgUtAuNH4jyT5sYuG6Znn9tX68f+dGsX7kd2slOBQ6K2M="
+  }
+}

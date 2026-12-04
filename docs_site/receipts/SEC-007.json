@@ -1,0 +1,157 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-7CE5457E3454457F",
+    "issued_at": "2026-12-04T00:57:06Z",
+    "input_claim": "sec:ORCL FY2026 revenue 67357000000",
+    "claim_type": "sec_claim",
+    "predicates": [
+      {
+        "kind": "sec_filing",
+        "ticker": "ORCL",
+        "cik": null,
+        "fiscal_year": 2026,
+        "metric": "revenue",
+        "claimed_value": 67357000000.0
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 2,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 2,
+      "independent_authorities_queried": 3,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for sec_claim target 'ORCL' reached CORROBORATED across 2 independent authorities (sec_edgar_submissions, sec_edgar_xbrl) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "sec_edgar_submissions",
+        "url": "https://data.sec.gov/submissions/CIK0001341439.json",
+        "fetched_at": "2026-12-04T00:57:06Z",
+        "http_status": 200,
+        "raw_sha256": "5f2cdc44ce03c0bca19017f3c666a638a8ae5a00e412207165eed04d01df7bce",
+        "tls_leaf_sha256": "3608e7061392ac1b3a13b9f4f782f0412c8b047411791def96cd8b6213dd871f",
+        "verbatim_excerpt": "SEC EDGAR entity=ORACLE CORP CIK0001341439 tickers=['ORCL', 'ORCL-PD'] latest_10K=['2026-06-22']",
+        "finding": "corroborates",
+        "latency_ms": 725.92,
+        "structured": {
+          "cik10": "0001341439",
+          "name": "ORACLE CORP",
+          "tickers": [
+            "ORCL",
+            "ORCL-PD"
+          ],
+          "sic": "7372",
+          "sic_description": "Services-Prepackaged Software",
+          "recent_annual_filings": [
+            "2026-06-22",
+            "2025-06-18",
+            "2024-06-20",
+            "2023-06-20",
+            "2022-06-21"
+          ]
+        }
+      },
+      {
+        "authority": "sec_edgar_tickers",
+        "url": "https://www.sec.gov/files/company_tickers.json",
+        "fetched_at": "2026-12-04T00:56:42Z",
+        "http_status": 200,
+        "raw_sha256": "fe885ef5c35775914e6f363d0f5008971608a07572d48d4c0eeee6d474e6f87a",
+        "tls_leaf_sha256": "2ffc96e50db9080c3250ff7d16d0a275f8f1c3ab870c828862f0e48e2f42defe",
+        "verbatim_excerpt": "SEC ticker ORCL -> CIK0001341439 (ORACLE CORP)",
+        "finding": "neutral",
+        "latency_ms": 0.0,
+        "structured": {
+          "ticker": "ORCL",
+          "cik10": "0001341439",
+          "title": "ORACLE CORP",
+          "found": true
+        }
+      },
+      {
+        "authority": "sec_edgar_xbrl",
+        "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001341439.json",
+        "fetched_at": "2026-12-04T00:57:06Z",
+        "http_status": 200,
+        "raw_sha256": "fe93b258bc0ba8f3076ddebb5d8bb91c46deaa1f7b06d2ff2e3eaed85fee8a63",
+        "tls_leaf_sha256": "3608e7061392ac1b3a13b9f4f782f0412c8b047411791def96cd8b6213dd871f",
+        "verbatim_excerpt": "SEC XBRL corroborated ORACLE CORP RevenueFromContractWithCustomerExcludingAssessedTax=67,357,000,000 USD (end=2026-05-31, form=10-K, filed=2026-06-22)",
+        "finding": "corroborates",
+        "latency_ms": 1297.13,
+        "structured": {
+          "cik10": "0001341439",
+          "entity_name": "ORACLE CORP",
+          "metric": "revenue",
+          "fiscal_year": 2026,
+          "xbrl_tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+          "observed_value_usd": 67357000000.0,
+          "period_start": "2025-06-01",
+          "period_end": "2026-05-31",
+          "form": "10-K",
+          "filed": "2026-06-22",
+          "accession": "0001193125-26-277521",
+          "claimed_value_usd": 67357000000.0,
+          "relative_diff": 0.0
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "99735022eaf829efcc94144187df2999ca40f9556304dc4b42659f5a97a53123",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEUCIQCP5eX+pM2EMRRQUkI7IUVk0XBOfdiAu/m32YVfuXqvkQIgFZPUiQDrhWjGqr+7OmWMmWpzv4Eq8v1mAwqdBSRluG0=",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677af7b1d802455237b345fc4e86ecb6a1e901a9b6c6e78f4b0bae889d6a4b67b14c",
+    "log_index": 4240182833,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796345888,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240182833",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiI5OTczNTAyMmVhZjgyOWVmY2M5NDE0NDE4N2RmMjk5OWNhNDBmOTU1NjMwNGRjNGI0MjY1OWY1YTk3YTUzMTIzIn19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FVUNJUUNQNWVYK3BNMkVNUlJRVWtJN0lVVmswWEJPZmRpQXUvbTMyWVZmdVhxdmtRSWdGWlBVaVFEcmhXakdxcis3T21XTW1XcHp2NEVxOHYxbUF3cWRCU1JsdUcwPSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118278627\nAGUfiQ+556PtO1s2nzK2cYwQLT+wP9KDE6RtMwQ4toI=\n\n— rekor.sigstore.dev wNI9ajBGAiEAniRJx8L1KI0M/FZzDAlyEPpMJHJ1HLbP0JlWyVWc638CIQCL+x0kZ6gXsmLWZij+BMzxnLg6WgecE0x7y70OfI1smg==\n",
+      "hashes": [
+        "305b6eb736e874306d30ea61f76927bca3aed95f01f2d127242d7f47ce5507a3",
+        "28bcfbcb24c9e78481e725918fc5105421779e24e4cb4d2801772c1b9223f00b",
+        "fa3d36fa690a5ce4aa8515f3d96ae8dba322080eeb20a7782025793a1c656911",
+        "08279108149ed9b44081fec935cca31a51c792c953314ad239cdc2f6e9ac124b",
+        "02a8a320d40f7eed5ef32f21b6caaf16cab9010a5089cbf2bbede18198bd9b91",
+        "461f70b7ab8f7d7cdf92781ff13598825a1db7f507e88764d85177dd663f40ab",
+        "f59afb884e0c018cd17e2ecff5836e959a6bcc5e1c03617acc91c53ddc3749bf",
+        "4ca672db1107e8be0a29a799c0fd475a01fc42dd7789adf048a485665efd2aa0",
+        "98d60ea753aa504a22afe771e56b4249f31102efe636a226c18b305ba97837ae",
+        "e6ba4092795ed10a97d3468a371fcf21d32dec537c49414f0d14823370ed8497",
+        "7baf93a762a6cef78384fec5be5400548bcf6ede8bc34db017282250e6e42821",
+        "0d81adeff71c58d72db25145a2c4126dde988ca81bab0109bdfe4c88c16571f5",
+        "8d15f952ba6c2cb6d51a71e878aa3e41992a09b1115612c84ca426ce4f59b83a",
+        "71cd591a53284f887d20741cfa37fb6fe0df8ffaf9abbb10d418e37fa2cba62c",
+        "0a41a3326df4bab5adef4032962e86bf6a51412804eb44102f1a5d8b1901fbf3",
+        "1b31841a4dea7846e43b4a14919532d18fe07a42d2b34347b8b30f98ea8bac33",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118278571,
+      "rootHash": "00651f890fb9e7a3ed3b5b369f32b6718c102d3fb03fd28313a46d330438b682",
+      "treeSize": 4118278627
+    },
+    "signed_entry_timestamp": "MEYCIQCyme03Jam+ropcTzRaaXkQjcQUCzeUMFJ9C4lYFk3q0AIhAJOK4HZMyGiZXhQl/bIb2oEnsF2Zl5aKI5BV8WTy8GJe"
+  }
+}

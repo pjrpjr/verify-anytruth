@@ -1,0 +1,338 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-627005AF9AD74F17",
+    "issued_at": "2026-12-04T01:09:09Z",
+    "input_claim": "iana.org",
+    "claim_type": "domain",
+    "predicates": [
+      {
+        "kind": "domain_dns",
+        "domain": "iana.org"
+      },
+      {
+        "kind": "domain_rdap",
+        "domain": "iana.org"
+      },
+      {
+        "kind": "domain_ct",
+        "domain": "iana.org"
+      },
+      {
+        "kind": "wayback",
+        "url": "https://iana.org/",
+        "domain": "iana.org"
+      },
+      {
+        "kind": "direct_tls",
+        "host": "iana.org",
+        "port": 443
+      },
+      {
+        "kind": "http_probe",
+        "url": "https://iana.org/",
+        "host": "iana.org",
+        "scheme": "https"
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 6,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 6,
+      "independent_authorities_queried": 10,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for domain target 'iana.org' reached CORROBORATED across 6 independent authorities (certspotter_ct, cloudflare_doh, direct_tls, google_doh, http_probe, icann_rdap) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "certspotter_ct",
+        "url": "https://api.certspotter.com/v1/issuances?domain=iana.org&include_subdomains=false&expand=dns_names&expand=issuer",
+        "fetched_at": "2026-12-04T01:09:06Z",
+        "http_status": 200,
+        "raw_sha256": "769b3c96a2ff4e53519eac7ec737418a76c7fb3dd8783413a40bf9d243785deb",
+        "tls_leaf_sha256": "8fae1268226b46d088115798c1b976a5304dc6d2ee2cc8c7a063b7c585a534fa",
+        "verbatim_excerpt": "Certspotter CT issuances=9 for iana.org exact_match=True issuers=['Sectigo']",
+        "finding": "corroborates",
+        "latency_ms": 10044.7,
+        "structured": {
+          "domain": "iana.org",
+          "is_subdomain": false,
+          "exact_fqdn_in_ct": true,
+          "certificate_count": 9,
+          "sample_issuers": [
+            "Sectigo"
+          ],
+          "dns_names": [
+            "*.iana.org",
+            "iana.org"
+          ]
+        }
+      },
+      {
+        "authority": "cloudflare_doh",
+        "url": "https://cloudflare-dns.com/dns-query?name=iana.org&type=A",
+        "fetched_at": "2026-12-04T01:08:59Z",
+        "http_status": 200,
+        "raw_sha256": "5abeb35cd25ac1dd7ad63e877af97a18278c20c3b843342b24548eeb51f344db",
+        "tls_leaf_sha256": "e3b02826789d653d224d3edacbe4e877cb7286fc4c922672f6226741ca57ad65",
+        "verbatim_excerpt": "Status=0 (NOERROR) AD=True A answers=['192.0.43.8']",
+        "finding": "corroborates",
+        "latency_ms": 13630.81,
+        "structured": {
+          "domain": "iana.org",
+          "record_type": "A",
+          "dns_status": 0,
+          "dnssec_ad": true,
+          "answers": [
+            "192.0.43.8"
+          ],
+          "answer_count": 1
+        }
+      },
+      {
+        "authority": "crt_sh",
+        "url": "https://crt.sh/?q=iana.org&output=json",
+        "fetched_at": "2026-12-04T01:08:56Z",
+        "http_status": null,
+        "raw_sha256": "ea300f38970a44558575bd849aef738d33fdc608fd54a2ec57c54606e4ba74dc",
+        "tls_leaf_sha256": null,
+        "verbatim_excerpt": "ConnectTimeout:",
+        "finding": "error",
+        "latency_ms": 10038.56,
+        "structured": {
+          "error": "ConnectTimeout: "
+        }
+      },
+      {
+        "authority": "direct_tls",
+        "url": "tls://iana.org:443",
+        "fetched_at": "2026-12-04T01:08:59Z",
+        "http_status": null,
+        "raw_sha256": "146e78ef81434a17a4a787fa41a2e5410e6b677ba030761eaef1f3008f5fae01",
+        "tls_leaf_sha256": "146e78ef81434a17a4a787fa41a2e5410e6b677ba030761eaef1f3008f5fae01",
+        "verbatim_excerpt": "TLS TLSv1.3 verified CN=*.iana.org issuer=Sectigo Public Server Authentication CA OV R36 SANs=['*.iana.org', 'iana.org'] notAfter=2027-01-05T23:59:59Z",
+        "finding": "corroborates",
+        "latency_ms": 13194.02,
+        "structured": {
+          "leaf_sha256": "146e78ef81434a17a4a787fa41a2e5410e6b677ba030761eaef1f3008f5fae01",
+          "subject": "CN=*.iana.org,O=Internet Corporation For Assigned Names and Numbers,ST=California,C=US",
+          "subject_cn": "*.iana.org",
+          "issuer": "CN=Sectigo Public Server Authentication CA OV R36,O=Sectigo Limited,C=GB",
+          "issuer_cn": "Sectigo Public Server Authentication CA OV R36",
+          "sans": [
+            "*.iana.org",
+            "iana.org"
+          ],
+          "not_before": "2025-12-06T00:00:00Z",
+          "not_after": "2027-01-05T23:59:59Z",
+          "is_expired": false,
+          "not_yet_valid": false,
+          "is_self_signed": false,
+          "hostname_matches": true,
+          "serial_number": "1ce93c66f8f0ae83ece13e1627fc6fbf",
+          "verified": true,
+          "tls_version": "TLSv1.3",
+          "cipher": "TLS_AES_256_GCM_SHA384",
+          "latency_ms": 13194.02
+        }
+      },
+      {
+        "authority": "google_ct_log_list",
+        "url": "https://www.gstatic.com/ct/log_list/v3/log_list.json",
+        "fetched_at": "2026-12-04T01:06:00Z",
+        "http_status": 200,
+        "raw_sha256": "07fd9eeebad20f0d94b8449b926007f978db2b2313e94811de1cfc6300eb0f14",
+        "tls_leaf_sha256": "385c9429b4c8150381d8b92459b422973ccf68d2d4c58f4e9ecd7c4af5ccd351",
+        "verbatim_excerpt": "Google CT Log List v3 version=99.0 operators=11 logs=26",
+        "finding": "neutral",
+        "latency_ms": 0.0,
+        "structured": {
+          "version": "99.0",
+          "operator_count": 11,
+          "log_count": 26
+        }
+      },
+      {
+        "authority": "google_doh",
+        "url": "https://dns.google/resolve?name=iana.org&type=A",
+        "fetched_at": "2026-12-04T01:09:07Z",
+        "http_status": 200,
+        "raw_sha256": "c527372336c4331326a45a57ccdfb62d54d30cca5280f58fc9d98ac272174ed6",
+        "tls_leaf_sha256": "fd67aa456d26a858a672a42b526a52b43110c9e8ba187a8d7ecac3bbb18ccfe1",
+        "verbatim_excerpt": "Status=0 (NOERROR) AD=True A answers=['192.0.43.8']",
+        "finding": "corroborates",
+        "latency_ms": 21007.84,
+        "structured": {
+          "domain": "iana.org",
+          "record_type": "A",
+          "dns_status": 0,
+          "dnssec_ad": true,
+          "answers": [
+            "192.0.43.8"
+          ],
+          "answer_count": 1
+        }
+      },
+      {
+        "authority": "http_probe",
+        "url": "https://www.iana.org/",
+        "fetched_at": "2026-12-04T01:09:07Z",
+        "http_status": 200,
+        "raw_sha256": "c21bf747545ac98212f5e7b0213ede5d0c9c571fa7ff9e6ef313544edc0d5cc7",
+        "tls_leaf_sha256": "ed1195f7e555adb6ad25762a50f847b5f47dc7523a485b32a64798f8527fd8fd",
+        "verbatim_excerpt": "HTTP 200 (html, 4212B, visible=1260c) title='Internet Assigned Numbers Authority'",
+        "finding": "corroborates",
+        "latency_ms": 20846.6,
+        "structured": {
+          "requested_url": "https://iana.org/",
+          "final_url": "https://www.iana.org/",
+          "http_status": 200,
+          "redirect_count": 1,
+          "redirect_chain": [
+            "https://iana.org/",
+            "https://www.iana.org/"
+          ],
+          "content_type": "text/html; charset=UTF-8",
+          "content_kind": "html",
+          "body_bytes": 4212,
+          "visible_text_len": 1260,
+          "title": "Internet Assigned Numbers Authority",
+          "is_editorial": true,
+          "is_fake_200": false,
+          "trap_signals": [],
+          "reachable": true
+        }
+      },
+      {
+        "authority": "icann_rdap",
+        "url": "https://rdap.publicinterestregistry.org/rdap/domain/iana.org",
+        "fetched_at": "2026-12-04T01:09:09Z",
+        "http_status": 200,
+        "raw_sha256": "bbac4223c88f330bf5c41163987fdc118ee5eedaab1d949c426716099cb2e7b0",
+        "tls_leaf_sha256": "e0855b519d1f0cb1b70a16f811a8d75e9cf33e128cb9d0340600a8758a7a6c6d",
+        "verbatim_excerpt": "RDAP domain=iana.org registered=1995-06-05T04:00:00.772Z expires=2027-12-08T17:00:53Z registrar=CSC Corporate Domains, Inc. status=['server delete prohibited', 'server transfer prohibited', 'server update prohibited']",
+        "finding": "corroborates",
+        "latency_ms": 23642.79,
+        "structured": {
+          "domain": "iana.org",
+          "queried_host": "iana.org",
+          "is_parent_apex_lookup": false,
+          "registered": true,
+          "registration_date": "1995-06-05T04:00:00.772Z",
+          "registration_year": 1995,
+          "expiration_date": "2027-12-08T17:00:53Z",
+          "domain_age_days": 11504,
+          "registrar": "CSC Corporate Domains, Inc.",
+          "status": [
+            "server delete prohibited",
+            "server transfer prohibited",
+            "server update prohibited"
+          ],
+          "nameservers": [
+            "ns.icann.org",
+            "a.iana-servers.net",
+            "b.iana-servers.net",
+            "c.iana-servers.net"
+          ]
+        }
+      },
+      {
+        "authority": "wayback_availability",
+        "url": "https://archive.org/wayback/available?url=https%3A%2F%2Fiana.org%2F",
+        "fetched_at": "2026-12-04T01:09:02Z",
+        "http_status": 200,
+        "raw_sha256": "7f2631fcc9a17cbb04958248c0190cbafc3bb46b3efeb0895f2eddea564fc470",
+        "tls_leaf_sha256": "5186c5ec3d3e7b93a7466222166194428b7cf889350284a6d0c840e796cb1a4d",
+        "verbatim_excerpt": "Wayback closest snapshot available=True timestamp=20261203160204 status=200",
+        "finding": "neutral",
+        "latency_ms": 16516.95,
+        "structured": {
+          "target": "https://iana.org/",
+          "has_snapshot": true,
+          "closest_timestamp": "20261203160204",
+          "closest_status": "200",
+          "closest_url": "http://web.archive.org/web/20261203160204/https://www.iana.org/"
+        }
+      },
+      {
+        "authority": "wayback_cdx",
+        "url": "https://web.archive.org/cdx/search/cdx?url=https%3A%2F%2Fiana.org%2F&output=json&limit=-3&fastLatest=true&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest",
+        "fetched_at": "2026-12-04T01:09:02Z",
+        "http_status": 200,
+        "raw_sha256": "b500ea31807bc8497006e3502cc11bcfcda341587da6f13992d184a828d837fe",
+        "tls_leaf_sha256": "5186c5ec3d3e7b93a7466222166194428b7cf889350284a6d0c840e796cb1a4d",
+        "verbatim_excerpt": "Wayback CDX snapshots=3 timestamps=['20261203123923', '20261203125117', '20261203160204']",
+        "finding": "neutral",
+        "latency_ms": 12094.36,
+        "structured": {
+          "target": "https://iana.org/",
+          "snapshot_count": 3,
+          "timestamps": [
+            "20261203123923",
+            "20261203125117",
+            "20261203160204"
+          ],
+          "statuses": [
+            "200",
+            "200",
+            "200"
+          ]
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "e7a893a72050add55268433194b5374a3cefccd4e4cfa0714fc4e9ff76663ec7",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEQCIG6bopixAlXkhPdGEydVtgBfyu3a1WXSpQGDtZfCWXsPAiBFE2kK/P+8dZ9AtNwjDgFOFBUZX4iAc3DgkeuKWPBGzw==",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677aff93ab57341febb1823e8dfc0384b926797b5d86d81079412de90f48fdb1caca",
+    "log_index": 4240327161,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796346576,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240327161",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiJlN2E4OTNhNzIwNTBhZGQ1NTI2ODQzMzE5NGI1Mzc0YTNjZWZjY2Q0ZTRjZmEwNzE0ZmM0ZTlmZjc2NjYzZWM3In19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FUUNJRzZib3BpeEFsWGtoUGRHRXlkVnRnQmZ5dTNhMVdYU3BRR0R0WmZDV1hzUEFpQkZFMmtLL1ArOGRaOUF0TndqRGdGT0ZCVVpYNGlBYzNEZ2tldUtXUEJHenc9PSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118422951\nCQt/0gdJYoXanOFPP79jiHUtmb+gE+3BF6jvm9eCju8=\n\n— rekor.sigstore.dev wNI9ajBGAiEAwoxBOrRBEJ/JtzgZduHxZRUs+mYk0aeBuZJS2NXBoqACIQCuczkZMfNUS/HRMicGXbCao724PBYUYRNHeSx4ktOT8Q==\n",
+      "hashes": [
+        "98f1ed20758dee5724ada560df4a4d0ac67ff86eb6f6f5907801d07d38d2722a",
+        "e4cc5ea6e9d638bed01e63667557e4987dc1b23fe5766ad9bdf87cd60acb49b4",
+        "40d8b294cc31f3d56aefdfad7fc425aa0d722307740da233410389f78fe0d231",
+        "3777bc75834e2ac0c8d7e570cfd713e02e746bd3f1c284378ee61b9f6b8a41e4",
+        "1d9fb44d6509a59592c470bc061e1ecb7f4faf5acaccdde1253fc71ed9245fcf",
+        "2b4040d206354447b4218096276b3d858991a6c565cc0d36af19074997d480be",
+        "7be3d2c206861da7fa43a5e5b46684579c238397fcde2d48403ec6a24cb5147e",
+        "13779302e9ddfb4c1f4737efd2373c9b55485eef6b4d7d1717c194fd741e374b",
+        "1598adc131ff484495519e4aa2123daa42d7bbeb780e0d33e37b31d8de75c6fc",
+        "4043ae3bec3d5977d2431222978fe72451e52aece85a784d42ed2e5f3d02b566",
+        "2aa0a53f4bd075c2dd1bba48d63e39b4f9b70191df28b8e06e73769afd984818",
+        "b32d1779d6124d06a5457876b1697249b0b9fd809cdb7274e6fac6f7785e9fa7",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118422899,
+      "rootHash": "090b7fd207496285da9ce14f3fbf6388752d99bfa013edc117a8ef9bd7828eef",
+      "treeSize": 4118422951
+    },
+    "signed_entry_timestamp": "MEUCIFSS5dQEqSEiTvcljYpGRiocqQHd2FKDMCYULfHt+yzIAiEA1l50mt6dWnziZBZhNb1iE0528+VMo/ai/WhgpCDq9eA="
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-41341D20E1804143",
+    "issued_at": "2026-12-04T01:00:48Z",
+    "input_claim": "npm:express",
+    "claim_type": "package",
+    "predicates": [
+      {
+        "kind": "software_package",
+        "ecosystem": "npm",
+        "package": "express",
+        "version": null
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 2,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 2,
+      "independent_authorities_queried": 3,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for package target 'npm:express' reached CORROBORATED across 2 independent authorities (deps_dev, npm) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "deps_dev",
+        "url": "https://api.deps.dev/v3/systems/npm/packages/express",
+        "fetched_at": "2026-12-04T01:00:48Z",
+        "http_status": 200,
+        "raw_sha256": "e002acff3c8a32b90d5d8a17ee2d267cf03c07ff5b1198a65cb45685bfea0733",
+        "tls_leaf_sha256": "06bf8d154348e440f7db4fc6fe4d29ea13b994652d0713e918f138c4423b7b2e",
+        "verbatim_excerpt": "deps.dev indexed npm:express (290 versions)",
+        "finding": "corroborates",
+        "latency_ms": 6359.86,
+        "structured": {
+          "ecosystem": "npm",
+          "package": "express",
+          "version_count": 290,
+          "claimed_version_found": true
+        }
+      },
+      {
+        "authority": "google_osv",
+        "url": "https://api.osv.dev/v1/query",
+        "fetched_at": "2026-12-04T01:00:48Z",
+        "http_status": 200,
+        "raw_sha256": "38b321ddbf7ecf6be7033935c886975b0fe9a4d0f1f6a0ad4f026e6d1e1a940d",
+        "tls_leaf_sha256": "f0017307c53b7ad1229d068b2f3e956117e5c71513becc397435196aec7eca04",
+        "verbatim_excerpt": "Google OSV queried npm:express: 5 advisories (historical across all versions)",
+        "finding": "neutral",
+        "latency_ms": 1113.69,
+        "structured": {
+          "ecosystem": "npm",
+          "package": "express",
+          "version": null,
+          "vuln_count": 5,
+          "vuln_ids": [
+            "GHSA-cm5g-3pgc-8rg4",
+            "GHSA-gpvr-g6gh-9mc2",
+            "GHSA-jj78-5fmv-mv28",
+            "GHSA-qw6h-vgh9-j6wx",
+            "GHSA-rv95-896h-c2vc"
+          ]
+        }
+      },
+      {
+        "authority": "npm",
+        "url": "https://registry.npmjs.org/express",
+        "fetched_at": "2026-12-04T01:00:48Z",
+        "http_status": 200,
+        "raw_sha256": "965b4c351efcf606ce8d30bb196d38f7a3c040928b4d8692e5de80fa81c64c6b",
+        "tls_leaf_sha256": "2b073c23a7ba0173e57bfe7196a6a15c934aa0fee73c97b4fed0a567b99b0894",
+        "verbatim_excerpt": "npm package express latest=5.3.0 summary=''",
+        "finding": "corroborates",
+        "latency_ms": 6712.23,
+        "structured": {
+          "ecosystem": "npm",
+          "package": "express",
+          "latest_version": "5.3.0",
+          "claimed_version": null,
+          "found": true
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "2a07888a7986cbd5704a9bd60a5df794e740d724c1fb39bd4a2dfedfc97baac2",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEUCIQCkn158Ng+dIwtI04i3QKS9E6QclzPGxufh0cdlouXHxAIgTYN+rJNsUZLrmSHnxZYvpsovldU6rH35755yykgsnOU=",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677afd9b88bf160996a71140bd70ced74f6d609f769a8fd31b106565e61792a41ba1",
+    "log_index": 4240212067,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796346053,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240212067",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiIyYTA3ODg4YTc5ODZjYmQ1NzA0YTliZDYwYTVkZjc5NGU3NDBkNzI0YzFmYjM5YmQ0YTJkZmVkZmM5N2JhYWMyIn19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FVUNJUUNrbjE1OE5nK2RJd3RJMDRpM1FLUzlFNlFjbHpQR3h1ZmgwY2Rsb3VYSHhBSWdUWU4rckpOc1VaTHJtU0hueFpZdnBzb3ZsZFU2ckgzNTc1NXl5a2dzbk9VPSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118307864\nsQjQiFJIbvq+H2F7jREQEeABlaaxD2k5xd4UIM0KsdI=\n\n— rekor.sigstore.dev wNI9ajBFAiBXRMcF2J5H2bmAfI1sG+hp+Ltlza2FS02+oaa3K5KBdAIhAOPdNv93YehCsb9eTsoWn3Ou+kqbSbrS+zYSm1/LqIG0\n",
+      "hashes": [
+        "fa5ff3426ee4a9bfd9ec96b17fabd3d9e82e2763097d569021c2f41b345b6e17",
+        "838d53bc37a217e3790c7e99fc82129bf20995d69e5cec0941fa17fe914fc815",
+        "7de72067e39044cb1e02ff520ab5041c25d8bdbbc305db9d3207f3bbaf2b4edb",
+        "9a33d391d061b0ef4c93edb7180db7dcfff48120893d8edcf914e7b4c943bfe1",
+        "635242f20536c5cb1fdd3c6215b6ab63dcea75ce1f8a92c73fe8bc265e41f057",
+        "857296af46d8430f4469cee687abb78785b8eab05b39d3fa4dbf47e1b34e6c4a",
+        "db203bd5db22164d49e5fc39d28308af0e56fdefaccd9f417e3310e2fce4d801",
+        "61f8929d382a0551bbe071ae12d72ef99e7c1423638de2cd0dee9bc9935c7418",
+        "95b706580d5a55fada70cbdfab95f3c94189c2c7f6231adfa867469fdbcff7a8",
+        "b99e8625e30c2b25cec3a35273705af22fadb314666e8429956d74d12ad608cb",
+        "e6cba94b1c2e53e8a6efa6f457948c6bfe6b9faba1e3c8b0c57be5bca8c34f04",
+        "dcb577b67b84306a396f1fc61a17b3c4b2985bc2abaf2792c2e0c0571ccdf80e",
+        "e9bbb6da9a9957d00759d11fe6679de51f28d7de2a17b1028b5e39a1ceefe05a",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118307805,
+      "rootHash": "b108d08852486efabe1f617b8d111011e00195a6b10f6939c5de1420cd0ab1d2",
+      "treeSize": 4118307864
+    },
+    "signed_entry_timestamp": "MEQCIEKefH6Y1UKuNGoKXXmuKLW7FyUQjR33f25P9RB3SOAbAiBZJgjOsih0CGFfBSnxE8QBWSFvuZzb7cpPivhHlfeVkg=="
+  }
+}

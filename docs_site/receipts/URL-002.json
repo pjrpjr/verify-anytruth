@@ -1,0 +1,315 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-CD399CDD32D747C1",
+    "issued_at": "2026-12-04T01:15:11Z",
+    "input_claim": "https://pjrpjr.github.io/iso17025-xlsx-prescan/",
+    "claim_type": "url",
+    "predicates": [
+      {
+        "kind": "domain_dns",
+        "domain": "pjrpjr.github.io"
+      },
+      {
+        "kind": "domain_rdap",
+        "domain": "pjrpjr.github.io"
+      },
+      {
+        "kind": "domain_ct",
+        "domain": "pjrpjr.github.io"
+      },
+      {
+        "kind": "wayback",
+        "url": "https://pjrpjr.github.io/iso17025-xlsx-prescan/",
+        "domain": "pjrpjr.github.io"
+      },
+      {
+        "kind": "direct_tls",
+        "host": "pjrpjr.github.io",
+        "port": 443
+      },
+      {
+        "kind": "http_probe",
+        "url": "https://pjrpjr.github.io/iso17025-xlsx-prescan/",
+        "host": "pjrpjr.github.io",
+        "scheme": "https"
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 4,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 4,
+      "independent_authorities_queried": 10,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for url target 'https://pjrpjr.github.io/iso17025-xlsx-prescan/' reached CORROBORATED across 4 independent authorities (cloudflare_doh, direct_tls, google_doh, http_probe) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "certspotter_ct",
+        "url": "https://api.certspotter.com/v1/issuances?domain=pjrpjr.github.io&include_subdomains=false&expand=dns_names&expand=issuer",
+        "fetched_at": "2026-12-04T01:15:11Z",
+        "http_status": 200,
+        "raw_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "tls_leaf_sha256": "8fae1268226b46d088115798c1b976a5304dc6d2ee2cc8c7a063b7c585a534fa",
+        "verbatim_excerpt": "Certspotter returned 0 CT issuances for pjrpjr.github.io",
+        "finding": "neutral",
+        "latency_ms": 658.52,
+        "structured": {
+          "domain": "pjrpjr.github.io",
+          "certificate_count": 0,
+          "exact_fqdn_in_ct": false
+        }
+      },
+      {
+        "authority": "cloudflare_doh",
+        "url": "https://cloudflare-dns.com/dns-query?name=pjrpjr.github.io&type=A",
+        "fetched_at": "2026-12-04T01:15:09Z",
+        "http_status": 200,
+        "raw_sha256": "e4e8803be045a8df26107203821403012f841b6f7d81d95098cac660373f82fc",
+        "tls_leaf_sha256": "e3b02826789d653d224d3edacbe4e877cb7286fc4c922672f6226741ca57ad65",
+        "verbatim_excerpt": "Status=0 (NOERROR) AD=False A answers=['185.199.108.153', '185.199.109.153', '185.199.110.153', '185.199.111.153']",
+        "finding": "corroborates",
+        "latency_ms": 682.92,
+        "structured": {
+          "domain": "pjrpjr.github.io",
+          "record_type": "A",
+          "dns_status": 0,
+          "dnssec_ad": false,
+          "answers": [
+            "185.199.108.153",
+            "185.199.109.153",
+            "185.199.110.153",
+            "185.199.111.153"
+          ],
+          "answer_count": 4
+        }
+      },
+      {
+        "authority": "crt_sh",
+        "url": "https://crt.sh/?q=pjrpjr.github.io&output=json",
+        "fetched_at": "2026-12-04T01:15:11Z",
+        "http_status": 502,
+        "raw_sha256": "61b30d408583991fd69f3dec694e154cb652471e663328ad9c8482c9021ab5db",
+        "tls_leaf_sha256": "2df480068fd09669247a39a59584e6132a87cff1699407009e5c1ff675965a87",
+        "verbatim_excerpt": "crt.sh returned HTTP 502 for pjrpjr.github.io",
+        "finding": "error",
+        "latency_ms": 1844.09,
+        "structured": {
+          "domain": "pjrpjr.github.io",
+          "http_status": 502
+        }
+      },
+      {
+        "authority": "direct_tls",
+        "url": "tls://pjrpjr.github.io:443",
+        "fetched_at": "2026-12-04T01:15:09Z",
+        "http_status": null,
+        "raw_sha256": "f2f9a159ce50a0a168b3eaeaf2fced5addd49ba38e2bf63248f057a139fc7856",
+        "tls_leaf_sha256": "f2f9a159ce50a0a168b3eaeaf2fced5addd49ba38e2bf63248f057a139fc7856",
+        "verbatim_excerpt": "TLS TLSv1.3 verified CN=*.github.io issuer=YR1 SANs=['*.github.com', '*.github.io', '*.githubusercontent.com', 'github.com'] notAfter=2026-12-29T23:44:45Z",
+        "finding": "corroborates",
+        "latency_ms": 390.23,
+        "structured": {
+          "leaf_sha256": "f2f9a159ce50a0a168b3eaeaf2fced5addd49ba38e2bf63248f057a139fc7856",
+          "subject": "CN=*.github.io",
+          "subject_cn": "*.github.io",
+          "issuer": "CN=YR1,O=Let's Encrypt,C=US",
+          "issuer_cn": "YR1",
+          "sans": [
+            "*.github.com",
+            "*.github.io",
+            "*.githubusercontent.com",
+            "github.com",
+            "github.io",
+            "githubusercontent.com"
+          ],
+          "not_before": "2026-09-30T23:44:46Z",
+          "not_after": "2026-12-29T23:44:45Z",
+          "is_expired": false,
+          "not_yet_valid": false,
+          "is_self_signed": false,
+          "hostname_matches": true,
+          "serial_number": "6a65e5d3279ba564a4de74eb5d64478dbb8",
+          "verified": true,
+          "tls_version": "TLSv1.3",
+          "cipher": "TLS_AES_128_GCM_SHA256",
+          "latency_ms": 390.23
+        }
+      },
+      {
+        "authority": "google_ct_log_list",
+        "url": "https://www.gstatic.com/ct/log_list/v3/log_list.json",
+        "fetched_at": "2026-12-04T01:14:15Z",
+        "http_status": 200,
+        "raw_sha256": "07fd9eeebad20f0d94b8449b926007f978db2b2313e94811de1cfc6300eb0f14",
+        "tls_leaf_sha256": "385c9429b4c8150381d8b92459b422973ccf68d2d4c58f4e9ecd7c4af5ccd351",
+        "verbatim_excerpt": "Google CT Log List v3 version=99.0 operators=11 logs=26",
+        "finding": "neutral",
+        "latency_ms": 0.0,
+        "structured": {
+          "version": "99.0",
+          "operator_count": 11,
+          "log_count": 26
+        }
+      },
+      {
+        "authority": "google_doh",
+        "url": "https://dns.google/resolve?name=pjrpjr.github.io&type=A",
+        "fetched_at": "2026-12-04T01:15:10Z",
+        "http_status": 200,
+        "raw_sha256": "c4fd1abb8e655c5293f75c234945527827216c485c97ca01cfe1e784186ef386",
+        "tls_leaf_sha256": "fd67aa456d26a858a672a42b526a52b43110c9e8ba187a8d7ecac3bbb18ccfe1",
+        "verbatim_excerpt": "Status=0 (NOERROR) AD=False A answers=['185.199.111.153', '185.199.110.153', '185.199.108.153', '185.199.109.153']",
+        "finding": "corroborates",
+        "latency_ms": 739.22,
+        "structured": {
+          "domain": "pjrpjr.github.io",
+          "record_type": "A",
+          "dns_status": 0,
+          "dnssec_ad": false,
+          "answers": [
+            "185.199.111.153",
+            "185.199.110.153",
+            "185.199.108.153",
+            "185.199.109.153"
+          ],
+          "answer_count": 4
+        }
+      },
+      {
+        "authority": "http_probe",
+        "url": "https://pjrpjr.github.io/iso17025-xlsx-prescan/",
+        "fetched_at": "2026-12-04T01:15:10Z",
+        "http_status": 200,
+        "raw_sha256": "712ceedd4572c0463767983fc620b86341cd53d0094b66b4e16972ce7588533f",
+        "tls_leaf_sha256": "f2f9a159ce50a0a168b3eaeaf2fced5addd49ba38e2bf63248f057a139fc7856",
+        "verbatim_excerpt": "HTTP 200 (html, 10553B, visible=4045c) title='ISO/IEC 17025:2017 Clause 7.11.2 Workbook & CSV Pre-Scan'",
+        "finding": "corroborates",
+        "latency_ms": 837.7,
+        "structured": {
+          "requested_url": "https://pjrpjr.github.io/iso17025-xlsx-prescan/",
+          "final_url": "https://pjrpjr.github.io/iso17025-xlsx-prescan/",
+          "http_status": 200,
+          "redirect_count": 0,
+          "redirect_chain": [
+            "https://pjrpjr.github.io/iso17025-xlsx-prescan/"
+          ],
+          "content_type": "text/html; charset=utf-8",
+          "content_kind": "html",
+          "body_bytes": 10553,
+          "visible_text_len": 4045,
+          "title": "ISO/IEC 17025:2017 Clause 7.11.2 Workbook & CSV Pre-Scan",
+          "is_editorial": true,
+          "is_fake_200": false,
+          "trap_signals": [],
+          "reachable": true
+        }
+      },
+      {
+        "authority": "icann_rdap",
+        "url": "https://rdap.org/domain/github.io",
+        "fetched_at": "2026-12-04T01:15:10Z",
+        "http_status": 404,
+        "raw_sha256": "d0c3b1e47dc26d893e10380845ab877cfd11d34bb98fa44c8798c5c79abac0d9",
+        "tls_leaf_sha256": "6a021c1dc33499a262d9f2774f7ea575c7bc822746eea9734ce79e6fffae863d",
+        "verbatim_excerpt": "No IANA-bootstrapped authoritative RDAP server for .io (fallback https://rdap.org/ returned HTTP 404)",
+        "finding": "neutral",
+        "latency_ms": 1024.89,
+        "structured": {
+          "domain": "github.io",
+          "tld": "io",
+          "iana_rdap_supported": false,
+          "rdap_base": "https://rdap.org/"
+        }
+      },
+      {
+        "authority": "wayback_availability",
+        "url": "https://archive.org/wayback/available?url=https%3A%2F%2Fpjrpjr.github.io%2Fiso17025-xlsx-prescan%2F",
+        "fetched_at": "2026-12-04T01:15:11Z",
+        "http_status": 200,
+        "raw_sha256": "50535e9d5e6d9b6a9475c2ad14afc9ca79793fe36cc2daafd9a2d6c6bb93f616",
+        "tls_leaf_sha256": "5186c5ec3d3e7b93a7466222166194428b7cf889350284a6d0c840e796cb1a4d",
+        "verbatim_excerpt": "Wayback closest snapshot available=False timestamp=None status=None",
+        "finding": "neutral",
+        "latency_ms": 1721.64,
+        "structured": {
+          "target": "https://pjrpjr.github.io/iso17025-xlsx-prescan/",
+          "has_snapshot": false,
+          "closest_timestamp": null,
+          "closest_status": null,
+          "closest_url": null
+        }
+      },
+      {
+        "authority": "wayback_cdx",
+        "url": "https://web.archive.org/cdx/search/cdx?url=https%3A%2F%2Fpjrpjr.github.io%2Fiso17025-xlsx-prescan%2F&output=json&limit=-3&fastLatest=true&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest",
+        "fetched_at": "2026-12-04T01:15:11Z",
+        "http_status": 200,
+        "raw_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "tls_leaf_sha256": "5186c5ec3d3e7b93a7466222166194428b7cf889350284a6d0c840e796cb1a4d",
+        "verbatim_excerpt": "Wayback CDX snapshots=0 timestamps=[]",
+        "finding": "neutral",
+        "latency_ms": 1176.31,
+        "structured": {
+          "target": "https://pjrpjr.github.io/iso17025-xlsx-prescan/",
+          "snapshot_count": 0,
+          "timestamps": [],
+          "statuses": []
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "931311a90c6c2fba208812c2d6ab71673b419f743c724a98c56bcb7f150648e0",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEUCIQCfASRnzC3E95gHKzN5MkiAhnEqLiRGsJTfZlCzdhcTyAIgF+9kR3zdF9J3aX6BXRjC7gYHWKnBqHwW32B7aJqxMhk=",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677a96c3a2005ef27ae896aafe8f0e9abed55c4705eb95dbbbdea1c97c327991f396",
+    "log_index": 4240403334,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796346914,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240403334",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiI5MzEzMTFhOTBjNmMyZmJhMjA4ODEyYzJkNmFiNzE2NzNiNDE5Zjc0M2M3MjRhOThjNTZiY2I3ZjE1MDY0OGUwIn19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FVUNJUUNmQVNSbnpDM0U5NWdIS3pONU1raUFobkVxTGlSR3NKVGZabEN6ZGhjVHlBSWdGKzlrUjN6ZEY5SjNhWDZCWFJqQzdnWUhXS25CcUh3VzMyQjdhSnF4TWhrPSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118499081\n8W1ANhYvokn/6YdF+674jofoc6DLVKLXuOuHyeKCLT4=\n\n— rekor.sigstore.dev wNI9ajBEAiAFGyuIywTJ6Y3XNNGbMetifTlKF2zZcR2u63CYr8PzLgIgSPHyOa9G8OBIEGVqV3aOfSGLKYEUsVquCl1zTP1XAfk=\n",
+      "hashes": [
+        "7210b77b2ff30c02f727073f69a660c7d2cc08ffc37bbe1d93cee07721e336b5",
+        "832a3580523934902c82cad11567ed857b1d121aea0a41f4234b0fe7e7064f66",
+        "108ebd6e34b48a72ff0141bdf312b1ac0886ac0a94f25913972d1a30a2f254db",
+        "052cf403686aebf32f945f000a2e2d186446ebe1e8b48c8f638cea3b058a7594",
+        "e2570f98bb3179be0ef062550f2615d28f2a679ddf7d623b518df88858d197bd",
+        "663039eccde02dd10addf63224d596cd91ee6dde121f71d2cfeec3240ac9e996",
+        "1106f83de1419dfca98902a19585293eecfec667c6bafc51032aeace822c7bf8",
+        "aecfa24116a8a67acb1aee3d70a0558cbcfe7d5968920386f926c6341ae3a889",
+        "9585c3a77e562a84b530dc03eb166bb882171bb6480af9b4ff75dabdb5b4a906",
+        "e29cab2a3cdca5e07bbe84edff40fdd8ec6cbd8e2d25f56efed5a58009a75e04",
+        "b32d1779d6124d06a5457876b1697249b0b9fd809cdb7274e6fac6f7785e9fa7",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118499072,
+      "rootHash": "f16d4036162fa249ffe98745fbaef88e87e873a0cb54a2d7b8eb87c9e2822d3e",
+      "treeSize": 4118499081
+    },
+    "signed_entry_timestamp": "MEQCIEoD783ULuYz/Rfqjhf/FEo8NlzV4K7CmoESsrZhjVWmAiAVLOX6FtLhcEnQHBc7dqZJ6aDc6t523hbVgnbbBr/5yQ=="
+  }
+}

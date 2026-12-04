@@ -1,0 +1,153 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-0D088776CBE143F4",
+    "issued_at": "2026-12-04T00:59:38Z",
+    "input_claim": "sec:AMD FY2025 revenue 34639000000",
+    "claim_type": "sec_claim",
+    "predicates": [
+      {
+        "kind": "sec_filing",
+        "ticker": "AMD",
+        "cik": null,
+        "fiscal_year": 2025,
+        "metric": "revenue",
+        "claimed_value": 34639000000.0
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 2,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 2,
+      "independent_authorities_queried": 3,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for sec_claim target 'AMD' reached CORROBORATED across 2 independent authorities (sec_edgar_submissions, sec_edgar_xbrl) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "sec_edgar_submissions",
+        "url": "https://data.sec.gov/submissions/CIK0000002488.json",
+        "fetched_at": "2026-12-04T00:59:38Z",
+        "http_status": 200,
+        "raw_sha256": "cc6d9d458727b9f0d2a4927bf0fe5ed577593cb7c2694a4c03551b91963df5e4",
+        "tls_leaf_sha256": "3608e7061392ac1b3a13b9f4f782f0412c8b047411791def96cd8b6213dd871f",
+        "verbatim_excerpt": "SEC EDGAR entity=ADVANCED MICRO DEVICES INC CIK0000002488 tickers=['AMD'] latest_10K=['2026-02-04']",
+        "finding": "corroborates",
+        "latency_ms": 18842.33,
+        "structured": {
+          "cik10": "0000002488",
+          "name": "ADVANCED MICRO DEVICES INC",
+          "tickers": [
+            "AMD"
+          ],
+          "sic": "3674",
+          "sic_description": "Semiconductors & Related Devices",
+          "recent_annual_filings": [
+            "2026-02-04",
+            "2026-02-04",
+            "2025-02-05",
+            "2024-01-31",
+            "2023-02-27"
+          ]
+        }
+      },
+      {
+        "authority": "sec_edgar_tickers",
+        "url": "https://www.sec.gov/files/company_tickers.json",
+        "fetched_at": "2026-12-04T00:56:42Z",
+        "http_status": 200,
+        "raw_sha256": "fe885ef5c35775914e6f363d0f5008971608a07572d48d4c0eeee6d474e6f87a",
+        "tls_leaf_sha256": "2ffc96e50db9080c3250ff7d16d0a275f8f1c3ab870c828862f0e48e2f42defe",
+        "verbatim_excerpt": "SEC ticker AMD -> CIK0000002488 (ADVANCED MICRO DEVICES INC)",
+        "finding": "neutral",
+        "latency_ms": 0.0,
+        "structured": {
+          "ticker": "AMD",
+          "cik10": "0000002488",
+          "title": "ADVANCED MICRO DEVICES INC",
+          "found": true
+        }
+      },
+      {
+        "authority": "sec_edgar_xbrl",
+        "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000002488.json",
+        "fetched_at": "2026-12-04T00:59:38Z",
+        "http_status": 200,
+        "raw_sha256": "dcde3491321ccee802ee64ede0c7253ea4f7e4708709122b685ba2a1d7488be8",
+        "tls_leaf_sha256": "3608e7061392ac1b3a13b9f4f782f0412c8b047411791def96cd8b6213dd871f",
+        "verbatim_excerpt": "SEC XBRL corroborated ADVANCED MICRO DEVICES INC RevenueFromContractWithCustomerExcludingAssessedTax=34,639,000,000 USD (end=2025-12-27, form=10-K, filed=2026-02-04)",
+        "finding": "corroborates",
+        "latency_ms": 10709.36,
+        "structured": {
+          "cik10": "0000002488",
+          "entity_name": "ADVANCED MICRO DEVICES INC",
+          "metric": "revenue",
+          "fiscal_year": 2025,
+          "xbrl_tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+          "observed_value_usd": 34639000000.0,
+          "period_start": "2024-12-29",
+          "period_end": "2025-12-27",
+          "form": "10-K",
+          "filed": "2026-02-04",
+          "accession": "0000002488-26-000018",
+          "claimed_value_usd": 34639000000.0,
+          "relative_diff": 0.0
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "432e7452d14f08460d81d2bc52d28e35cda49b28994443daffaf695d74e80384",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEUCIQCRPx3eRq6Jd1IN3yKyUEfDgm389nIYEpvpbjOCvVl/nwIgSZeMANCsoTGBryEefioi1w43t68jjfYXTLFcd6OYdqs=",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677a4d75fa1f4086791831dc5ce62090edfd7c7ae58817d1b016bd9ccd97766a0a6d",
+    "log_index": 4240201680,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796345981,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240201680",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiI0MzJlNzQ1MmQxNGYwODQ2MGQ4MWQyYmM1MmQyOGUzNWNkYTQ5YjI4OTk0NDQzZGFmZmFmNjk1ZDc0ZTgwMzg0In19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FVUNJUUNSUHgzZVJxNkpkMUlOM3lLeVVFZkRnbTM4OW5JWUVwdnBiak9DdlZsL253SWdTWmVNQU5Dc29UR0JyeUVlZmlvaTF3NDN0NjhqamZZWFRMRmNkNk9ZZHFzPSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118297444\nqOxXoh1y/EPHuVE3rIrb9RUt5Wi60ik68KaQi6QXUoY=\n\n— rekor.sigstore.dev wNI9ajBFAiB39A+n5ZdsLie93Zb1f6cyVc4CTjZ/xoILtXh8cwM8GAIhAK5IEXNo8fh5WcE5XRw8+rwDkiUgl57u/TtQnoAiP16n\n",
+      "hashes": [
+        "e2f25e2d3d9887da72d110956000bc0c2dca0ed7da61475fe2e889429b2c73f9",
+        "33baa18ac637a703e928afb6b2cc75b1626f6588556506fe8a00e52f74df6486",
+        "4c1dfae78f01e8051b679ecfbcd2e0abff875c94c3b6092112183e916a47d889",
+        "4da7440481db108ecd7c79b18722888eeb98352afbd3c9110383c906009cc645",
+        "f2211ecc40c4119f262f4ac68ba5b6f4c7394d655be8fcda1e1fbaf03b4ed2e2",
+        "0beb39162d71f916b8b7230040144eab8bae50e9a8c4b85a963b84961a973b48",
+        "47d15fae462b2012ba55b23dba65f96f4b3cba91239c2fe11593e91feaa4fbc2",
+        "653b787276ad45ae6cd1504821c7e3d6a1ad6e24d36183d9bb019296ae8657ed",
+        "62c0ec37adaf154dfc32d0d1fc1ddd90a3e0627c07a93ceacddc808af9a42b63",
+        "b239560f3f730a850b7de5474ec595a8b5dad910af479e24f9749f56448ef63b",
+        "5042a386fe0ce3c6007fd0962dc8d2d1571da431110c3f94658980643fcbb5d0",
+        "da1dfef5adaa40bb508dcd554bf1440a4cfe3cc9faf9389b82b5130967a63b88",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118297418,
+      "rootHash": "a8ec57a21d72fc43c7b95137ac8adbf5152de568bad2293af0a6908ba4175286",
+      "treeSize": 4118297444
+    },
+    "signed_entry_timestamp": "MEUCIQDYV5+5SyVPLzGIZbk1+QGKJRKPOb7RFHXnjU2xyHQ3jgIgTbU9wwuLte2AGMwtct723keR38f7kT8FiPbjN3dpPgE="
+  }
+}

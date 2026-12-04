@@ -1,0 +1,341 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-931730F65BA64707",
+    "issued_at": "2026-12-04T01:06:27Z",
+    "input_claim": "ietf.org",
+    "claim_type": "domain",
+    "predicates": [
+      {
+        "kind": "domain_dns",
+        "domain": "ietf.org"
+      },
+      {
+        "kind": "domain_rdap",
+        "domain": "ietf.org"
+      },
+      {
+        "kind": "domain_ct",
+        "domain": "ietf.org"
+      },
+      {
+        "kind": "wayback",
+        "url": "https://ietf.org/",
+        "domain": "ietf.org"
+      },
+      {
+        "kind": "direct_tls",
+        "host": "ietf.org",
+        "port": 443
+      },
+      {
+        "kind": "http_probe",
+        "url": "https://ietf.org/",
+        "host": "ietf.org",
+        "scheme": "https"
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 6,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 6,
+      "independent_authorities_queried": 10,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for domain target 'ietf.org' reached CORROBORATED across 6 independent authorities (certspotter_ct, cloudflare_doh, direct_tls, google_doh, http_probe, icann_rdap) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "certspotter_ct",
+        "url": "https://api.certspotter.com/v1/issuances?domain=ietf.org&include_subdomains=false&expand=dns_names&expand=issuer",
+        "fetched_at": "2026-12-04T01:06:27Z",
+        "http_status": 200,
+        "raw_sha256": "d3b27e2181fdf1d2031921a2f33780bf203e26fad4729631ea3fd8ecf9018fde",
+        "tls_leaf_sha256": "8fae1268226b46d088115798c1b976a5304dc6d2ee2cc8c7a063b7c585a534fa",
+        "verbatim_excerpt": "Certspotter CT issuances=94 for ietf.org exact_match=True issuers=['Google Trust Services', \"Let's Encrypt\"]",
+        "finding": "corroborates",
+        "latency_ms": 15321.76,
+        "structured": {
+          "domain": "ietf.org",
+          "is_subdomain": false,
+          "exact_fqdn_in_ct": true,
+          "certificate_count": 94,
+          "sample_issuers": [
+            "Google Trust Services",
+            "Let's Encrypt"
+          ],
+          "dns_names": [
+            "*.ietf.org",
+            "*.privatewikis.ietf.org",
+            "get.ietf.org",
+            "idnits.ietf.org",
+            "ietf.org",
+            "meetecho-player.ietf.org",
+            "privatewikis.ietf.org"
+          ]
+        }
+      },
+      {
+        "authority": "cloudflare_doh",
+        "url": "https://cloudflare-dns.com/dns-query?name=ietf.org&type=A",
+        "fetched_at": "2026-12-04T01:06:10Z",
+        "http_status": 200,
+        "raw_sha256": "5c9cbf54cb28c8ecc4167ad4f4008694d53b0f3751a4b72f957a4404de56b98a",
+        "tls_leaf_sha256": "e3b02826789d653d224d3edacbe4e877cb7286fc4c922672f6226741ca57ad65",
+        "verbatim_excerpt": "Status=0 (NOERROR) AD=True A answers=['104.16.44.99', '104.16.45.99']",
+        "finding": "corroborates",
+        "latency_ms": 5902.05,
+        "structured": {
+          "domain": "ietf.org",
+          "record_type": "A",
+          "dns_status": 0,
+          "dnssec_ad": true,
+          "answers": [
+            "104.16.44.99",
+            "104.16.45.99"
+          ],
+          "answer_count": 2
+        }
+      },
+      {
+        "authority": "crt_sh",
+        "url": "https://crt.sh/?q=ietf.org&output=json",
+        "fetched_at": "2026-12-04T01:06:11Z",
+        "http_status": 502,
+        "raw_sha256": "61b30d408583991fd69f3dec694e154cb652471e663328ad9c8482c9021ab5db",
+        "tls_leaf_sha256": "2df480068fd09669247a39a59584e6132a87cff1699407009e5c1ff675965a87",
+        "verbatim_excerpt": "crt.sh returned HTTP 502 for ietf.org",
+        "finding": "error",
+        "latency_ms": 7813.88,
+        "structured": {
+          "domain": "ietf.org",
+          "http_status": 502
+        }
+      },
+      {
+        "authority": "direct_tls",
+        "url": "tls://ietf.org:443",
+        "fetched_at": "2026-12-04T01:06:09Z",
+        "http_status": null,
+        "raw_sha256": "54bebbe3ebee36cec335774f00c3818f518c490fbbb06d78d7794970a1a81768",
+        "tls_leaf_sha256": "54bebbe3ebee36cec335774f00c3818f518c490fbbb06d78d7794970a1a81768",
+        "verbatim_excerpt": "TLS TLSv1.3 verified CN=ietf.org issuer=WE1 SANs=['ietf.org', 'proxy.ietf.org'] notAfter=2027-03-03T20:21:44Z",
+        "finding": "corroborates",
+        "latency_ms": 5611.78,
+        "structured": {
+          "leaf_sha256": "54bebbe3ebee36cec335774f00c3818f518c490fbbb06d78d7794970a1a81768",
+          "subject": "CN=ietf.org",
+          "subject_cn": "ietf.org",
+          "issuer": "CN=WE1,O=Google Trust Services,C=US",
+          "issuer_cn": "WE1",
+          "sans": [
+            "ietf.org",
+            "proxy.ietf.org"
+          ],
+          "not_before": "2026-12-03T19:40:14Z",
+          "not_after": "2027-03-03T20:21:44Z",
+          "is_expired": false,
+          "not_yet_valid": false,
+          "is_self_signed": false,
+          "hostname_matches": true,
+          "serial_number": "672886a59372e4a613a542dcccb4bbe5",
+          "verified": true,
+          "tls_version": "TLSv1.3",
+          "cipher": "TLS_AES_256_GCM_SHA384",
+          "latency_ms": 5611.78
+        }
+      },
+      {
+        "authority": "google_ct_log_list",
+        "url": "https://www.gstatic.com/ct/log_list/v3/log_list.json",
+        "fetched_at": "2026-12-04T01:06:00Z",
+        "http_status": 200,
+        "raw_sha256": "07fd9eeebad20f0d94b8449b926007f978db2b2313e94811de1cfc6300eb0f14",
+        "tls_leaf_sha256": "385c9429b4c8150381d8b92459b422973ccf68d2d4c58f4e9ecd7c4af5ccd351",
+        "verbatim_excerpt": "Google CT Log List v3 version=99.0 operators=11 logs=26",
+        "finding": "neutral",
+        "latency_ms": 0.0,
+        "structured": {
+          "version": "99.0",
+          "operator_count": 11,
+          "log_count": 26
+        }
+      },
+      {
+        "authority": "google_doh",
+        "url": "https://dns.google/resolve?name=ietf.org&type=A",
+        "fetched_at": "2026-12-04T01:06:10Z",
+        "http_status": 200,
+        "raw_sha256": "6c55acddb61f33ce9d01ec94a65ddee235ce5756bf35c0a572f1a22c091b84d5",
+        "tls_leaf_sha256": "fd67aa456d26a858a672a42b526a52b43110c9e8ba187a8d7ecac3bbb18ccfe1",
+        "verbatim_excerpt": "Status=0 (NOERROR) AD=True A answers=['104.16.45.99', '104.16.44.99']",
+        "finding": "corroborates",
+        "latency_ms": 6147.09,
+        "structured": {
+          "domain": "ietf.org",
+          "record_type": "A",
+          "dns_status": 0,
+          "dnssec_ad": true,
+          "answers": [
+            "104.16.45.99",
+            "104.16.44.99"
+          ],
+          "answer_count": 2
+        }
+      },
+      {
+        "authority": "http_probe",
+        "url": "https://www.ietf.org/",
+        "fetched_at": "2026-12-04T01:06:27Z",
+        "http_status": 200,
+        "raw_sha256": "c3646039e7bc01759d37a78cfdce340f99ce336c64aeb03ff8a0b8d7f9e4eac9",
+        "tls_leaf_sha256": "fc473908a7fbe47c33c350ca1a51efd3863ff61ad74218a24f6feb9b68dab90c",
+        "verbatim_excerpt": "HTTP 200 (html, 85489B, visible=6531c) title='IETF | Internet Engineering Task Force'",
+        "finding": "corroborates",
+        "latency_ms": 23140.65,
+        "structured": {
+          "requested_url": "https://ietf.org/",
+          "final_url": "https://www.ietf.org/",
+          "http_status": 200,
+          "redirect_count": 1,
+          "redirect_chain": [
+            "https://ietf.org/",
+            "https://www.ietf.org/"
+          ],
+          "content_type": "text/html; charset=utf-8",
+          "content_kind": "html",
+          "body_bytes": 85489,
+          "visible_text_len": 6531,
+          "title": "IETF | Internet Engineering Task Force",
+          "is_editorial": true,
+          "is_fake_200": false,
+          "trap_signals": [],
+          "reachable": true
+        }
+      },
+      {
+        "authority": "icann_rdap",
+        "url": "https://rdap.publicinterestregistry.org/rdap/domain/ietf.org",
+        "fetched_at": "2026-12-04T01:06:11Z",
+        "http_status": 200,
+        "raw_sha256": "8214308c1f920750b2a5a47eb319865fcdd35efebc32e0bb549e8b971a330793",
+        "tls_leaf_sha256": "e0855b519d1f0cb1b70a16f811a8d75e9cf33e128cb9d0340600a8758a7a6c6d",
+        "verbatim_excerpt": "RDAP domain=ietf.org registered=1995-03-11T05:00:00.698Z expires=2031-03-12T05:00:00Z registrar=Cloudflare, Inc. status=['server delete prohibited', 'client transfer prohibited']",
+        "finding": "corroborates",
+        "latency_ms": 7674.46,
+        "structured": {
+          "domain": "ietf.org",
+          "queried_host": "ietf.org",
+          "is_parent_apex_lookup": false,
+          "registered": true,
+          "registration_date": "1995-03-11T05:00:00.698Z",
+          "registration_year": 1995,
+          "expiration_date": "2031-03-12T05:00:00Z",
+          "domain_age_days": 11590,
+          "registrar": "Cloudflare, Inc.",
+          "status": [
+            "server delete prohibited",
+            "client transfer prohibited"
+          ],
+          "nameservers": [
+            "jill.ns.cloudflare.com",
+            "ken.ns.cloudflare.com"
+          ]
+        }
+      },
+      {
+        "authority": "wayback_availability",
+        "url": "https://archive.org/wayback/available?url=https%3A%2F%2Fietf.org%2F",
+        "fetched_at": "2026-12-04T01:06:13Z",
+        "http_status": 200,
+        "raw_sha256": "248f9e62ac6879dea53550b34c7700d5dcd727f6b505834b4bda743234f32354",
+        "tls_leaf_sha256": "5186c5ec3d3e7b93a7466222166194428b7cf889350284a6d0c840e796cb1a4d",
+        "verbatim_excerpt": "Wayback closest snapshot available=True timestamp=20261203125141 status=200",
+        "finding": "neutral",
+        "latency_ms": 6626.58,
+        "structured": {
+          "target": "https://ietf.org/",
+          "has_snapshot": true,
+          "closest_timestamp": "20261203125141",
+          "closest_status": "200",
+          "closest_url": "http://web.archive.org/web/20261203125141/https://www.ietf.org/"
+        }
+      },
+      {
+        "authority": "wayback_cdx",
+        "url": "https://web.archive.org/cdx/search/cdx?url=https%3A%2F%2Fietf.org%2F&output=json&limit=-3&fastLatest=true&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest",
+        "fetched_at": "2026-12-04T01:06:13Z",
+        "http_status": 200,
+        "raw_sha256": "36f654326f746545af25427c4441b3de04fbf99b97c7035d9053fecb4df145aa",
+        "tls_leaf_sha256": "5186c5ec3d3e7b93a7466222166194428b7cf889350284a6d0c840e796cb1a4d",
+        "verbatim_excerpt": "Wayback CDX snapshots=3 timestamps=['20261203065407', '20261203074250', '20261203125141']",
+        "finding": "neutral",
+        "latency_ms": 9636.51,
+        "structured": {
+          "target": "https://ietf.org/",
+          "snapshot_count": 3,
+          "timestamps": [
+            "20261203065407",
+            "20261203074250",
+            "20261203125141"
+          ],
+          "statuses": [
+            "-",
+            "-",
+            "200"
+          ]
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "703837950d73e340995f675ce6480c83be3956512a0f02b4d0430f809f91f8e4",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEUCIEDe1oNvTpok+AKPjbRvsL+6xXZ1pVIX0kGlV2z5UMEaAiEAjj4k+f/ExaqCh6quecc54Hx9MtI3W6bOc3LKKe2KvrA=",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677acba6a2ef53fe06e05d7cf469951b4c36a5e24a4e6557fd410ccc22f6faaca79b",
+    "log_index": 4240292118,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796346399,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240292118",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiI3MDM4Mzc5NTBkNzNlMzQwOTk1ZjY3NWNlNjQ4MGM4M2JlMzk1NjUxMmEwZjAyYjRkMDQzMGY4MDlmOTFmOGU0In19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FVUNJRURlMW9OdlRwb2srQUtQamJSdnNMKzZ4WFoxcFZJWDBrR2xWMno1VU1FYUFpRUFqajRrK2YvRXhhcUNoNnF1ZWNjNTRIeDlNdEkzVzZiT2MzTEtLZTJLdnJBPSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118387860\npVZsFVSL1BnZaADNZlKwzclUurM0hijvTcU6FFcmF6A=\n\n— rekor.sigstore.dev wNI9ajBGAiEAmey1ZZdOv2IcLdznOeY7izrEQGL0Pa7GRWyaawSfFLwCIQCMlTkTRbiJl+oSELTpCezWayH2qmlATqcdnCACu0xrwQ==\n",
+      "hashes": [
+        "9273f9d00db7edc1c15638e93902a8b4dd9951e161d108aeeac4ab202f8d7fa1",
+        "da49a8b9438a2eb7a0cdd3faa48d20226be0c2fce3509c596eb8812aa7843648",
+        "d944a835a3b35261d081655ded33287f69ef1877a7a1d7350c10bad82bff7228",
+        "a548d1df47bc97e94b95599a8eb2d83f4cc102930e3044f9fcd1131a4659aa46",
+        "ae779d0d02161f0a74cf04ac4f58bafe80a60645fc04d5443093648440c24af9",
+        "ddfdb6b7572a9059d0b9f5eec7f845e79152b981f0202e18ea9e47ff8dd01d3e",
+        "d1f5f4f101591832cb20052d0d27507c26b88c8c76b8684eb8e7df19b601bc28",
+        "e2bd18a0c00e354acad9f0e8941e3b13465b0b3b5c4b70212634d783ab541b69",
+        "6a8015732f0b478f4b3b566d061dc7672a826d437a6f02441a7d3091e04d9702",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118387856,
+      "rootHash": "a5566c15548bd419d96800cd6652b0cdc954bab3348628ef4dc53a14572617a0",
+      "treeSize": 4118387860
+    },
+    "signed_entry_timestamp": "MEYCIQCaO7fJDhMpK/vYjK2wdnD+UoexsqsNL1T3b1kivEpcvwIhALHHVPXOHhL03Q/cBieEUXOlrnRzYT7F4YEUw1gCI4p8"
+  }
+}

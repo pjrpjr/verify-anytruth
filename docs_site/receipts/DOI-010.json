@@ -1,0 +1,138 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-A55238C3A8BC47F4",
+    "issued_at": "2026-12-04T00:55:13Z",
+    "input_claim": "doi:10.1093/bioinformatics/btaf626",
+    "claim_type": "doi",
+    "predicates": [
+      {
+        "kind": "academic_doi",
+        "doi": "10.1093/bioinformatics/btaf626"
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 2,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 2,
+      "independent_authorities_queried": 2,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for doi target '10.1093/bioinformatics/btaf626' reached CORROBORATED across 2 independent authorities (crossref, openalex) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "crossref",
+        "url": "https://api.crossref.org/works/10.1093%2Fbioinformatics%2Fbtaf626",
+        "fetched_at": "2026-12-04T00:55:13Z",
+        "http_status": 200,
+        "raw_sha256": "96b332e23c41a78c6c8fcea16c025a6b98440007bf5227f0858e5d9e53d5a902",
+        "tls_leaf_sha256": "246af379fee8eb945c8260a2a15942eb79891feee11973c6761e618a42b76931",
+        "verbatim_excerpt": "Crossref title='Synteny plot quality control with SyntenyQC' years=[2025] type=journal-article retracted=False authors=['Timothy D J Kirkwood', 'Jack A Connolly', 'Ee Lui Ang']",
+        "finding": "corroborates",
+        "latency_ms": 3112.06,
+        "structured": {
+          "doi": "10.1093/bioinformatics/btaf626",
+          "title": "Synteny plot quality control with SyntenyQC",
+          "years": [
+            2025
+          ],
+          "type": "journal-article",
+          "publisher": "Oxford University Press (OUP)",
+          "is_retracted": false,
+          "retraction_detail": null,
+          "authors": [
+            "Timothy D J Kirkwood",
+            "Jack A Connolly",
+            "Ee Lui Ang",
+            "Huimin Zhao",
+            "Eriko Takano",
+            "Rainer Breitling"
+          ]
+        }
+      },
+      {
+        "authority": "openalex",
+        "url": "https://api.openalex.org/works/https://doi.org/10.1093/bioinformatics/btaf626",
+        "fetched_at": "2026-12-04T00:55:13Z",
+        "http_status": 200,
+        "raw_sha256": "76dff1d0bee1c4a2b224de569abc71e687388c49ee69f8edcb481a7fb625d5e1",
+        "tls_leaf_sha256": "dd28cc0e8e47028cc574b450286a5064016b431831391293ac673f8464ec8b1a",
+        "verbatim_excerpt": "OpenAlex title='Synteny plot quality control with SyntenyQC' year=2025 is_retracted=False authors=['Timothy D J Kirkwood', 'Jack A. Connolly', 'Ee Lui Ang']",
+        "finding": "corroborates",
+        "latency_ms": 3214.09,
+        "structured": {
+          "doi": "10.1093/bioinformatics/btaf626",
+          "openalex_id": "https://openalex.org/W4416226586",
+          "title": "Synteny plot quality control with SyntenyQC",
+          "publication_year": 2025,
+          "is_retracted": false,
+          "cited_by_count": 0,
+          "authors": [
+            "Timothy D J Kirkwood",
+            "Jack A. Connolly",
+            "Ee Lui Ang",
+            "Huimin Zhao",
+            "Eriko Takano",
+            "Rainer Breitling"
+          ]
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "f307a09e1ec7c1b03c0479657e2407def193e3812e375b591627e7b77f403082",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEQCIDvE+WGQDgKAqTzPtNTWpt5no/uSems1i5ptSKPMI93GAiBZMRGsavlX+x+eia55ObAujgf2iXXXxaqS8fHkxFtGDA==",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677a68382a6d8183703ff10933c71449c6493966398503a312d197c95c1fe35efca4",
+    "log_index": 4240127512,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796345718,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240127512",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiJmMzA3YTA5ZTFlYzdjMWIwM2MwNDc5NjU3ZTI0MDdkZWYxOTNlMzgxMmUzNzViNTkxNjI3ZTdiNzdmNDAzMDgyIn19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FUUNJRHZFK1dHUURnS0FxVHpQdE5UV3B0NW5vL3VTZW1zMWk1cHRTS1BNSTkzR0FpQlpNUkdzYXZsWCt4K2VpYTU1T2JBdWpnZjJpWFhYeGFxUzhmSGt4RnRHREE9PSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118223458\npL84YHSP8ZaLKlRTrUfnKi8PDjVihEEB1NKm0ChMLYY=\n\n— rekor.sigstore.dev wNI9ajBFAiEA3jv2JNGk+AcdUFbvrdDPkMEMyfvWNVdoGLaSguWXHokCIG3kxk5bqni2ZQeR0NuUCL9UI2wgQB+nbp8e874Ic5W/\n",
+      "hashes": [
+        "de40fe2926ffc1e69ec4a361a72a559b26bdd132f01362bf5e6d6b58ec9c9eab",
+        "47b6640f8166ab7d62c2d3e9ffbd4b0204044f673b28c756122601437f1e2579",
+        "2a949e2796b00ec36af94411f7179773a72d38e5b5d6e0fa6e2b0889c13462fb",
+        "d6c62ea4c56a0c628b0d22e6530859680f011ca6b611079ac9fc53f2b2d89428",
+        "df4485b7db82740bea0633663729acf136277e8af713ef859a076a3cc12ec4c4",
+        "211bbc036f1b56eb7c9919c540b043c4996b50b70cdcbf73944061d7d0d5591e",
+        "3e6ff1983e5f3a250a69c7839f1759204ccf72e9a82ce06cc1fa92bf0c71f3fb",
+        "f0ae839503479a6962903c2d34d0a09c5f1750372ce9177ed996c579f7cc6e9d",
+        "184acc5d33769b59967d2dd23d374f9465df364858bb98527535886033a37753",
+        "eb2a21996b335c8a459f856e9f523f8ea9289365c26d39d8544fc1bd6ba0b526",
+        "7309be1c69904702b04b427bf8febec794556e4c83935b1746fc20a784cceb92",
+        "f7ba4d5324e2b9c0cbec9b37a39e6a34d34ff2927bf5a2be4b17d8c0d4104c16",
+        "71cd591a53284f887d20741cfa37fb6fe0df8ffaf9abbb10d418e37fa2cba62c",
+        "0a41a3326df4bab5adef4032962e86bf6a51412804eb44102f1a5d8b1901fbf3",
+        "1b31841a4dea7846e43b4a14919532d18fe07a42d2b34347b8b30f98ea8bac33",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118223250,
+      "rootHash": "a4bf3860748ff1968b2a5453ad47e72a2f0f0e3562844101d4d2a6d0284c2d86",
+      "treeSize": 4118223458
+    },
+    "signed_entry_timestamp": "MEUCIQCE4Wg/TZNsLizmAbcblvnYgmxQM7XJP20mqYkCaq2yxwIgIr50vSeDZ7YGOuFOkXSKZrX7rlOqu6S1OQX+vMlB6BY="
+  }
+}

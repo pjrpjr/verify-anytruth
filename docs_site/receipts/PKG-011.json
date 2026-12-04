@@ -1,0 +1,140 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-A6EB67638281489E",
+    "issued_at": "2026-12-04T01:00:56Z",
+    "input_claim": "npm:axios",
+    "claim_type": "package",
+    "predicates": [
+      {
+        "kind": "software_package",
+        "ecosystem": "npm",
+        "package": "axios",
+        "version": null
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 2,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 2,
+      "independent_authorities_queried": 3,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for package target 'npm:axios' reached CORROBORATED across 2 independent authorities (deps_dev, npm) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "deps_dev",
+        "url": "https://api.deps.dev/v3/systems/npm/packages/axios",
+        "fetched_at": "2026-12-04T01:00:56Z",
+        "http_status": 200,
+        "raw_sha256": "319ae1b2776d8675fcd8828bab32c40e07a9aebc1333e21264f70f5491b8cb06",
+        "tls_leaf_sha256": "06bf8d154348e440f7db4fc6fe4d29ea13b994652d0713e918f138c4423b7b2e",
+        "verbatim_excerpt": "deps.dev indexed npm:axios (150 versions)",
+        "finding": "corroborates",
+        "latency_ms": 704.56,
+        "structured": {
+          "ecosystem": "npm",
+          "package": "axios",
+          "version_count": 150,
+          "claimed_version_found": true
+        }
+      },
+      {
+        "authority": "google_osv",
+        "url": "https://api.osv.dev/v1/query",
+        "fetched_at": "2026-12-04T01:00:56Z",
+        "http_status": 200,
+        "raw_sha256": "130e95a4c0ebedfcf5c9014a8dc9f766e5496de7593fd9c5ee51ff09533f9d6c",
+        "tls_leaf_sha256": "f0017307c53b7ad1229d068b2f3e956117e5c71513becc397435196aec7eca04",
+        "verbatim_excerpt": "Google OSV queried npm:axios: 56 advisories (historical across all versions)",
+        "finding": "neutral",
+        "latency_ms": 1940.12,
+        "structured": {
+          "ecosystem": "npm",
+          "package": "axios",
+          "version": null,
+          "vuln_count": 56,
+          "vuln_ids": [
+            "GHSA-35jp-ww65-95wh",
+            "GHSA-3g43-6gmg-66jw",
+            "GHSA-3p68-rc4w-qgx5",
+            "GHSA-3pq3-5fj3-cg6v",
+            "GHSA-3w6x-2g7m-8v23",
+            "GHSA-42h9-826w-cgv3",
+            "GHSA-42xw-2xvc-qx8m",
+            "GHSA-43fc-jf86-j433",
+            "GHSA-445q-vr5w-6q77",
+            "GHSA-44g4-m2mj-wpvx"
+          ]
+        }
+      },
+      {
+        "authority": "npm",
+        "url": "https://registry.npmjs.org/axios",
+        "fetched_at": "2026-12-04T01:00:56Z",
+        "http_status": 200,
+        "raw_sha256": "e8c215b3ba8dc42241c4412dba274ff270b4d151deab9501f65f28566ffa1617",
+        "tls_leaf_sha256": "2b073c23a7ba0173e57bfe7196a6a15c934aa0fee73c97b4fed0a567b99b0894",
+        "verbatim_excerpt": "npm package axios latest=1.22.0 summary=''",
+        "finding": "corroborates",
+        "latency_ms": 1519.0,
+        "structured": {
+          "ecosystem": "npm",
+          "package": "axios",
+          "latest_version": "1.22.0",
+          "claimed_version": null,
+          "found": true
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "ba9597d1500054533bffa2b4bd0f77c6237b0eb89a18cb8d7550ce11cc0fe1fe",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEYCIQC1nQ2nqVjEBAAvZBiHRA/NjOKLAah+mHbIF1uij3b9KQIhAOGLMWyHHBDrZIsw9LLtdXTfSFH+vJV3Rei3oSaYo9ot",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677a5ff0d41bedec0fe2d244d3d0ba2f97b17b77417f78a202514a48800df3c32180",
+    "log_index": 4240214423,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796346065,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240214423",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiJiYTk1OTdkMTUwMDA1NDUzM2JmZmEyYjRiZDBmNzdjNjIzN2IwZWI4OWExOGNiOGQ3NTUwY2UxMWNjMGZlMWZlIn19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FWUNJUUMxblEybnFWakVCQUF2WkJpSFJBL05qT0tMQWFoK21IYklGMXVpajNiOUtRSWhBT0dMTVd5SEhCRHJaSXN3OUxMdGRYVGZTRkgrdkpWM1JlaTNvU2FZbzlvdCIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118310162\nRuIhMMxGswW8mYJon4GzsFB70osf20k0dWYAAxYfbv0=\n\n— rekor.sigstore.dev wNI9ajBFAiEAwOS9VcbyA8aMVXzE1d5VuxuzXy//JYVMrDvSRkBD3l8CIGHIxT9zns/7XjZjLmKzSYnL3k7cbT6PIfVsdH0imqvN\n",
+      "hashes": [
+        "4e81b1f835179fe57501f3b7b4b0c85f8f931a58e70add03fa7c3a5c1cbbb82b",
+        "8aa5a7aa15d3b4aa72dfb0930d6a5f82889ab9b6478dcdcda1cb029ee27172a7",
+        "8a75356207581c3e5d47abf248214536cb313fe7cecefaa95a1e809dd4140631",
+        "50e0f06c201ad7ae501fffc9cdaab7cb1d0fa91089bd269e0437d99813abc1a8",
+        "42b43db6079c9d6293685adec49a2a7c2bd2c150d1223c5630ac154a8f24daad",
+        "dcb577b67b84306a396f1fc61a17b3c4b2985bc2abaf2792c2e0c0571ccdf80e",
+        "e9bbb6da9a9957d00759d11fe6679de51f28d7de2a17b1028b5e39a1ceefe05a",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118310161,
+      "rootHash": "46e22130cc46b305bc9982689f81b3b0507bd28b1fdb493475660003161f6efd",
+      "treeSize": 4118310162
+    },
+    "signed_entry_timestamp": "MEYCIQCHcNOd4OvONMmNgPZQ4s/tdIeRClNYUENhlCyS3SH7DgIhAOmpe/rx/edoRH6eKlLAuwWV/nqrLU9fVtnbvLWThUj4"
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-8C8F7BB949114C0C",
+    "issued_at": "2026-12-04T01:00:59Z",
+    "input_claim": "pypi:requests==2.19.1",
+    "claim_type": "package",
+    "predicates": [
+      {
+        "kind": "software_package",
+        "ecosystem": "pypi",
+        "package": "requests",
+        "version": "2.19.1"
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 2,
+    "contradictions": [
+      {
+        "code": "OSV_KNOWN_VULNERABILITY",
+        "authority": "google_osv",
+        "field": "package.vulnerabilities",
+        "claimed": "pypi:requests@2.19.1 free of known vulnerabilities",
+        "observed": "10 OSV advisories (GHSA-9hjg-9r4m-mvj7, GHSA-9wx4-h78v-vm56, GHSA-gc5v-m9x4-r6x2, GHSA-j8r2-6x86-q33q, GHSA-x84v-xcm2-53pg)",
+        "detail": "Google OSV vulnerability database lists 10 advisories affecting pypi:requests@2.19.1: GHSA-9hjg-9r4m-mvj7, GHSA-9wx4-h78v-vm56, GHSA-gc5v-m9x4-r6x2, GHSA-j8r2-6x86-q33q, GHSA-x84v-xcm2-53pg.",
+        "is_trap": true
+      }
+    ],
+    "verdict_tier": "TRAP_DETECTED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 2,
+      "independent_authorities_queried": 3,
+      "contradiction_count": 1,
+      "trap_signals": [
+        "OSV_KNOWN_VULNERABILITY"
+      ]
+    },
+    "summary": "Primary-record triangulation for package target 'pypi:requests==2.19.1' detected trap/discrepancy signal(s) [OSV_KNOWN_VULNERABILITY] (reachable=True, corroborated_sources=2, contradictions=1).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "deps_dev",
+        "url": "https://api.deps.dev/v3/systems/pypi/packages/requests",
+        "fetched_at": "2026-12-04T01:00:59Z",
+        "http_status": 200,
+        "raw_sha256": "1a5310b009523069786bfec3c4f1fe9a4773face6eb449de08dcf91410de28c5",
+        "tls_leaf_sha256": "06bf8d154348e440f7db4fc6fe4d29ea13b994652d0713e918f138c4423b7b2e",
+        "verbatim_excerpt": "deps.dev indexed pypi:requests (161 versions)",
+        "finding": "corroborates",
+        "latency_ms": 2264.5,
+        "structured": {
+          "ecosystem": "pypi",
+          "package": "requests",
+          "version_count": 161,
+          "claimed_version_found": true
+        }
+      },
+      {
+        "authority": "google_osv",
+        "url": "https://api.osv.dev/v1/query",
+        "fetched_at": "2026-12-04T01:00:59Z",
+        "http_status": 200,
+        "raw_sha256": "ed02962a937dbb7f998395aac6b55527c0174dd3a3e021ad8607cd61bd6d5e62",
+        "tls_leaf_sha256": "f0017307c53b7ad1229d068b2f3e956117e5c71513becc397435196aec7eca04",
+        "verbatim_excerpt": "Google OSV reports 10 vulnerabilities for PyPI:requests@2.19.1: ['GHSA-9hjg-9r4m-mvj7', 'GHSA-9wx4-h78v-vm56', 'GHSA-gc5v-m9x4-r6x2', 'GHSA-j8r2-6x86-q33q', 'GHSA-x84v-xcm2-53pg']",
+        "finding": "contradicts",
+        "latency_ms": 2435.1,
+        "structured": {
+          "ecosystem": "PyPI",
+          "package": "requests",
+          "version": "2.19.1",
+          "vuln_count": 10,
+          "vuln_ids": [
+            "GHSA-9hjg-9r4m-mvj7",
+            "GHSA-9wx4-h78v-vm56",
+            "GHSA-gc5v-m9x4-r6x2",
+            "GHSA-j8r2-6x86-q33q",
+            "GHSA-x84v-xcm2-53pg",
+            "PYSEC-2018-28",
+            "PYSEC-2023-74",
+            "PYSEC-2026-1872",
+            "PYSEC-2026-1873",
+            "PYSEC-2026-2275"
+          ]
+        }
+      },
+      {
+        "authority": "pypi",
+        "url": "https://pypi.org/pypi/requests/json",
+        "fetched_at": "2026-12-04T01:00:59Z",
+        "http_status": 200,
+        "raw_sha256": "bcfc6a202592e4e90f5a28ff002694eaa7c58ba741b76077f432b8bee1480111",
+        "tls_leaf_sha256": "15581c41023f078985314e7d4c4f8acabf05c7f697aeefcd3024e09839e20ce6",
+        "verbatim_excerpt": "pypi package requests latest=2.34.2 summary='Python HTTP for Humans.'",
+        "finding": "corroborates",
+        "latency_ms": 2286.63,
+        "structured": {
+          "ecosystem": "pypi",
+          "package": "requests",
+          "latest_version": "2.34.2",
+          "claimed_version": "2.19.1",
+          "found": true
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "380b8c2998b2a9c135d1ee197ef05e7444bd85d744b331c887122950a0e20db9",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEYCIQC9gE9HX2eL5SRBtkblYmZ3wFH0h6qlGdrT9Db7BWhsrQIhAMX+INAuYD7WJNx6orT4+gL/evSS+Zj7v1UjNLtmMCfT",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677a48b7fb78dbd15115745c774505ff631c6f8f46b9928ee11ac3a3a5363f8c285d",
+    "log_index": 4240219991,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796346088,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240219991",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiIzODBiOGMyOTk4YjJhOWMxMzVkMWVlMTk3ZWYwNWU3NDQ0YmQ4NWQ3NDRiMzMxYzg4NzEyMjk1MGEwZTIwZGI5In19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FWUNJUUM5Z0U5SFgyZUw1U1JCdGtibFltWjN3RkgwaDZxbEdkclQ5RGI3Qldoc3JRSWhBTVgrSU5BdVlEN1dKTng2b3JUNCtnTC9ldlNTK1pqN3YxVWpOTHRtTUNmVCIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118315762\nRLvF2xyoUjY45pxc+sLf7gCbhxks7l7NQsrsd4vB6ng=\n\n— rekor.sigstore.dev wNI9ajBGAiEAlzYjlkx2TVMVsfd54RE+MF1mgiS4WG6L0eyM4i+nRbUCIQDA+TpM1dsbVQNX13dL5dXNW0raY8bRp6jidQJXPUmnxA==\n",
+      "hashes": [
+        "6ca97f8a1718db17915cc698dbdfbef6e80dd6f8fe332b7e6a94b8fd6fceb283",
+        "f9557128dcc0c70c9c1cd9adb86cb4a5eacc3c56f2e9869e6839f0d2d127c04a",
+        "a3af34fa5e62e6e1538452111210db14aab8a62cf672562a96448418ea3cc373",
+        "56281e2b1e401cd85f784381214ec9527b60b88f58a0a7dec27be7017a259e32",
+        "3427cd6dd859378aba5365b49af42ecc9aa75a16d51763d3b1ea4cc23e40145e",
+        "34f4f94059a4b76a721e08660df47bd42a0cd895430c59c3a06039dda81b96a5",
+        "dff04517ce04257e4482bed00b448344efb82463e0d1b237b96a489d064fb68c",
+        "5b628ecaaa742ee13204b07eb150b188102474a1b92dfa861f856712f55d35cc",
+        "70aa147a2e68850728575957e2bb2663cbbbe8de1b104c90223367ec106c2b6c",
+        "06a1f9bcfd3c5c0447bfdbe0aea71bef8121e1022ba57e56f42ebaa59839a0b0",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118315729,
+      "rootHash": "44bbc5db1ca8523638e69c5cfac2dfee009b87192cee5ecd42caec778bc1ea78",
+      "treeSize": 4118315762
+    },
+    "signed_entry_timestamp": "MEYCIQCY9Jfg4ABPQs5k7WsHxGGA2jA6fr7qEfu3lhqH/LZCJwIhAI3vKJHle7dAIgdzCpZFGSJIPVjmSRItXApCLZ74PNMC"
+  }
+}

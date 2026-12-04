@@ -1,0 +1,139 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-BF5A4AE445754434",
+    "issued_at": "2026-12-04T00:55:44Z",
+    "input_claim": "doi:10.1038/nature12373",
+    "claim_type": "doi",
+    "predicates": [
+      {
+        "kind": "academic_doi",
+        "doi": "10.1038/nature12373"
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 2,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 2,
+      "independent_authorities_queried": 2,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for doi target '10.1038/nature12373' reached CORROBORATED across 2 independent authorities (crossref, openalex) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "crossref",
+        "url": "https://api.crossref.org/works/10.1038%2Fnature12373",
+        "fetched_at": "2026-12-04T00:55:44Z",
+        "http_status": 200,
+        "raw_sha256": "f806eddc711fa16071866286f0f949655034d0c719ad0ce4035a8fd2a168d847",
+        "tls_leaf_sha256": "246af379fee8eb945c8260a2a15942eb79891feee11973c6761e618a42b76931",
+        "verbatim_excerpt": "Crossref title='Nanometre-scale thermometry in a living cell' years=[2013] type=journal-article retracted=False authors=['G. Kucsko', 'P. C. Maurer', 'N. Y. Yao']",
+        "finding": "corroborates",
+        "latency_ms": 969.35,
+        "structured": {
+          "doi": "10.1038/nature12373",
+          "title": "Nanometre-scale thermometry in a living cell",
+          "years": [
+            2013
+          ],
+          "type": "journal-article",
+          "publisher": "Springer Science and Business Media LLC",
+          "is_retracted": false,
+          "retraction_detail": null,
+          "authors": [
+            "G. Kucsko",
+            "P. C. Maurer",
+            "N. Y. Yao",
+            "M. Kubo",
+            "H. J. Noh",
+            "P. K. Lo",
+            "H. Park",
+            "M. D. Lukin"
+          ]
+        }
+      },
+      {
+        "authority": "openalex",
+        "url": "https://api.openalex.org/works/https://doi.org/10.1038/nature12373",
+        "fetched_at": "2026-12-04T00:55:44Z",
+        "http_status": 200,
+        "raw_sha256": "45cc2ac1a8a24e472d652ca9775a95deb2c0d445dd005cd921e17c30084ae040",
+        "tls_leaf_sha256": "dd28cc0e8e47028cc574b450286a5064016b431831391293ac673f8464ec8b1a",
+        "verbatim_excerpt": "OpenAlex title='Nanometre-scale thermometry in a living cell' year=2013 is_retracted=False authors=['Georg Kucsko', 'Peter C. Maurer', 'Norman Y. Yao']",
+        "finding": "corroborates",
+        "latency_ms": 1096.63,
+        "structured": {
+          "doi": "10.1038/nature12373",
+          "openalex_id": "https://openalex.org/W2159974629",
+          "title": "Nanometre-scale thermometry in a living cell",
+          "publication_year": 2013,
+          "is_retracted": false,
+          "cited_by_count": 2203,
+          "authors": [
+            "Georg Kucsko",
+            "Peter C. Maurer",
+            "Norman Y. Yao",
+            "M. Kubo",
+            "H. J. Noh",
+            "Pik Kwan Lo",
+            "Hongkun Park",
+            "Mikhail D. Lukin"
+          ]
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "0844c4c5c453d30645acaadce679c6e0ca8fb468136324cd94c2cae3547a5ed6",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEUCIQCuh5N6veqeX1p7iB+aPwEI4nLT1yymW29VyedUe70tywIgKcMYzjtZcwEX86TzYxop90vFlqgJAxAQ0RI25vfOyn8=",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677a4b89e5f1e84e3c4a0622ae5f927d09c18d44a0a18143a871f818fb3865ff92d0",
+    "log_index": 4240137814,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796345751,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240137814",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiIwODQ0YzRjNWM0NTNkMzA2NDVhY2FhZGNlNjc5YzZlMGNhOGZiNDY4MTM2MzI0Y2Q5NGMyY2FlMzU0N2E1ZWQ2In19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FVUNJUUN1aDVONnZlcWVYMXA3aUIrYVB3RUk0bkxUMXl5bVcyOVZ5ZWRVZTcwdHl3SWdLY01Zemp0WmN3RVg4NlR6WXhvcDkwdkZscWdKQXhBUTBSSTI1dmZPeW44PSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118233566\n3xHxyJZrBrV1WmhHA03nbXzkcXnfrsc0jB3vpkVjf9U=\n\n— rekor.sigstore.dev wNI9ajBEAiBYbL3IWby1CnWp8p1RqF5+JZQbLpQvdKW1diF5TQ8iTgIgQ+KHolpJYrvL7l4pnQAs/HRjqtdLjYQlm3TbkcYIJDE=\n",
+      "hashes": [
+        "70ff6fae6e3ae43cbeaa8dde916cf58cc07b38f151735819d4194b3efce17346",
+        "bf5c1d981a06cd29819ff386907c31003dc459e62403252665a1dbbabe579d90",
+        "6cd09b8590417e3cc395ac11fef9c54df60f125b612b4e7b860e802070c345ee",
+        "c2685b1494bf9eb80d9216bbdcdc0ddc4318467fab1c23e99256500b70456f7f",
+        "d359de907cfc3cb45e391d1076512ff590333311da1c26711587f0c02feba354",
+        "7939e9f1e9f016e4a47c4e7dd4d63ab179694868d04075a9a86d08d1bc0c798b",
+        "2f4078e033042aea3a8153ec42618e3b43194ea135397b77fb641d1d458a2592",
+        "805d82c8329c26f8391787936ee0702ca09a387d7f6cdbe7e47e7590b4e78e3b",
+        "63288cadd4cf4d51dea800d9bdc9106a48837e48b6c2e35714567229120a885e",
+        "71cd591a53284f887d20741cfa37fb6fe0df8ffaf9abbb10d418e37fa2cba62c",
+        "0a41a3326df4bab5adef4032962e86bf6a51412804eb44102f1a5d8b1901fbf3",
+        "1b31841a4dea7846e43b4a14919532d18fe07a42d2b34347b8b30f98ea8bac33",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118233552,
+      "rootHash": "df11f1c8966b06b5755a6847034de76d7ce47179dfaec7348c1defa645637fd5",
+      "treeSize": 4118233566
+    },
+    "signed_entry_timestamp": "MEUCIHMM2YsgbCjrgMniOVSjA819UjInp/zDHsTPyzHlyeLGAiEAh/5HvaNzni4FnB9MCAVgYks3E2BcSdZ/8dLYXKIoWb4="
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-25A1E89DA4094B6A",
+    "issued_at": "2026-12-04T00:56:00Z",
+    "input_claim": "doi:10.1038/s41592-019-0686-2",
+    "claim_type": "doi",
+    "predicates": [
+      {
+        "kind": "academic_doi",
+        "doi": "10.1038/s41592-019-0686-2"
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 2,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 2,
+      "independent_authorities_queried": 2,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for doi target '10.1038/s41592-019-0686-2' reached CORROBORATED across 2 independent authorities (crossref, openalex) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "crossref",
+        "url": "https://api.crossref.org/works/10.1038%2Fs41592-019-0686-2",
+        "fetched_at": "2026-12-04T00:56:00Z",
+        "http_status": 200,
+        "raw_sha256": "452da70f38885cc0d164f1536636a9fd5fb6dea8cfa2cc269c32953d279a5fe5",
+        "tls_leaf_sha256": "246af379fee8eb945c8260a2a15942eb79891feee11973c6761e618a42b76931",
+        "verbatim_excerpt": "Crossref title='SciPy 1.0: fundamental algorithms for scientific computing in Python' years=[2020] type=journal-article retracted=False authors=['Pauli Virtanen', 'Ralf Gommers', 'Travis E. Oliphant']",
+        "finding": "corroborates",
+        "latency_ms": 3943.1,
+        "structured": {
+          "doi": "10.1038/s41592-019-0686-2",
+          "title": "SciPy 1.0: fundamental algorithms for scientific computing in Python",
+          "years": [
+            2020
+          ],
+          "type": "journal-article",
+          "publisher": "Springer Science and Business Media LLC",
+          "is_retracted": false,
+          "retraction_detail": null,
+          "authors": [
+            "Pauli Virtanen",
+            "Ralf Gommers",
+            "Travis E. Oliphant",
+            "Matt Haberland",
+            "Tyler Reddy",
+            "David Cournapeau",
+            "Evgeni Burovski",
+            "Pearu Peterson",
+            "Warren Weckesser",
+            "Jonathan Bright"
+          ]
+        }
+      },
+      {
+        "authority": "openalex",
+        "url": "https://api.openalex.org/works/https://doi.org/10.1038/s41592-019-0686-2",
+        "fetched_at": "2026-12-04T00:56:00Z",
+        "http_status": 200,
+        "raw_sha256": "9896fa39f3a544ce158d9eb72cec0ce575636d469f7e0dfe0dec98fb04cc80ea",
+        "tls_leaf_sha256": "dd28cc0e8e47028cc574b450286a5064016b431831391293ac673f8464ec8b1a",
+        "verbatim_excerpt": "OpenAlex title='SciPy 1.0: fundamental algorithms for scientific computing in Python' year=2020 is_retracted=False authors=['Pauli Virtanen', 'Ralf Gommers', 'Travis E. Oliphant']",
+        "finding": "corroborates",
+        "latency_ms": 3988.82,
+        "structured": {
+          "doi": "10.1038/s41592-019-0686-2",
+          "openalex_id": "https://openalex.org/W3003257820",
+          "title": "SciPy 1.0: fundamental algorithms for scientific computing in Python",
+          "publication_year": 2020,
+          "is_retracted": false,
+          "cited_by_count": 55692,
+          "authors": [
+            "Pauli Virtanen",
+            "Ralf Gommers",
+            "Travis E. Oliphant",
+            "Matt Haberland",
+            "Tyler J. Reddy",
+            "David Cournapeau",
+            "Evgeni Burovski",
+            "Pearu Peterson",
+            "Warren Weckesser",
+            "Jonathan Bright"
+          ]
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "92f4e3795d60c3affee712f9c545cdd2d91b93b270bddc46a721d4ad1ff8836b",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEUCIEe81j6oInKePRhXLNC5Ybg78CYw0eseFlqXC6mGxOg7AiEAiB1q2jaG7GSzY4CEtHCqO586L/4XQ60eElAvuBl6F4A=",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677ad018117f1256422cf4b90db0f447ad98141137bf265fc309609a07560a8992b1",
+    "log_index": 4240141464,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796345773,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240141464",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiI5MmY0ZTM3OTVkNjBjM2FmZmVlNzEyZjljNTQ1Y2RkMmQ5MWI5M2IyNzBiZGRjNDZhNzIxZDRhZDFmZjg4MzZiIn19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FVUNJRWU4MWo2b0luS2VQUmhYTE5DNVliZzc4Q1l3MGVzZUZscVhDNm1HeE9nN0FpRUFpQjFxMmphRzdHU3pZNENFdEhDcU81ODZMLzRYUTYwZUVsQXZ1Qmw2RjRBPSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118237205\ngAHMfsArJMNDthRDjUZpcV4YyK/HUUpWnSjSNlUfW8c=\n\n— rekor.sigstore.dev wNI9ajBGAiEA+wtr6sEJ/ickGUGlkKrCxfn4aIPGliehcpSsnqeSubYCIQCs8qX1HcnsKE4qgijojN3Jbn+kA4+d8exMKpza+9lyog==\n",
+      "hashes": [
+        "ad5080bb96c43ab62da5f32b72a7920bd1ae1f0fa9d06b52aebddd6260280f3a",
+        "6d2716a8c7a3940063df3f057bc24c655ba8bf2baa66da04b31a08f1536b6eba",
+        "fb1d1cb49c455d1b3411bc35f285d1373f4ba7ff4a3c69d755c295c095673321",
+        "3907c2caf0b3ec8de2f287b814ab3224b70e7297a2112fddbcd29116996e69ee",
+        "521d7ea59e4d9179543e2af135ec4647170307e01101ddb138b344650da5e96f",
+        "63288cadd4cf4d51dea800d9bdc9106a48837e48b6c2e35714567229120a885e",
+        "71cd591a53284f887d20741cfa37fb6fe0df8ffaf9abbb10d418e37fa2cba62c",
+        "0a41a3326df4bab5adef4032962e86bf6a51412804eb44102f1a5d8b1901fbf3",
+        "1b31841a4dea7846e43b4a14919532d18fe07a42d2b34347b8b30f98ea8bac33",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118237202,
+      "rootHash": "8001cc7ec02b24c343b614438d4669715e18c8afc7514a569d28d236551f5bc7",
+      "treeSize": 4118237205
+    },
+    "signed_entry_timestamp": "MEUCIFdsjgxiH+6GmIidMArdHhBhJTNd0LrvwZ7cFvQB76XoAiEA3RyncRLYustrBbMOIbNNwD/vFq0VFQfsi9AFoq6Dwkg="
+  }
+}

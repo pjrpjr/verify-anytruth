@@ -1,0 +1,139 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-13097AC0EC404ADB",
+    "issued_at": "2026-12-04T01:00:33Z",
+    "input_claim": "pypi:pydantic",
+    "claim_type": "package",
+    "predicates": [
+      {
+        "kind": "software_package",
+        "ecosystem": "pypi",
+        "package": "pydantic",
+        "version": null
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 2,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 2,
+      "independent_authorities_queried": 3,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for package target 'pypi:pydantic' reached CORROBORATED across 2 independent authorities (deps_dev, pypi) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "deps_dev",
+        "url": "https://api.deps.dev/v3/systems/pypi/packages/pydantic",
+        "fetched_at": "2026-12-04T01:00:33Z",
+        "http_status": 200,
+        "raw_sha256": "dc8a08500343e327022840c83b1d69c7289478e84cf09397e43c00d89dcc5efa",
+        "tls_leaf_sha256": "06bf8d154348e440f7db4fc6fe4d29ea13b994652d0713e918f138c4423b7b2e",
+        "verbatim_excerpt": "deps.dev indexed pypi:pydantic (212 versions)",
+        "finding": "corroborates",
+        "latency_ms": 4709.29,
+        "structured": {
+          "ecosystem": "pypi",
+          "package": "pydantic",
+          "version_count": 212,
+          "claimed_version_found": true
+        }
+      },
+      {
+        "authority": "google_osv",
+        "url": "https://api.osv.dev/v1/query",
+        "fetched_at": "2026-12-04T01:00:33Z",
+        "http_status": 200,
+        "raw_sha256": "764ceea309feab11742a459ecb2494890c70ae5ff300e7d0467ef3e6a1ba63af",
+        "tls_leaf_sha256": "f0017307c53b7ad1229d068b2f3e956117e5c71513becc397435196aec7eca04",
+        "verbatim_excerpt": "Google OSV queried PyPI:pydantic: 4 advisories (historical across all versions)",
+        "finding": "neutral",
+        "latency_ms": 7037.78,
+        "structured": {
+          "ecosystem": "PyPI",
+          "package": "pydantic",
+          "version": null,
+          "vuln_count": 4,
+          "vuln_ids": [
+            "GHSA-5jqp-qgf6-3pvh",
+            "GHSA-mr82-8j83-vxmv",
+            "PYSEC-2021-47",
+            "PYSEC-2026-1812"
+          ]
+        }
+      },
+      {
+        "authority": "pypi",
+        "url": "https://pypi.org/pypi/pydantic/json",
+        "fetched_at": "2026-12-04T01:00:33Z",
+        "http_status": 200,
+        "raw_sha256": "b9ed8ebca6e552e137110a8e7d43c5c46df47f461d12bcdb5c6c4e19d995bd0d",
+        "tls_leaf_sha256": "15581c41023f078985314e7d4c4f8acabf05c7f697aeefcd3024e09839e20ce6",
+        "verbatim_excerpt": "pypi package pydantic latest=2.14.4 summary='Data validation using Python type hints'",
+        "finding": "corroborates",
+        "latency_ms": 10569.17,
+        "structured": {
+          "ecosystem": "pypi",
+          "package": "pydantic",
+          "latest_version": "2.14.4",
+          "claimed_version": null,
+          "found": true
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "4228a40e2187b4bb2cb6b71c315ee56a9f3441b7bec33de3f9104764eb211f89",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEUCIDWRJvq5W/Qw8Eco9q5bMCjDt5rvxwz1JuF7aa1JHhW9AiEAwg92WTj3cbGwcvw3+XxnplhFp2uo4TlpGtKGPDzEBhQ=",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677a145821450296894bb86364a73a7d4ae1a25c8709665bb775bbbfa95567da1550",
+    "log_index": 4240210654,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796346045,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240210654",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiI0MjI4YTQwZTIxODdiNGJiMmNiNmI3MWMzMTVlZTU2YTlmMzQ0MWI3YmVjMzNkZTNmOTEwNDc2NGViMjExZjg5In19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FVUNJRFdSSnZxNVcvUXc4RWNvOXE1Yk1DakR0NXJ2eHd6MUp1RjdhYTFKSGhXOUFpRUF3ZzkyV1RqM2NiR3djdnczK1h4bnBsaEZwMnVvNFRscEd0S0dQRHpFQmhRPSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118306410\nH3c+toKNXdLgauzu7GWdiZ37YAy8Fh8Pu13u1opnyzs=\n\n— rekor.sigstore.dev wNI9ajBFAiB1VJUFVTl7YTo0dHWrYMBXym/Le929cp0blT/wqgvcEAIhAPyEqtZuKFrU691To/2MOqnrAwBWdti0+zSmMdpTZ262\n",
+      "hashes": [
+        "c88457384570adb92d4cdd3935863cf4567b08519c2e44a6b91b40c205328d57",
+        "3863ca339091a74bb55578323edbf78879a13d32a38029790faea9e8713fbf45",
+        "30d69d81a241bb92014aefe8ce47c1a3d220027062f859dde14a6ac061209155",
+        "050e7472b324df4077433f2abcc1d56e2672017ae89dfa9248a99c569f7b2c19",
+        "edb33e9fafcf64266388d86bba0be0db9bd74bb4b112c2cb4135ba396174f00a",
+        "b334e9a159330bc62aa38883703c5eb8a4801ae105f92d130a6b6928362cae90",
+        "917c843f181cdc8fb1fc7761f66cbaedadbe47f0f8bae2a3db468efb255b968d",
+        "78b96aeb0fe7ee85fc06187588199a429f3d380ecdeffeec23f7b93abe85e8c8",
+        "416c891c4a5c28850f38667f15db1ccca3649b69a9a678502dfc18d278a5d97d",
+        "4e104efc4725ecc782002360ce90fb6cd26ef4dd5ae4eaf6803b85a3c6bfc853",
+        "fca22b7579f28e16659110c78f4a2f1a6451a3d0ac545d4f8002a23653f43b7b",
+        "e9bbb6da9a9957d00759d11fe6679de51f28d7de2a17b1028b5e39a1ceefe05a",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118306392,
+      "rootHash": "1f773eb6828d5dd2e06aeceeec659d899dfb600cbc161f0fbb5deed68a67cb3b",
+      "treeSize": 4118306410
+    },
+    "signed_entry_timestamp": "MEUCIQCanxZuIvrZsKPynML23aU9VN4GHACqrn6V4KDZZP5MngIgcEi5Un5Oh2Rnyw0/jG2kA2mvaPji5v3Tycwo2Oi4L30="
+  }
+}

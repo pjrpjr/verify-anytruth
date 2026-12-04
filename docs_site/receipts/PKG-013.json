@@ -1,0 +1,150 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-854C83730D8340AD",
+    "issued_at": "2026-12-04T01:01:05Z",
+    "input_claim": "npm:lodash@4.17.15",
+    "claim_type": "package",
+    "predicates": [
+      {
+        "kind": "software_package",
+        "ecosystem": "npm",
+        "package": "lodash",
+        "version": "4.17.15"
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 2,
+    "contradictions": [
+      {
+        "code": "OSV_KNOWN_VULNERABILITY",
+        "authority": "google_osv",
+        "field": "package.vulnerabilities",
+        "claimed": "npm:lodash@4.17.15 free of known vulnerabilities",
+        "observed": "5 OSV advisories (GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, GHSA-p6mc-m468-83gw, GHSA-r5fr-rjxr-66jc, GHSA-xxjr-mmjv-4gpg)",
+        "detail": "Google OSV vulnerability database lists 5 advisories affecting npm:lodash@4.17.15: GHSA-29mw-wpgm-hmr9, GHSA-35jh-r3h4-6jhm, GHSA-p6mc-m468-83gw, GHSA-r5fr-rjxr-66jc, GHSA-xxjr-mmjv-4gpg.",
+        "is_trap": true
+      }
+    ],
+    "verdict_tier": "TRAP_DETECTED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 2,
+      "independent_authorities_queried": 3,
+      "contradiction_count": 1,
+      "trap_signals": [
+        "OSV_KNOWN_VULNERABILITY"
+      ]
+    },
+    "summary": "Primary-record triangulation for package target 'npm:lodash@4.17.15' detected trap/discrepancy signal(s) [OSV_KNOWN_VULNERABILITY] (reachable=True, corroborated_sources=2, contradictions=1).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "deps_dev",
+        "url": "https://api.deps.dev/v3/systems/npm/packages/lodash",
+        "fetched_at": "2026-12-04T01:01:05Z",
+        "http_status": 200,
+        "raw_sha256": "ba795450be057b8cf55f2b281154b7bfeea9b82be7daf54de0391b82b1db2893",
+        "tls_leaf_sha256": "06bf8d154348e440f7db4fc6fe4d29ea13b994652d0713e918f138c4423b7b2e",
+        "verbatim_excerpt": "deps.dev indexed npm:lodash (117 versions)",
+        "finding": "corroborates",
+        "latency_ms": 800.15,
+        "structured": {
+          "ecosystem": "npm",
+          "package": "lodash",
+          "version_count": 117,
+          "claimed_version_found": true
+        }
+      },
+      {
+        "authority": "google_osv",
+        "url": "https://api.osv.dev/v1/query",
+        "fetched_at": "2026-12-04T01:01:05Z",
+        "http_status": 200,
+        "raw_sha256": "50a6319dc88feacca0ab95cfe34a9a25b5ab8e9f460423be07734f1022630784",
+        "tls_leaf_sha256": "f0017307c53b7ad1229d068b2f3e956117e5c71513becc397435196aec7eca04",
+        "verbatim_excerpt": "Google OSV reports 5 vulnerabilities for npm:lodash@4.17.15: ['GHSA-29mw-wpgm-hmr9', 'GHSA-35jh-r3h4-6jhm', 'GHSA-p6mc-m468-83gw', 'GHSA-r5fr-rjxr-66jc', 'GHSA-xxjr-mmjv-4gpg']",
+        "finding": "contradicts",
+        "latency_ms": 5008.81,
+        "structured": {
+          "ecosystem": "npm",
+          "package": "lodash",
+          "version": "4.17.15",
+          "vuln_count": 5,
+          "vuln_ids": [
+            "GHSA-29mw-wpgm-hmr9",
+            "GHSA-35jh-r3h4-6jhm",
+            "GHSA-p6mc-m468-83gw",
+            "GHSA-r5fr-rjxr-66jc",
+            "GHSA-xxjr-mmjv-4gpg"
+          ]
+        }
+      },
+      {
+        "authority": "npm",
+        "url": "https://registry.npmjs.org/lodash",
+        "fetched_at": "2026-12-04T01:01:05Z",
+        "http_status": 200,
+        "raw_sha256": "dd55924845e43899ab447afbbcc1d02924b82a517366a1cbb2a5cc200a70d636",
+        "tls_leaf_sha256": "2b073c23a7ba0173e57bfe7196a6a15c934aa0fee73c97b4fed0a567b99b0894",
+        "verbatim_excerpt": "npm package lodash latest=4.18.1 summary=''",
+        "finding": "corroborates",
+        "latency_ms": 1439.13,
+        "structured": {
+          "ecosystem": "npm",
+          "package": "lodash",
+          "latest_version": "4.18.1",
+          "claimed_version": "4.17.15",
+          "found": true
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "5c05828828bae35864759078462fec5758e73ecdfba37f32e93728c10308ee53",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEQCIDufI0J1q25q/RVD8AYrOVYa2kaLEkUEIzCwkr7bvLfHAiB5mABKJ28bvNqQE19iJrGC2JQHPEUPiEroS5IyM0LG4w==",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677af6f5c824658ac82d177087805aeface39f2c791c7d7f055408879a708699984e",
+    "log_index": 4240220910,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796346093,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240220910",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiI1YzA1ODI4ODI4YmFlMzU4NjQ3NTkwNzg0NjJmZWM1NzU4ZTczZWNkZmJhMzdmMzJlOTM3MjhjMTAzMDhlZTUzIn19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FUUNJRHVmSTBKMXEyNXEvUlZEOEFZck9WWWEya2FMRWtVRUl6Q3drcjdidkxmSEFpQjVtQUJLSjI4YnZOcVFFMTlpSnJHQzJKUUhQRVVQaUVyb1M1SXlNMExHNHc9PSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118316658\nwMwKz91wGaIvU7rx/kVQQy1LA0zERxEZQ+hTy4GXmJo=\n\n— rekor.sigstore.dev wNI9ajBGAiEA31MHV0+m2QGkR8ATd/WlqvHhPd8EafDbpeCC57p9RHgCIQD/yEW97viuUJBB+Fr7KpZw7bEYSpLe5Fh9I2aqiSW00Q==\n",
+      "hashes": [
+        "844e909096290fdf7e0548c51af0a2b6a30878a4d20dfd47fe82f11038d6f020",
+        "9204c20364a9396264504a0d12f4249812d14385f752a978e86f967ab15f5f2a",
+        "ef9324b64e8074f9bc36d3925a47edab0407c4c51e8da4df20a1b7aacd7ef5cc",
+        "cf637a179e20e882a0506051745844ce6c029267e3736528011cf79532af1657",
+        "35818b09328ab8c03388ad4c8c782a284d7e4e245c8749a2bc4d5366e56ca773",
+        "df08295ba6f86a7d95a36ebbe5851333470dc7109678950f19cfebd70a77e277",
+        "83f76eb57c11ed84d576be6f36c35f9ca824e625012438043df4d2d83f69cf51",
+        "337206ee75779c98a70073a043c63feac67b795d1c6a35a7dbbd82288f9e7cbb",
+        "b7e96d01efd55c0b60c6977edd64a12be2a36b6164e3a5e24603ee30fc2f25b3",
+        "06a1f9bcfd3c5c0447bfdbe0aea71bef8121e1022ba57e56f42ebaa59839a0b0",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118316648,
+      "rootHash": "c0cc0acfdd7019a22f53baf1fe4550432d4b034cc447111943e853cb8197989a",
+      "treeSize": 4118316658
+    },
+    "signed_entry_timestamp": "MEYCIQCuwnua/hSrvXnWvjJK62BOEvIK/JGIspM07N3hH4qkMgIhAJnwJybSmZSzR9uK0thpzf0FDf5a40XW0UnRZs/77e4V"
+  }
+}

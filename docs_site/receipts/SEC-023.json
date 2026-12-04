@@ -1,0 +1,150 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-5DA75E75AD2F417E",
+    "issued_at": "2026-12-04T00:59:55Z",
+    "input_claim": "sec:COST FY2026 revenue 303154000000",
+    "claim_type": "sec_claim",
+    "predicates": [
+      {
+        "kind": "sec_filing",
+        "ticker": "COST",
+        "cik": null,
+        "fiscal_year": 2026,
+        "metric": "revenue",
+        "claimed_value": 303154000000.0
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 2,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 2,
+      "independent_authorities_queried": 3,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for sec_claim target 'COST' reached CORROBORATED across 2 independent authorities (sec_edgar_submissions, sec_edgar_xbrl) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "sec_edgar_submissions",
+        "url": "https://data.sec.gov/submissions/CIK0000909832.json",
+        "fetched_at": "2026-12-04T00:59:55Z",
+        "http_status": 200,
+        "raw_sha256": "6f1c07666d610a73fa4f2622bf2d6ca01f83b2f41b1fd374d3139bee82c5c513",
+        "tls_leaf_sha256": "3608e7061392ac1b3a13b9f4f782f0412c8b047411791def96cd8b6213dd871f",
+        "verbatim_excerpt": "SEC EDGAR entity=COSTCO WHOLESALE CORP /NEW CIK0000909832 tickers=['COST'] latest_10K=['2026-10-07']",
+        "finding": "corroborates",
+        "latency_ms": 1240.81,
+        "structured": {
+          "cik10": "0000909832",
+          "name": "COSTCO WHOLESALE CORP /NEW",
+          "tickers": [
+            "COST"
+          ],
+          "sic": "5331",
+          "sic_description": "Retail-Variety Stores",
+          "recent_annual_filings": [
+            "2026-10-07",
+            "2025-10-08",
+            "2024-10-09",
+            "2023-10-11",
+            "2022-10-05"
+          ]
+        }
+      },
+      {
+        "authority": "sec_edgar_tickers",
+        "url": "https://www.sec.gov/files/company_tickers.json",
+        "fetched_at": "2026-12-04T00:56:42Z",
+        "http_status": 200,
+        "raw_sha256": "fe885ef5c35775914e6f363d0f5008971608a07572d48d4c0eeee6d474e6f87a",
+        "tls_leaf_sha256": "2ffc96e50db9080c3250ff7d16d0a275f8f1c3ab870c828862f0e48e2f42defe",
+        "verbatim_excerpt": "SEC ticker COST -> CIK0000909832 (COSTCO WHOLESALE CORP /NEW)",
+        "finding": "neutral",
+        "latency_ms": 0.0,
+        "structured": {
+          "ticker": "COST",
+          "cik10": "0000909832",
+          "title": "COSTCO WHOLESALE CORP /NEW",
+          "found": true
+        }
+      },
+      {
+        "authority": "sec_edgar_xbrl",
+        "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000909832.json",
+        "fetched_at": "2026-12-04T00:59:55Z",
+        "http_status": 200,
+        "raw_sha256": "b675ced201b27ede2b0d26ca6fd873befe96a1afa9679339a2d0b964187dcdff",
+        "tls_leaf_sha256": "3608e7061392ac1b3a13b9f4f782f0412c8b047411791def96cd8b6213dd871f",
+        "verbatim_excerpt": "SEC XBRL corroborated COSTCO WHOLESALE CORP /NEW RevenueFromContractWithCustomerExcludingAssessedTax=303,154,000,000 USD (end=2026-08-30, form=10-K, filed=2026-10-07)",
+        "finding": "corroborates",
+        "latency_ms": 8375.6,
+        "structured": {
+          "cik10": "0000909832",
+          "entity_name": "COSTCO WHOLESALE CORP /NEW",
+          "metric": "revenue",
+          "fiscal_year": 2026,
+          "xbrl_tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+          "observed_value_usd": 303154000000.0,
+          "period_start": "2025-09-01",
+          "period_end": "2026-08-30",
+          "form": "10-K",
+          "filed": "2026-10-07",
+          "accession": "0000909832-26-000093",
+          "claimed_value_usd": 303154000000.0,
+          "relative_diff": 0.0
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "e31a2c4c0e529a07f352202e69cdcab03e522df372f602104117da0799b17354",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEQCIG7bbCoCzo+aalSE3IDu+ULxOTB/2HqOG7AK8qd2t86gAiBJvcb5sVvhhFHISYiuCnILUuIKwHwXerZN2qlLJvFucw==",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677ab215e99b66b5f51fed2f0c99b00ae965f55461f823a8a3e257e66c65f55ff800",
+    "log_index": 4240205223,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796346004,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240205223",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiJlMzFhMmM0YzBlNTI5YTA3ZjM1MjIwMmU2OWNkY2FiMDNlNTIyZGYzNzJmNjAyMTA0MTE3ZGEwNzk5YjE3MzU0In19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FUUNJRzdiYkNvQ3pvK2FhbFNFM0lEdStVTHhPVEIvMkhxT0c3QUs4cWQydDg2Z0FpQkp2Y2I1c1Z2aGhGSElTWWl1Q25JTFV1SUt3SHdYZXJaTjJxbExKdkZ1Y3c9PSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118300982\nXVrrlDVfLeUYj6q7eYQYfhRvrYi0AWIciHns40vWcZA=\n\n— rekor.sigstore.dev wNI9ajBFAiAV/mNHAbMf4TZSPspHwKfnx7UA/RmJX6Dt/fFgmG2tSQIhANfWlMt/ehIiIdLtDCxPRUzBFfdA59crEsYzy2noYBmW\n",
+      "hashes": [
+        "b3c29be68f91edb47ab5b30b842e4f42d7dcd231908dd8b5b53f366fa9bd7f46",
+        "463c9c18cd87d34cc005ca4414522bed8429803da1787ea8cbef48e2ff96e4ab",
+        "b30f6405bcc80bbb1a0d7d834747c20614d837209933810a708c9bd54d636cd5",
+        "ef80087f295cf704cba3866f4872931c28a9f2b64fd7552f68838968afa51cc0",
+        "3ca053e35e9eba1d85fa52816cc40556816d12b4d87f75f12d7662e1fa310d1c",
+        "6d3705ff8b01b0f179848e754c8e07456749f4fd42adf539f4539987c8a073a3",
+        "07c5fe6b5ba7e7e2d2cabb34f4e0149b72131acaa88a88a77279a1ef776cf958",
+        "912a2a29518322d5711cd8d57dbe31a53a5a758f17a9c189a08d58b7c9e64baf",
+        "e9bbb6da9a9957d00759d11fe6679de51f28d7de2a17b1028b5e39a1ceefe05a",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118300961,
+      "rootHash": "5d5aeb94355f2de5188faabb7984187e146fad88b401621c8879ece34bd67190",
+      "treeSize": 4118300982
+    },
+    "signed_entry_timestamp": "MEUCIQCRXKoaQFE4vYiyFup04KHlr/sUN3Wh3BCWQxDv26RlTgIgXPuBkk/FFgjYTM7ikjqv8SK4nm7eoY58txjNOmVHuHU="
+  }
+}

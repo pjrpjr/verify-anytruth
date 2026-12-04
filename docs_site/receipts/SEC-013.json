@@ -1,0 +1,152 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-8A0F583499954278",
+    "issued_at": "2026-12-04T00:58:41Z",
+    "input_claim": "sec:NET FY2025 revenue 2167937000",
+    "claim_type": "sec_claim",
+    "predicates": [
+      {
+        "kind": "sec_filing",
+        "ticker": "NET",
+        "cik": null,
+        "fiscal_year": 2025,
+        "metric": "revenue",
+        "claimed_value": 2167937000.0
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 2,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 2,
+      "independent_authorities_queried": 3,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for sec_claim target 'NET' reached CORROBORATED across 2 independent authorities (sec_edgar_submissions, sec_edgar_xbrl) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "sec_edgar_submissions",
+        "url": "https://data.sec.gov/submissions/CIK0001477333.json",
+        "fetched_at": "2026-12-04T00:58:41Z",
+        "http_status": 200,
+        "raw_sha256": "a31913e1e5dadaefc35cd24893321881c6f835eacb6246870e614cedf66d9aea",
+        "tls_leaf_sha256": "3608e7061392ac1b3a13b9f4f782f0412c8b047411791def96cd8b6213dd871f",
+        "verbatim_excerpt": "SEC EDGAR entity=Cloudflare, Inc. CIK0001477333 tickers=['NET'] latest_10K=['2026-04-29']",
+        "finding": "corroborates",
+        "latency_ms": 2410.2,
+        "structured": {
+          "cik10": "0001477333",
+          "name": "Cloudflare, Inc.",
+          "tickers": [
+            "NET"
+          ],
+          "sic": "7372",
+          "sic_description": "Services-Prepackaged Software",
+          "recent_annual_filings": [
+            "2026-04-29",
+            "2026-02-26",
+            "2025-02-20",
+            "2024-02-21",
+            "2023-02-24"
+          ]
+        }
+      },
+      {
+        "authority": "sec_edgar_tickers",
+        "url": "https://www.sec.gov/files/company_tickers.json",
+        "fetched_at": "2026-12-04T00:56:42Z",
+        "http_status": 200,
+        "raw_sha256": "fe885ef5c35775914e6f363d0f5008971608a07572d48d4c0eeee6d474e6f87a",
+        "tls_leaf_sha256": "2ffc96e50db9080c3250ff7d16d0a275f8f1c3ab870c828862f0e48e2f42defe",
+        "verbatim_excerpt": "SEC ticker NET -> CIK0001477333 (Cloudflare, Inc.)",
+        "finding": "neutral",
+        "latency_ms": 0.0,
+        "structured": {
+          "ticker": "NET",
+          "cik10": "0001477333",
+          "title": "Cloudflare, Inc.",
+          "found": true
+        }
+      },
+      {
+        "authority": "sec_edgar_xbrl",
+        "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001477333.json",
+        "fetched_at": "2026-12-04T00:58:41Z",
+        "http_status": 200,
+        "raw_sha256": "133dc2f16d0c041aed84439f6f5569235b26a75006c02a74aa8cd2d891994fc0",
+        "tls_leaf_sha256": "3608e7061392ac1b3a13b9f4f782f0412c8b047411791def96cd8b6213dd871f",
+        "verbatim_excerpt": "SEC XBRL corroborated Cloudflare, Inc. RevenueFromContractWithCustomerExcludingAssessedTax=2,167,937,000 USD (end=2025-12-31, form=10-K, filed=2026-02-26)",
+        "finding": "corroborates",
+        "latency_ms": 3383.11,
+        "structured": {
+          "cik10": "0001477333",
+          "entity_name": "Cloudflare, Inc.",
+          "metric": "revenue",
+          "fiscal_year": 2025,
+          "xbrl_tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+          "observed_value_usd": 2167937000.0,
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "form": "10-K",
+          "filed": "2026-02-26",
+          "accession": "0001477333-26-000016",
+          "claimed_value_usd": 2167937000.0,
+          "relative_diff": 0.0
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "e1df3cbe8094c847cc5ad01eb8899446b26531b5f12dd5bf25c0b5117c810fe2",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEUCIQCUlRoPNbHii6oRQ0HmiIed9OYx7rdKQwmyVdXivqWX8wIgPN0ktCIxBVroH7exFal6UMjMfnG9+Kgtg5PHd1P0Ggc=",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677a117573f7685fda6d45722e95c59413223aecbe83c2cf1015436dfb85d4cb069d",
+    "log_index": 4240195971,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796345947,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240195971",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiJlMWRmM2NiZTgwOTRjODQ3Y2M1YWQwMWViODg5OTQ0NmIyNjUzMWI1ZjEyZGQ1YmYyNWMwYjUxMTdjODEwZmUyIn19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FVUNJUUNVbFJvUE5iSGlpNm9SUTBIbWlJZWQ5T1l4N3JkS1F3bXlWZFhpdnFXWDh3SWdQTjBrdENJeEJWcm9IN2V4RmFsNlVNak1mbkc5K0tndGc1UEhkMVAwR2djPSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118291764\ntG7cLgQMI1EK5DCmgIqI66wXWneNlRztj8M5BMQSJu0=\n\n— rekor.sigstore.dev wNI9ajBGAiEAiWILrl1qcIz8/5OmfLVjJ2Wgvo6cL1+nDhposvnUmGECIQCCxTnc3Nzasp3piY4iznYUC5Xdxjh/lvW8oyp+2tIRpw==\n",
+      "hashes": [
+        "9561f2f14d2a0f38516587b4f9dff631d581880025dc86d69e38213b1dcb8532",
+        "0c9e71990388f141b577a9b8f91cb21a9a752670c511d9fa835932ee7cb3c15e",
+        "31a0879ad156017e3da1f416d10c5de1a03ce5a9972e63a70225ef1afeea4d5e",
+        "f6bf4c17eb88bf13c3314f46cf9fd0d4d2c82a8e7d131f40985b5513ca5835df",
+        "7b5026cc710570082cc56cc1c9a8eba14206de7e2ee389fa8859dd2fe08a316d",
+        "8bc9147119bd711a5ee18ece9e61a6a6d16a21e6964dbe282fe20a43da6c889c",
+        "a7abb3181a80efea44ca9460aed5cf523519a25ba93f47f738733163394a5348",
+        "2ec923836ea5e6aaa6fd546d4560e437b5bbffc88c699315ff3cd1b1f803bb76",
+        "2cc656758305482fd1a000990de4cb254f10eb6aca0e04e9cf090608ef11f3a4",
+        "a29ac1f028834514c40e1d1da9b3b7ab4de71708e0d7024dca82cf64cc54735c",
+        "da1dfef5adaa40bb508dcd554bf1440a4cfe3cc9faf9389b82b5130967a63b88",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118291709,
+      "rootHash": "b46edc2e040c23510ae430a6808a88ebac175a778d951ced8fc33904c41226ed",
+      "treeSize": 4118291764
+    },
+    "signed_entry_timestamp": "MEUCIAsvtCz4f+hVGSFDa7ks4af6v4yf8dlSkhrWe+RmKNfkAiEA+epDAJvlLV02RuYbFYTyBpxr3zTnKJaPX0aoIusK4FA="
+  }
+}

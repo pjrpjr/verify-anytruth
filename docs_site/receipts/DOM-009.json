@@ -1,0 +1,324 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-5F8998CE3366441F",
+    "issued_at": "2026-12-04T01:07:26Z",
+    "input_claim": "w3.org",
+    "claim_type": "domain",
+    "predicates": [
+      {
+        "kind": "domain_dns",
+        "domain": "w3.org"
+      },
+      {
+        "kind": "domain_rdap",
+        "domain": "w3.org"
+      },
+      {
+        "kind": "domain_ct",
+        "domain": "w3.org"
+      },
+      {
+        "kind": "wayback",
+        "url": "https://w3.org/",
+        "domain": "w3.org"
+      },
+      {
+        "kind": "direct_tls",
+        "host": "w3.org",
+        "port": 443
+      },
+      {
+        "kind": "http_probe",
+        "url": "https://w3.org/",
+        "host": "w3.org",
+        "scheme": "https"
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 6,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 6,
+      "independent_authorities_queried": 9,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for domain target 'w3.org' reached CORROBORATED across 6 independent authorities (cloudflare_doh, crt_sh, direct_tls, google_doh, http_probe, icann_rdap) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "cloudflare_doh",
+        "url": "https://cloudflare-dns.com/dns-query?name=w3.org&type=A",
+        "fetched_at": "2026-12-04T01:07:05Z",
+        "http_status": 200,
+        "raw_sha256": "0986015099df42cf006a7231ce0cd5f6fb87343d442c11ca1b159be87d1862c2",
+        "tls_leaf_sha256": "e3b02826789d653d224d3edacbe4e877cb7286fc4c922672f6226741ca57ad65",
+        "verbatim_excerpt": "Status=0 (NOERROR) AD=False A answers=['104.18.23.19', '104.18.22.19']",
+        "finding": "corroborates",
+        "latency_ms": 2762.38,
+        "structured": {
+          "domain": "w3.org",
+          "record_type": "A",
+          "dns_status": 0,
+          "dnssec_ad": false,
+          "answers": [
+            "104.18.23.19",
+            "104.18.22.19"
+          ],
+          "answer_count": 2
+        }
+      },
+      {
+        "authority": "crt_sh",
+        "url": "https://crt.sh/?q=w3.org&output=json",
+        "fetched_at": "2026-12-04T01:07:24Z",
+        "http_status": 200,
+        "raw_sha256": "d8f5c55d2e14ac4143f9b9c76ea47429acad66f49d4175177ba4c5f3f4f979f8",
+        "tls_leaf_sha256": "2df480068fd09669247a39a59584e6132a87cff1699407009e5c1ff675965a87",
+        "verbatim_excerpt": "crt.sh CT entries=5039 for w3.org exact_match=False earliest=2009-05-04T00:00:00 latest_expiry=2024-12-18T23:59:59",
+        "finding": "corroborates",
+        "latency_ms": 21804.03,
+        "structured": {
+          "domain": "w3.org",
+          "is_subdomain": false,
+          "exact_fqdn_in_ct": false,
+          "certificate_count": 5039,
+          "earliest_not_before": "2009-05-04T00:00:00",
+          "latest_not_after": "2024-12-18T23:59:59",
+          "sample_issuers": [
+            "C=US, O=Let's Encrypt, CN=R3"
+          ]
+        }
+      },
+      {
+        "authority": "direct_tls",
+        "url": "tls://w3.org:443",
+        "fetched_at": "2026-12-04T01:07:07Z",
+        "http_status": null,
+        "raw_sha256": "e16a49225b6b6fcd17a647afb7c44bcf519db153117eae8a8f8a03bec09bc23e",
+        "tls_leaf_sha256": "e16a49225b6b6fcd17a647afb7c44bcf519db153117eae8a8f8a03bec09bc23e",
+        "verbatim_excerpt": "TLS TLSv1.3 verified CN=w3.org issuer=WE1 SANs=['w3.org', '*.w3.org'] notAfter=2027-02-02T05:48:26Z",
+        "finding": "corroborates",
+        "latency_ms": 4753.83,
+        "structured": {
+          "leaf_sha256": "e16a49225b6b6fcd17a647afb7c44bcf519db153117eae8a8f8a03bec09bc23e",
+          "subject": "CN=w3.org",
+          "subject_cn": "w3.org",
+          "issuer": "CN=WE1,O=Google Trust Services,C=US",
+          "issuer_cn": "WE1",
+          "sans": [
+            "w3.org",
+            "*.w3.org"
+          ],
+          "not_before": "2026-11-04T04:50:18Z",
+          "not_after": "2027-02-02T05:48:26Z",
+          "is_expired": false,
+          "not_yet_valid": false,
+          "is_self_signed": false,
+          "hostname_matches": true,
+          "serial_number": "7bb3e58e31f3afb5138a04d54e7d3e92",
+          "verified": true,
+          "tls_version": "TLSv1.3",
+          "cipher": "TLS_AES_256_GCM_SHA384",
+          "latency_ms": 4753.83
+        }
+      },
+      {
+        "authority": "google_ct_log_list",
+        "url": "https://www.gstatic.com/ct/log_list/v3/log_list.json",
+        "fetched_at": "2026-12-04T01:06:00Z",
+        "http_status": 200,
+        "raw_sha256": "07fd9eeebad20f0d94b8449b926007f978db2b2313e94811de1cfc6300eb0f14",
+        "tls_leaf_sha256": "385c9429b4c8150381d8b92459b422973ccf68d2d4c58f4e9ecd7c4af5ccd351",
+        "verbatim_excerpt": "Google CT Log List v3 version=99.0 operators=11 logs=26",
+        "finding": "neutral",
+        "latency_ms": 0.0,
+        "structured": {
+          "version": "99.0",
+          "operator_count": 11,
+          "log_count": 26
+        }
+      },
+      {
+        "authority": "google_doh",
+        "url": "https://dns.google/resolve?name=w3.org&type=A",
+        "fetched_at": "2026-12-04T01:07:07Z",
+        "http_status": 200,
+        "raw_sha256": "6ecdbd9d67be75d787f9de14d709cf4dc0177cb146dc53f4ef846d6f0f42e717",
+        "tls_leaf_sha256": "fd67aa456d26a858a672a42b526a52b43110c9e8ba187a8d7ecac3bbb18ccfe1",
+        "verbatim_excerpt": "Status=0 (NOERROR) AD=False A answers=['104.18.23.19', '104.18.22.19']",
+        "finding": "corroborates",
+        "latency_ms": 4742.83,
+        "structured": {
+          "domain": "w3.org",
+          "record_type": "A",
+          "dns_status": 0,
+          "dnssec_ad": false,
+          "answers": [
+            "104.18.23.19",
+            "104.18.22.19"
+          ],
+          "answer_count": 2
+        }
+      },
+      {
+        "authority": "http_probe",
+        "url": "https://www.w3.org/",
+        "fetched_at": "2026-12-04T01:07:26Z",
+        "http_status": 200,
+        "raw_sha256": "16cf809f12d36408f95f5a4b5e54a20a1607a4f88fbe7320c9b3d25a099b58fb",
+        "tls_leaf_sha256": "e16a49225b6b6fcd17a647afb7c44bcf519db153117eae8a8f8a03bec09bc23e",
+        "verbatim_excerpt": "HTTP 200 (html, 49093B, visible=4872c) title='W3C'",
+        "finding": "corroborates",
+        "latency_ms": 23696.25,
+        "structured": {
+          "requested_url": "https://w3.org/",
+          "final_url": "https://www.w3.org/",
+          "http_status": 200,
+          "redirect_count": 1,
+          "redirect_chain": [
+            "https://w3.org/",
+            "https://www.w3.org/"
+          ],
+          "content_type": "text/html; charset=UTF-8",
+          "content_kind": "html",
+          "body_bytes": 49093,
+          "visible_text_len": 4872,
+          "title": "W3C",
+          "is_editorial": true,
+          "is_fake_200": false,
+          "trap_signals": [],
+          "reachable": true
+        }
+      },
+      {
+        "authority": "icann_rdap",
+        "url": "https://rdap.publicinterestregistry.org/rdap/domain/w3.org",
+        "fetched_at": "2026-12-04T01:07:11Z",
+        "http_status": 200,
+        "raw_sha256": "62ed0731781631eb30b251661c6b4d44927e9f387fd3cdcb08a486325930024a",
+        "tls_leaf_sha256": "e0855b519d1f0cb1b70a16f811a8d75e9cf33e128cb9d0340600a8758a7a6c6d",
+        "verbatim_excerpt": "RDAP domain=w3.org registered=1994-07-06T04:00:00Z expires=2029-07-05T04:00:00Z registrar=Gandi SAS status=['client delete prohibited', 'client transfer prohibited']",
+        "finding": "corroborates",
+        "latency_ms": 8630.5,
+        "structured": {
+          "domain": "w3.org",
+          "queried_host": "w3.org",
+          "is_parent_apex_lookup": false,
+          "registered": true,
+          "registration_date": "1994-07-06T04:00:00Z",
+          "registration_year": 1994,
+          "expiration_date": "2029-07-05T04:00:00Z",
+          "domain_age_days": 11838,
+          "registrar": "Gandi SAS",
+          "status": [
+            "client delete prohibited",
+            "client transfer prohibited"
+          ],
+          "nameservers": [
+            "jamie.ns.cloudflare.com",
+            "pranab.ns.cloudflare.com"
+          ]
+        }
+      },
+      {
+        "authority": "wayback_availability",
+        "url": "https://archive.org/wayback/available?url=https%3A%2F%2Fw3.org%2F",
+        "fetched_at": "2026-12-04T01:07:08Z",
+        "http_status": 200,
+        "raw_sha256": "db561a772caf00b081654bc34c1d66284188be8fe5e624d0c7439adcda594cd8",
+        "tls_leaf_sha256": "5186c5ec3d3e7b93a7466222166194428b7cf889350284a6d0c840e796cb1a4d",
+        "verbatim_excerpt": "Wayback closest snapshot available=True timestamp=20261203122055 status=200",
+        "finding": "neutral",
+        "latency_ms": 5830.91,
+        "structured": {
+          "target": "https://w3.org/",
+          "has_snapshot": true,
+          "closest_timestamp": "20261203122055",
+          "closest_status": "200",
+          "closest_url": "http://web.archive.org/web/20261203122055/https://www.w3.org/"
+        }
+      },
+      {
+        "authority": "wayback_cdx",
+        "url": "https://web.archive.org/cdx/search/cdx?url=https%3A%2F%2Fw3.org%2F&output=json&limit=-3&fastLatest=true&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest",
+        "fetched_at": "2026-12-04T01:07:08Z",
+        "http_status": 200,
+        "raw_sha256": "5a9c8d294deb3eac6556dbf09b3d25a1fa44dd9948e61d8cb652bf62b4d96325",
+        "tls_leaf_sha256": "5186c5ec3d3e7b93a7466222166194428b7cf889350284a6d0c840e796cb1a4d",
+        "verbatim_excerpt": "Wayback CDX snapshots=3 timestamps=['20261203115935', '20261203120121', '20261203122055']",
+        "finding": "neutral",
+        "latency_ms": 3055.59,
+        "structured": {
+          "target": "https://w3.org/",
+          "snapshot_count": 3,
+          "timestamps": [
+            "20261203115935",
+            "20261203120121",
+            "20261203122055"
+          ],
+          "statuses": [
+            "200",
+            "200",
+            "200"
+          ]
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "4060fb7a5c7ae908e24f8568c710a46bbfe93ec43e9b93b1e95a5eebe2c4fc98",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEYCIQDp5ydCCYleK23VcZTKcovb5YpI2ivjkXJ36le9WfW7SAIhANvjc4R4TlwGzwIRsutmacT/9vmf3yhDE4uAOoevxMnS",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677a6a0a9682e443e8495eaf2c86ebde66651b8e89c5199ba16703d4165e38cd7832",
+    "log_index": 4240310880,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796346461,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240310880",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiI0MDYwZmI3YTVjN2FlOTA4ZTI0Zjg1NjhjNzEwYTQ2YmJmZTkzZWM0M2U5YjkzYjFlOTVhNWVlYmUyYzRmYzk4In19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FWUNJUURwNXlkQ0NZbGVLMjNWY1pUS2NvdmI1WXBJMml2amtYSjM2bGU5V2ZXN1NBSWhBTnZqYzRSNFRsd0d6d0lSc3V0bWFjVC85dm1mM3loREU0dUFPb2V2eE1uUyIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118406665\n8ZvPfsCyasxEvAHRKkCMmZ0VC8w+jPwhEaWwGiiX1AQ=\n\n— rekor.sigstore.dev wNI9ajBFAiEA5IWlaR6djZuMX0BiblRLouvm2AUqe093YwoGfX8VTHYCIBhQ3L5v9K3KGD2Tw9/9APV6G9lst1s8y989DDc/d2u7\n",
+      "hashes": [
+        "f20b519f38417a17ef1dcc78dbaa73fabe362e1558ae4d29ed0e952169a10b8d",
+        "c56a0fa95bf8a6187a21c0428407d956ded773188c7bb78ae949dbe131ad1719",
+        "6471dc0e36f0e6db95a31070fd0dcc0b3ef3e562c6264ae6b5aedd220c69c821",
+        "60b82a6318bfcfe5d738f5d61897b59ea2bcee8136b1e08923919642b0746ce1",
+        "5862bf434af9b74580df85e8ff69a95474fd92e684e5500f273ba4d7986e9a6c",
+        "cdeb2c4443f4feffe496ec514eb2b761a88c331fff46163d0dc3fc51a0f064cd",
+        "573f34ae132234cfea8db1b2e8215d716e4096d6d5b0e08b3334f7b16237836b",
+        "58e5aed9a2328d98a57e93f7330b9c133b4ad359a4eb0100712b70eb3766dc78",
+        "79f53c4b7b3d269c423870e6d6475a2557d476eaacb609292833c81084729998",
+        "fa55516d139c3371e17a6557381c99ccff66a8f4ab3566db3fb51bf8dc8ca942",
+        "2b0678048b42c239a891e3f603216414b654a6b61226aa09b77e2021c3c61053",
+        "7a69fc3cebaaca1bb19a875c223774f5d99c5fc88fb1ffb85a7f54fa9f614055",
+        "57333595fd8053209f64b170b265f9cb5de19c20242412508b86b0ef0dce0e45",
+        "e2bd18a0c00e354acad9f0e8941e3b13465b0b3b5c4b70212634d783ab541b69",
+        "6a8015732f0b478f4b3b566d061dc7672a826d437a6f02441a7d3091e04d9702",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118406618,
+      "rootHash": "f19bcf7ec0b26acc44bc01d12a408c999d150bcc3e8cfc2111a5b01a2897d404",
+      "treeSize": 4118406665
+    },
+    "signed_entry_timestamp": "MEUCIFtYek1tOziH7EuQ5h4fsNErNLhLdX+HLmoCtqD0sAeqAiEA5N8r9k0EGjrm/QvredNfx+1U5hTgzA3G2uso+YLYE18="
+  }
+}

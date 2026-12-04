@@ -1,0 +1,164 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-0484EA61AB984BE0",
+    "issued_at": "2026-12-04T00:56:22Z",
+    "input_claim": "doi:10.1038/nature12968",
+    "claim_type": "doi",
+    "predicates": [
+      {
+        "kind": "academic_doi",
+        "doi": "10.1038/nature12968"
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 0,
+    "contradictions": [
+      {
+        "code": "DOI_RETRACTED",
+        "authority": "crossref",
+        "field": "doi.retraction_status",
+        "claimed": "active non-retracted work (10.1038/nature12968)",
+        "observed": "updated-by type='retraction' label='retraction' doi=10.1038/nature13598",
+        "detail": "Authoritative bibliographic record (crossref) flags DOI 10.1038/nature12968 as retracted: updated-by type='retraction' label='retraction' doi=10.1038/nature13598.",
+        "is_trap": true
+      },
+      {
+        "code": "DOI_RETRACTED",
+        "authority": "openalex",
+        "field": "doi.retraction_status",
+        "claimed": "active non-retracted work (10.1038/nature12968)",
+        "observed": "is_retracted=true in OpenAlex record",
+        "detail": "Authoritative bibliographic record (openalex) flags DOI 10.1038/nature12968 as retracted: is_retracted=true in OpenAlex record.",
+        "is_trap": true
+      }
+    ],
+    "verdict_tier": "TRAP_DETECTED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 0,
+      "independent_authorities_queried": 2,
+      "contradiction_count": 2,
+      "trap_signals": [
+        "DOI_RETRACTED"
+      ]
+    },
+    "summary": "Primary-record triangulation for doi target '10.1038/nature12968' detected trap/discrepancy signal(s) [DOI_RETRACTED] (reachable=True, corroborated_sources=0, contradictions=2).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "crossref",
+        "url": "https://api.crossref.org/works/10.1038%2Fnature12968",
+        "fetched_at": "2026-12-04T00:56:22Z",
+        "http_status": 200,
+        "raw_sha256": "d87776a7b9fb67ef31a255567db98c2605187637e8a3d11758696019801ce03c",
+        "tls_leaf_sha256": "246af379fee8eb945c8260a2a15942eb79891feee11973c6761e618a42b76931",
+        "verbatim_excerpt": "Crossref title='RETRACTED ARTICLE: Stimulus-triggered fate conversion of somatic cells into pluripotency' years=[2014] type=journal-article retracted=True authors=['Haruko Obokata', 'Teruhiko Wakayama', 'Yoshiki Sasai']",
+        "finding": "contradicts",
+        "latency_ms": 2672.7,
+        "structured": {
+          "doi": "10.1038/nature12968",
+          "title": "RETRACTED ARTICLE: Stimulus-triggered fate conversion of somatic cells into pluripotency",
+          "years": [
+            2014
+          ],
+          "type": "journal-article",
+          "publisher": "Springer Science and Business Media LLC",
+          "is_retracted": true,
+          "retraction_detail": "updated-by type='retraction' label='retraction' doi=10.1038/nature13598",
+          "authors": [
+            "Haruko Obokata",
+            "Teruhiko Wakayama",
+            "Yoshiki Sasai",
+            "Koji Kojima",
+            "Martin P. Vacanti",
+            "Hitoshi Niwa",
+            "Masayuki Yamato",
+            "Charles A. Vacanti"
+          ]
+        }
+      },
+      {
+        "authority": "openalex",
+        "url": "https://api.openalex.org/works/https://doi.org/10.1038/nature12968",
+        "fetched_at": "2026-12-04T00:56:22Z",
+        "http_status": 200,
+        "raw_sha256": "d406d5b9f24f7adb1de1b19c3ab8431e2e9a613c35d440a9bced27dc05fd3fa4",
+        "tls_leaf_sha256": "dd28cc0e8e47028cc574b450286a5064016b431831391293ac673f8464ec8b1a",
+        "verbatim_excerpt": "OpenAlex title='RETRACTED ARTICLE: Stimulus-triggered fate conversion of somatic cells into pluripotency' year=2014 is_retracted=True authors=['Haruko Obokata', 'Teruhiko Wakayama', 'Yoshiki Sasai']",
+        "finding": "contradicts",
+        "latency_ms": 1201.29,
+        "structured": {
+          "doi": "10.1038/nature12968",
+          "openalex_id": "https://openalex.org/W2114648293",
+          "title": "RETRACTED ARTICLE: Stimulus-triggered fate conversion of somatic cells into pluripotency",
+          "publication_year": 2014,
+          "is_retracted": true,
+          "cited_by_count": 322,
+          "authors": [
+            "Haruko Obokata",
+            "Teruhiko Wakayama",
+            "Yoshiki Sasai",
+            "Koji Kojima",
+            "Martin P. Vacanti",
+            "Hitoshi Niwa",
+            "Masayuki Yamato",
+            "Charles A. Vacanti"
+          ]
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "210b6b4845f68f733ed5fa5b9fbbd060b5f79a6d24bb7f5fd9c91db76fbadc27",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEQCID5UdR6PCbOmQOqr965a7q+NQIuKldDMyN82S8532d8lAiBswdJHGWQJouNdfin/BT8SRJX9/i+oGw4GmWdsNTgWsg==",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677a3901d750cb652576ca5762156b2da200beef34621317cf38f552811da643b464",
+    "log_index": 4240153292,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796345808,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240153292",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiIyMTBiNmI0ODQ1ZjY4ZjczM2VkNWZhNWI5ZmJiZDA2MGI1Zjc5YTZkMjRiYjdmNWZkOWM5MWRiNzZmYmFkYzI3In19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FUUNJRDVVZFI2UENiT21RT3FyOTY1YTdxK05RSXVLbGRETXlOODJTODUzMmQ4bEFpQnN3ZEpIR1dRSm91TmRmaW4vQlQ4U1JKWDkvaStvR3c0R21XZHNOVGdXc2c9PSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118249060\nAllWKIHByoydcYjWDp4+jHrYDJWWDYCgGZJmHJNrdqA=\n\n— rekor.sigstore.dev wNI9ajBGAiEAt5SMihRuy8NUAIMv/WdIcTzJDFIKSCI+hVzdDsXQRMgCIQDV+k3r+awU5O7QZgBIM23hr2yDyVkHtCmpwLPNew1xHA==\n",
+      "hashes": [
+        "ec93c192d072c8bfe273c531649cf08917121c1abc08f47110db5430eb69eaf6",
+        "f13d96a83d433a2fba9e523876e5fe60890b74c86dbf7376f534dcd7179d9215",
+        "6b2f844875c7ecfb23e61f1bdc4668d160fc3657c0465cf8fb458bf8a2951fac",
+        "7eda264e7160f14037ce3a8967a2f4fcc7c9ec89682192203fd7b4e8418d5bff",
+        "717f5901f3bb95bebcc1e241706f9c4182a973b522f9a8459a25310db8a1e1b1",
+        "5fed69712e5218b75ba6c60056a29b9c7b78aabca846fbefe904fa27896b14da",
+        "df706423cdaf8f7dfec6a8d964cfb89a72bd62bf88b7ce57f43d0a77557805d2",
+        "8d0234e22c7ac6b97ad79fc46695762779209550496189e0ed8e302f4521d864",
+        "62c948007626fbdd32ffefb8049ffb17253b6ae36fdbb1495d45748376026100",
+        "959f5fad6e9d75d4a5989e41373875d2454bd725793aef88d93e3102f5e65c79",
+        "9b45cfb357214ed07c7984819ffe9e91dafb45ffb6045ddb3fea5120a26c0663",
+        "a1664eb9d95c4f61305f11362c985a3514ef037554339655fcd8dfb10228a14b",
+        "63288cadd4cf4d51dea800d9bdc9106a48837e48b6c2e35714567229120a885e",
+        "71cd591a53284f887d20741cfa37fb6fe0df8ffaf9abbb10d418e37fa2cba62c",
+        "0a41a3326df4bab5adef4032962e86bf6a51412804eb44102f1a5d8b1901fbf3",
+        "1b31841a4dea7846e43b4a14919532d18fe07a42d2b34347b8b30f98ea8bac33",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118249030,
+      "rootHash": "0259562881c1ca8c9d7188d60e9e3e8c7ad80c95960d80a01992661c936b76a0",
+      "treeSize": 4118249060
+    },
+    "signed_entry_timestamp": "MEUCIQDWnZa92umT/NEqpqfTTIO3160eWLc4DOYPTFC0zsbErwIgJR0posObmcN60iAYN0w3/9XR9N5yW1PJ89ulJIgZvhI="
+  }
+}

@@ -1,0 +1,361 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-842015F6E0A84A31",
+    "issued_at": "2026-12-04T01:09:44Z",
+    "input_claim": "deps.dev",
+    "claim_type": "domain",
+    "predicates": [
+      {
+        "kind": "domain_dns",
+        "domain": "deps.dev"
+      },
+      {
+        "kind": "domain_rdap",
+        "domain": "deps.dev"
+      },
+      {
+        "kind": "domain_ct",
+        "domain": "deps.dev"
+      },
+      {
+        "kind": "wayback",
+        "url": "https://deps.dev/",
+        "domain": "deps.dev"
+      },
+      {
+        "kind": "direct_tls",
+        "host": "deps.dev",
+        "port": 443
+      },
+      {
+        "kind": "http_probe",
+        "url": "https://deps.dev/",
+        "host": "deps.dev",
+        "scheme": "https"
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 6,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 6,
+      "independent_authorities_queried": 10,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for domain target 'deps.dev' reached CORROBORATED across 6 independent authorities (certspotter_ct, cloudflare_doh, direct_tls, google_doh, http_probe, icann_rdap) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "certspotter_ct",
+        "url": "https://api.certspotter.com/v1/issuances?domain=deps.dev&include_subdomains=false&expand=dns_names&expand=issuer",
+        "fetched_at": "2026-12-04T01:09:39Z",
+        "http_status": 200,
+        "raw_sha256": "bb51327a29dc8c312bc5103ab731c59bd21d8381bce42f92ee6f0daabf49ac32",
+        "tls_leaf_sha256": "8fae1268226b46d088115798c1b976a5304dc6d2ee2cc8c7a063b7c585a534fa",
+        "verbatim_excerpt": "Certspotter CT issuances=1 for deps.dev exact_match=True issuers=[\"Let's Encrypt\"]",
+        "finding": "corroborates",
+        "latency_ms": 4083.64,
+        "structured": {
+          "domain": "deps.dev",
+          "is_subdomain": false,
+          "exact_fqdn_in_ct": true,
+          "certificate_count": 1,
+          "sample_issuers": [
+            "Let's Encrypt"
+          ],
+          "dns_names": [
+            "*.belgium.int.deps.dev",
+            "*.deps.dev",
+            "*.home-oregon.int.deps.dev",
+            "*.int.deps.dev",
+            "*.iowa.int.deps.dev",
+            "*.oregon.int.deps.dev",
+            "*.rpc.deps.dev",
+            "*.singapore.int.deps.dev",
+            "*.southcarolina.int.deps.dev",
+            "*.staging-sydney.int.deps.dev"
+          ]
+        }
+      },
+      {
+        "authority": "cloudflare_doh",
+        "url": "https://cloudflare-dns.com/dns-query?name=deps.dev&type=A",
+        "fetched_at": "2026-12-04T01:09:22Z",
+        "http_status": 200,
+        "raw_sha256": "6fabb3591c5fec9457cc9a67a89f673301efb2c2b4fcb864e145d8ca4b35a883",
+        "tls_leaf_sha256": "e3b02826789d653d224d3edacbe4e877cb7286fc4c922672f6226741ca57ad65",
+        "verbatim_excerpt": "Status=0 (NOERROR) AD=False A answers=['35.244.225.235']",
+        "finding": "corroborates",
+        "latency_ms": 4263.63,
+        "structured": {
+          "domain": "deps.dev",
+          "record_type": "A",
+          "dns_status": 0,
+          "dnssec_ad": false,
+          "answers": [
+            "35.244.225.235"
+          ],
+          "answer_count": 1
+        }
+      },
+      {
+        "authority": "crt_sh",
+        "url": "https://crt.sh/?q=deps.dev&output=json",
+        "fetched_at": "2026-12-04T01:09:35Z",
+        "http_status": null,
+        "raw_sha256": "a00dc56303576df9ab3bcd4dc3ce3a4110eea3d92d3423c62e0c10923e61cd36",
+        "tls_leaf_sha256": null,
+        "verbatim_excerpt": "ReadTimeout:",
+        "finding": "error",
+        "latency_ms": 17118.84,
+        "structured": {
+          "error": "ReadTimeout: "
+        }
+      },
+      {
+        "authority": "direct_tls",
+        "url": "tls://deps.dev:443",
+        "fetched_at": "2026-12-04T01:09:24Z",
+        "http_status": null,
+        "raw_sha256": "06bf8d154348e440f7db4fc6fe4d29ea13b994652d0713e918f138c4423b7b2e",
+        "tls_leaf_sha256": "06bf8d154348e440f7db4fc6fe4d29ea13b994652d0713e918f138c4423b7b2e",
+        "verbatim_excerpt": "TLS TLSv1.3 verified CN=deps.dev issuer=YR1 SANs=['*.belgium.int.deps.dev', '*.deps.dev', '*.home-oregon.int.deps.dev', '*.int.deps.dev'] notAfter=2027-02-02T03:56:02Z",
+        "finding": "corroborates",
+        "latency_ms": 6366.86,
+        "structured": {
+          "leaf_sha256": "06bf8d154348e440f7db4fc6fe4d29ea13b994652d0713e918f138c4423b7b2e",
+          "subject": "CN=deps.dev",
+          "subject_cn": "deps.dev",
+          "issuer": "CN=YR1,O=Let's Encrypt,C=US",
+          "issuer_cn": "YR1",
+          "sans": [
+            "*.belgium.int.deps.dev",
+            "*.deps.dev",
+            "*.home-oregon.int.deps.dev",
+            "*.int.deps.dev",
+            "*.iowa.int.deps.dev",
+            "*.oregon.int.deps.dev",
+            "*.rpc.deps.dev",
+            "*.singapore.int.deps.dev",
+            "*.southcarolina.int.deps.dev",
+            "*.staging-sydney.int.deps.dev",
+            "deps.dev",
+            "deps.info",
+            "opensourceinsight.dev",
+            "opensourceinsights.dev",
+            "www.deps.info",
+            "www.opensourceinsight.dev",
+            "www.opensourceinsights.dev"
+          ],
+          "not_before": "2026-11-04T03:56:03Z",
+          "not_after": "2027-02-02T03:56:02Z",
+          "is_expired": false,
+          "not_yet_valid": false,
+          "is_self_signed": false,
+          "hostname_matches": true,
+          "serial_number": "64d243f52968343c9adf5417c5b0a42f4b0",
+          "verified": true,
+          "tls_version": "TLSv1.3",
+          "cipher": "TLS_AES_256_GCM_SHA384",
+          "latency_ms": 6366.86
+        }
+      },
+      {
+        "authority": "google_ct_log_list",
+        "url": "https://www.gstatic.com/ct/log_list/v3/log_list.json",
+        "fetched_at": "2026-12-04T01:06:00Z",
+        "http_status": 200,
+        "raw_sha256": "07fd9eeebad20f0d94b8449b926007f978db2b2313e94811de1cfc6300eb0f14",
+        "tls_leaf_sha256": "385c9429b4c8150381d8b92459b422973ccf68d2d4c58f4e9ecd7c4af5ccd351",
+        "verbatim_excerpt": "Google CT Log List v3 version=99.0 operators=11 logs=26",
+        "finding": "neutral",
+        "latency_ms": 0.0,
+        "structured": {
+          "version": "99.0",
+          "operator_count": 11,
+          "log_count": 26
+        }
+      },
+      {
+        "authority": "google_doh",
+        "url": "https://dns.google/resolve?name=deps.dev&type=A",
+        "fetched_at": "2026-12-04T01:09:34Z",
+        "http_status": 200,
+        "raw_sha256": "ca55c51c9b286375569cdfc95fefa8f1841912a9fff0c18230f90f6456610139",
+        "tls_leaf_sha256": "fd67aa456d26a858a672a42b526a52b43110c9e8ba187a8d7ecac3bbb18ccfe1",
+        "verbatim_excerpt": "Status=0 (NOERROR) AD=False A answers=['35.244.225.235']",
+        "finding": "corroborates",
+        "latency_ms": 16250.09,
+        "structured": {
+          "domain": "deps.dev",
+          "record_type": "A",
+          "dns_status": 0,
+          "dnssec_ad": false,
+          "answers": [
+            "35.244.225.235"
+          ],
+          "answer_count": 1
+        }
+      },
+      {
+        "authority": "http_probe",
+        "url": "https://deps.dev/",
+        "fetched_at": "2026-12-04T01:09:40Z",
+        "http_status": 200,
+        "raw_sha256": "6e02563399636186b29c438e7ba05cddc5e66cf24bbae79b1cb810806b5740d0",
+        "tls_leaf_sha256": "06bf8d154348e440f7db4fc6fe4d29ea13b994652d0713e918f138c4423b7b2e",
+        "verbatim_excerpt": "HTTP 200 (html, 1677B, visible=0c) title='Open Source Insights'",
+        "finding": "corroborates",
+        "latency_ms": 21572.13,
+        "structured": {
+          "requested_url": "https://deps.dev/",
+          "final_url": "https://deps.dev/",
+          "http_status": 200,
+          "redirect_count": 0,
+          "redirect_chain": [
+            "https://deps.dev/"
+          ],
+          "content_type": "text/html; charset=utf-8",
+          "content_kind": "html",
+          "body_bytes": 1677,
+          "visible_text_len": 0,
+          "title": "Open Source Insights",
+          "is_editorial": false,
+          "is_fake_200": false,
+          "trap_signals": [],
+          "reachable": true
+        }
+      },
+      {
+        "authority": "icann_rdap",
+        "url": "https://pubapi.registry.google/rdap/domain/deps.dev",
+        "fetched_at": "2026-12-04T01:09:27Z",
+        "http_status": 200,
+        "raw_sha256": "50fc2d5b20edcaf52729f6a8c5f6875c4a660e57107c8ad5575c4e1b12232a24",
+        "tls_leaf_sha256": "b4b83109aa19d4bff24baff3ca38a57a7e6daa2791139b3ff3771aaca9f22d22",
+        "verbatim_excerpt": "RDAP domain=deps.dev registered=2019-04-03T16:51:55.444Z expires=2027-04-03T16:51:55.444Z registrar=MarkMonitor Inc. status=['client delete prohibited', 'client transfer prohibited', 'client update prohibited']",
+        "finding": "corroborates",
+        "latency_ms": 9001.57,
+        "structured": {
+          "domain": "deps.dev",
+          "queried_host": "deps.dev",
+          "is_parent_apex_lookup": false,
+          "registered": true,
+          "registration_date": "2019-04-03T16:51:55.444Z",
+          "registration_year": 2019,
+          "expiration_date": "2027-04-03T16:51:55.444Z",
+          "domain_age_days": 2801,
+          "registrar": "MarkMonitor Inc.",
+          "status": [
+            "client delete prohibited",
+            "client transfer prohibited",
+            "client update prohibited"
+          ],
+          "nameservers": [
+            "ns-cloud-d1.googledomains.com",
+            "ns-cloud-d2.googledomains.com",
+            "ns-cloud-d3.googledomains.com",
+            "ns-cloud-d4.googledomains.com"
+          ]
+        }
+      },
+      {
+        "authority": "wayback_availability",
+        "url": "https://archive.org/wayback/available?url=https%3A%2F%2Fdeps.dev%2F",
+        "fetched_at": "2026-12-04T01:09:44Z",
+        "http_status": 200,
+        "raw_sha256": "896aa0cb85613b6b772885b38f19e83909b38adac506650ca70d338593b4223b",
+        "tls_leaf_sha256": "5186c5ec3d3e7b93a7466222166194428b7cf889350284a6d0c840e796cb1a4d",
+        "verbatim_excerpt": "Wayback closest snapshot available=True timestamp=20261128191409 status=200",
+        "finding": "neutral",
+        "latency_ms": 25662.33,
+        "structured": {
+          "target": "https://deps.dev/",
+          "has_snapshot": true,
+          "closest_timestamp": "20261128191409",
+          "closest_status": "200",
+          "closest_url": "http://web.archive.org/web/20261128191409/https://deps.dev/"
+        }
+      },
+      {
+        "authority": "wayback_cdx",
+        "url": "https://web.archive.org/cdx/search/cdx?url=https%3A%2F%2Fdeps.dev%2F&output=json&limit=-3&fastLatest=true&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest",
+        "fetched_at": "2026-12-04T01:09:44Z",
+        "http_status": 200,
+        "raw_sha256": "63427fffd6471e058ca6c51af4c89028f99285eb999f44f8a771473f77d018aa",
+        "tls_leaf_sha256": "5186c5ec3d3e7b93a7466222166194428b7cf889350284a6d0c840e796cb1a4d",
+        "verbatim_excerpt": "Wayback CDX snapshots=3 timestamps=['20261122082656', '20261128191409', '20261130022019']",
+        "finding": "neutral",
+        "latency_ms": 3168.12,
+        "structured": {
+          "target": "https://deps.dev/",
+          "snapshot_count": 3,
+          "timestamps": [
+            "20261122082656",
+            "20261128191409",
+            "20261130022019"
+          ],
+          "statuses": [
+            "200",
+            "200",
+            "-"
+          ]
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "628fca3ff79c3f109e6ade5edd3a8cda3481a1c82ddbc8f960ad420296571f2a",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEUCIQDtaZDvWi9zeCRLEzdsmPBW0+OPxcEQBTXfUbSl9Ivf1QIgTC3y98LsZAgTxZRM4ou4jwiUCm7INTeM9CrHYckqSv8=",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677ae8297d8d4a95663ab3c5bd570208abf3eae6e89d466a07851909bb86a28e4d18",
+    "log_index": 4240330807,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796346589,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240330807",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiI2MjhmY2EzZmY3OWMzZjEwOWU2YWRlNWVkZDNhOGNkYTM0ODFhMWM4MmRkYmM4Zjk2MGFkNDIwMjk2NTcxZjJhIn19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FVUNJUUR0YVpEdldpOXplQ1JMRXpkc21QQlcwK09QeGNFUUJUWGZVYlNsOUl2ZjFRSWdUQzN5OThMc1pBZ1R4WlJNNG91NGp3aVVDbTdJTlRlTTlDckhZY2txU3Y4PSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118426624\nT/DR3LZSI+YiRrxTpaxzS+h9RIPgaRkAAdndIGr+ZWY=\n\n— rekor.sigstore.dev wNI9ajBFAiBzuTgRrkHatMTSWolzabM7T+G+deYMMVmiv7pEKLTVqwIhAOaWVlbLW0UEOZZRs1Neks6feWSihSJP6rsgR9kQxNQR\n",
+      "hashes": [
+        "20d9036ad16b937966f35ded00db37b72b47913bc7169d5304f8caf689a1480f",
+        "be7413c380b70f15a621e2d60e883a0d6abebb24b3f4bc7fe373eb208e6ae634",
+        "60dc92d87f79cb8391ab130902a8d4c85b1098182f6185ec09b55d2798cef229",
+        "0995c94ef80a3991db17662e65897eaedc539b95cfb19b246721b2adaf2f5bf1",
+        "f65017635f69df3d720ea0e95f17690f68fdc35877b8e778c67679842ceec27f",
+        "65920206eb78e8d2e30a584a165f94dc93a43a7c1ff48a8ba0162be6806276c4",
+        "65bf783c8c3954e8d06b0b7017c9cb97a7de667c1ae7a3a28e8c8f1def96d964",
+        "3d11301bc16b5d928e50d0a168677163f13d78eed36a1da088ccde706342323a",
+        "fb58796939b8d5e157b2a777628a145cb043c4f1f17be9dc35281647f513c150",
+        "26ceca2e1dabd213a8442e8b02ec31c13e22cd3e321671616b07abd06f0df7be",
+        "85d590332b5dd762ad6889677a5b7d4526de8cde0b6f0c8b41e2f309ca44b2c2",
+        "2aa0a53f4bd075c2dd1bba48d63e39b4f9b70191df28b8e06e73769afd984818",
+        "b32d1779d6124d06a5457876b1697249b0b9fd809cdb7274e6fac6f7785e9fa7",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118426545,
+      "rootHash": "4ff0d1dcb65223e62246bc53a5ac734be87d4483e069190001d9dd206afe6566",
+      "treeSize": 4118426624
+    },
+    "signed_entry_timestamp": "MEQCIEhSHsnuVq7pmiC7fwaU3SFAcQvGLkYnPjox0Mqcszv2AiAz4i+boCpFMsOQXKJSNgXqgqJZgzkPM77MfDJua0e8rw=="
+  }
+}

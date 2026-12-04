@@ -1,0 +1,337 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-FB244EFE7E2C44CE",
+    "issued_at": "2026-12-04T01:10:12Z",
+    "input_claim": "osv.dev",
+    "claim_type": "domain",
+    "predicates": [
+      {
+        "kind": "domain_dns",
+        "domain": "osv.dev"
+      },
+      {
+        "kind": "domain_rdap",
+        "domain": "osv.dev"
+      },
+      {
+        "kind": "domain_ct",
+        "domain": "osv.dev"
+      },
+      {
+        "kind": "wayback",
+        "url": "https://osv.dev/",
+        "domain": "osv.dev"
+      },
+      {
+        "kind": "direct_tls",
+        "host": "osv.dev",
+        "port": 443
+      },
+      {
+        "kind": "http_probe",
+        "url": "https://osv.dev/",
+        "host": "osv.dev",
+        "scheme": "https"
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 6,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 6,
+      "independent_authorities_queried": 10,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for domain target 'osv.dev' reached CORROBORATED across 6 independent authorities (certspotter_ct, cloudflare_doh, direct_tls, google_doh, http_probe, icann_rdap) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "certspotter_ct",
+        "url": "https://api.certspotter.com/v1/issuances?domain=osv.dev&include_subdomains=false&expand=dns_names&expand=issuer",
+        "fetched_at": "2026-12-04T01:10:12Z",
+        "http_status": 200,
+        "raw_sha256": "2752ff8bcceb32e3ffc3fb98ce4134b4bb3776303f2baaa7e4756f02acf6eb29",
+        "tls_leaf_sha256": "8fae1268226b46d088115798c1b976a5304dc6d2ee2cc8c7a063b7c585a534fa",
+        "verbatim_excerpt": "Certspotter CT issuances=2 for osv.dev exact_match=True issuers=['Google Trust Services']",
+        "finding": "corroborates",
+        "latency_ms": 16122.34,
+        "structured": {
+          "domain": "osv.dev",
+          "is_subdomain": false,
+          "exact_fqdn_in_ct": true,
+          "certificate_count": 2,
+          "sample_issuers": [
+            "Google Trust Services"
+          ],
+          "dns_names": [
+            "*.osv.dev",
+            "osv.dev"
+          ]
+        }
+      },
+      {
+        "authority": "cloudflare_doh",
+        "url": "https://cloudflare-dns.com/dns-query?name=osv.dev&type=A",
+        "fetched_at": "2026-12-04T01:09:45Z",
+        "http_status": 200,
+        "raw_sha256": "579e5259db0c848badd27c641d75f442aecb33deeb02b6c3ac0d20aac87e1c71",
+        "tls_leaf_sha256": "e3b02826789d653d224d3edacbe4e877cb7286fc4c922672f6226741ca57ad65",
+        "verbatim_excerpt": "Status=0 (NOERROR) AD=False A answers=['34.49.235.131']",
+        "finding": "corroborates",
+        "latency_ms": 5496.73,
+        "structured": {
+          "domain": "osv.dev",
+          "record_type": "A",
+          "dns_status": 0,
+          "dnssec_ad": false,
+          "answers": [
+            "34.49.235.131"
+          ],
+          "answer_count": 1
+        }
+      },
+      {
+        "authority": "crt_sh",
+        "url": "https://crt.sh/?q=osv.dev&output=json",
+        "fetched_at": "2026-12-04T01:09:56Z",
+        "http_status": null,
+        "raw_sha256": "a00dc56303576df9ab3bcd4dc3ce3a4110eea3d92d3423c62e0c10923e61cd36",
+        "tls_leaf_sha256": null,
+        "verbatim_excerpt": "ReadTimeout:",
+        "finding": "error",
+        "latency_ms": 16436.97,
+        "structured": {
+          "error": "ReadTimeout: "
+        }
+      },
+      {
+        "authority": "direct_tls",
+        "url": "tls://osv.dev:443",
+        "fetched_at": "2026-12-04T01:09:44Z",
+        "http_status": null,
+        "raw_sha256": "5e0e5e2e2fb17988dbfc426813e0f782a38a2ca8ea2e328d482022be375f7e94",
+        "tls_leaf_sha256": "5e0e5e2e2fb17988dbfc426813e0f782a38a2ca8ea2e328d482022be375f7e94",
+        "verbatim_excerpt": "TLS TLSv1.3 verified CN=osv.dev issuer=WR3 SANs=['osv.dev', '*.osv.dev'] notAfter=2027-02-04T16:46:47Z",
+        "finding": "corroborates",
+        "latency_ms": 3965.13,
+        "structured": {
+          "leaf_sha256": "5e0e5e2e2fb17988dbfc426813e0f782a38a2ca8ea2e328d482022be375f7e94",
+          "subject": "CN=osv.dev",
+          "subject_cn": "osv.dev",
+          "issuer": "CN=WR3,O=Google Trust Services,C=US",
+          "issuer_cn": "WR3",
+          "sans": [
+            "osv.dev",
+            "*.osv.dev"
+          ],
+          "not_before": "2026-11-06T15:50:53Z",
+          "not_after": "2027-02-04T16:46:47Z",
+          "is_expired": false,
+          "not_yet_valid": false,
+          "is_self_signed": false,
+          "hostname_matches": true,
+          "serial_number": "43ce0211c41950910373f398bfbd775",
+          "verified": true,
+          "tls_version": "TLSv1.3",
+          "cipher": "TLS_AES_256_GCM_SHA384",
+          "latency_ms": 3965.13
+        }
+      },
+      {
+        "authority": "google_ct_log_list",
+        "url": "https://www.gstatic.com/ct/log_list/v3/log_list.json",
+        "fetched_at": "2026-12-04T01:06:00Z",
+        "http_status": 200,
+        "raw_sha256": "07fd9eeebad20f0d94b8449b926007f978db2b2313e94811de1cfc6300eb0f14",
+        "tls_leaf_sha256": "385c9429b4c8150381d8b92459b422973ccf68d2d4c58f4e9ecd7c4af5ccd351",
+        "verbatim_excerpt": "Google CT Log List v3 version=99.0 operators=11 logs=26",
+        "finding": "neutral",
+        "latency_ms": 0.0,
+        "structured": {
+          "version": "99.0",
+          "operator_count": 11,
+          "log_count": 26
+        }
+      },
+      {
+        "authority": "google_doh",
+        "url": "https://dns.google/resolve?name=osv.dev&type=A",
+        "fetched_at": "2026-12-04T01:09:45Z",
+        "http_status": 200,
+        "raw_sha256": "a0715edcff6a9322d97744579ffb1ed06ddb8c499b8e69797b0ec4a92fb10743",
+        "tls_leaf_sha256": "fd67aa456d26a858a672a42b526a52b43110c9e8ba187a8d7ecac3bbb18ccfe1",
+        "verbatim_excerpt": "Status=0 (NOERROR) AD=False A answers=['34.49.235.131']",
+        "finding": "corroborates",
+        "latency_ms": 5028.57,
+        "structured": {
+          "domain": "osv.dev",
+          "record_type": "A",
+          "dns_status": 0,
+          "dnssec_ad": false,
+          "answers": [
+            "34.49.235.131"
+          ],
+          "answer_count": 1
+        }
+      },
+      {
+        "authority": "http_probe",
+        "url": "https://osv.dev/",
+        "fetched_at": "2026-12-04T01:09:49Z",
+        "http_status": 200,
+        "raw_sha256": "439dc9777abfaa6b7c656c53803e0dd3ec0ce98749146012317e3d4322cd7482",
+        "tls_leaf_sha256": "5e0e5e2e2fb17988dbfc426813e0f782a38a2ca8ea2e328d482022be375f7e94",
+        "verbatim_excerpt": "HTTP 200 (html, 41507B, visible=5224c) title='OSV - Open Source Vulnerabilities'",
+        "finding": "corroborates",
+        "latency_ms": 9028.52,
+        "structured": {
+          "requested_url": "https://osv.dev/",
+          "final_url": "https://osv.dev/",
+          "http_status": 200,
+          "redirect_count": 0,
+          "redirect_chain": [
+            "https://osv.dev/"
+          ],
+          "content_type": "text/html; charset=utf-8",
+          "content_kind": "html",
+          "body_bytes": 41507,
+          "visible_text_len": 5224,
+          "title": "OSV - Open Source Vulnerabilities",
+          "is_editorial": true,
+          "is_fake_200": false,
+          "trap_signals": [],
+          "reachable": true
+        }
+      },
+      {
+        "authority": "icann_rdap",
+        "url": "https://pubapi.registry.google/rdap/domain/osv.dev",
+        "fetched_at": "2026-12-04T01:09:44Z",
+        "http_status": 200,
+        "raw_sha256": "4b7bff6a273c2496450fa453768bd7f71275910783f0b422bfcb50960c76ad96",
+        "tls_leaf_sha256": "b4b83109aa19d4bff24baff3ca38a57a7e6daa2791139b3ff3771aaca9f22d22",
+        "verbatim_excerpt": "RDAP domain=osv.dev registered=2020-11-16T20:30:07.196Z expires=2030-11-16T20:30:07.196Z registrar=MarkMonitor Inc. status=['client delete prohibited', 'client transfer prohibited', 'client update prohibited']",
+        "finding": "corroborates",
+        "latency_ms": 3912.33,
+        "structured": {
+          "domain": "osv.dev",
+          "queried_host": "osv.dev",
+          "is_parent_apex_lookup": false,
+          "registered": true,
+          "registration_date": "2020-11-16T20:30:07.196Z",
+          "registration_year": 2020,
+          "expiration_date": "2030-11-16T20:30:07.196Z",
+          "domain_age_days": 2208,
+          "registrar": "MarkMonitor Inc.",
+          "status": [
+            "client delete prohibited",
+            "client transfer prohibited",
+            "client update prohibited"
+          ],
+          "nameservers": [
+            "ns-cloud-a1.googledomains.com",
+            "ns-cloud-a2.googledomains.com",
+            "ns-cloud-a3.googledomains.com",
+            "ns-cloud-a4.googledomains.com"
+          ]
+        }
+      },
+      {
+        "authority": "wayback_availability",
+        "url": "https://archive.org/wayback/available?url=https%3A%2F%2Fosv.dev%2F",
+        "fetched_at": "2026-12-04T01:09:46Z",
+        "http_status": 200,
+        "raw_sha256": "d024cb8e9bd39e478e09ef0732f6ec1da6e49b5e1de80b67baec41ef0d66efa6",
+        "tls_leaf_sha256": "5186c5ec3d3e7b93a7466222166194428b7cf889350284a6d0c840e796cb1a4d",
+        "verbatim_excerpt": "Wayback closest snapshot available=True timestamp=20261203223140 status=200",
+        "finding": "neutral",
+        "latency_ms": 6664.14,
+        "structured": {
+          "target": "https://osv.dev/",
+          "has_snapshot": true,
+          "closest_timestamp": "20261203223140",
+          "closest_status": "200",
+          "closest_url": "http://web.archive.org/web/20261203223140/https://osv.dev/"
+        }
+      },
+      {
+        "authority": "wayback_cdx",
+        "url": "https://web.archive.org/cdx/search/cdx?url=https%3A%2F%2Fosv.dev%2F&output=json&limit=-3&fastLatest=true&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest",
+        "fetched_at": "2026-12-04T01:09:46Z",
+        "http_status": 200,
+        "raw_sha256": "48f374f1d82721bb3433aeeea5781c6243eb90b22fdaaadf9ec85244f0912dae",
+        "tls_leaf_sha256": "5186c5ec3d3e7b93a7466222166194428b7cf889350284a6d0c840e796cb1a4d",
+        "verbatim_excerpt": "Wayback CDX snapshots=3 timestamps=['20261129013209', '20261201102257', '20261203223140']",
+        "finding": "neutral",
+        "latency_ms": 6174.67,
+        "structured": {
+          "target": "https://osv.dev/",
+          "snapshot_count": 3,
+          "timestamps": [
+            "20261129013209",
+            "20261201102257",
+            "20261203223140"
+          ],
+          "statuses": [
+            "200",
+            "200",
+            "200"
+          ]
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "58d9771ec47595889a0977434acf50f930977e0508efe14cd822f1fa46351f0a",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEYCIQDI/4CJ3+ggUHzxMROFlfa4aOoUtooRAJwjxo47vYhQEwIhALDn9C1p7kx7sQ5VxKS83wNNMQsauNBf9RSBlgYpj9ii",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677a58739ca62968b9e1b85a7c2bbc2a09e411d7ac1d5d5213daefd48d52c23645ad",
+    "log_index": 4240346906,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796346638,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240346906",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiI1OGQ5NzcxZWM0NzU5NTg4OWEwOTc3NDM0YWNmNTBmOTMwOTc3ZTA1MDhlZmUxNGNkODIyZjFmYTQ2MzUxZjBhIn19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FWUNJUURJLzRDSjMrZ2dVSHp4TVJPRmxmYTRhT29VdG9vUkFKd2p4bzQ3dlloUUV3SWhBTERuOUMxcDdreDdzUTVWeEtTODN3Tk5NUXNhdU5CZjlSU0JsZ1lwajlpaSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118442664\nq6KfWPuVhsboL/etGp0qnfv0rQ97Arq+kZXgb5HrRu0=\n\n— rekor.sigstore.dev wNI9ajBFAiEAwqpvSYF8AN/7+V7JK+wgTp+TF9QoHeojSSax/m84mcgCIDTYTs/EVLY3oTqtC9YmVrLitjBK35JBZh3TNm3BD1WT\n",
+      "hashes": [
+        "1ea8450a903afe77869c5adfbd40abb76c9e5e546719631f692506589bc71a62",
+        "7a4ab2e2716b1bd621ffa6a01623b726070fc799319fa9da308a3d3ef4502d49",
+        "322b745d7a534fe0b19401bcb32170d0481218e385a873f328cadede4d6f2d1c",
+        "03f8c7c8782aa51cf650d6308935ddfd33e5625fe4925e9dcabaa33af14b4b7b",
+        "7402041d166d32c135fded9177fac7cf15757e7e5efbb895b80d02641cd97381",
+        "ece56cbb057fbb8e5785d70b71f67971bf56695177116fe2d4851e7b1f3c05db",
+        "a8bfa16630f517370a4dce8ad6074654b737b1e69367c04486cd4f50a73d1179",
+        "6e2d35b9ccddf19c51a34a89f6c2d12d9766f5a81210f480fba1a06a5acb86e8",
+        "6d3a94705d1f553d1ff5a9895b33d7bec63e8329c2853d07e1b230b515b366eb",
+        "cc88520e39d7338e6d63a6e0738f41e7f9004a60204630144ede0182388068f7",
+        "48b7748c31c10695d39495dbf4db6832abaaac2df23dd70f0c362601f0fcb840",
+        "b32d1779d6124d06a5457876b1697249b0b9fd809cdb7274e6fac6f7785e9fa7",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118442644,
+      "rootHash": "aba29f58fb9586c6e82ff7ad1a9d2a9dfbf4ad0f7b02babe9195e06f91eb46ed",
+      "treeSize": 4118442664
+    },
+    "signed_entry_timestamp": "MEUCIQCeD+TQ1uwpZBuLxQKM7N7Ib9JsC5ERwmVgZTYAm1Z9ugIgIfALP0evWJN6OlhMl3oMr+gGrrfiZUivaagUayw4VFs="
+  }
+}

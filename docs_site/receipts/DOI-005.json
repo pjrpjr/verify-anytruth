@@ -1,0 +1,137 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-AD4A248BFEDD494A",
+    "issued_at": "2026-12-04T00:54:47Z",
+    "input_claim": "doi:10.1038/s41467-024-44824-z",
+    "claim_type": "doi",
+    "predicates": [
+      {
+        "kind": "academic_doi",
+        "doi": "10.1038/s41467-024-44824-z"
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 2,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 2,
+      "independent_authorities_queried": 2,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for doi target '10.1038/s41467-024-44824-z' reached CORROBORATED across 2 independent authorities (crossref, openalex) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "crossref",
+        "url": "https://api.crossref.org/works/10.1038%2Fs41467-024-44824-z",
+        "fetched_at": "2026-12-04T00:54:47Z",
+        "http_status": 200,
+        "raw_sha256": "69491ff163fb2afb1196fd4023383f2827618dddd0ddd8428c2f583b43ee260b",
+        "tls_leaf_sha256": "246af379fee8eb945c8260a2a15942eb79891feee11973c6761e618a42b76931",
+        "verbatim_excerpt": "Crossref title='Segment anything in medical images' years=[2024] type=journal-article retracted=False authors=['Jun Ma', 'Yuting He', 'Feifei Li']",
+        "finding": "corroborates",
+        "latency_ms": 10049.59,
+        "structured": {
+          "doi": "10.1038/s41467-024-44824-z",
+          "title": "Segment anything in medical images",
+          "years": [
+            2024
+          ],
+          "type": "journal-article",
+          "publisher": "Springer Science and Business Media LLC",
+          "is_retracted": false,
+          "retraction_detail": null,
+          "authors": [
+            "Jun Ma",
+            "Yuting He",
+            "Feifei Li",
+            "Lin Han",
+            "Chenyu You",
+            "Bo Wang"
+          ]
+        }
+      },
+      {
+        "authority": "openalex",
+        "url": "https://api.openalex.org/works/https://doi.org/10.1038/s41467-024-44824-z",
+        "fetched_at": "2026-12-04T00:54:47Z",
+        "http_status": 200,
+        "raw_sha256": "34cf5f2792f8673f3fdf6b1b87dc83f0e531419c5d4cca5503f87c5f741a9f8c",
+        "tls_leaf_sha256": "dd28cc0e8e47028cc574b450286a5064016b431831391293ac673f8464ec8b1a",
+        "verbatim_excerpt": "OpenAlex title='Segment anything in medical images' year=2024 is_retracted=False authors=['Jun Ma', 'Yuting He', 'Feifei Li']",
+        "finding": "corroborates",
+        "latency_ms": 9180.61,
+        "structured": {
+          "doi": "10.1038/s41467-024-44824-z",
+          "openalex_id": "https://openalex.org/W4391109864",
+          "title": "Segment anything in medical images",
+          "publication_year": 2024,
+          "is_retracted": false,
+          "cited_by_count": 4978,
+          "authors": [
+            "Jun Ma",
+            "Yuting He",
+            "Feifei Li",
+            "Lin Han",
+            "Chenyu You",
+            "Bo Wang"
+          ]
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "b8f9573089bd62231116b9e340c6447c37b668f54d9d2646dfc60278d98a1533",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEUCIBqPdNLxzTRZfzFsfcZLNEqD3jyFFFKaZjpFZEvp4w09AiEAtHW8d3lroDVvzzO8AmxLrHEHdsBk1l9dEi8M2ubW6vo=",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677a7acbb2bd688c304633ddb105e28ed915879af9ceed2c05b746e37ddb754f0f6f",
+    "log_index": 4240122886,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796345706,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240122886",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiJiOGY5NTczMDg5YmQ2MjIzMTExNmI5ZTM0MGM2NDQ3YzM3YjY2OGY1NGQ5ZDI2NDZkZmM2MDI3OGQ5OGExNTMzIn19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FVUNJQnFQZE5MeHpUUlpmekZzZmNaTE5FcUQzanlGRkZLYVpqcEZaRXZwNHcwOUFpRUF0SFc4ZDNscm9EVnZ6ek84QW14THJIRUhkc0JrMWw5ZEVpOE0ydWJXNnZvPSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118218690\nzs7Mg/QuotRtxebq9U/QxlPsZ5+9sAamvzp6rsixu48=\n\n— rekor.sigstore.dev wNI9ajBGAiEAnxCXACoW0dIbiVBUFc4f+FkpnMnupUmkDCBI+zxY4QACIQChvWXOavaxzYRXewhK34v4Zz6QMluXOonBMgCl5PtdJA==\n",
+      "hashes": [
+        "661bc93e84a9ac4d91aeeff96a3480edfaf5b3d21d81dc8ad8ac4f173d613489",
+        "4e54fd2d45caad489dbbef5aefe6f847aaf2122ccc9a470df9373c36c9133298",
+        "6d2805d6e2d6958427e4e856db844d0ad2a1a00dda584cc1293f5cb75483198c",
+        "747894549dca58a2c05362276e5f23b615a115dddc9600641c36f406f1f26af9",
+        "0928bf4093aedb6541c40b8f163af5be7e65a8ed06de8889bf7e278840ae2c69",
+        "6dbb0c17a463d85ff21e843ad44c6760a356867729ff9a328489b3907ef74806",
+        "8604608b7082fdb3d7fb550be294b137f969710448c1ab3ead1a87dc9efd143a",
+        "07a7ef876d8fb62069b7e83199b87cda88dc239ef13cbdb415ff43b1e8d9a1b1",
+        "47cea27b3afdb0501ddab202415057e6f2f8f110bbf724d52b4b725df9c9e997",
+        "256e3157c007b40568b35491000346007a48ab1669d7f0b0549be077b85b3742",
+        "98344b6c8ebd0760b3cfef7fc546f0bd1b8f3dd11922a5fdd7f0c01c1cf21cdd",
+        "71cd591a53284f887d20741cfa37fb6fe0df8ffaf9abbb10d418e37fa2cba62c",
+        "0a41a3326df4bab5adef4032962e86bf6a51412804eb44102f1a5d8b1901fbf3",
+        "1b31841a4dea7846e43b4a14919532d18fe07a42d2b34347b8b30f98ea8bac33",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118218624,
+      "rootHash": "cececc83f42ea2d46dc5e6eaf54fd0c653ec679fbdb006a6bf3a7aaec8b1bb8f",
+      "treeSize": 4118218690
+    },
+    "signed_entry_timestamp": "MEQCIHYNrhssvEAaFK0Xudnen32sAVpUlA6PvRzzdBBf9l7yAiAL2UNlDyz1PkzZo7KZ9vnhrQmVxeg/kqPly9LW845P+w=="
+  }
+}

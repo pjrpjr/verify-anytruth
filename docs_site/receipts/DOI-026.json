@@ -1,0 +1,145 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-F7D597134F464576",
+    "issued_at": "2026-12-04T00:55:55Z",
+    "input_claim": "doi:10.1038/s41586-020-2649-2",
+    "claim_type": "doi",
+    "predicates": [
+      {
+        "kind": "academic_doi",
+        "doi": "10.1038/s41586-020-2649-2"
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 2,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 2,
+      "independent_authorities_queried": 2,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for doi target '10.1038/s41586-020-2649-2' reached CORROBORATED across 2 independent authorities (crossref, openalex) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "crossref",
+        "url": "https://api.crossref.org/works/10.1038%2Fs41586-020-2649-2",
+        "fetched_at": "2026-12-04T00:55:55Z",
+        "http_status": 200,
+        "raw_sha256": "9f6708e664e9911755830543b763cdfa4fc61036fb2b718a52f5497acc86969b",
+        "tls_leaf_sha256": "246af379fee8eb945c8260a2a15942eb79891feee11973c6761e618a42b76931",
+        "verbatim_excerpt": "Crossref title='Array programming with NumPy' years=[2020] type=journal-article retracted=False authors=['Charles R. Harris', 'K. Jarrod Millman', 'Stéfan J. van der Walt']",
+        "finding": "corroborates",
+        "latency_ms": 2429.76,
+        "structured": {
+          "doi": "10.1038/s41586-020-2649-2",
+          "title": "Array programming with NumPy",
+          "years": [
+            2020
+          ],
+          "type": "journal-article",
+          "publisher": "Springer Science and Business Media LLC",
+          "is_retracted": false,
+          "retraction_detail": null,
+          "authors": [
+            "Charles R. Harris",
+            "K. Jarrod Millman",
+            "Stéfan J. van der Walt",
+            "Ralf Gommers",
+            "Pauli Virtanen",
+            "David Cournapeau",
+            "Eric Wieser",
+            "Julian Taylor",
+            "Sebastian Berg",
+            "Nathaniel J. Smith"
+          ]
+        }
+      },
+      {
+        "authority": "openalex",
+        "url": "https://api.openalex.org/works/https://doi.org/10.1038/s41586-020-2649-2",
+        "fetched_at": "2026-12-04T00:55:55Z",
+        "http_status": 200,
+        "raw_sha256": "156bcfe6ef0360c5a35e71b647829be3da236a2c74e00092088f7da6bccf20b0",
+        "tls_leaf_sha256": "dd28cc0e8e47028cc574b450286a5064016b431831391293ac673f8464ec8b1a",
+        "verbatim_excerpt": "OpenAlex title='Array programming with NumPy' year=2020 is_retracted=False authors=['Charles R. Harris', 'K. Jarrod Millman', 'Stefan Johann Van Walt']",
+        "finding": "corroborates",
+        "latency_ms": 3333.15,
+        "structured": {
+          "doi": "10.1038/s41586-020-2649-2",
+          "openalex_id": "https://openalex.org/W3035965352",
+          "title": "Array programming with NumPy",
+          "publication_year": 2020,
+          "is_retracted": false,
+          "cited_by_count": 36333,
+          "authors": [
+            "Charles R. Harris",
+            "K. Jarrod Millman",
+            "Stefan Johann Van Walt",
+            "Ralf Gommers",
+            "Pauli Virtanen",
+            "David Cournapeau",
+            "Eric Wieser",
+            "Julian Taylor",
+            "Sebastian Berg",
+            "Nathaniel J. Smith"
+          ]
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "03ad2ff5f5c5ca0e382ee0064d840fa67a950d35ca284c244990616c206ad04f",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEYCIQDXBABhxIQ0i9Ovt3RU1GMyVxvM1GBO7gYXwm8YeZcduQIhALk01vTwL7pEb+wjRN/Mvu2IW/6NbUj6GknYb6DDMkmj",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677a041b1061a0ae2242aa1b93451daaa9e350d8ae1f6b6fca627c2c6405aac45b18",
+    "log_index": 4240140021,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796345763,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240140021",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiIwM2FkMmZmNWY1YzVjYTBlMzgyZWUwMDY0ZDg0MGZhNjdhOTUwZDM1Y2EyODRjMjQ0OTkwNjE2YzIwNmFkMDRmIn19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FWUNJUURYQkFCaHhJUTBpOU92dDNSVTFHTXlWeHZNMUdCTzdnWVh3bThZZVpjZHVRSWhBTGswMXZUd0w3cEViK3dqUk4vTXZ1MklXLzZOYlVqNkdrblliNkRETWttaiIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118235778\nUMNpC3BH6JdDMJ03Yu2oWqv5bZanEjzyG9XTTF1Brnw=\n\n— rekor.sigstore.dev wNI9ajBFAiBy9aljA9ZpOU9ief6fUZM40EVVaDcHyOTtINbWt2lRjgIhALgsUYk7oYCcst9kqzP+T8yKTeppkP5dl7X3GmxTWCCk\n",
+      "hashes": [
+        "220abdf2169f5047dfc57d834a06f7ab93404b06795117c2f07844e14fcdd42f",
+        "a7784fcca5331573453770087b88df432a8b406dd771d692fcd009a8af93a6db",
+        "037b459ba9ff6c1174fed051ff1279af211467174371b71d29a0f49a988b444f",
+        "65a7ef6c8bc380b5fbc8d225a5b0a41b20c6c791fba0c1d3e31bdc29c0ccbc1a",
+        "b734d591485556c3af36b9cab193d3a8f79cf29c158ce46450dfe9c0b8165689",
+        "d33ecc76ad12b3a89a58b8fad014e9cfc035ec155e1905e3d396b83d6eaee7cf",
+        "38f6d874fe170b131f1458a7eb6a072379193a81c291533c15781b175129dc65",
+        "36d5efab96b3b72f0e74c1b9556ceaa356f53a4c4554d0b6ae80bf7d193a626e",
+        "6aea9be24737151c3c337e846d5b0db5778f7e0cfa602932f72e33632cbfb5a6",
+        "588f7565c40d95f3b19bc49f2673be926ea81d0b1e05ff2e3c00d9b1823b8a6d",
+        "63288cadd4cf4d51dea800d9bdc9106a48837e48b6c2e35714567229120a885e",
+        "71cd591a53284f887d20741cfa37fb6fe0df8ffaf9abbb10d418e37fa2cba62c",
+        "0a41a3326df4bab5adef4032962e86bf6a51412804eb44102f1a5d8b1901fbf3",
+        "1b31841a4dea7846e43b4a14919532d18fe07a42d2b34347b8b30f98ea8bac33",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118235759,
+      "rootHash": "50c3690b7047e89743309d3762eda85aabf96d96a7123cf21bd5d34c5d41ae7c",
+      "treeSize": 4118235778
+    },
+    "signed_entry_timestamp": "MEUCIG9S7Rq3rcLlp6AShv2Y5PrAm9Zwqdy8f+98uCP9j6ZXAiEA9RT6BYVgtpLzVEP+v+m/Sn/Z+S1HaWfrG8mW24RVduk="
+  }
+}

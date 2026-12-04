@@ -1,0 +1,364 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-6A238D193A7F4CD2",
+    "issued_at": "2026-12-04T01:14:37Z",
+    "input_claim": "sec.gov",
+    "claim_type": "domain",
+    "predicates": [
+      {
+        "kind": "domain_dns",
+        "domain": "sec.gov"
+      },
+      {
+        "kind": "domain_rdap",
+        "domain": "sec.gov"
+      },
+      {
+        "kind": "domain_ct",
+        "domain": "sec.gov"
+      },
+      {
+        "kind": "wayback",
+        "url": "https://sec.gov/",
+        "domain": "sec.gov"
+      },
+      {
+        "kind": "direct_tls",
+        "host": "sec.gov",
+        "port": 443
+      },
+      {
+        "kind": "http_probe",
+        "url": "https://sec.gov/",
+        "host": "sec.gov",
+        "scheme": "https"
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 5,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 5,
+      "independent_authorities_queried": 10,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for domain target 'sec.gov' reached CORROBORATED across 5 independent authorities (certspotter_ct, cloudflare_doh, direct_tls, google_doh, icann_rdap) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "certspotter_ct",
+        "url": "https://api.certspotter.com/v1/issuances?domain=sec.gov&include_subdomains=false&expand=dns_names&expand=issuer",
+        "fetched_at": "2026-12-04T01:14:37Z",
+        "http_status": 200,
+        "raw_sha256": "f6dbee611f86d31a0ba091c02d0e00d20fdca817796711e99747abdbc39a7e9e",
+        "tls_leaf_sha256": "8fae1268226b46d088115798c1b976a5304dc6d2ee2cc8c7a063b7c585a534fa",
+        "verbatim_excerpt": "Certspotter CT issuances=13 for sec.gov exact_match=True issuers=['DigiCert']",
+        "finding": "corroborates",
+        "latency_ms": 11008.45,
+        "structured": {
+          "domain": "sec.gov",
+          "is_subdomain": false,
+          "exact_fqdn_in_ct": true,
+          "certificate_count": 13,
+          "sample_issuers": [
+            "DigiCert"
+          ],
+          "dns_names": [
+            "acadia.sec.gov",
+            "acadiastg.sec.gov",
+            "adfs.sec.gov",
+            "akamai-ds.sec.gov",
+            "api-bravo.edgarfiling.sec.gov",
+            "api.edgarfiling.sec.gov",
+            "askhr.sec.gov",
+            "auth-bravo.edgarfiling.sec.gov",
+            "auth.edgarfiling.sec.gov",
+            "catalog.sec.gov"
+          ]
+        }
+      },
+      {
+        "authority": "cloudflare_doh",
+        "url": "https://cloudflare-dns.com/dns-query?name=sec.gov&type=A",
+        "fetched_at": "2026-12-04T01:14:17Z",
+        "http_status": 200,
+        "raw_sha256": "c79324e87f5c51cbfa7ff06fff6b6ad18703ddd65e1c399031055300538874dc",
+        "tls_leaf_sha256": "e3b02826789d653d224d3edacbe4e877cb7286fc4c922672f6226741ca57ad65",
+        "verbatim_excerpt": "Status=0 (NOERROR) AD=True A answers=['23.222.200.74']",
+        "finding": "corroborates",
+        "latency_ms": 1318.34,
+        "structured": {
+          "domain": "sec.gov",
+          "record_type": "A",
+          "dns_status": 0,
+          "dnssec_ad": true,
+          "answers": [
+            "23.222.200.74"
+          ],
+          "answer_count": 1
+        }
+      },
+      {
+        "authority": "crt_sh",
+        "url": "https://crt.sh/?q=sec.gov&output=json",
+        "fetched_at": "2026-12-04T01:14:26Z",
+        "http_status": null,
+        "raw_sha256": "a00dc56303576df9ab3bcd4dc3ce3a4110eea3d92d3423c62e0c10923e61cd36",
+        "tls_leaf_sha256": null,
+        "verbatim_excerpt": "ReadTimeout:",
+        "finding": "error",
+        "latency_ms": 11141.46,
+        "structured": {
+          "error": "ReadTimeout: "
+        }
+      },
+      {
+        "authority": "direct_tls",
+        "url": "tls://sec.gov:443",
+        "fetched_at": "2026-12-04T01:14:22Z",
+        "http_status": null,
+        "raw_sha256": "2ffc96e50db9080c3250ff7d16d0a275f8f1c3ab870c828862f0e48e2f42defe",
+        "tls_leaf_sha256": "2ffc96e50db9080c3250ff7d16d0a275f8f1c3ab870c828862f0e48e2f42defe",
+        "verbatim_excerpt": "TLS TLSv1.3 verified CN=www.sec.gov issuer=DigiCert Global G3 TLS ECC SHA384 2020 CA1 SANs=['www.sec.gov', 'acadia.sec.gov', 'acadiastg.sec.gov', 'adfs.sec.gov'] notAfter=2027-04-29T23:59:59Z",
+        "finding": "corroborates",
+        "latency_ms": 6643.0,
+        "structured": {
+          "leaf_sha256": "2ffc96e50db9080c3250ff7d16d0a275f8f1c3ab870c828862f0e48e2f42defe",
+          "subject": "CN=www.sec.gov,O=U.S. Securities and Exchange Commission,L=Washington,ST=District of Columbia,C=US",
+          "subject_cn": "www.sec.gov",
+          "issuer": "CN=DigiCert Global G3 TLS ECC SHA384 2020 CA1,O=DigiCert Inc,C=US",
+          "issuer_cn": "DigiCert Global G3 TLS ECC SHA384 2020 CA1",
+          "sans": [
+            "www.sec.gov",
+            "acadia.sec.gov",
+            "acadiastg.sec.gov",
+            "adfs.sec.gov",
+            "akamai-ds.sec.gov",
+            "api-bravo.edgarfiling.sec.gov",
+            "api.edgarfiling.sec.gov",
+            "auth-bravo.edgarfiling.sec.gov",
+            "auth.edgarfiling.sec.gov",
+            "catalog.sec.gov",
+            "data-test.sec.gov",
+            "data.sec.gov",
+            "edgarfiling-alpha.edgarfiling.sec.gov",
+            "edgarfiling-beta.edgarfiling.sec.gov",
+            "edgarfiling-bravo.edgarfiling.sec.gov",
+            "edgarfiling-enterprise.apps.edgar.sec.gov",
+            "edgarfiling-enterprise.appsdmz.edgar.sec.gov",
+            "efap.sec.gov",
+            "efapstg.sec.gov",
+            "effssrtsweb-stage.dynamic.sec.gov"
+          ],
+          "not_before": "2026-10-13T00:00:00Z",
+          "not_after": "2027-04-29T23:59:59Z",
+          "is_expired": false,
+          "not_yet_valid": false,
+          "is_self_signed": false,
+          "hostname_matches": true,
+          "serial_number": "f778bd1389255127d4283dfd373b774",
+          "verified": true,
+          "tls_version": "TLSv1.3",
+          "cipher": "TLS_AES_256_GCM_SHA384",
+          "latency_ms": 6643.0
+        }
+      },
+      {
+        "authority": "google_ct_log_list",
+        "url": "https://www.gstatic.com/ct/log_list/v3/log_list.json",
+        "fetched_at": "2026-12-04T01:14:15Z",
+        "http_status": 200,
+        "raw_sha256": "07fd9eeebad20f0d94b8449b926007f978db2b2313e94811de1cfc6300eb0f14",
+        "tls_leaf_sha256": "385c9429b4c8150381d8b92459b422973ccf68d2d4c58f4e9ecd7c4af5ccd351",
+        "verbatim_excerpt": "Google CT Log List v3 version=99.0 operators=11 logs=26",
+        "finding": "neutral",
+        "latency_ms": 0.0,
+        "structured": {
+          "version": "99.0",
+          "operator_count": 11,
+          "log_count": 26
+        }
+      },
+      {
+        "authority": "google_doh",
+        "url": "https://dns.google/resolve?name=sec.gov&type=A",
+        "fetched_at": "2026-12-04T01:14:16Z",
+        "http_status": 200,
+        "raw_sha256": "f30c73ec85beb59fcd87e95b6f41d4bc41dd93adc4da4da4fb021a0728261857",
+        "tls_leaf_sha256": "fd67aa456d26a858a672a42b526a52b43110c9e8ba187a8d7ecac3bbb18ccfe1",
+        "verbatim_excerpt": "Status=0 (NOERROR) AD=True A answers=['23.192.48.77']",
+        "finding": "corroborates",
+        "latency_ms": 636.64,
+        "structured": {
+          "domain": "sec.gov",
+          "record_type": "A",
+          "dns_status": 0,
+          "dnssec_ad": true,
+          "answers": [
+            "23.192.48.77"
+          ],
+          "answer_count": 1
+        }
+      },
+      {
+        "authority": "http_probe",
+        "url": "https://sec.gov/",
+        "fetched_at": "2026-12-04T01:14:20Z",
+        "http_status": 403,
+        "raw_sha256": "27e72544e0e2788c20c8c82fe56700bfb904642fd4bf67ab4b0879f39e71ce7b",
+        "tls_leaf_sha256": "2ffc96e50db9080c3250ff7d16d0a275f8f1c3ab870c828862f0e48e2f42defe",
+        "verbatim_excerpt": "HTTP 403 access-control/rate-limit gate at https://sec.gov/",
+        "finding": "neutral",
+        "latency_ms": 5117.46,
+        "structured": {
+          "requested_url": "https://sec.gov/",
+          "final_url": "https://sec.gov/",
+          "http_status": 403,
+          "redirect_count": 0,
+          "redirect_chain": [
+            "https://sec.gov/"
+          ],
+          "content_type": "text/html",
+          "content_kind": "non_2xx",
+          "body_bytes": 1925,
+          "visible_text_len": 0,
+          "title": "",
+          "is_editorial": false,
+          "is_fake_200": false,
+          "trap_signals": [],
+          "reachable": true,
+          "access_gated_or_ratelimited": true
+        }
+      },
+      {
+        "authority": "icann_rdap",
+        "url": "https://rdap.nic.gov/rdap/domain/sec.gov",
+        "fetched_at": "2026-12-04T01:14:24Z",
+        "http_status": 200,
+        "raw_sha256": "0032c49e0258162258f22e33cf70138dd4e0cc015e856c444226cb85cb0a315a",
+        "tls_leaf_sha256": "e724a573319361fabb32c914880bbb50aafbb1da7a355cce208b9a2cfe8eada2",
+        "verbatim_excerpt": "RDAP domain=sec.gov registered=1997-10-02T01:29:29.000Z expires=2027-08-13T15:44:38.176Z registrar=get.gov status=['server transfer prohibited']",
+        "finding": "corroborates",
+        "latency_ms": 8858.63,
+        "structured": {
+          "domain": "sec.gov",
+          "queried_host": "sec.gov",
+          "is_parent_apex_lookup": false,
+          "registered": true,
+          "registration_date": "1997-10-02T01:29:29.000Z",
+          "registration_year": 1997,
+          "expiration_date": "2027-08-13T15:44:38.176Z",
+          "domain_age_days": 10654,
+          "registrar": "get.gov",
+          "status": [
+            "server transfer prohibited"
+          ],
+          "nameservers": [
+            "a1-32.akam.net",
+            "a18-65.akam.net",
+            "a20-66.akam.net",
+            "a3-67.akam.net",
+            "a6-64.akam.net",
+            "a7-65.akam.net"
+          ]
+        }
+      },
+      {
+        "authority": "wayback_availability",
+        "url": "https://archive.org/wayback/available?url=https%3A%2F%2Fsec.gov%2F",
+        "fetched_at": "2026-12-04T01:14:22Z",
+        "http_status": 200,
+        "raw_sha256": "a7a09fdc73131058149522e9511932faa7b9493dc78c0ade061ff58c9945e13e",
+        "tls_leaf_sha256": "5186c5ec3d3e7b93a7466222166194428b7cf889350284a6d0c840e796cb1a4d",
+        "verbatim_excerpt": "Wayback closest snapshot available=True timestamp=20261203190120 status=204",
+        "finding": "neutral",
+        "latency_ms": 6645.05,
+        "structured": {
+          "target": "https://sec.gov/",
+          "has_snapshot": true,
+          "closest_timestamp": "20261203190120",
+          "closest_status": "204",
+          "closest_url": "http://web.archive.org/web/20261203190120/https://www.sec.gov/"
+        }
+      },
+      {
+        "authority": "wayback_cdx",
+        "url": "https://web.archive.org/cdx/search/cdx?url=https%3A%2F%2Fsec.gov%2F&output=json&limit=-3&fastLatest=true&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest",
+        "fetched_at": "2026-12-04T01:14:22Z",
+        "http_status": 200,
+        "raw_sha256": "54635cad4d6a842642f283623a199dc62b18ff283556d6c9fc9894e9f817d4eb",
+        "tls_leaf_sha256": "5186c5ec3d3e7b93a7466222166194428b7cf889350284a6d0c840e796cb1a4d",
+        "verbatim_excerpt": "Wayback CDX snapshots=3 timestamps=['20261202173025', '20261203030805', '20261203190120']",
+        "finding": "neutral",
+        "latency_ms": 6757.59,
+        "structured": {
+          "target": "https://sec.gov/",
+          "snapshot_count": 3,
+          "timestamps": [
+            "20261202173025",
+            "20261203030805",
+            "20261203190120"
+          ],
+          "statuses": [
+            "200",
+            "200",
+            "204"
+          ]
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "8008b6543f3d3f09a34647a828d4dfe0a0887945aea6abb5c0dd6de69d9df6a1",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEUCIQC9GkjOlbUUDLwtky43IzaQtpqazexD2BJXu7JuxDvZ1QIgSERTTB8d0wTWPzB1DwYSb1/oQD7v8EyYQdFQfN2nQos=",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677a84c48d7ccc40f5f23fb47ecc96668e4f010f1bb0a74bc5c08c0279fa3a6c4f6d",
+    "log_index": 4240399366,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796346879,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240399366",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiI4MDA4YjY1NDNmM2QzZjA5YTM0NjQ3YTgyOGQ0ZGZlMGEwODg3OTQ1YWVhNmFiYjVjMGRkNmRlNjlkOWRmNmExIn19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FVUNJUUM5R2tqT2xiVVVETHd0a3k0M0l6YVF0cHFhemV4RDJCSlh1N0p1eER2WjFRSWdTRVJUVEI4ZDB3VFdQekIxRHdZU2IxL29RRDd2OEV5WVFkRlFmTjJuUW9zPSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118495111\naW3N5cIqkBrs8gyOAawGpivxOcrh18iJpKwULNp3Os4=\n\n— rekor.sigstore.dev wNI9ajBEAiApgCciCRaaCx29y6N68cmo2PG/JaLcAa6nQLAuA1FaQgIgLM23faQrnmSE6cWjH3uI80EvDsgSJF83KzqxIJzNbOY=\n",
+      "hashes": [
+        "4af45c919f25e206d23ea3f6de6cb299ae8dfeb1a707ed711f0b18b47df4a723",
+        "bfbcca15f1ce82ef8b7ed89b803bccfe77397e1689639ab01234d6a0f6860394",
+        "f857a41a142b9252e7f23cb13b9b5e70db70756ab3901fdb48b6366aadd28d28",
+        "4d39f12b77dd033bbd8723f2f72e44747f1d6b44a844da6690c77606700bd132",
+        "9aeffb714074da108034b6c567dc38d7cf020ec122210d1902a0a82920e04662",
+        "5317064b2bb373f0e1315d6b32961f7683a272612b6fcf01f2f3619fdb0e68e8",
+        "9b690b24b633e107bc3fe6caed56dcd4fd853812f9d87f5983d89e92e95f1ee4",
+        "f63e8a4e376d7b85a060d3f411f81a3d60da1c2ed61f30a0769d6d1041ed2f3b",
+        "92c5ea499223735cdc6cb823ce0dca4963805c82047f90c74400789479636e55",
+        "01cdabdf577b9942ca5641e5d47b0dbebbfca741537850270b7d3c08bb902e87",
+        "e29cab2a3cdca5e07bbe84edff40fdd8ec6cbd8e2d25f56efed5a58009a75e04",
+        "b32d1779d6124d06a5457876b1697249b0b9fd809cdb7274e6fac6f7785e9fa7",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118495104,
+      "rootHash": "696dcde5c22a901aecf20c8e01ac06a62bf139cae1d7c889a4ac142cda773ace",
+      "treeSize": 4118495111
+    },
+    "signed_entry_timestamp": "MEYCIQDTzYDKekRsNLvgm4kcLoywntAXYhm6HU6IoHs7tzo0QQIhAJH6nTmiIol1fEh75tOp8ujKsenJbl8GJ1qdiFHFM/lu"
+  }
+}

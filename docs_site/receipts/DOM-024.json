@@ -1,0 +1,335 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-BD2D80E205ED4F1F",
+    "issued_at": "2026-12-04T01:10:31Z",
+    "input_claim": "manifold.markets",
+    "claim_type": "domain",
+    "predicates": [
+      {
+        "kind": "domain_dns",
+        "domain": "manifold.markets"
+      },
+      {
+        "kind": "domain_rdap",
+        "domain": "manifold.markets"
+      },
+      {
+        "kind": "domain_ct",
+        "domain": "manifold.markets"
+      },
+      {
+        "kind": "wayback",
+        "url": "https://manifold.markets/",
+        "domain": "manifold.markets"
+      },
+      {
+        "kind": "direct_tls",
+        "host": "manifold.markets",
+        "port": 443
+      },
+      {
+        "kind": "http_probe",
+        "url": "https://manifold.markets/",
+        "host": "manifold.markets",
+        "scheme": "https"
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 6,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 6,
+      "independent_authorities_queried": 10,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for domain target 'manifold.markets' reached CORROBORATED across 6 independent authorities (certspotter_ct, cloudflare_doh, direct_tls, google_doh, http_probe, icann_rdap) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "certspotter_ct",
+        "url": "https://api.certspotter.com/v1/issuances?domain=manifold.markets&include_subdomains=false&expand=dns_names&expand=issuer",
+        "fetched_at": "2026-12-04T01:10:31Z",
+        "http_status": 200,
+        "raw_sha256": "f19a4df41b91f8d4d0bdf358c04662ca03725108b4fd14ebaf7c2af1833d9d90",
+        "tls_leaf_sha256": "8fae1268226b46d088115798c1b976a5304dc6d2ee2cc8c7a063b7c585a534fa",
+        "verbatim_excerpt": "Certspotter CT issuances=3 for manifold.markets exact_match=True issuers=[\"Let's Encrypt\"]",
+        "finding": "corroborates",
+        "latency_ms": 9568.15,
+        "structured": {
+          "domain": "manifold.markets",
+          "is_subdomain": false,
+          "exact_fqdn_in_ct": true,
+          "certificate_count": 3,
+          "sample_issuers": [
+            "Let's Encrypt"
+          ],
+          "dns_names": [
+            "*.manifold.markets",
+            "manifold.markets"
+          ]
+        }
+      },
+      {
+        "authority": "cloudflare_doh",
+        "url": "https://cloudflare-dns.com/dns-query?name=manifold.markets&type=A",
+        "fetched_at": "2026-12-04T01:10:12Z",
+        "http_status": 200,
+        "raw_sha256": "b40aaa1326f1005b152975ad4eb7e9fc3e639a539e9623399613a6241d735a52",
+        "tls_leaf_sha256": "e3b02826789d653d224d3edacbe4e877cb7286fc4c922672f6226741ca57ad65",
+        "verbatim_excerpt": "Status=0 (NOERROR) AD=False A answers=['216.150.1.1', '216.150.16.193']",
+        "finding": "corroborates",
+        "latency_ms": 1413.72,
+        "structured": {
+          "domain": "manifold.markets",
+          "record_type": "A",
+          "dns_status": 0,
+          "dnssec_ad": false,
+          "answers": [
+            "216.150.1.1",
+            "216.150.16.193"
+          ],
+          "answer_count": 2
+        }
+      },
+      {
+        "authority": "crt_sh",
+        "url": "https://crt.sh/?q=manifold.markets&output=json",
+        "fetched_at": "2026-12-04T01:10:22Z",
+        "http_status": null,
+        "raw_sha256": "a00dc56303576df9ab3bcd4dc3ce3a4110eea3d92d3423c62e0c10923e61cd36",
+        "tls_leaf_sha256": null,
+        "verbatim_excerpt": "ReadTimeout:",
+        "finding": "error",
+        "latency_ms": 11229.75,
+        "structured": {
+          "error": "ReadTimeout: "
+        }
+      },
+      {
+        "authority": "direct_tls",
+        "url": "tls://manifold.markets:443",
+        "fetched_at": "2026-12-04T01:10:11Z",
+        "http_status": null,
+        "raw_sha256": "0b4f8548353b47bef2283c46b52a608c2ed83e144bdd4423fa00ce00b5f08db7",
+        "tls_leaf_sha256": "0b4f8548353b47bef2283c46b52a608c2ed83e144bdd4423fa00ce00b5f08db7",
+        "verbatim_excerpt": "TLS TLSv1.3 verified CN=manifold.markets issuer=YR2 SANs=['manifold.markets'] notAfter=2027-02-18T04:43:20Z",
+        "finding": "corroborates",
+        "latency_ms": 857.48,
+        "structured": {
+          "leaf_sha256": "0b4f8548353b47bef2283c46b52a608c2ed83e144bdd4423fa00ce00b5f08db7",
+          "subject": "CN=manifold.markets",
+          "subject_cn": "manifold.markets",
+          "issuer": "CN=YR2,O=Let's Encrypt,C=US",
+          "issuer_cn": "YR2",
+          "sans": [
+            "manifold.markets"
+          ],
+          "not_before": "2026-11-20T04:43:21Z",
+          "not_after": "2027-02-18T04:43:20Z",
+          "is_expired": false,
+          "not_yet_valid": false,
+          "is_self_signed": false,
+          "hostname_matches": true,
+          "serial_number": "5eb2861a62bd56b8dedbc567a563d7df3a4",
+          "verified": true,
+          "tls_version": "TLSv1.3",
+          "cipher": "TLS_AES_128_GCM_SHA256",
+          "latency_ms": 857.48
+        }
+      },
+      {
+        "authority": "google_ct_log_list",
+        "url": "https://www.gstatic.com/ct/log_list/v3/log_list.json",
+        "fetched_at": "2026-12-04T01:06:00Z",
+        "http_status": 200,
+        "raw_sha256": "07fd9eeebad20f0d94b8449b926007f978db2b2313e94811de1cfc6300eb0f14",
+        "tls_leaf_sha256": "385c9429b4c8150381d8b92459b422973ccf68d2d4c58f4e9ecd7c4af5ccd351",
+        "verbatim_excerpt": "Google CT Log List v3 version=99.0 operators=11 logs=26",
+        "finding": "neutral",
+        "latency_ms": 0.0,
+        "structured": {
+          "version": "99.0",
+          "operator_count": 11,
+          "log_count": 26
+        }
+      },
+      {
+        "authority": "google_doh",
+        "url": "https://dns.google/resolve?name=manifold.markets&type=A",
+        "fetched_at": "2026-12-04T01:10:11Z",
+        "http_status": 200,
+        "raw_sha256": "9b1795cc5f3b13921327ad60c59c1b46d31839b410cc9e7e24bfaf20064f289f",
+        "tls_leaf_sha256": "fd67aa456d26a858a672a42b526a52b43110c9e8ba187a8d7ecac3bbb18ccfe1",
+        "verbatim_excerpt": "Status=0 (NOERROR) AD=False A answers=['216.150.1.65', '216.150.1.1']",
+        "finding": "corroborates",
+        "latency_ms": 848.67,
+        "structured": {
+          "domain": "manifold.markets",
+          "record_type": "A",
+          "dns_status": 0,
+          "dnssec_ad": false,
+          "answers": [
+            "216.150.1.65",
+            "216.150.1.1"
+          ],
+          "answer_count": 2
+        }
+      },
+      {
+        "authority": "http_probe",
+        "url": "https://manifold.markets/",
+        "fetched_at": "2026-12-04T01:10:28Z",
+        "http_status": 200,
+        "raw_sha256": "420979d1c6cc4bd7f9db7b06745259e2c7ac5ca652330f91af9143d02fa4b696",
+        "tls_leaf_sha256": "0b4f8548353b47bef2283c46b52a608c2ed83e144bdd4423fa00ce00b5f08db7",
+        "verbatim_excerpt": "HTTP 200 (html, 17710B, visible=192c) title='Manifold'",
+        "finding": "corroborates",
+        "latency_ms": 5993.79,
+        "structured": {
+          "requested_url": "https://manifold.markets/",
+          "final_url": "https://manifold.markets/",
+          "http_status": 200,
+          "redirect_count": 0,
+          "redirect_chain": [
+            "https://manifold.markets/"
+          ],
+          "content_type": "text/html; charset=utf-8",
+          "content_kind": "html",
+          "body_bytes": 17710,
+          "visible_text_len": 192,
+          "title": "Manifold",
+          "is_editorial": false,
+          "is_fake_200": false,
+          "trap_signals": [],
+          "reachable": true
+        }
+      },
+      {
+        "authority": "icann_rdap",
+        "url": "https://rdap.identitydigital.services/rdap/domain/manifold.markets",
+        "fetched_at": "2026-12-04T01:10:11Z",
+        "http_status": 200,
+        "raw_sha256": "314445828fa0eb0383ed0abcd7d10d13071d754ce4461e76ccd0b7550bb6c19b",
+        "tls_leaf_sha256": "66da0144e9dacd00bd640368c5b1e085473a50a9d562af8a454cd8378283242a",
+        "verbatim_excerpt": "RDAP domain=manifold.markets registered=2022-01-04T23:24:47.162Z expires=2027-01-04T23:24:47.162Z registrar=Porkbun LLC status=['client delete prohibited', 'client transfer prohibited']",
+        "finding": "corroborates",
+        "latency_ms": 947.77,
+        "structured": {
+          "domain": "manifold.markets",
+          "queried_host": "manifold.markets",
+          "is_parent_apex_lookup": false,
+          "registered": true,
+          "registration_date": "2022-01-04T23:24:47.162Z",
+          "registration_year": 2022,
+          "expiration_date": "2027-01-04T23:24:47.162Z",
+          "domain_age_days": 1794,
+          "registrar": "Porkbun LLC",
+          "status": [
+            "client delete prohibited",
+            "client transfer prohibited"
+          ],
+          "nameservers": [
+            "ns1.vercel-dns.com",
+            "ns2.vercel-dns.com"
+          ]
+        }
+      },
+      {
+        "authority": "wayback_availability",
+        "url": "https://archive.org/wayback/available?url=https%3A%2F%2Fmanifold.markets%2F",
+        "fetched_at": "2026-12-04T01:10:13Z",
+        "http_status": 200,
+        "raw_sha256": "5f7a9e9258055bd2bd3553299c50ad6fd1a12d9935f2b49b69af95f85a97e157",
+        "tls_leaf_sha256": "5186c5ec3d3e7b93a7466222166194428b7cf889350284a6d0c840e796cb1a4d",
+        "verbatim_excerpt": "Wayback closest snapshot available=True timestamp=20261127145502 status=200",
+        "finding": "neutral",
+        "latency_ms": 2356.88,
+        "structured": {
+          "target": "https://manifold.markets/",
+          "has_snapshot": true,
+          "closest_timestamp": "20261127145502",
+          "closest_status": "200",
+          "closest_url": "http://web.archive.org/web/20261127145502/https://manifold.markets/"
+        }
+      },
+      {
+        "authority": "wayback_cdx",
+        "url": "https://web.archive.org/cdx/search/cdx?url=https%3A%2F%2Fmanifold.markets%2F&output=json&limit=-3&fastLatest=true&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest",
+        "fetched_at": "2026-12-04T01:10:13Z",
+        "http_status": 200,
+        "raw_sha256": "a445b62a4fb8bba2b8401181faf448c87cc892851c72aa9b413fd9bd4354af55",
+        "tls_leaf_sha256": "5186c5ec3d3e7b93a7466222166194428b7cf889350284a6d0c840e796cb1a4d",
+        "verbatim_excerpt": "Wayback CDX snapshots=3 timestamps=['20261121061953', '20261123041559', '20261127145502']",
+        "finding": "neutral",
+        "latency_ms": 1970.2,
+        "structured": {
+          "target": "https://manifold.markets/",
+          "snapshot_count": 3,
+          "timestamps": [
+            "20261121061953",
+            "20261123041559",
+            "20261127145502"
+          ],
+          "statuses": [
+            "200",
+            "200",
+            "200"
+          ]
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "c6161f7140d6141a34941ec951ce04a3c4efa33a1402494fcc36994cfc1a94a4",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEUCIQCrZBgceOALMzhFL8TrgQYL5Hx9Q6fYiDKPQQAIYdlDAQIgP3GitkHgJLaCWTITOrdi35RV/DFY7luYMTUjtvRH0ww=",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677a222202d7db449e68633de23e12114bb16de033194e9129d998a8dc812cc76264",
+    "log_index": 4240348376,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796346642,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240348376",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiJjNjE2MWY3MTQwZDYxNDFhMzQ5NDFlYzk1MWNlMDRhM2M0ZWZhMzNhMTQwMjQ5NGZjYzM2OTk0Y2ZjMWE5NGE0In19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FVUNJUUNyWkJnY2VPQUxNemhGTDhUcmdRWUw1SHg5UTZmWWlES1BRUUFJWWRsREFRSWdQM0dpdGtIZ0pMYUNXVElUT3JkaTM1UlYvREZZN2x1WU1UVWp0dlJIMHd3PSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118444129\nRWjgTAk/SM0v7pc8gCgDn7qNECETWBD1OkE/vcvKBUY=\n\n— rekor.sigstore.dev wNI9ajBEAiAChEG2NYwPbPrq32lNOIGn8+Evmvc5nndNqnUUbc1ldgIgcsdz0mQrGEQqkabmAPgPu1HxN6qXc2VngxVyyxSI54A=\n",
+      "hashes": [
+        "8309ebca2188ccfb0a969374f340c95875192c1895fddfcdc3e4de71476350c6",
+        "1caa447458035cf593e796f5350fc7d5d21519e9beb1fb8488f892232fb96f9e",
+        "d1f6e6df04e480543242993348f476c32df19a6198f8d82240eede6c62260e7a",
+        "f99d923a8d2b65aa8986cccb8f61711c194d2e55fa94a31f88849f9a77c38cf2",
+        "91860efafbe48ef9e87722ca51f1e8374599a031fcd7ec8d57f25d0ac7f0d1dc",
+        "f5f19a71a7c2e6ec821ce97f5c4e3dc5bff7648fc9a49384b5835d27694e5b3d",
+        "0f56a269a955a0da8f36dc4144e877e9c37771ee16b6d6bd39f27926287d6429",
+        "44ab383ad780d31948c58c6413d7489f4c282704905dcae384e2df48fcc75371",
+        "6d3a94705d1f553d1ff5a9895b33d7bec63e8329c2853d07e1b230b515b366eb",
+        "cc88520e39d7338e6d63a6e0738f41e7f9004a60204630144ede0182388068f7",
+        "48b7748c31c10695d39495dbf4db6832abaaac2df23dd70f0c362601f0fcb840",
+        "b32d1779d6124d06a5457876b1697249b0b9fd809cdb7274e6fac6f7785e9fa7",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118444114,
+      "rootHash": "4568e04c093f48cd2fee973c8028039fba8d1021135810f53a413fbdcbca0546",
+      "treeSize": 4118444129
+    },
+    "signed_entry_timestamp": "MEYCIQDdgCQ80UYLqM/FvenfQ8ECGmoPXrrs/wMza+ya74TOcwIhAKPzfhFDGFBzIakciyLxIqh21jR3NxAu3s3L7gQWM9x3"
+  }
+}

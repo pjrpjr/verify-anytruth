@@ -1,0 +1,123 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-A90BCA0256AB40C5",
+    "issued_at": "2026-12-04T01:05:38Z",
+    "input_claim": "github:mukul975/cve-mcp-server@d666bac3743574cecc98bcbf524558c2bf0d8e61",
+    "claim_type": "commit",
+    "predicates": [
+      {
+        "kind": "github_commit",
+        "owner": "mukul975",
+        "repo": "cve-mcp-server",
+        "ref": "d666bac3743574cecc98bcbf524558c2bf0d8e61"
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 3,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 3,
+      "independent_authorities_queried": 3,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for commit target 'github:mukul975/cve-mcp-server@d666bac3743574cecc98bcbf524558c2bf0d8e61' reached CORROBORATED across 3 independent authorities (github_commit_api, github_repo_api, github_web) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "github_commit_api",
+        "url": "https://api.github.com/repos/mukul975/cve-mcp-server/commits/d666bac3743574cecc98bcbf524558c2bf0d8e61",
+        "fetched_at": "2026-12-04T01:05:38Z",
+        "http_status": 200,
+        "raw_sha256": "88b5dcbc6ec6f51b0b49a19f0e9a87456277f1b799b975308f593f3824070f43",
+        "tls_leaf_sha256": "30988ded7e78994b5c3fc151977c0205cb15ee1eb247639751c5334f2b630e32",
+        "verbatim_excerpt": "GitHub commit d666bac37435 date=2026-06-22T16:51:48Z msg='style: apply ruff format to v0.2.0 modules (fix CI format check)'",
+        "finding": "corroborates",
+        "latency_ms": 4204.43,
+        "structured": {
+          "sha": "d666bac3743574cecc98bcbf524558c2bf0d8e61",
+          "date": "2026-06-22T16:51:48Z",
+          "message": "style: apply ruff format to v0.2.0 modules (fix CI format check)"
+        }
+      },
+      {
+        "authority": "github_repo_api",
+        "url": "https://api.github.com/repos/mukul975/cve-mcp-server",
+        "fetched_at": "2026-12-04T01:05:38Z",
+        "http_status": 200,
+        "raw_sha256": "5e24d3e8d17defcae779a701e7f0ab89520819730c7ca7916f893e153b92b524",
+        "tls_leaf_sha256": "30988ded7e78994b5c3fc151977c0205cb15ee1eb247639751c5334f2b630e32",
+        "verbatim_excerpt": "GitHub repo mukul975/cve-mcp-server default_branch=main stars=1804",
+        "finding": "corroborates",
+        "latency_ms": 3315.01,
+        "structured": {
+          "full_name": "mukul975/cve-mcp-server",
+          "default_branch": "main",
+          "stars": 1804,
+          "archived": false
+        }
+      },
+      {
+        "authority": "github_web",
+        "url": "https://github.com/mukul975/cve-mcp-server/commit/d666bac3743574cecc98bcbf524558c2bf0d8e61",
+        "fetched_at": "2026-12-04T01:05:38Z",
+        "http_status": 200,
+        "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tls_leaf_sha256": "7dc4d85cf1e310971225bc9a9257679043a243d70a3cc2a91cc5d389892c2776",
+        "verbatim_excerpt": "GitHub web HTTP 200 verified https://github.com/mukul975/cve-mcp-server/commit/d666bac3743574cecc98bcbf524558c2bf0d8e61",
+        "finding": "corroborates",
+        "latency_ms": 3862.73,
+        "structured": {
+          "url": "https://github.com/mukul975/cve-mcp-server/commit/d666bac3743574cecc98bcbf524558c2bf0d8e61",
+          "http_status": 200
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "08a038bf4d86766d8ea1ec0daa841b30a1793184c21560d97314baef53753441",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEUCIQD/jrcSsCUQ7W7pnR/MU2QrB5EbPFPREQr5qlU7kvroNgIgBUjGmN49IV74b29rqp4oIPGrF3YiECfjy7wZUEhV1Zc=",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677a0e4b6c660910df9482b3508db3f672deb337a7aeb6177f658a0c2762de6b3173",
+    "log_index": 4240284826,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796346351,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240284826",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiIwOGEwMzhiZjRkODY3NjZkOGVhMWVjMGRhYTg0MWIzMGExNzkzMTg0YzIxNTYwZDk3MzE0YmFlZjUzNzUzNDQxIn19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FVUNJUUQvanJjU3NDVVE3VzdwblIvTVUyUXJCNUViUEZQUkVRcjVxbFU3a3Zyb05nSWdCVWpHbU40OUlWNzRiMjlycXA0b0lQR3JGM1lpRUNmank3d1pVRWhWMVpjPSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118380568\n9+LqVFjksg/o6rYJWSUbiInPQajLl8efYEXc7dSEsa4=\n\n— rekor.sigstore.dev wNI9ajBGAiEAwC7AumgcZc5hhl2UR1oEJYRNjKYDc+bERCL+oNr2j7ACIQD7lNkeaoti/Qc9aPmUkMGVG0H18VG25OFynKFaDsTJIQ==\n",
+      "hashes": [
+        "022331318d5bb5f33133da5faee283df26bcd4f4e14232851e5c28c7f6f505a6",
+        "09808a4e5d057b8fcd5c3aaffe49a07fea543042c8ceb42d58df7450e1db8d2a",
+        "406b9a68d7d01b3b4f097d64776f71546e48dbbeec47013fecb945b9baf85ca6",
+        "fb61878f31ff76dc2547af8a0c6743b14545528fb0482629bce6b871f523322b",
+        "e2bd18a0c00e354acad9f0e8941e3b13465b0b3b5c4b70212634d783ab541b69",
+        "6a8015732f0b478f4b3b566d061dc7672a826d437a6f02441a7d3091e04d9702",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118380564,
+      "rootHash": "f7e2ea5458e4b20fe8eab60959251b8889cf41a8cb97c79f6045dcedd484b1ae",
+      "treeSize": 4118380568
+    },
+    "signed_entry_timestamp": "MEQCIGEndCmNCF4mL4iD1ZvFGHVsZJlsjUTrZDgkC29UlGfxAiAv5oHD1ch0ccXoFmkmt57QmzTTyyPZoV5BWsMfIrrivg=="
+  }
+}

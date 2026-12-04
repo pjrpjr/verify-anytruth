@@ -1,0 +1,153 @@
+{
+  "payload": {
+    "schema_version": "verify-anytruth/receipt/v1",
+    "receipt_id": "VAT-10ED83EC34F44CD5",
+    "issued_at": "2026-12-04T00:59:28Z",
+    "input_claim": "sec:CSCO FY2026 revenue 63325000000",
+    "claim_type": "sec_claim",
+    "predicates": [
+      {
+        "kind": "sec_filing",
+        "ticker": "CSCO",
+        "cik": null,
+        "fiscal_year": 2026,
+        "metric": "revenue",
+        "claimed_value": 63325000000.0
+      }
+    ],
+    "reachable": true,
+    "corroborated_sources": 2,
+    "contradictions": [],
+    "verdict_tier": "CORROBORATED",
+    "metrics": {
+      "reachable": true,
+      "corroborated_sources": 2,
+      "independent_authorities_queried": 3,
+      "contradiction_count": 0,
+      "trap_signals": []
+    },
+    "summary": "Primary-record triangulation for sec_claim target 'CSCO' reached CORROBORATED across 2 independent authorities (sec_edgar_submissions, sec_edgar_xbrl) with 0 contradictions (reachable=True).",
+    "quorum_rule": "min_2_independent_authorities_and_0_contradictions",
+    "evidence": [
+      {
+        "authority": "sec_edgar_submissions",
+        "url": "https://data.sec.gov/submissions/CIK0000858877.json",
+        "fetched_at": "2026-12-04T00:59:28Z",
+        "http_status": 200,
+        "raw_sha256": "61c76b8e443793e34f0df4b61794394ad91f0b2a05de5d79815bd8e0076c19a2",
+        "tls_leaf_sha256": "3608e7061392ac1b3a13b9f4f782f0412c8b047411791def96cd8b6213dd871f",
+        "verbatim_excerpt": "SEC EDGAR entity=CISCO SYSTEMS, INC. CIK0000858877 tickers=['CSCO'] latest_10K=['2026-09-02']",
+        "finding": "corroborates",
+        "latency_ms": 12723.72,
+        "structured": {
+          "cik10": "0000858877",
+          "name": "CISCO SYSTEMS, INC.",
+          "tickers": [
+            "CSCO"
+          ],
+          "sic": "3576",
+          "sic_description": "Computer Communications Equipment",
+          "recent_annual_filings": [
+            "2026-09-02",
+            "2025-09-03",
+            "2024-09-05",
+            "2023-09-07",
+            "2022-09-08"
+          ]
+        }
+      },
+      {
+        "authority": "sec_edgar_tickers",
+        "url": "https://www.sec.gov/files/company_tickers.json",
+        "fetched_at": "2026-12-04T00:56:42Z",
+        "http_status": 200,
+        "raw_sha256": "fe885ef5c35775914e6f363d0f5008971608a07572d48d4c0eeee6d474e6f87a",
+        "tls_leaf_sha256": "2ffc96e50db9080c3250ff7d16d0a275f8f1c3ab870c828862f0e48e2f42defe",
+        "verbatim_excerpt": "SEC ticker CSCO -> CIK0000858877 (CISCO SYSTEMS, INC.)",
+        "finding": "neutral",
+        "latency_ms": 0.0,
+        "structured": {
+          "ticker": "CSCO",
+          "cik10": "0000858877",
+          "title": "CISCO SYSTEMS, INC.",
+          "found": true
+        }
+      },
+      {
+        "authority": "sec_edgar_xbrl",
+        "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000858877.json",
+        "fetched_at": "2026-12-04T00:59:28Z",
+        "http_status": 200,
+        "raw_sha256": "b3d819b7b4a3677b36c3e3ee385d868aac6730501150dba541c542de17af7250",
+        "tls_leaf_sha256": "3608e7061392ac1b3a13b9f4f782f0412c8b047411791def96cd8b6213dd871f",
+        "verbatim_excerpt": "SEC XBRL corroborated CISCO SYSTEMS, INC. RevenueFromContractWithCustomerExcludingAssessedTax=63,325,000,000 USD (end=2026-07-25, form=10-K, filed=2026-09-02)",
+        "finding": "corroborates",
+        "latency_ms": 12730.85,
+        "structured": {
+          "cik10": "0000858877",
+          "entity_name": "CISCO SYSTEMS, INC.",
+          "metric": "revenue",
+          "fiscal_year": 2026,
+          "xbrl_tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+          "observed_value_usd": 63325000000.0,
+          "period_start": "2025-07-27",
+          "period_end": "2026-07-25",
+          "form": "10-K",
+          "filed": "2026-09-02",
+          "accession": "0000858877-26-000132",
+          "claimed_value_usd": 63325000000.0,
+          "relative_diff": 0.0
+        }
+      }
+    ]
+  },
+  "signature": {
+    "canonicalization": "RFC-8785",
+    "digest_algorithm": "sha256",
+    "canonical_sha256": "47d9de42d9cb0ea166d600f51b5b370a59841a47a502b8128cf7ac45384bac7a",
+    "signature_algorithm": "ecdsa-p256-sha256",
+    "signature_b64": "MEQCIDY2/Cd2IqD0vJm13RDILNyivYVqb1+nyNybNrNoijsBAiB5ftGBfMmuGyqP/ADIwfYw7m055/hjjOLg3oVrEomUKw==",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEU8hUOJg9iUpK7VzhQZ2Kuq6CVH26\n1GfUokW3nu5BcqN2A2y0ne5cm20UVrUxagpZzHR7OVZ9GOjsCcOs1c9R5g==\n-----END PUBLIC KEY-----\n",
+    "key_id": "aa3e22066a9e706a86e2149f340039ed996e6f8d68109041d60c31cd73bfe687"
+  },
+  "rekor": {
+    "rekor_url": "https://rekor.sigstore.dev",
+    "entry_uuid": "108e9186e8c5677a457e41442f36f9d0519351cf90bd40afe5f4bb9ec4f78dcc37eafbe9c6f30ac6",
+    "log_index": 4240201474,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796345980,
+    "entry_url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4240201474",
+    "body_b64": "eyJhcGlWZXJzaW9uIjoiMC4wLjEiLCJraW5kIjoiaGFzaGVkcmVrb3JkIiwic3BlYyI6eyJkYXRhIjp7Imhhc2giOnsiYWxnb3JpdGhtIjoic2hhMjU2IiwidmFsdWUiOiI0N2Q5ZGU0MmQ5Y2IwZWExNjZkNjAwZjUxYjViMzcwYTU5ODQxYTQ3YTUwMmI4MTI4Y2Y3YWM0NTM4NGJhYzdhIn19LCJzaWduYXR1cmUiOnsiY29udGVudCI6Ik1FUUNJRFkyL0NkMklxRDB2Sm0xM1JESUxOeWl2WVZxYjErbnlOeWJOck5vaWpzQkFpQjVmdEdCZk1tdUd5cVAvQURJd2ZZdzdtMDU1L2hqak9MZzNvVnJFb21VS3c9PSIsInB1YmxpY0tleSI6eyJjb250ZW50IjoiTFMwdExTMUNSVWRKVGlCUVZVSk1TVU1nUzBWWkxTMHRMUzBLVFVacmQwVjNXVWhMYjFwSmVtb3dRMEZSV1VsTGIxcEplbW93UkVGUlkwUlJaMEZGVlRob1ZVOUtaemxwVlhCTE4xWjZhRkZhTWt0MWNUWkRWa2d5TmdveFIyWlZiMnRYTTI1MU5VSmpjVTR5UVRKNU1HNWxOV050TWpCVlZuSlZlR0ZuY0ZwNlNGSTNUMVphT1VkUGFuTkRZMDl6TVdNNVVqVm5QVDBLTFMwdExTMUZUa1FnVUZWQ1RFbERJRXRGV1MwdExTMHRDZz09In19fX0=",
+    "inclusion_proof": {
+      "checkpoint": "rekor.sigstore.dev - 1193050959916656506\n4118297233\nOBXyYmERGQq5tA4DtXxr+C6Ul3I7mK2UkeXKmq7kvLQ=\n\n— rekor.sigstore.dev wNI9ajBEAiA0cn6wbOrXnVwOdAj9Gzaa190wVrH9eReotiZP7kVkVAIgchx+xcZMXWWsoBY0MBl+O0v1+Usl1zwQL1UArI44xpY=\n",
+      "hashes": [
+        "4de5139c13ca5d229aafd222a1894a0e1f9c359e1ed01daed95d852d3d879bca",
+        "8283bd64651c8f5ff93d05f7974a44b7e6fd4bd4f9ed1c4259035ba66f3da336",
+        "a3c9b5b0a925b55ed1fe8720a73400d259bdd671323464d308568938e562b804",
+        "a47a89a021ea1c17cdad6d518d476b1d699aaf40e021678fa3b825fc4cb560f4",
+        "625d504c318b32a0c4a190527dc66c0afde5fb99acb475bf1a9de1160c936a67",
+        "a455fcb83f7b0620ea7347aab38cce188db1c292bb6dd47b8e371c3eedb9f633",
+        "6e4f742bf06df528a3d5df93039021a7f9023eaa18aafdd8dda86a0675f1f846",
+        "7e50052890cd73b489faa0ea2323b9dd237370f8e0ebd44125579acfc98119e6",
+        "62c0ec37adaf154dfc32d0d1fc1ddd90a3e0627c07a93ceacddc808af9a42b63",
+        "b239560f3f730a850b7de5474ec595a8b5dad910af479e24f9749f56448ef63b",
+        "5042a386fe0ce3c6007fd0962dc8d2d1571da431110c3f94658980643fcbb5d0",
+        "da1dfef5adaa40bb508dcd554bf1440a4cfe3cc9faf9389b82b5130967a63b88",
+        "a78900ad72afbcf9a1c43d6981bca0e4d2303d50fa9ce361bc91a0b64828c483",
+        "6d6009e1132904a9b9aaf7377c6d1dd9064bd0314cbfdad620c597ac24f056e9",
+        "c1a90bad79ef10ab31cac57fc1a92bf47b2f18b70184a5803c9fd494c9fab503",
+        "63a24ecd4f538a9ecfaab9076ec93d914e162bf4e29a96a2aeba9fa339085d80",
+        "b1bec14cde898fdf714bc5d226484e599000e107645a641ee8df4245966742fb",
+        "74f55482c67adc29d5348284608bc568f9c345fed3f7d9bf4bc930a21f1c5f47",
+        "cb39ca5227e370d81db22a385fb526cf53b62f7cf433e7157080ec9f0c2127f7",
+        "934f99d53e9d2344e096e879e283bf867c6dba85b6d8ca852235533d87942465",
+        "d436832b3ac234d061992758e6f163cfe369026c6661f60480109d3cbacc3f50",
+        "c47fc30ac78b1ebf5e2a8613f2ab0e4592bbcd5744198587b95b6c56b0fde706"
+      ],
+      "logIndex": 4118297212,
+      "rootHash": "3815f2626111190ab9b40e03b57c6bf82e9497723b98ad9491e5ca9aaee4bcb4",
+      "treeSize": 4118297233
+    },
+    "signed_entry_timestamp": "MEQCIGI0hXPKAMbftBJ1yX5CvUq6T4UziDINgMkd045QKkQyAiBvlVrXE40m76bf4FmHJC/b8YAaE8Q1J+tO2+si7DrI5w=="
+  }
+}
